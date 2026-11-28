@@ -11,7 +11,7 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="simple-controls-20261128":
+if getattr(game_center_ui,"UI_REVISION",None)!="liquid-glass-20261128":
     import preview_data,matchup_preview_ui,matchup_details_ui
     importlib.reload(preview_data)
     import game_status
