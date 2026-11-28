@@ -19,13 +19,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2220,
-    "settled_games": 1182,
-    "pending_games": 1038,
-    "wins": 836,
+    "settled_games": 1183,
+    "pending_games": 1037,
+    "wins": 837,
     "losses": 346,
-    "accuracy": 0.7072758037225042,
-    "brier": 0.18651263215570044,
-    "log_loss": 0.5501666144364313
+    "accuracy": 0.7075232459847844,
+    "brier": 0.18646103431276895,
+    "log_loss": 0.5500712053359431
   },
   "predictions": [
     {
@@ -48308,7 +48308,7 @@
       "created_at_utc": "2026-10-30T01:39:42.780087+00:00",
       "home_win_prob": 0.6457791875570603,
       "predicted_winner": "Seton Hall Pirates",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "80b5befef9e1dc6901fcb27cf49f7a6ab60222a11759f681698639e89b10391f",
       "forecast_stage": "early_research_prior",
@@ -48324,7 +48324,18 @@
         "pace_diff": 1.9613859180035718,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 92,
+      "away_score": 89,
+      "actual_winner": "Seton Hall Pirates",
+      "correct": 1,
+      "brier": 0.12547238396773625,
+      "log_loss": 0.4372976485587243,
+      "verified_start_time_utc": "2026-11-28T17:00:00+00:00",
+      "settled_at_utc": "2026-11-28T19:14:08.178612+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261128&limit=1000&groups=50",
+      "result_source_event_sha256": "f194805e112b840d239a2b35d874ecfedc38a7a5a1a69903132ae51174db3c08"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911395",
@@ -88634,5 +88645,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-11-28T19:09:00.570982+00:00"
+  "results_checked_at_utc": "2026-11-28T19:14:08.178612+00:00"
 }
