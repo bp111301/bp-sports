@@ -2,7 +2,7 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-11-28T20:02:49.865295+00:00",
+  "updated_at_utc": "2026-11-28T20:11:30.898181+00:00",
   "coverage": {
     "source_games_in_horizon": 1230
   },
@@ -19,13 +19,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2221,
-    "settled_games": 1184,
-    "pending_games": 1037,
-    "wins": 837,
+    "settled_games": 1186,
+    "pending_games": 1035,
+    "wins": 839,
     "losses": 347,
-    "accuracy": 0.7069256756756757,
-    "brier": 0.18665004213666575,
-    "log_loss": 0.5504706842456537
+    "accuracy": 0.7074198988195616,
+    "brier": 0.18654047295990028,
+    "log_loss": 0.5502606866617922
   },
   "predictions": [
     {
@@ -48432,7 +48432,7 @@
       "created_at_utc": "2026-10-30T01:39:42.780087+00:00",
       "home_win_prob": 0.6014119567751331,
       "predicted_winner": "Radford Highlanders",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "80b5befef9e1dc6901fcb27cf49f7a6ab60222a11759f681698639e89b10391f",
       "forecast_stage": "early_research_prior",
@@ -48448,7 +48448,16 @@
         "pace_diff": 7.050301724137924,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 74,
+      "away_score": 54,
+      "actual_winner": "Radford Highlanders",
+      "correct": 1,
+      "brier": 0.15887242820182831,
+      "log_loss": 0.5084751270571147,
+      "verified_start_time_utc": "2026-11-28T18:00:00+00:00",
+      "settled_at_utc": "2026-11-28T20:11:30.898181+00:00"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401926212",
@@ -48500,7 +48509,7 @@
       "created_at_utc": "2026-10-30T01:39:42.780087+00:00",
       "home_win_prob": 0.7093479529959191,
       "predicted_winner": "Northern Iowa Panthers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "80b5befef9e1dc6901fcb27cf49f7a6ab60222a11759f681698639e89b10391f",
       "forecast_stage": "early_research_prior",
@@ -48516,7 +48525,16 @@
         "pace_diff": -3.5701850094876733,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 71,
+      "away_score": 60,
+      "actual_winner": "Northern Iowa Panthers",
+      "correct": 1,
+      "brier": 0.08447861242766244,
+      "log_loss": 0.3434091069745259,
+      "verified_start_time_utc": "2026-11-28T18:00:00+00:00",
+      "settled_at_utc": "2026-11-28T20:11:30.898181+00:00"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401926757",
@@ -88437,7 +88455,7 @@
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "bb537e8339a3ab799abb9cd8d738f28a6c2d821088b1314dc7eb6391b96ab77a",
+    "sha256": "a89e5e065c2f186789cae19f8cd95818201083cd860266ea111b4e2bba54039a",
     "bytes": 742738,
     "archive_sha256": "1121d67ee2f8e0c0542554395795f63a503bd9125c6364e40909e8c776b6a4ae",
     "live_schedule_sources": [
@@ -88463,7 +88481,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261128&groups=50&limit=1000",
-        "sha256": "fa8c6f20cdacb0dd0defb3430f091101ff5ba9f0e5b0032b1dd0281eac7dc72a",
+        "sha256": "2b1de1ba03f12837821739ecb0598e018a8cc230c7fa4804ba1f2c84180e54c3",
         "games": 76
       },
       {
@@ -88689,6 +88707,5 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ],
-  "results_checked_at_utc": "2026-11-28T20:04:51.683586+00:00"
+  ]
 }
