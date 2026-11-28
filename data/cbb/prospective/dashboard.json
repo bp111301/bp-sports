@@ -2,13 +2,13 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-11-28T14:01:28.878792+00:00",
+  "updated_at_utc": "2026-11-28T20:02:49.865295+00:00",
   "coverage": {
-    "source_games_in_horizon": 1258
+    "source_games_in_horizon": 1230
   },
   "excluded": {
-    "tipoff_time_unconfirmed": 17,
-    "division_or_conference_unknown": 206
+    "division_or_conference_unknown": 211,
+    "tipoff_time_unconfirmed": 16
   },
   "grading_issues": [
     {
@@ -18,9 +18,9 @@
   ],
   "capture_blocked_reason": null,
   "summary": {
-    "saved_games": 2220,
+    "saved_games": 2221,
     "settled_games": 1184,
-    "pending_games": 1036,
+    "pending_games": 1037,
     "wins": 837,
     "losses": 347,
     "accuracy": 0.7069256756756757,
@@ -88399,11 +88399,45 @@
         "rest_diff": -1.0,
         "experience_diff": -0.13353139262452252
       }
+    },
+    {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401921011",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401921011",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "2184",
+      "away_team_id": "140",
+      "home_team": "Duquesne Dukes",
+      "away_team": "Kansas City Roos",
+      "neutral_site": true,
+      "start_time_utc": "2026-12-06T00:00:00+00:00",
+      "created_at_utc": "2026-11-28T20:02:49.865295+00:00",
+      "home_win_prob": 0.8532475520309964,
+      "predicted_winner": "Duquesne Dukes",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "bb537e8339a3ab799abb9cd8d738f28a6c2d821088b1314dc7eb6391b96ab77a",
+      "forecast_stage": "early_research_prior",
+      "features": {
+        "elo_diff": 202.2326679219325,
+        "home_advantage": 0.0,
+        "off_eff_diff": 9.618918453583149,
+        "def_eff_diff": -6.519567305623397,
+        "efg_diff": 0.02588765792251624,
+        "tov_rate_diff": -0.004821898032342287,
+        "orb_rate_diff": 0.05892466082598058,
+        "ft_rate_diff": 0.11138753568209248,
+        "pace_diff": -1.9808794162826473,
+        "rest_diff": 0.0,
+        "experience_diff": -0.13353139262452252
+      }
     }
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "8d28df690d897f061ddc07d2774cc62258563b0bb50306fabb80d8c78ba92ed5",
+    "sha256": "bb537e8339a3ab799abb9cd8d738f28a6c2d821088b1314dc7eb6391b96ab77a",
     "bytes": 742738,
     "archive_sha256": "1121d67ee2f8e0c0542554395795f63a503bd9125c6364e40909e8c776b6a4ae",
     "live_schedule_sources": [
@@ -88429,7 +88463,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261128&groups=50&limit=1000",
-        "sha256": "f70899c7ac1a66e6ac3b925775aadb481b5ad08776940756227260d2190a182e",
+        "sha256": "fa8c6f20cdacb0dd0defb3430f091101ff5ba9f0e5b0032b1dd0281eac7dc72a",
         "games": 76
       },
       {
@@ -88459,13 +88493,13 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261204&groups=50&limit=1000",
-        "sha256": "8eec4cea4cafb1219137c7b3dfe610bc514727fecc12af61625a3a8973a729e8",
-        "games": 20
+        "sha256": "1cefb23a38935ef28092b1d4a543ab4776d5da6094aa5ab89327c85ac42144c0",
+        "games": 21
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261205&groups=50&limit=1000",
-        "sha256": "924d7e816e193b285d8a70d478b84d853bbc436033c72b3923c8ded9cb3aeaa7",
-        "games": 122
+        "sha256": "e317e3d474e2672ba189dd61354352581999408e6f8c55958a067ee55e6287ca",
+        "games": 121
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261206&groups=50&limit=1000",
@@ -88655,6 +88689,5 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ],
-  "results_checked_at_utc": "2026-11-28T19:59:42.191709+00:00"
+  ]
 }
