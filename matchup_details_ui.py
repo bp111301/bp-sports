@@ -1,9 +1,9 @@
-"""One read-only matchup view shared by the four sport boards and Overview."""
+"""One read-only matchup view shared by all five sport boards and Overview."""
 import math
 import pandas as pd
 import streamlit as st
 from game_center_ui import score_html,confidence_html,context,esc
-from matchup_preview_ui import render_preview
+from matchup_preview_ui import render_preview,matchup_context
 from preview_data import stamp,game_id
 
 LABELS={'NFL':'NFL V4','CFB':'CFB V1','NHL':'NHL reference','NBA':'NBA V1','CBB':'CBB V1 candidate'}
@@ -53,44 +53,50 @@ def render_details(payload,extras=None,now=None):
 <h3 style="display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:1.15rem;line-height:1.4;margin:0;padding:0">
 <span style="background:{away_color};color:{text_color(away_color)};padding:5px 10px;border-radius:8px;overflow-wrap:anywhere">{esc(d['away'])}</span><span style="color:#a5b7d0;font-size:.9rem">{separator}</span><span style="background:{home_color};color:{text_color(home_color)};padding:5px 10px;border-radius:8px;overflow-wrap:anywhere">{esc(d['home'])}</span></h3></div>''',unsafe_allow_html=True)
     st.caption(d['label']+(' · experimental' if sport in ('NHL','CBB') else ' · saved pregame forecast'))
-    if sport=='NFL':
-        from nfl_availability_ui import render_availability
-        render_availability(d['game_id'])
-        if d['preview'].get('display_uses_latest_pregame'):st.caption('Latest refreshed pregame forecast. The model record continues to use the original first saved snapshot.')
     st.markdown(score_html(sport,d['game_id'],d['home'],d['away'],d['settled'],d['start'],now),unsafe_allow_html=True)
-    a,b=st.columns([1,1]);a.metric('Saved pick',d['pick']);b.metric('Saved confidence',f'{d["prob"]*100:.1f}%')
-    if d['result']=='Win':st.success('Saved pick result: Win')
-    elif d['result']=='Loss':st.error('Saved pick result: Loss')
-    else:st.caption('Saved pick result: '+d['result'])
-    if sport=='NBA' and d['preview'].get('nba_pick_source')=='injury':
-        baseline=float(d['preview']['nba_baseline_probability'])
-        team=d['home'] if baseline>=.5 else d['away']
-        actual=d['preview'].get('actual_home_win')
-        grade=(' · Win' if (baseline>=.5)==actual else ' · Loss') if d['settled'] and actual in (0,1) else ''
-        st.caption(f'Original team-model pick · {team} · {max(baseline,1-baseline):.1%}{grade}')
-    audit=None
-    if sport=='NHL':
-        from nhl_ui import audit_note
-        audit=audit_note(d['game_id'],d['preview'].get('bundle_sha256'))
-    if sport=='CFB':st.caption('Raw model estimate · CFB confidence is not validated.')
-    with st.expander('About this pick & probability'):
-        st.markdown(confidence_html(d['prob'],sport,bool(audit)),unsafe_allow_html=True)
-    if audit:
-        st.warning(audit['message']);st.link_button('View input audit',audit['report_url'])
-    from game_recap_ui import render_recap
-    st.divider()
-    if render_recap(d,now):
-        with st.expander('Pregame matchup synopsis'):
-            render_preview(sport,d['preview'],d['label'])
-    else:render_preview(sport,d['preview'],d['label'])
-    if extras and extras.get('goalies'):
-        from nhl_ui import goalie_text
-        st.markdown('#### Saved goalie reports')
-        for side,name in [('away',d['away']),('home',d['home'])]:
-            report=extras['goalies'].get(side)
-            st.write(name+': '+goalie_text(report))
-            if report:st.caption('Captured '+str(report.get('captured_at_utc')))
-        st.caption('Goalie reports are separate from the team-model probabilities above.')
+    preview_context=matchup_context(sport,d['preview'])
+    summary_tab,stats_tab,story_tab=st.tabs(['Summary','Stats','Story'])
+    with summary_tab:
+        if sport=='NFL':
+            from nfl_availability_ui import render_availability
+            render_availability(d['game_id'])
+            if d['preview'].get('display_uses_latest_pregame'):st.caption('Latest refreshed pregame forecast. The model record continues to use the original first saved snapshot.')
+        a,b=st.columns([1,1]);a.metric('Saved pick',d['pick']);b.metric('Saved confidence',f'{d["prob"]*100:.1f}%')
+        if d['result']=='Win':st.success('Saved pick result: Win')
+        elif d['result']=='Loss':st.error('Saved pick result: Loss')
+        else:st.caption('Saved pick result: '+d['result'])
+        if sport=='NBA' and d['preview'].get('nba_pick_source')=='injury':
+            baseline=float(d['preview']['nba_baseline_probability'])
+            team=d['home'] if baseline>=.5 else d['away']
+            actual=d['preview'].get('actual_home_win')
+            grade=(' · Win' if (baseline>=.5)==actual else ' · Loss') if d['settled'] and actual in (0,1) else ''
+            st.caption(f'Original team-model pick · {team} · {max(baseline,1-baseline):.1%}{grade}')
+        audit=None
+        if sport=='NHL':
+            from nhl_ui import audit_note
+            audit=audit_note(d['game_id'],d['preview'].get('bundle_sha256'))
+        if sport=='CFB':st.caption('Raw model estimate · CFB confidence is not validated.')
+        with st.expander('About this pick & probability'):
+            st.markdown(confidence_html(d['prob'],sport,bool(audit)),unsafe_allow_html=True)
+        if audit:
+            st.warning(audit['message']);st.link_button('View input audit',audit['report_url'])
+        render_preview(sport,d['preview'],d['label'],section='summary',context=preview_context)
+    with story_tab:
+        from game_recap_ui import render_recap
+        if render_recap(d,now):
+            with st.expander('Pregame matchup synopsis'):
+                render_preview(sport,d['preview'],d['label'],section='story',context=preview_context)
+        else:render_preview(sport,d['preview'],d['label'],section='story',context=preview_context)
+    with stats_tab:
+        render_preview(sport,d['preview'],d['label'],section='stats',context=preview_context)
+        if extras and extras.get('goalies'):
+            from nhl_ui import goalie_text
+            st.markdown('#### Saved goalie reports')
+            for side,name in [('away',d['away']),('home',d['home'])]:
+                report=extras['goalies'].get(side)
+                st.write(name+': '+goalie_text(report))
+                if report:st.caption('Captured '+str(report.get('captured_at_utc')))
+            st.caption('Goalie reports are separate from the team-model probabilities above.')
     capture=stamp(d['capture']);at=capture.tz_convert('America/Chicago').strftime('%b %d, %Y · %-I:%M %p CT') if pd.notna(capture) else 'unavailable'
     st.caption('Prediction saved: '+at+' · Game ID: '+d['game_id']+'. The saved pick and probability stay fixed after game time.')
 

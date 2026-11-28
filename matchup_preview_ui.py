@@ -147,17 +147,30 @@ def comparison_html(sport,r,context):
     return '<div class="story-compare" role="table" aria-label="Team comparison">'+header+''.join(f'<div class="story-compare-row" role="row"><span role="rowheader">{esc(label)}</span><strong role="cell">{esc(away)}</strong><strong role="cell">{esc(home)}</strong></div>' for label,away,home in rows)+'</div>'
 
 
-def render_preview(sport,r,model_label=None):
+_CONTEXT_UNSET=object()
+
+def matchup_context(sport,r):
     saved=load_previews().get(sport+':'+game_id(r['game_id']))
     latest=valid_latest_context((saved or {}).get('latest_context'),sport,r)
-    context=latest or valid_context(saved,sport,r)
-    st.markdown('#### Matchup synopsis · The storyline')
-    if context and context.get('venue'):st.caption(context['venue']+(' · Neutral site' if context.get('neutral_site') else ''))
-    for paragraph in matchup_story(sport,r,context,model_label):st.write(paragraph)
-    if context:
+    chosen=latest or valid_context(saved,sport,r)
+    return {**chosen,'_ui_context_updated':bool(latest)} if chosen else None
+
+def render_preview(sport,r,model_label=None,section="all",context=_CONTEXT_UNSET):
+    if context is _CONTEXT_UNSET:context=matchup_context(sport,r)
+    if section in ('all','story'):
+        st.markdown('#### Matchup synopsis · The storyline')
+        if context and context.get('venue'):st.caption(context['venue']+(' · Neutral site' if context.get('neutral_site') else ''))
+    if section in ('all','story','summary'):
+        paragraphs=matchup_story(sport,r,context,model_label)
+        if section=='summary':
+            st.markdown('##### The matchup at a glance')
+            paragraphs=paragraphs[:1]
+        for paragraph in paragraphs:st.write(paragraph)
+    if section=='summary':return
+    if context and section in ('all','stats'):
         st.markdown(comparison_html(sport,r,context),unsafe_allow_html=True)
         st.caption('Regular-season results before game day. Teams face different schedules; these averages are not adjusted for opponent strength.')
-        st.markdown('##### How they got here')
+        st.markdown('##### Recent games')
         for side,name in [('away_form',r['away_team']),('home_form',r['home_team'])]:
             form=context.get(side) or {};recent=form.get('recent_games') or ([form['last']] if form.get('last') else [])
             with st.expander(str(name)+' · recent games',expanded=False):
@@ -168,9 +181,11 @@ def render_preview(sport,r,model_label=None):
         if not context.get('previous_meetings'):st.caption('No previous meeting was available in the checked source window.')
         cutoff=pd.to_datetime(context['cutoff_utc'],utc=True).tz_convert('America/Chicago').strftime('%b %d, %I:%M %p CT')
         with st.expander('Sources & context'):
-            st.caption(f'Results cutoff: {cutoff}. '+('Updated separately from the original prediction. ' if latest else '')+'Earlier-date regular-season finals only. This story describes team form; it does not explain individual model feature contributions or change the saved pick.')
+            st.caption(f'Results cutoff: {cutoff}. '+('Updated separately from the original prediction. ' if context.get('_ui_context_updated') else '')+'Earlier-date regular-season finals only. This story describes team form; it does not explain individual model feature contributions or change the saved pick.')
             observed=pd.to_datetime(context.get('observed_at_utc'),utc=True,errors='coerce')
             if pd.notna(observed) and observed>=pd.to_datetime(context['start_time_utc'],utc=True):
                 st.caption('Historical game context reconstructed from prior results; this is not an original pregame input receipt.')
             for source in context.get('sources',[]):st.link_button(source['name'],source['url'])
 
+    elif section=='stats':st.info('Verified team comparison data is not available for this matchup yet.')
+    elif section=='story':st.caption('See Stats for team comparisons, recent games and available source details.')
