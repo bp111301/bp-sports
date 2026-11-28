@@ -1,5 +1,5 @@
 """Shared scores, preferences and probability guidance for the web UI."""
-UI_REVISION="liquid-glass-20261128"
+UI_REVISION="game-first-20261128"
 import html,json
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -89,7 +89,7 @@ def render_information(page):
         return
     if page=='About B.P. Sports':
         st.title('Sports, with a clearer picture.')
-        st.caption('App release · dashboard-liquid-glass-20261128')
+        st.caption('App release · dashboard-game-first-20261128')
         st.write('B.P. Sports brings NFL, college football, NHL, NBA and college basketball into one sports desk. Follow your teams, read the game story, and track each saved pick against the result.')
         st.subheader('Built on evidence')
         st.write('We publish probabilities before games and preserve those snapshots. Confirmed results build the live record. A model’s historical testing is shown separately so you can see the difference between development results and real prospective performance.')

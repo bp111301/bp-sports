@@ -1,5 +1,5 @@
 """Read-only cross-sport prospective dashboard. Parallel experiments stay separate."""
-UI_REVISION="simple-controls-20261128"
+UI_REVISION="game-first-20261128"
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request,urlopen
 import io,json,math,html
@@ -494,6 +494,11 @@ def render_yesterday_recap(payload,now):
 def choose_slate_date():
     st.session_state['desk_view']='Selected date'
 
+def choose_quick_day(offset,today):
+    # Use the rendered slate's Central date, never the execution host's date.
+    st.session_state['desk_date']=(pd.Timestamp(today)+pd.Timedelta(days=offset)).date()
+    st.session_state['desk_view']='Today' if offset==0 else 'Selected date'
+
 def show_more_games():
     st.session_state['desk_visible_games']=st.session_state.get('desk_visible_games',24)+24
 
@@ -575,8 +580,14 @@ def render_overview(now=None):
     if missing:st.warning('Live data unavailable for '+', '.join(missing)+'. Those records show — until they can be verified.')
     tabs=st.tabs(['GAMES','SEASON RECORDS','RESULTS','CONFIDENCE','RESEARCH'])
     with tabs[0]:
-        st.markdown('<div class="board-intro"><div class="board-eyebrow">YOUR GAMEDAY</div><h1>Every game has a story.</h1><p>Today’s matchups, saved picks, and the numbers behind the game.</p></div>',unsafe_allow_html=True)
-        with st.expander('Date, sport and My teams'):
+        st.markdown('<div class="board-intro gameday-intro"><h1>Your game day.</h1></div>',unsafe_allow_html=True)
+        today=now.tz_convert('America/Chicago').date()
+        with st.container(key='desk_quick_dates'):
+            columns=st.columns(3,gap='small')
+            for column,offset,label in zip(columns,[-1,0,1],['Yesterday','Today','Tomorrow']):
+                selected=(st.session_state.get('desk_view','Today')=='Today' and offset==0) or (st.session_state.get('desk_view')=='Selected date' and st.session_state.get('desk_date')==(pd.Timestamp(today)+pd.Timedelta(days=offset)).date())
+                column.button(label,key='desk_quick_'+label.lower(),on_click=choose_quick_day,args=(offset,today),type='primary' if selected else 'secondary',width='stretch')
+        with st.expander('More filters · date, sport and My teams'):
             f1,f2=st.columns([2,1])
             view=f1.selectbox('Show games',['Today','Selected date','Results','Upcoming','Awaiting finals','All tracked'],key='desk_view')
             sport=f2.selectbox('Filter sport',['All sports',*PRIMARY],key='desk_sport')

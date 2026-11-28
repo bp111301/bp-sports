@@ -134,4 +134,26 @@ def render_product_styles():
  .stApp .st-key-bp_sport [data-testid="stRadioOption"][data-selected="true"],
  .stApp .st-key-desk_status [data-testid="stRadioOption"][data-selected="true"]{outline:2px solid Highlight;outline-offset:-2px}
 }
+/* Game-first density: retain one native, accessible full-card action. */
+.stApp .gameday-intro{padding:5px 0 2px}.stApp .gameday-intro h1{font-size:1.5rem}
+.st-key-desk_quick_dates button{min-height:44px;border-radius:13px;border-color:var(--bp-glass-edge);background:var(--bp-glass);font-size:.85rem}
+.st-key-desk_quick_dates button[kind="primary"]{background:linear-gradient(135deg,#365a80,#223d60);border-color:#9dc6f4;color:#f1f6ff}
+.stApp .bp-mini{padding:12px 14px;border-radius:18px}
+.stApp .bp-mini-top{font-size:.68rem;margin-bottom:7px}
+.stApp .bp-mini-team{margin:6px 0;gap:9px}.stApp .bp-mini-name{font-size:.9rem;line-height:1.3}
+.stApp .bp-mini-badge{width:29px;height:29px;flex-basis:29px;border-radius:9px}
+.stApp .bp-mini-team strong{font-size:1.35rem;line-height:1.2}
+.stApp .bp-mini-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding-top:9px;margin-top:9px}
+.stApp .bp-mini-selected{font-size:.62rem;min-width:0;width:auto}.stApp .bp-mini-selected b{font-size:.85rem;margin:3px 0;line-height:1.3}
+.stApp .bp-mini-selected small{font-size:.66rem;line-height:1.35}
+.stApp .bp-mini-confidence{display:block;width:auto;text-align:right}.stApp .bp-mini-confidence b{font-size:1.2rem;white-space:nowrap}
+.stApp .bp-mini-confidence small{display:block;font-size:.62rem;letter-spacing:.015em;text-align:right;white-space:normal;max-width:90px}
+.stApp .bp-mini-bar{display:none}.stApp .bp-mini-link{margin-top:7px;padding-top:7px;font-size:.65rem}
+[role="dialog"] [data-testid="stTabs"] [role="tablist"]{gap:12px}
+[role="dialog"] [data-testid="stTabs"] [role="tab"]{min-height:44px;font-size:.83rem;padding:8px 12px}
+@container(max-width:250px){
+ .stApp .bp-mini-pick{grid-template-columns:minmax(0,1fr)}
+ .stApp .bp-mini-confidence{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+ .stApp .bp-mini-confidence small{order:-1;text-align:left;max-width:none}
+}
 </style>''',unsafe_allow_html=True)

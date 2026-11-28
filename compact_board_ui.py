@@ -134,7 +134,7 @@ def compact_html(r, feed, now):
       <div class="bp-mini-pick"><span class="bp-mini-selected">SAVED PICK <b>{esc(pick)}</b><small class="{grade_class}">{grade}</small></span><span class="bp-mini-confidence"><b>{probability_text}</b><small>WIN PROBABILITY</small></span></div>
       <div class="bp-mini-bar" style="{bar_style}"><div style="width:{bar_width:.1f}%"></div></div>
       {availability_note}
-      <div class="bp-mini-link"><span>Matchup story & stats</span><span aria-hidden="true">↗</span></div>
+      <div class="bp-mini-link"><span>Story & stats</span><span aria-hidden="true">↗</span></div>
     </div>'''
     # Blank lines end Markdown HTML blocks; indented closing tags become code.
     return ''.join(line.strip() for line in card.splitlines())

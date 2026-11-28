@@ -76,6 +76,12 @@ def test_overview_defaults_to_today_before_records_and_filters_the_selected_cent
         assert app.tabs[0].label=='GAMES' and app.tabs[1].label=='SEASON RECORDS'
         assert app.selectbox(key='desk_view').value=='Today'
         assert app.date_input(key='desk_date').value==date(2026,11,15)
+        app.button(key='desk_quick_yesterday').click().run()
+        assert not app.exception and app.date_input(key='desk_date').value==date(2026,11,14)
+        app.button(key='desk_quick_tomorrow').click().run()
+        assert not app.exception and app.date_input(key='desk_date').value==date(2026,11,16)
+        app.button(key='desk_quick_today').click().run()
+        assert not app.exception and app.selectbox(key='desk_view').value=='Today'
         assert app.radio(key='desk_status').options==['All (7)','Live (1)','Upcoming (1)','Final (3)']
         app.radio(key='desk_status').set_value('Final').run()
         cards=[m.value for m in app.tabs[0].markdown if 'class="bp-mini"' in m.value]

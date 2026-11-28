@@ -11,7 +11,7 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="liquid-glass-20261128":
+if getattr(game_center_ui,"UI_REVISION",None)!="game-first-20261128":
     import preview_data,matchup_preview_ui,matchup_details_ui
     importlib.reload(preview_data)
     import game_status
@@ -241,7 +241,7 @@ sport = st.radio("Sport", ["Overview", "NFL", "CFB", "NHL", "NBA", "CBB"], horiz
 
 def current_ui(module):
     # Streamlit can retain imported modules during a deployment rerun. Reload once per UI revision.
-    expected={'overview_ui':'simple-controls-20261128','compact_board_ui':'game-stories-20261128',
+    expected={'overview_ui':'game-first-20261128','compact_board_ui':'game-stories-20261128',
               'cbb_ui':'game-stories-20261128','nfl_availability_ui':'efficient-feeds-20261115',
               'nhl_ui':'optional-goalies-20261115'}.get(module.__name__,'mobile-layout-20261007')
     if getattr(module,"UI_REVISION",None)!=expected:module=importlib.reload(module)
