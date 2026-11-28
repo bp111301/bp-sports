@@ -36,10 +36,12 @@ def test_weekly_original_latest_ties_and_late_snapshots():
  assert set(latest.period)=={'2026 · Week 5'}
  assert 'Tie · excluded' in ov.weekly_game_table(latest).Result.values
 
-def test_weekly_page_renders_and_menu_opens_it():
+def test_weekly_results_open_from_overview_results():
  with patch('overview_ui.load_overview',return_value=fixture()), patch('game_center_ui.load_scores',return_value={}):
   at=AppTest.from_file(Path(__file__).resolve().parents[1]/'app.py',default_timeout=20).run()
-  at.button(key='bp_menu_weekly').click().run()
+  assert not any(b.label=='Refresh' or b.key=='bp_menu_weekly' for b in at.button)
+  assert not any('Feeds verified' in m.value for m in at.markdown)
+  at.radio(key='overview_results_period').set_value('Weekly').run()
   assert not at.exception and any(t.value=='Weekly results' for t in at.title)
   assert any(m.label=='Record' for m in at.metric)
 
