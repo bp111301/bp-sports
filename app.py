@@ -11,7 +11,7 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="game-stories-20261128":
+if getattr(game_center_ui,"UI_REVISION",None)!="simple-controls-20261128":
     import preview_data,matchup_preview_ui,matchup_details_ui
     importlib.reload(preview_data)
     import game_status
@@ -22,7 +22,7 @@ if getattr(game_center_ui,"UI_REVISION",None)!="game-stories-20261128":
     from matchup_preview_ui import render_preview
     from matchup_details_ui import details_button
     # Rebind score-loader imports retained by an existing Streamlit process.
-    for name in ('overview_ui','nfl_availability_ui','cbb_ui','compact_board_ui','nhl_ui','nba_ui'):
+    for name in ('overview_ui','nfl_availability_ui','cbb_ui','compact_board_ui','nhl_ui','nba_ui','product_ui'):
         if name in sys.modules:importlib.reload(sys.modules[name])
 from game_center_ui import render_preferences, filter_favorites, score_html, confidence_html, render_score_refresh, render_header, render_host_chrome, board_route, render_information
 
@@ -241,15 +241,15 @@ sport = st.radio("Sport", ["Overview", "NFL", "CFB", "NHL", "NBA", "CBB"], horiz
 
 def current_ui(module):
     # Streamlit can retain imported modules during a deployment rerun. Reload once per UI revision.
-    expected={'overview_ui':'game-stories-20261128','compact_board_ui':'game-stories-20261128',
+    expected={'overview_ui':'simple-controls-20261128','compact_board_ui':'game-stories-20261128',
               'cbb_ui':'game-stories-20261128','nfl_availability_ui':'efficient-feeds-20261115',
               'nhl_ui':'optional-goalies-20261115'}.get(module.__name__,'mobile-layout-20261007')
     if getattr(module,"UI_REVISION",None)!=expected:module=importlib.reload(module)
     return module
 
 with st.container(key='bp_toolbar'):
-    refresh,options=st.columns([1,1],gap='small')
-    with refresh:render_score_refresh()
+    status,options=st.columns([1,2],gap='small')
+    with status:render_score_refresh()
     with options:render_preferences(TEAM_NAMES)
 
 import overview_ui,compact_board_ui,cbb_ui,nfl_availability_ui

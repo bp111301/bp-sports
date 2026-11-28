@@ -27,6 +27,10 @@ def render_product_styles():
 .board-intro p{font-size:.91rem;line-height:1.6;color:#a7b7cc;margin:10px 0 0}
 [data-testid="stTabs"] [role="tablist"]{gap:12px;border-bottom:1px solid #2b3a50;margin-top:6px}
 [data-testid="stTabs"] [role="tab"]{font-size:.73rem;min-height:46px;padding:9px 2px;font-weight:650;letter-spacing:.025em}
+@media(max-width:640px){
+.st-key-bp_toolbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]{flex-wrap:wrap!important;gap:8px!important}
+.st-key-bp_toolbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{flex:1 1 100%!important;width:100%!important;min-width:0!important}
+}
 .st-key-bp_toolbar{padding-bottom:6px}.st-key-bp_toolbar [data-testid="stButton"] button{min-height:42px;border-radius:10px}
 [data-testid="stWidgetLabel"]{background:transparent!important;border:0!important;padding:0!important;min-height:0!important}
 .st-key-desk_status [data-testid="stWidgetLabel"]{display:none!important}

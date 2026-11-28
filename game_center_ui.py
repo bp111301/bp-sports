@@ -1,5 +1,5 @@
 """Shared scores, preferences and probability guidance for the web UI."""
-UI_REVISION="game-stories-20261128"
+UI_REVISION="simple-controls-20261128"
 import html,json
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -59,7 +59,7 @@ def favorites_mask(frame,sport,home='home_team',away='away_team',selected=None):
 def filter_favorites(frame,sport,key,home='home_team',away='away_team'):
     only=st.toggle('My teams only',key=key)
     if not only:return frame
-    if not st.session_state.get('bp_favorites'):st.info('Choose favorites in ☰ Menu → My teams to use this filter.')
+    if not st.session_state.get('bp_favorites'):st.info('Choose favorites in My teams to use this filter.')
     return frame[favorites_mask(frame,sport,home,away)]
 
 def save_favorites():
@@ -89,7 +89,7 @@ def render_information(page):
         return
     if page=='About B.P. Sports':
         st.title('Sports, with a clearer picture.')
-        st.caption('App release · dashboard-game-stories-20261128')
+        st.caption('App release · dashboard-simple-controls-20261128')
         st.write('B.P. Sports brings NFL, college football, NHL, NBA and college basketball into one sports desk. Follow your teams, read the game story, and track each saved pick against the result.')
         st.subheader('Built on evidence')
         st.write('We publish probabilities before games and preserve those snapshots. Confirmed results build the live record. A model’s historical testing is shown separately so you can see the difference between development results and real prospective performance.')
@@ -137,25 +137,18 @@ def render_preferences(nfl):
     options.update({favorite_key('NBA',k):'NBA · '+v+' ('+team('NBA',k)+')' for k,v in basketball.items()})
     options.update(college_favorites())
     if 'bp_favorites' not in st.session_state:st.session_state['bp_favorites']=[k for k in st.query_params.get('teams','').split('|') if k in options]
-    with st.popover('☰ Menu',use_container_width=True):
-        st.markdown('### Your sports desk')
-        st.caption('Jump to a board or explore B.P. Sports.')
-        left,right=st.columns(2)
-        for index,name in enumerate(['Overview','NFL','CFB','NHL','NBA','CBB']):
-            (left if index%2==0 else right).button(name,key='bp_menu_'+name,use_container_width=True,on_click=menu_route,args=('Board',name))
-        st.divider()
-        st.button('Weekly results',key='bp_menu_weekly',use_container_width=True,on_click=menu_route,args=('Weekly results',None))
-        st.button('About B.P. Sports',key='bp_menu_about',use_container_width=True,on_click=menu_route,args=('About B.P. Sports',None))
-        st.button('Our models & data',key='bp_menu_models',use_container_width=True,on_click=menu_route,args=('Our models & data',None))
-        st.divider()
-        st.markdown('**My teams**')
+    teams,help_menu=st.columns(2,gap='small')
+    with teams,st.popover('My teams',use_container_width=True):
         st.multiselect('Choose favorite teams',sorted(options,key=options.get),format_func=options.get,key='bp_favorites',on_change=save_favorites)
         st.caption('Your teams are saved in this page’s link. Bookmark it to keep your selection. Use My teams only on any board; records still include all tracked picks.')
+    with help_menu,st.popover('About & help',use_container_width=True):
+        st.button('About B.P. Sports',key='bp_menu_about',use_container_width=True,on_click=menu_route,args=('About B.P. Sports',None))
+        st.button('Our models & data',key='bp_menu_models',use_container_width=True,on_click=menu_route,args=('Our models & data',None))
         with st.expander('Understanding predictions'):
             st.write('70% is the model’s estimated chance of winning: it still gives the opponent 30%. Across many well-calibrated 70% predictions, about 7 in 10 should win. A single game can go either way.')
             st.write('These models are collecting prospective evidence. High estimates are not locks; the confidence table on Overview compares saved probabilities with actual win rates. NHL remains experimental.')
         with st.expander('Score updates'):
-            st.caption('This page checks every minute. The source feed is scheduled to refresh every 5 minutes; source or workflow delays can take longer. Confirmed finals may await grading. Refresh reloads saved feeds for all five sports.')
+            st.caption('Scores update automatically. This page checks about every minute while open. The source score feed is scheduled every 5 minutes; source or workflow delays can take longer. Confirmed finals may await grading. Forecasts and matchup stories follow their own refresh schedules.')
     st.markdown('''<style>
 [data-testid="stPopoverBody"]{max-height:75vh;max-height:75dvh;overflow-y:auto;max-width:calc(100vw - 24px)}
 .bp-score{background:#0b1420;border:1px solid #2a394c;border-radius:12px;padding:12px 14px;margin:12px 0}.bp-score-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.7rem;color:#abbdd1}.bp-game-state{display:inline-block;font-weight:850;border-radius:30px;padding:4px 9px;background:#1d2c40;color:#bed6fa}.bp-game-state.live{background:#123e2d;color:#88f0bc}.bp-game-state.final{background:#25354d;color:#d4e3fb}.bp-score-value{font-size:1rem;color:#eef5ff;margin-top:8px;overflow-wrap:anywhere}.bp-score-value b{font-size:1.3rem}.bp-score-value span{color:#91a6c3}.bp-score-source{font-size:.65rem;color:#9bb0ca;margin-top:5px}.bp-score-source a{margin-left:8px;color:#93c1ff}.bp-confidence{display:flex;flex-direction:column;gap:4px;font-size:.72rem;color:#aabbd0;margin:10px 0 0;line-height:1.45}.bp-confidence b{font-weight:650;color:#c7d9ef}.bp-confidence.concern{border-left:3px solid #e4bc62;padding-left:10px;color:#ecd29c}
@@ -187,8 +180,6 @@ def render_score_refresh():
         # Keep the fresh 60-second score cache across the full app rerun.
         # Clearing it here would refetch and change the timestamp indefinitely.
         st.rerun()
-    if st.button('Refresh',key='bp_refresh_scores',use_container_width=True):
-        st.cache_data.clear();st.rerun()
     label,state,at=score_freshness(feed)
     badge={'delayed':'Scores delayed','partial':'Some sources unavailable','unknown':'Check unavailable','current':''}[state]
     color='#efc678' if state!='current' else '#a9b9ce'

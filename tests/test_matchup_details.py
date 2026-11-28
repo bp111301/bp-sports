@@ -35,7 +35,7 @@ def test_daily_results_and_game_dialog_work_from_overview():
  from tests.test_overview_ui import fixture
  with patch('overview_ui.load_overview',return_value=fixture()),patch('game_center_ui.load_scores',return_value={}):
   at=AppTest.from_file(Path(__file__).resolve().parents[1]/'app.py',default_timeout=20).run();assert not at.exception
-  assert 'DAILY RESULTS' in [t.label for t in at.tabs]
+  assert 'RESULTS' in [t.label for t in at.tabs]
   assert at.date_input(key='daily_date').value is not None
   at.selectbox(key='daily_sport').select('CFB').run();assert not at.exception
   at.button(key='daily_details_CFB_cfb1').click().run();assert not at.exception
