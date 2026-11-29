@@ -20,13 +20,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2236,
-    "settled_games": 1250,
-    "pending_games": 986,
+    "settled_games": 1251,
+    "pending_games": 985,
     "wins": 877,
-    "losses": 373,
-    "accuracy": 0.7016,
-    "brier": 0.18949756388099046,
-    "log_loss": 0.557805364494336
+    "losses": 374,
+    "accuracy": 0.701039168665068,
+    "brier": 0.18973376920581678,
+    "log_loss": 0.5583123830176582
   },
   "predictions": [
     {
@@ -52685,7 +52685,7 @@
       "created_at_utc": "2026-10-30T19:01:07.397916+00:00",
       "home_win_prob": 0.6964125395473046,
       "predicted_winner": "Holy Cross Crusaders",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "3a98272410f20646926686f11bb245ad100825e08dbe84c80febd97751d22d02",
       "forecast_stage": "early_research_prior",
@@ -52701,7 +52701,18 @@
         "pace_diff": -3.1026929723502263,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 64,
+      "away_score": 70,
+      "actual_winner": "New Hampshire Wildcats",
+      "correct": 0,
+      "brier": 0.48499042523872615,
+      "log_loss": 1.1920855371703833,
+      "verified_start_time_utc": "2026-11-29T19:00:00+00:00",
+      "settled_at_utc": "2026-11-29T20:50:42.618933+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261129&limit=1000&groups=50",
+      "result_source_event_sha256": "5c6e18279fb92b6d32b6435b0d63214378fa215ed11889a1fc088bdadf954d07"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401923263",
@@ -89922,5 +89933,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-11-29T20:50:42.618933+00:00"
 }
