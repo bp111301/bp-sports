@@ -98,9 +98,9 @@ def test_cbb_compact_opens_shared_story_and_stats_dialog():
         matchup_details_ui._story_fixture=payload
         app=AppTest.from_string('import matchup_details_ui as ui\nui.render_details(ui._story_fixture,now="2026-10-10T13:00Z")').run()
     assert not app.exception
-    assert previews.call_count==1  # Three detail sections reuse the same loaded context.
-    assert [t.label for t in app.tabs]==['Summary','Stats','Story']
-    assert any('Matchup synopsis' in m.value for m in app.markdown)
+    assert previews.call_count==1  # Unified analysis loads its context once.
+    assert not app.tabs
+    assert any('Matchup analysis' in m.value for m in app.markdown)
     assert any('story-compare' in m.value for m in app.markdown)
     assert any(m.label=='Saved confidence' and m.value=='70.0%' for m in app.metric)
 

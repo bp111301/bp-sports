@@ -5,6 +5,7 @@ from urllib.request import Request,urlopen
 import pandas as pd
 import streamlit as st
 from preview_data import game_id
+from matchup_analysis import analysis_sections, recent_results, checked_meetings, result_record
 PREVIEW_PATH=Path(__file__).parent/'data/matchup_previews.json'
 PREVIEW_URL='https://raw.githubusercontent.com/bp111301/bp-sports/main/data/matchup_previews.json'
 
@@ -103,27 +104,11 @@ def record_text(form,recent=False):
 
 
 def matchup_story(sport,r,context=None,model_label=None):
-    """Pairwise story from observed results; no invented stakes or model causes."""
-    base=synopsis(sport,r,context,model_label)
+    """One sourced narrative, without changing the saved forecast."""
+    base=synopsis(sport,r,None,model_label)
     if not base:return []
     if not context:return base[:2]
-    away,home=str(r['away_team']),str(r['home_team']);af=context.get('away_form') or {};hf=context.get('home_form') or {}
-    paragraphs=[]
-    if af.get('games') and hf.get('games'):
-        unit='goals' if sport=='NHL' else 'points'
-        attack,defense,ap,dp=(away,home,af,hf) if af['scored_per_game']>=hf['scored_per_game'] else (home,away,hf,af)
-        paragraphs.append(f"The matchup starts with {attack}’s offense: {ap['scored_per_game']:.1f} {unit} per game, against a {defense} side allowing {dp['allowed_per_game']:.1f}. At the other end, {defense} averages {dp['scored_per_game']:.1f}, while {attack} allows {ap['allowed_per_game']:.1f}. That scoring-versus-defense contrast is the thread to follow.")
-        paragraphs.append(f"Across the verified regular-season results, {away} is {record_text(af)} over {af['games']} games; {home} is {record_text(hf)} over {hf['games']}. Their recent results tell another part of the story: {away} is {record_text(af,True)} and {home} is {record_text(hf,True)} across their most recent sourced games.")
-    else:
-        paragraphs.extend(form_paragraph(name,form,sport) for name,form in [(away,af),(home,hf)])
-    meetings=context.get('previous_meetings',[])
-    if meetings:
-        last=meetings[0];h,a=last['home_score'],last['away_score'];date=pd.Timestamp(last['start']).tz_convert('America/Chicago').strftime('%b %-d, %Y')
-        if h==a:paragraphs.append(f"Their most recent verified meeting in the checked window finished {h:g}–{a:g} on {date}.")
-        else:
-            winner=last['home'] if h>a else last['away'];loser=last['away'] if h>a else last['home']
-            paragraphs.append(f"There is a previous meeting to look back on: {winner} beat {loser} {max(h,a):g}–{min(h,a):g} on {date}. That result gives this game context; it does not decide what happens next.")
-    return paragraphs
+    return [paragraph for section in analysis_sections(sport,r,context) for paragraph in section['paragraphs']]
 
 
 def comparison_rows(sport,context):
@@ -134,10 +119,13 @@ def comparison_rows(sport,context):
         return '—' if value is None else f'{value:+.1f}' if sign else f'{value:.1f}'
     def margin(form):
         return '—' if not form.get('games') else f"{form['scored_per_game']-form['allowed_per_game']:+.1f}"
+    def recent_record(form,name):
+        games=recent_results(form,sport,name,context)
+        return result_record(games)+f' in {len(games)}' if games else '—'
     return [('Results record',record_text(away),record_text(home)),
             (unit+' scored / game',number(away,'scored_per_game'),number(home,'scored_per_game')),
             (unit+' allowed / game',number(away,'allowed_per_game'),number(home,'allowed_per_game')),
-            ('Average margin',margin(away),margin(home)),('Recent record',record_text(away,True),record_text(home,True))]
+            ('Average margin',margin(away),margin(home)),('Recent scored games',recent_record(away,context.get('away_team')),recent_record(home,context.get('home_team')))]
 
 
 def comparison_html(sport,r,context):
@@ -155,37 +143,36 @@ def matchup_context(sport,r):
     chosen=latest or valid_context(saved,sport,r)
     return {**chosen,'_ui_context_updated':bool(latest)} if chosen else None
 
-def render_preview(sport,r,model_label=None,section="all",context=_CONTEXT_UNSET):
+def render_preview(sport,r,model_label=None,context=_CONTEXT_UNSET,title='Matchup analysis'):
     if context is _CONTEXT_UNSET:context=matchup_context(sport,r)
-    if section in ('all','story'):
-        st.markdown('#### Matchup synopsis · The storyline')
-        if context and context.get('venue'):st.caption(context['venue']+(' · Neutral site' if context.get('neutral_site') else ''))
-    if section in ('all','story','summary'):
-        paragraphs=matchup_story(sport,r,context,model_label)
-        if section=='summary':
-            st.markdown('##### The matchup at a glance')
-            paragraphs=paragraphs[:1]
-        for paragraph in paragraphs:st.write(paragraph)
-    if section=='summary':return
-    if context and section in ('all','stats'):
-        st.markdown(comparison_html(sport,r,context),unsafe_allow_html=True)
-        st.caption('Regular-season results before game day. Teams face different schedules; these averages are not adjusted for opponent strength.')
-        st.markdown('##### Recent games')
-        for side,name in [('away_form',r['away_team']),('home_form',r['home_team'])]:
-            form=context.get(side) or {};recent=form.get('recent_games') or ([form['last']] if form.get('last') else [])
-            with st.expander(str(name)+' · recent games',expanded=False):
-                if not recent:st.caption('No earlier verified results available.')
-                for g in recent[:5]:
-                    date=pd.Timestamp(g['start']).tz_convert('America/Chicago').strftime('%b %-d')
-                    st.write(f"{date} · {g['outcome']} · {g['for']:g}–{g['against']:g} vs {g['opponent']}")
-        if not context.get('previous_meetings'):st.caption('No previous meeting was available in the checked source window.')
-        cutoff=pd.to_datetime(context['cutoff_utc'],utc=True).tz_convert('America/Chicago').strftime('%b %d, %I:%M %p CT')
-        with st.expander('Sources & context'):
-            st.caption(f'Results cutoff: {cutoff}. '+('Updated separately from the original prediction. ' if context.get('_ui_context_updated') else '')+'Earlier-date regular-season finals only. This story describes team form; it does not explain individual model feature contributions or change the saved pick.')
-            observed=pd.to_datetime(context.get('observed_at_utc'),utc=True,errors='coerce')
-            if pd.notna(observed) and observed>=pd.to_datetime(context['start_time_utc'],utc=True):
-                st.caption('Historical game context reconstructed from prior results; this is not an original pregame input receipt.')
-            for source in context.get('sources',[]):st.link_button(source['name'],source['url'])
-
-    elif section=='stats':st.info('Verified team comparison data is not available for this matchup yet.')
-    elif section=='story':st.caption('See Stats for team comparisons, recent games and available source details.')
+    st.markdown('#### '+title)
+    if context and context.get('venue'):st.caption(context['venue']+(' · Neutral site' if context.get('neutral_site') else ''))
+    if not context:
+        for paragraph in matchup_story(sport,r,None,model_label):st.write(paragraph)
+        return
+    sections=analysis_sections(sport,r,context)
+    comparison_shown=False
+    for index,section in enumerate(sections):
+        st.markdown('##### '+section['title'])
+        for paragraph in section['paragraphs']:st.write(paragraph)
+        if index==1:
+            st.markdown(comparison_html(sport,r,context),unsafe_allow_html=True)
+            comparison_shown=True
+    if not comparison_shown:st.markdown(comparison_html(sport,r,context),unsafe_allow_html=True)
+    st.caption('Team-result analysis from earlier-date regular-season finals. Averages reflect different opponents; recent samples contain at most five scored games. Full-game scoring benchmarks are descriptive.')
+    st.markdown('##### Recent game log')
+    for side,name in [('away_form',r['away_team']),('home_form',r['home_team'])]:
+        recent=recent_results(context.get(side) or {},sport,name,context)
+        with st.expander(str(name)+' · recent games',expanded=False):
+            if not recent:st.caption('No earlier verified scored results available.')
+            for g in recent:
+                date=pd.Timestamp(g['start']).tz_convert('America/Chicago').strftime('%b %-d')
+                st.write(f"{date} · {g['outcome']} · {g['for']:g}–{g['against']:g} vs {g['opponent']}")
+    if not checked_meetings(sport,r,context):st.caption('No previous meeting was available in the checked source window.')
+    cutoff=pd.to_datetime(context['cutoff_utc'],utc=True).tz_convert('America/Chicago').strftime('%b %d, %I:%M %p CT')
+    with st.expander('Sources & context'):
+        st.caption(f'Results cutoff: {cutoff}. '+('Updated separately from the original prediction. ' if context.get('_ui_context_updated') else '')+'Earlier-date regular-season finals only. This analysis describes team results alongside the saved pick. The saved probability is unchanged.')
+        observed=pd.to_datetime(context.get('observed_at_utc'),utc=True,errors='coerce')
+        if pd.notna(observed) and observed>=pd.to_datetime(context['start_time_utc'],utc=True):
+            st.caption('Historical game context reconstructed from prior results; this is not an original pregame input receipt.')
+        for source in context.get('sources',[]):st.link_button(source['name'],source['url'])

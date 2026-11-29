@@ -40,7 +40,7 @@ def test_daily_results_and_game_dialog_work_from_overview():
   assert at.date_input(key='daily_date').value is not None
   at.selectbox(key='daily_sport').select('CFB').run();assert not at.exception
   at.button(key='daily_details_CFB_cfb1').click().run();assert not at.exception
-  assert any('Matchup synopsis' in m.value for m in at.markdown)
+  assert any('Matchup analysis' in m.value for m in at.markdown)
   assert any('Saved pick result: Win' in x.value for x in at.success)
   assert any(m.label=='Saved confidence' and m.value=='70.0%' for m in at.metric)
 
