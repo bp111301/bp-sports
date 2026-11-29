@@ -1,7 +1,7 @@
 import copy
 from datetime import date
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -53,3 +53,51 @@ def test_cfb_completed_board_opens_same_detail_view():
   buttons[0].click().run();assert not at.exception
   assert any('Saved pick result: Win' in x.value for x in at.success)
   assert any('55' in m.value and '34' in m.value and 'bp-score' in m.value for m in at.markdown)
+
+@pytest.mark.parametrize('sport',['NFL','CFB','NHL','NBA','CBB'])
+def test_analysis_survives_full_reruns_until_explicit_close(sport):
+ """Score updates must not reset a reader's selected game or saved payload."""
+ script='''
+import streamlit as st
+import matchup_details_ui as ui
+from compact_board_ui import open_cbb_details
+import pandas as pd
+row=dict(game_id='reader-game',home='DET',away='CHI',p=.7,
+         created='2026-11-28T10:00Z',start='2026-11-29T18:00Z')
+if SPORT=='CBB':
+    if st.button('Open',key='open_test'):open_cbb_details(pd.Series(row))
+else:ui.details_button(SPORT,row,'open_test')
+ui.render_active_analysis()
+'''.replace('SPORT',repr(sport))
+ with patch('matchup_details_ui.render_details',side_effect=lambda d,*args:__import__('streamlit').write('Reading '+d['game_id'])):
+  at=AppTest.from_string(script).run()
+  at.button(key='open_test').click().run()
+  assert not at.exception
+  before=copy.deepcopy(at.session_state['bp_active_analysis'])
+  for _ in range(2):
+   at.run()  # same full-script rerun used when the score-feed version changes
+   assert not at.exception
+   assert at.session_state['bp_active_analysis']==before
+   assert any(m.value=='Reading reader-game' for m in at.markdown)
+   assert at.button(key='bp_close_analysis')
+  at.button(key='bp_close_analysis').click().run()
+  assert not at.exception
+  assert 'bp_active_analysis' not in at.session_state
+  assert not any(m.value=='Reading reader-game' for m in at.markdown)
+  at.run()
+  assert not any(b.key=='bp_close_analysis' for b in at.button)
+
+def test_score_refresh_defers_board_repaint_until_reader_closes():
+ import game_center_ui as gc
+ from types import SimpleNamespace
+ state={'bp_score_version':'old','bp_active_analysis':('selected game',None,None)}
+ fake=SimpleNamespace(session_state=state,rerun=Mock(),markdown=lambda *a,**k:None)
+ with patch.object(gc,'st',fake),patch.object(gc,'load_scores',return_value={'updated_at_utc':'2026-11-29T15:00Z'}):
+  # Call the fragment body directly to simulate several independent polls.
+  for _ in range(3):gc.render_score_refresh.__wrapped__()
+  fake.rerun.assert_not_called()
+  assert state['bp_score_version']=='old'
+  state.pop('bp_active_analysis')
+  gc.render_score_refresh.__wrapped__()
+  fake.rerun.assert_called_once()
+  assert state['bp_score_version']=='2026-11-29T15:00Z'

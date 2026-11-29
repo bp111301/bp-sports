@@ -94,9 +94,31 @@ def render_details(payload,extras=None,now=None):
     capture=stamp(d['capture']);at=capture.tz_convert('America/Chicago').strftime('%b %d, %Y · %-I:%M %p CT') if pd.notna(capture) else 'unavailable'
     st.caption('Prediction saved: '+at+' · Game ID: '+d['game_id']+'. The saved pick and probability stay fixed after game time.')
 
-@st.dialog('Game analysis',width='large')
 def open_details(payload,extras=None,now=None):
+    # A score-feed update reruns the app. Keep the reader's selection independent
+    # of the one-shot card button so that rerun can restore the same analysis.
+    st.session_state['bp_active_analysis'] = (payload,extras,now)
+
+def close_details():
+    st.session_state.pop('bp_active_analysis',None)
+
+@st.dialog('Game analysis',width='large',dismissible=False)
+def _analysis_dialog(payload,extras=None,now=None):
+    st.markdown('''<style>.st-key-bp_close_analysis button{
+        min-width:44px!important;min-height:44px!important;
+        color:#f5f7fb!important;background:#171d27!important;
+        border:1px solid #73859e!important;border-radius:0!important}
+        .st-key-bp_close_analysis button p{color:#f5f7fb!important}
+        </style>''',unsafe_allow_html=True)
+    with st.container(horizontal=True,horizontal_alignment='right'):
+        if st.button('✕',key='bp_close_analysis',help='Close game analysis',on_click=close_details,width=44):
+            st.rerun()
     render_details(payload,extras,now)
+
+def render_active_analysis():
+    selection=st.session_state.get('bp_active_analysis')
+    if selection is not None:
+        _analysis_dialog(*selection)
 
 def details_button(sport,row,key,model_label=None,settled=None,extras=None,now=None):
     home=row.get('home',row.get('home_team'));away=row.get('away',row.get('away_team'))
