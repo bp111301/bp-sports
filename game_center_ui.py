@@ -1,5 +1,5 @@
 """Shared scores, preferences and probability guidance for the web UI."""
-UI_REVISION="game-first-20261128"
+UI_REVISION="drawer-navigation-20261129"
 import html,json
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -83,13 +83,17 @@ def board_route():
 
 def render_information(page):
     st.button('← Back to games',key='bp_back_to_board',on_click=board_route)
+    if page in ('Season records','Results','Confidence','Research'):
+        import overview_ui
+        overview_ui.render_overview(section=page)
+        return
     if page=='Weekly results':
         import overview_ui
         overview_ui.render_weekly_results()
         return
     if page=='About B.P. Sports':
         st.title('Sports, with a clearer picture.')
-        st.caption('App release · dashboard-game-first-20261128')
+        st.caption('App release · dashboard-drawer-navigation-20261129')
         st.write('B.P. Sports brings NFL, college football, NHL, NBA and college basketball into one sports desk. Follow your teams, read the game story, and track each saved pick against the result.')
         st.subheader('Built on evidence')
         st.write('We publish probabilities before games and preserve those snapshots. Confirmed results build the live record. A model’s historical testing is shown separately so you can see the difference between development results and real prospective performance.')
@@ -137,18 +141,9 @@ def render_preferences(nfl):
     options.update({favorite_key('NBA',k):'NBA · '+v+' ('+team('NBA',k)+')' for k,v in basketball.items()})
     options.update(college_favorites())
     if 'bp_favorites' not in st.session_state:st.session_state['bp_favorites']=[k for k in st.query_params.get('teams','').split('|') if k in options]
-    teams,help_menu=st.columns(2,gap='small')
-    with teams,st.popover('My teams',use_container_width=True):
+    with st.popover('My teams',use_container_width=True):
         st.multiselect('Choose favorite teams',sorted(options,key=options.get),format_func=options.get,key='bp_favorites',on_change=save_favorites)
         st.caption('Your teams are saved in this page’s link. Bookmark it to keep your selection. Use My teams only on any board; records still include all tracked picks.')
-    with help_menu,st.popover('About & help',use_container_width=True):
-        st.button('About B.P. Sports',key='bp_menu_about',use_container_width=True,on_click=menu_route,args=('About B.P. Sports',None))
-        st.button('Our models & data',key='bp_menu_models',use_container_width=True,on_click=menu_route,args=('Our models & data',None))
-        with st.expander('Understanding predictions'):
-            st.write('70% is the model’s estimated chance of winning: it still gives the opponent 30%. Across many well-calibrated 70% predictions, about 7 in 10 should win. A single game can go either way.')
-            st.write('These models are collecting prospective evidence. High estimates are not locks; the confidence table on Overview compares saved probabilities with actual win rates. NHL remains experimental.')
-        with st.expander('Score updates'):
-            st.caption('Scores update automatically. This page checks about every minute while open. The source score feed is scheduled every 5 minutes; source or workflow delays can take longer. Confirmed finals may await grading. Forecasts and matchup stories follow their own refresh schedules.')
     st.markdown('''<style>
 [data-testid="stPopoverBody"]{max-height:75vh;max-height:75dvh;overflow-y:auto;max-width:calc(100vw - 24px)}
 .bp-score{background:#0b1420;border:1px solid #2a394c;border-radius:12px;padding:12px 14px;margin:12px 0}.bp-score-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.7rem;color:#abbdd1}.bp-game-state{display:inline-block;font-weight:850;border-radius:30px;padding:4px 9px;background:#1d2c40;color:#bed6fa}.bp-game-state.live{background:#123e2d;color:#88f0bc}.bp-game-state.final{background:#25354d;color:#d4e3fb}.bp-score-value{font-size:1rem;color:#eef5ff;margin-top:8px;overflow-wrap:anywhere}.bp-score-value b{font-size:1.3rem}.bp-score-value span{color:#91a6c3}.bp-score-source{font-size:.65rem;color:#9bb0ca;margin-top:5px}.bp-score-source a{margin-left:8px;color:#93c1ff}.bp-confidence{display:flex;flex-direction:column;gap:4px;font-size:.72rem;color:#aabbd0;margin:10px 0 0;line-height:1.45}.bp-confidence b{font-weight:650;color:#c7d9ef}.bp-confidence.concern{border-left:3px solid #e4bc62;padding-left:10px;color:#ecd29c}
@@ -187,9 +182,35 @@ def render_score_refresh():
     st.markdown(f'<div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:{color};font-size:.78rem;margin:4px 0" title="{esc(at)}">{esc(label)} {status}</div>',unsafe_allow_html=True)
 
 
+@st.dialog('Menu',width='small')
+def open_navigation():
+    with st.container(key='bp_drawer_content'):
+        st.caption('B.P. SPORTS')
+        pages=[('Games','sports'),('Season records','leaderboard'),('Results','scoreboard'),('Confidence','analytics'),('Research','science')]
+        for page,icon in pages:
+            destination='Board' if page=='Games' else page
+            if st.button(page,key='bp_drawer_'+page.lower().replace(' ','_'),icon=':material/'+icon+':',on_click=menu_route,args=(destination,),type='primary' if st.session_state.get('bp_page','Board')==destination else 'secondary',width='stretch'):
+                st.rerun()
+        st.divider()
+        st.caption('ABOUT & HELP')
+        for page in ('About B.P. Sports','Our models & data'):
+            if st.button(page,key='bp_drawer_'+('about' if page.startswith('About') else 'models'),on_click=menu_route,args=(page,),width='stretch'):
+                st.rerun()
+        with st.expander('Understanding predictions'):
+            st.write('70% is the model’s estimated chance of winning: the opponent still has 30%. A single game can go either way. Confidence compares saved probabilities with actual wins across many graded games. Research models are tracked separately.')
+        with st.expander('Score updates'):
+            st.caption('Scores update automatically. This page checks about every minute while open. The source score feed is scheduled every 5 minutes; source or workflow delays can take longer. Confirmed finals may await grading. Forecasts and matchup stories follow their own refresh schedules.')
+
+
 def render_header():
     day=pd.Timestamp.now(tz='UTC').tz_convert('America/Chicago').strftime('%a, %b %-d')
-    st.markdown(f'<div class="bp-nav"><div class="bp-logo"><div class="bp-mark">BP</div><div><div class="bp-wordmark">B.P. <span>SPORTS</span></div><div class="bp-kicker">PICKS. SCORES. STORIES.</div></div></div><div class="bp-edition">{esc(day)}<span>Central time</span></div></div>',unsafe_allow_html=True)
+    with st.container(key='bp_header'):
+        menu,brand=st.columns([1,6],gap='small',vertical_alignment='center')
+        with menu:
+            if st.button('Open menu',icon=':material/menu:',key='bp_open_menu',help='Open navigation menu',width='stretch'):
+                open_navigation()
+        with brand:
+            st.markdown(f'<div class="bp-nav"><div class="bp-logo"><div class="bp-mark">BP</div><div><div class="bp-wordmark">B.P. <span>SPORTS</span></div><div class="bp-kicker">PICKS. SCORES. STORIES.</div></div></div><div class="bp-edition">{esc(day)}<span>Central time</span></div></div>',unsafe_allow_html=True)
 
 
 def render_host_chrome():

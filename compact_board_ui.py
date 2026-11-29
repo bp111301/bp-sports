@@ -2,12 +2,17 @@
 import html
 import pandas as pd
 import streamlit as st
-from overview_ui import load_overview, prepare, PRIMARY, COLUMNS, row, ts, SPORT_SOURCES
+from overview_ui import prepare, PRIMARY, COLUMNS, row, ts, SPORT_SOURCES
 from game_center_ui import load_scores, context, filter_favorites
 from game_status import display_state, score
 from matchup_details_ui import details_button, game_tile
 
 UI_REVISION = 'game-stories-20261128'
+def load_overview(keys=None):
+    # Resolve the shared cached loader on the current UI module after a hot reload.
+    import overview_ui
+    return overview_ui.load_overview(keys)
+
 def esc(value): return html.escape(str(value), quote=True)
 
 def prepare_compact(sport, payload, score_feed, now, cbb=None):
@@ -158,7 +163,7 @@ def render_compact(sport):
     board, available = prepare_compact(sport,payload,feed,now,cbb)
     key = {'NFL':'nfl','CFB':'cfb','NHL':'nhl','NBA':'nba'}.get(sport)
     if (sport == 'CBB' and cbb is None) or (key and not available.get(key)):
-        st.warning(sport+' saved forecast feed is unavailable. Try Refresh shortly.')
+        st.warning(sport+' saved forecast feed is unavailable. Feeds update automatically; try again shortly.')
         return
     st.markdown(f'<div class="board-intro"><div class="board-eyebrow">YOUR GAMEDAY</div><h1>{esc(sport)} games</h1><p>Find your matchup. See the pick. Read the story.</p></div>',unsafe_allow_html=True)
     if sport in ('NHL','CBB'):st.caption(sport+' picks are experimental. Their results are tracked separately.')

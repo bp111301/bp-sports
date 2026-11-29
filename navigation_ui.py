@@ -7,6 +7,7 @@ def request_top():
 
 def open_board(sport):
     st.session_state['bp_sport']=sport
+    st.session_state['bp_page']='Board'
     request_top()
 
 def render_top_anchor():

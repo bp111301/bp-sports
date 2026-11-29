@@ -32,10 +32,11 @@ def test_central_date_uses_game_night_and_counts_one_primary_forecast():
  pd.testing.assert_frame_equal(board,before)
 
 def test_daily_results_and_game_dialog_work_from_overview():
- from tests.test_overview_ui import fixture
+ from tests.test_overview_ui import fixture,navigate_report
  with patch('overview_ui.load_overview',return_value=fixture()),patch('game_center_ui.load_scores',return_value={}):
   at=AppTest.from_file(Path(__file__).resolve().parents[1]/'app.py',default_timeout=20).run();assert not at.exception
-  assert 'RESULTS' in [t.label for t in at.tabs]
+  navigate_report(at,'Results')
+  assert not at.tabs
   assert at.date_input(key='daily_date').value is not None
   at.selectbox(key='daily_sport').select('CFB').run();assert not at.exception
   at.button(key='daily_details_CFB_cfb1').click().run();assert not at.exception
@@ -44,10 +45,10 @@ def test_daily_results_and_game_dialog_work_from_overview():
   assert any(m.label=='Saved confidence' and m.value=='70.0%' for m in at.metric)
 
 def test_cfb_completed_board_opens_same_detail_view():
- from tests.test_overview_ui import fixture
+ from tests.test_overview_ui import fixture,navigate_report
  with patch('overview_ui.load_overview',return_value=fixture()):
   at=AppTest.from_file(Path(__file__).resolve().parents[1]/'app.py',default_timeout=20).run()
-  at.button(key='open_CFB').click().run();at.radio(key='bp_board_view').set_value('Detailed').run();at.selectbox(key='cfb_games_view').select('2026-10-06').run();assert not at.exception
+  at.radio(key='bp_board_view').set_value('Detailed').run();at.selectbox(key='cfb_games_view').select('2026-10-06').run();assert not at.exception
   buttons=[b for b in at.button if b.label.startswith('Game details')];assert len(buttons)==1
   buttons[0].click().run();assert not at.exception
   assert any('Saved pick result: Win' in x.value for x in at.success)

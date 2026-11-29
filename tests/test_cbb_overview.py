@@ -35,16 +35,16 @@ def test_cbb_rejects_wrong_bundle_late_capture_and_duplicate_snapshots():
     with pytest.raises(ValueError): ov.normalize('cbb',{**source,'predictions':[r,r]},NOW)
 
 def test_cbb_overview_tile_filters_details_and_board_navigation():
+    from tests.test_overview_ui import navigate_report
     payload={'cbb':dict(ok=True,data=feed())}
-    with patch('overview_ui.load_overview',return_value=payload),patch('overview_ui.context',return_value=None),patch('game_center_ui.load_scores',return_value={}):
+    with patch('compact_board_ui.load_scores',return_value={}),patch('cbb_ui.load_feed',return_value=feed()),patch('overview_ui.load_overview',return_value=payload),patch('overview_ui.context',return_value=None),patch('game_center_ui.load_scores',return_value={}):
         at=AppTest.from_file(Path(__file__).resolve().parents[1]/'app.py',default_timeout=20).run()
+        navigate_report(at,'Season records')
         assert not at.exception and at.button(key='open_CBB')
         assert any('Research candidate' in m.value and 'Awaiting season' in m.value and 'Forecasts checked' in m.value for m in at.markdown)
-        at.selectbox(key='desk_sport').select('CBB')
-        at.selectbox(key='desk_view').select('Upcoming').run()
+        at.button(key='open_CBB').click().run()
         assert not at.exception
-        at.button(key='desk_details_CBB_401911707').click().run()
+        at.button(key='compact_detail_CBB_401911707').click().run()
         assert not at.exception and any('Matchup synopsis' in m.value for m in at.markdown)
         assert any(m.label=='Saved confidence' for m in at.metric)
-        at.button(key='open_CBB').click().run()
         assert not at.exception and at.radio(key='bp_sport').value=='CBB'

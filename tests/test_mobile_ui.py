@@ -71,9 +71,9 @@ def test_overview_defaults_to_today_before_records_and_filters_the_selected_cent
                             home_win_prob=r['p'],created_at_utc=r['created'].isoformat(),start_time_utc=r['start'].isoformat(),status='settled' if r['settled'] else 'pending',actual_home_win=r['y']))
     payload={'nhl':dict(ok=True,data=records)}
     with patch('overview_ui.load_overview',return_value=payload),patch('game_center_ui.load_scores',return_value=feed),patch('overview_ui.load_scores',return_value=feed):
-        app=AppTest.from_string(f'import overview_ui as ov\nov.render_overview("{NOW.isoformat()}")').run()
+        app=AppTest.from_string(f'import overview_ui as ov\nov.render_overview("{NOW.isoformat()}",section="Games")').run()
         assert not app.exception
-        assert app.tabs[0].label=='GAMES' and app.tabs[1].label=='SEASON RECORDS'
+        assert not app.tabs
         assert app.selectbox(key='desk_view').value=='Today'
         assert app.date_input(key='desk_date').value==date(2026,11,15)
         app.button(key='desk_quick_yesterday').click().run()
@@ -84,10 +84,10 @@ def test_overview_defaults_to_today_before_records_and_filters_the_selected_cent
         assert not app.exception and app.selectbox(key='desk_view').value=='Today'
         assert app.radio(key='desk_status').options==['All (7)','Live (1)','Upcoming (1)','Final (3)']
         app.radio(key='desk_status').set_value('Final').run()
-        cards=[m.value for m in app.tabs[0].markdown if 'class="bp-mini"' in m.value]
+        cards=[m.value for m in app.markdown if 'class="bp-mini"' in m.value]
         assert len(cards)==3 and any('Awaiting grading' in c for c in cards)
         app.radio(key='desk_status').set_value('All').run()
-        assert len([m for m in app.tabs[0].markdown if 'class="bp-mini"' in m.value])==7
+        assert len([m for m in app.markdown if 'class="bp-mini"' in m.value])==7
         app.date_input(key='desk_date').set_value(date(2026,11,16)).run()
         assert not app.exception and app.selectbox(key='desk_view').value=='Selected date'
         assert app.radio(key='desk_status').options==['All (0)','Live (0)','Upcoming (0)','Final (0)']
@@ -111,8 +111,8 @@ def test_show_more_is_bounded_and_resets_after_an_empty_live_filter():
              for i in range(50)]
     payload={'nhl':dict(ok=True,data=records)}
     with patch('overview_ui.load_overview',return_value=payload),patch('game_center_ui.load_scores',return_value={}),patch('overview_ui.load_scores',return_value={}):
-        app=AppTest.from_string(f'import overview_ui as ov\nov.render_overview("{NOW.isoformat()}")').run()
-        cards=lambda:sum('class="bp-mini"' in m.value for m in app.tabs[0].markdown)
+        app=AppTest.from_string(f'import overview_ui as ov\nov.render_overview("{NOW.isoformat()}",section="Games")').run()
+        cards=lambda:sum('class="bp-mini"' in m.value for m in app.markdown)
         assert cards()==24
         app.button(key='desk_more').click().run();assert not app.exception and cards()==48
         app.radio(key='desk_status').set_value('Live').run();assert cards()==0

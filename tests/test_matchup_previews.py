@@ -52,7 +52,8 @@ def test_board_navigation_requests_reset_but_filters_do_not():
     from tests.test_overview_ui import fixture
     with patch('overview_ui.load_overview',return_value=fixture()):
         at=AppTest.from_file(Path(__file__).resolve().parents[1]/'app.py',default_timeout=15).run()
-        at.button(key='open_CFB').click().run()
+        at.button(key='bp_open_menu').click().run()
+        at.button(key='bp_drawer_games').click().run()
         assert not at.exception and at.radio(key='bp_sport').value=='CFB'
         assert at.session_state['bp_navigation_revision']==1
         assert at.session_state['bp_navigation_rendered_revision']==1
