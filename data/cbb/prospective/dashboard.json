@@ -19,13 +19,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2221,
-    "settled_games": 1227,
-    "pending_games": 994,
+    "settled_games": 1228,
+    "pending_games": 993,
     "wins": 860,
-    "losses": 367,
-    "accuracy": 0.7008964955175224,
-    "brier": 0.1901626814986772,
-    "log_loss": 0.5595250386132952
+    "losses": 368,
+    "accuracy": 0.7003257328990228,
+    "brier": 0.19021531321207505,
+    "log_loss": 0.5596416601807686
   },
   "predictions": [
     {
@@ -50036,7 +50036,7 @@
       "created_at_utc": "2026-10-30T01:39:42.780087+00:00",
       "home_win_prob": 0.5047716568422044,
       "predicted_winner": "Seattle U Redhawks",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "80b5befef9e1dc6901fcb27cf49f7a6ab60222a11759f681698639e89b10391f",
       "forecast_stage": "early_research_prior",
@@ -50052,7 +50052,18 @@
         "pace_diff": -2.5547001008064285,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 80,
+      "away_score": 83,
+      "actual_winner": "UC Irvine Anteaters",
+      "correct": 0,
+      "brier": 0.2547944255512241,
+      "log_loss": 0.7027363234705851,
+      "verified_start_time_utc": "2026-11-28T22:00:00+00:00",
+      "settled_at_utc": "2026-11-29T00:35:21.318650+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261128&limit=1000&groups=50",
+      "result_source_event_sha256": "bffbdb072f0eb27e2092d632e295abb7a235e62021019bd1006af416181c7470"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920139",
@@ -89159,5 +89170,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-11-29T00:30:22.074507+00:00"
+  "results_checked_at_utc": "2026-11-29T00:35:21.318650+00:00"
 }
