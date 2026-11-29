@@ -20,13 +20,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2236,
-    "settled_games": 1280,
-    "pending_games": 956,
-    "wins": 900,
+    "settled_games": 1281,
+    "pending_games": 955,
+    "wins": 901,
     "losses": 380,
-    "accuracy": 0.703125,
-    "brier": 0.1890950215950451,
-    "log_loss": 0.5566213920724332
+    "accuracy": 0.7033567525370804,
+    "brier": 0.18905929344200315,
+    "log_loss": 0.556558266501765
   },
   "predictions": [
     {
@@ -53818,7 +53818,7 @@
       "created_at_utc": "2026-10-31T01:18:08.105611+00:00",
       "home_win_prob": 0.6214141345106982,
       "predicted_winner": "James Madison Dukes",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "ad93e801be1d2e72bfc862726bd624ed298023ab435c92d54748dfee33ac69a9",
       "forecast_stage": "early_research_prior",
@@ -53834,7 +53834,18 @@
         "pace_diff": -6.020755208333341,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 90,
+      "away_score": 86,
+      "actual_winner": "James Madison Dukes",
+      "correct": 1,
+      "brier": 0.14332725754828374,
+      "log_loss": 0.47575753604644855,
+      "verified_start_time_utc": "2026-11-29T21:00:00+00:00",
+      "settled_at_utc": "2026-11-29T23:20:30.979715+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261129&limit=1000&groups=50",
+      "result_source_event_sha256": "e7bc68ed647b41c86644083359cff7c68ba238571180dba4a19e48baabf82c63"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920965",
@@ -90253,5 +90264,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-11-29T23:15:27.209254+00:00"
+  "results_checked_at_utc": "2026-11-29T23:20:30.979715+00:00"
 }
