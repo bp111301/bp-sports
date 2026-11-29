@@ -20,13 +20,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2236,
-    "settled_games": 1264,
-    "pending_games": 972,
-    "wins": 888,
+    "settled_games": 1265,
+    "pending_games": 971,
+    "wins": 889,
     "losses": 376,
-    "accuracy": 0.7025316455696202,
-    "brier": 0.18937806038632182,
-    "log_loss": 0.5574417083762362
+    "accuracy": 0.7027667984189724,
+    "brier": 0.18932526807934688,
+    "log_loss": 0.5573417492621948
   },
   "predictions": [
     {
@@ -53583,7 +53583,7 @@
       "created_at_utc": "2026-10-31T01:18:08.105611+00:00",
       "home_win_prob": 0.6498631809377517,
       "predicted_winner": "Charlotte 49ers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "ad93e801be1d2e72bfc862726bd624ed298023ab435c92d54748dfee33ac69a9",
       "forecast_stage": "early_research_prior",
@@ -53599,7 +53599,18 @@
         "pace_diff": -3.787082027168239,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 84,
+      "away_score": 77,
+      "actual_winner": "Charlotte 49ers",
+      "correct": 1,
+      "brier": 0.12259579206302956,
+      "log_loss": 0.43099342911376287,
+      "verified_start_time_utc": "2026-11-29T20:00:00+00:00",
+      "settled_at_utc": "2026-11-29T21:59:15.566520+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261129&limit=1000&groups=50",
+      "result_source_event_sha256": "1193bac22c781b3501199a32dcdc4ecbb5000cf5193abf4408c1f96da74ec402"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911255",
@@ -90077,5 +90088,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-11-29T21:54:17.858624+00:00"
+  "results_checked_at_utc": "2026-11-29T21:59:15.566520+00:00"
 }
