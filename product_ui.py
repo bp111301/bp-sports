@@ -156,4 +156,30 @@ def render_product_styles():
  .stApp .bp-mini-confidence{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
  .stApp .bp-mini-confidence small{order:-1;text-align:left;max-width:none}
 }
+/* A modal drawer: native focus trap, Escape/outside dismissal and app routing. */
+.stApp .st-key-bp_header{padding:12px 15px;border:1px solid var(--bp-glass-edge);border-radius:22px;background:linear-gradient(115deg,#ffffff12,#ffffff03),var(--bp-glass);box-shadow:var(--bp-glass-shadow)}
+.st-key-bp_header > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child{flex:0 0 44px!important;width:44px!important;min-width:44px!important}
+.st-key-bp_header > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child{flex:1 1 0!important;min-width:0!important}
+.stApp .st-key-bp_header .bp-nav{padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none}
+.st-key-bp_open_menu button{width:44px!important;height:44px;min-height:44px;border-radius:50%;padding:0;border-color:var(--bp-glass-edge);background:#ffffff08}
+.st-key-bp_open_menu button p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.st-key-bp_open_menu button [data-testid="stIconMaterial"]{font-size:27px}
+.stApp .st-key-bp_sport [data-testid="stRadioGroup"]{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+[role="dialog"]:has(.st-key-bp_drawer_content){position:fixed!important;inset:0 auto 0 0!important;transform:none!important;margin:0!important;width:min(340px,88vw)!important;max-width:88vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0 22px 22px 0;border-left:0;overflow-y:auto!important;box-sizing:border-box;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));animation:bp-drawer-enter .18s ease-out}
+.st-key-bp_drawer_content button > div{justify-content:flex-start!important;width:100%}
+.st-key-bp_drawer_content button[kind="primary"]{background:#223e60;border-color:#9dc6f4;color:#eef4ff}
+.st-key-bp_drawer_content button{min-height:48px;justify-content:flex-start;text-align:left;padding:10px 14px;border-radius:12px;width:100%;font-size:1rem}
+.st-key-bp_drawer_content [data-testid="stButton"] button p{font-size:.95rem}
+.st-key-bp_drawer_content [data-testid="stCaptionContainer"]{letter-spacing:.1em;font-size:.65rem}
+.stApp .st-key-bp_toolbar [data-testid="stPopover"] button{min-height:44px}
+@keyframes bp-drawer-enter{from{translate:-100% 0}to{translate:0 0}}
+@media(max-width:640px){
+ .stApp .st-key-bp_header{padding:11px;border-radius:18px}.st-key-bp_header .bp-mark{display:none}.st-key-bp_header .bp-logo{gap:0}
+ .stApp .st-key-bp_toolbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important}
+ .stApp .st-key-bp_toolbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child{flex:2 1 0!important;width:auto!important}
+ .stApp .st-key-bp_toolbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child{flex:1 1 0!important;width:auto!important}
+}
+@media(prefers-reduced-motion:reduce){[role="dialog"]:has(.st-key-bp_drawer_content){animation:none!important}}
+@media(prefers-reduced-transparency:reduce){.stApp .st-key-bp_header{background:#142238}}
+@media(forced-colors:active){.stApp .st-key-bp_header{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}}
 </style>''',unsafe_allow_html=True)

@@ -11,7 +11,7 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="game-first-20261128":
+if getattr(game_center_ui,"UI_REVISION",None)!="drawer-navigation-20261129":
     import preview_data,matchup_preview_ui,matchup_details_ui
     importlib.reload(preview_data)
     import game_status
@@ -22,6 +22,8 @@ if getattr(game_center_ui,"UI_REVISION",None)!="game-first-20261128":
     from matchup_preview_ui import render_preview
     from matchup_details_ui import details_button
     # Rebind score-loader imports retained by an existing Streamlit process.
+    import navigation_ui
+    importlib.reload(navigation_ui)
     for name in ('overview_ui','nfl_availability_ui','cbb_ui','compact_board_ui','nhl_ui','nba_ui','product_ui'):
         if name in sys.modules:importlib.reload(sys.modules[name])
 from game_center_ui import render_preferences, filter_favorites, score_html, confidence_html, render_score_refresh, render_header, render_host_chrome, board_route, render_information
@@ -175,7 +177,7 @@ NFL_LIVE_FILES={"data/current/website_feed.csv","data/current/prediction_metadat
 
 def current_feed_text(name):
     # Data-only bot commits can leave Community Cloud's checkout behind.
-    # Read changing football feeds from the same source as the live Overview.
+    # Read changing football feeds from the same source as the shared live boards.
     with urlopen(Request(
         "https://raw.githubusercontent.com/bp111301/bp-sports/main/" + name,
         headers={"User-Agent": "BP-Sports-Football-Board/1.0"},
@@ -237,18 +239,19 @@ def team_block(team, home=False):
 render_top_anchor()
 render_host_chrome()
 render_header()
-sport = st.radio("Sport", ["Overview", "NFL", "CFB", "NHL", "NBA", "CBB"], horizontal=True, label_visibility="collapsed", key="bp_sport", on_change=board_route)
+if st.session_state.get('bp_sport') not in ('NFL','CFB','NHL','NBA','CBB'):st.session_state['bp_sport']='CFB'
+sport = st.radio("Sport", ["NFL", "CFB", "NHL", "NBA", "CBB"], horizontal=True, label_visibility="collapsed", key="bp_sport", on_change=board_route)
 
 def current_ui(module):
     # Streamlit can retain imported modules during a deployment rerun. Reload once per UI revision.
-    expected={'overview_ui':'game-first-20261128','compact_board_ui':'game-stories-20261128',
+    expected={'overview_ui':'drawer-navigation-20261129','compact_board_ui':'game-stories-20261128',
               'cbb_ui':'game-stories-20261128','nfl_availability_ui':'efficient-feeds-20261115',
               'nhl_ui':'optional-goalies-20261115'}.get(module.__name__,'mobile-layout-20261007')
     if getattr(module,"UI_REVISION",None)!=expected:module=importlib.reload(module)
     return module
 
 with st.container(key='bp_toolbar'):
-    status,options=st.columns([1,2],gap='small')
+    status,options=st.columns([3,1],gap='small')
     with status:render_score_refresh()
     with options:render_preferences(TEAM_NAMES)
 
@@ -259,17 +262,13 @@ render_compact_styles()
 from product_ui import render_product_styles
 render_product_styles()
 board_view = "Detailed"
-if st.session_state.get("bp_page", "Board") == "Board" and sport != "Overview":
+if st.session_state.get("bp_page", "Board") == "Board":
     board_view = st.radio("View", ["Compact", "Detailed"], horizontal=True, key="bp_board_view")
 
 if st.session_state.get("bp_page", "Board") != "Board":
     render_information(st.session_state["bp_page"])
 
-elif sport == "Overview":
-    import overview_ui
-    current_ui(overview_ui).render_overview()
-
-elif sport != "Overview" and board_view == "Compact":
+elif board_view == "Compact":
     render_compact(sport)
 
 elif sport == "NFL":

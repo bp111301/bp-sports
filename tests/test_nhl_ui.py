@@ -24,7 +24,7 @@ def test_sport_navigation_models_and_search():
     with patch('nhl_ui.load_dashboard',return_value=(fixture(),False)),patch('game_center_ui.load_scores',return_value={}):
         at=AppTest.from_file(APP,default_timeout=15);at.session_state['bp_board_view']='Detailed';at.session_state['bp_sport']='NFL';at.run()
         assert not at.exception
-        assert at.radio(key='bp_sport').options==['Overview','NFL','CFB','NHL','NBA','CBB']
+        assert at.radio(key='bp_sport').options==['NFL','CFB','NHL','NBA','CBB']
         at.radio(key='bp_sport').set_value('NHL').run()
         assert not at.exception
         assert len([e for e in at.button if e.label.startswith("Game details")])==12

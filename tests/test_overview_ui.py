@@ -14,6 +14,11 @@ def fixture(now=NOW):
  data={'nfl':[nfl,{**nfl,'captured_at_utc':past,'v4_adjusted_confidence':.9}],'cfb':[cfb],'shadow':[],'nhl':nhl,'goalie':[], 'nba':dict(feed_status='enabled',bundle_sha256=ov.FROZEN_NBA,updated_at_utc=created,predictions=[]),'nfl_update':dict(captured_at_utc=created),'cfb_update':dict(generated_at_utc=created),'shadow_update':{},'nhl_update':dict(as_of_utc=created),'goalie_update':dict(as_of_utc=created)}
  return {k:dict(ok=True,data=v) for k,v in data.items()}
 
+def navigate_report(app,page):
+ app.button(key='bp_open_menu').click().run()
+ app.button(key='bp_drawer_'+page.lower().replace(' ','_')).click().run()
+ return app
+
 def test_repeated_nfl_updates_and_parallel_nhl_models_do_not_inflate_primary_record():
  board,available,updates=ov.prepare(fixture(),NOW);assert len(board[board.group=='nfl'])==1
  assert ov.metrics(board[board.group=='nfl'])['wins']==1
@@ -41,6 +46,7 @@ def test_weekly_results_open_from_overview_results():
   at=AppTest.from_file(Path(__file__).resolve().parents[1]/'app.py',default_timeout=20).run()
   assert not any(b.label=='Refresh' or b.key=='bp_menu_weekly' for b in at.button)
   assert not any('Feeds verified' in m.value for m in at.markdown)
+  navigate_report(at,'Results')
   at.radio(key='overview_results_period').set_value('Weekly').run()
   assert not at.exception and any(t.value=='Weekly results' for t in at.title)
   assert any(m.label=='Record' for m in at.metric)
@@ -62,7 +68,8 @@ def test_unavailable_sport_remains_unknown_and_navigation_works():
  data=fixture();data['cfb']={'ok':False,'data':None}
  with patch('overview_ui.load_overview',return_value=data):
   at=AppTest.from_file(Path(__file__).resolve().parents[1]/'app.py',default_timeout=15).run();assert not at.exception
-  assert at.radio(key='bp_sport').value=='Overview'
+  assert at.radio(key='bp_sport').value=='CFB'
+  navigate_report(at,'Season records')
   assert any('unavailable for CFB' in w.value for w in at.warning)
   assert any('Official prospective record' in m.value and 'Feed unavailable' in m.value for m in at.markdown)
   assert not any('historical test' in m.value.lower() for m in at.markdown)

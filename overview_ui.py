@@ -1,5 +1,5 @@
 """Read-only cross-sport prospective dashboard. Parallel experiments stay separate."""
-UI_REVISION="game-first-20261128"
+UI_REVISION="drawer-navigation-20261129"
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request,urlopen
 import io,json,math,html
@@ -513,7 +513,9 @@ def filter_slate(board,feed,now):
     counts={key:int(shown.slate_status.eq(key).sum()) for key in ('Live','Upcoming','Final')}
     return shown,{'All':len(shown),**counts}
 
-def render_overview(now=None):
+def render_overview(now=None,section="Season records"):
+    report_page=section
+    if section not in ("Games","Season records","Results","Confidence","Research"):raise ValueError("Unknown report page")
     now=pd.Timestamp.now(tz='UTC') if now is None else ts(now)
     payload=load_overview()
     board,available,updates=prepare(payload,now)
@@ -578,8 +580,8 @@ def render_overview(now=None):
     missing=[name for name,key in [('NFL','nfl'),('CFB','cfb'),('NHL','nhl'),('NBA','nba'),('CBB','cbb')] if not available[key]]
 
     if missing:st.warning('Live data unavailable for '+', '.join(missing)+'. Those records show — until they can be verified.')
-    tabs=st.tabs(['GAMES','SEASON RECORDS','RESULTS','CONFIDENCE','RESEARCH'])
-    with tabs[0]:
+    if report_page in ('Results','Confidence','Research'):st.title(report_page)
+    if report_page=='Games':
         st.markdown('<div class="board-intro gameday-intro"><h1>Your game day.</h1></div>',unsafe_allow_html=True)
         today=now.tz_convert('America/Chicago').date()
         with st.container(key='desk_quick_dates'):
@@ -614,7 +616,7 @@ def render_overview(now=None):
                 st.button(f'Show more games · {len(shown)-limit} remaining',key='desk_more',on_click=show_more_games,width='stretch')
         with st.expander('How picks and results work'):
             st.caption('Pick won / Pick lost grades the saved pick. A final score can appear before grading. Pending games stay out of the record. Score and grading updates depend on verified sources.')
-    with tabs[1]:
+    if report_page=='Season records':
         st.subheader('Season records')
         cards=[]
         for sport,group in PRIMARY.items():
@@ -662,11 +664,11 @@ def render_overview(now=None):
             with st.expander('Postponements and event reviews'):
                 st.caption('These annotations explain pending results. Saved picks and probabilities remain unchanged.')
                 st.dataframe(pd.DataFrame(reviews),hide_index=True)
-    with tabs[2]:
+    if report_page=='Results':
         period=st.radio('Results period',['Daily','Weekly'],horizontal=True,key='overview_results_period')
         if period=='Weekly':render_weekly_results(now)
         else:render_daily_results(primary,available,now)
-    with tabs[3]:
+    if report_page=='Confidence':
         st.markdown('<div class="section-title">Does confidence hold up?</div><div class="ov-note">Compare the confidence saved before each game with actual wins after grading. Empty bands stay unscored until results arrive.</div>',unsafe_allow_html=True)
         sport=st.selectbox('Sport to review',list(PRIMARY),key='overview_confidence_sport');group=PRIMARY[sport];b=board[board.group==group]
         if not available['nhl' if sport=='NHL' else sport.lower()]:st.warning('This sport’s live confidence data is unavailable.')
@@ -678,7 +680,7 @@ def render_overview(now=None):
             st.markdown(table(['CONFIDENCE','PENDING','GRADED','RECORD','AVG SAVED CONFIDENCE','ACTUAL WIN RATE'],rows),unsafe_allow_html=True)
             m=metrics(b);cols=st.columns(2);cols[0].metric('Brier score',f"{m['brier']:.4f}" if m['games'] else '—');cols[1].metric('Log loss',f"{m['log_loss']:.4f}" if m['games'] else '—')
             st.caption('Lower Brier score and log loss mean better probability accuracy. A few games are too small a sample to justify changing weights.')
-    with tabs[4]:
+    if report_page=='Research':
         st.markdown('<div class="section-title">Frozen challengers</div><div class="ov-note">These experiments have their own records. Parallel predictions for the same game never inflate the totals above.</div>',unsafe_allow_html=True)
         groups=['shadow','reference_control','decay2_logistic','linear_regulation_blend'];rows=[]
         for group in groups:
