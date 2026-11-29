@@ -11,9 +11,10 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="square-layout-20261129":
-    import preview_data,matchup_preview_ui,matchup_details_ui
+if getattr(game_center_ui,"UI_REVISION",None)!="unified-analysis-20261129":
+    import preview_data,matchup_preview_ui,matchup_details_ui,matchup_analysis
     importlib.reload(preview_data)
+    importlib.reload(matchup_analysis)
     import game_status
     importlib.reload(game_status)
     importlib.reload(game_center_ui)
