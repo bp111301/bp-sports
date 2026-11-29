@@ -144,10 +144,9 @@ def compact_html(r, feed, now):
     # Blank lines end Markdown HTML blocks; indented closing tags become code.
     return ''.join(line.strip() for line in card.splitlines())
 
-@st.dialog('Game details',width='large')
 def open_cbb_details(r):
-    from matchup_details_ui import detail_payload,render_details
-    render_details(detail_payload('CBB',r.to_dict()))
+    from matchup_details_ui import detail_payload,open_details
+    open_details(detail_payload('CBB',r.to_dict()))
 
 def render_compact(sport):
     now = pd.Timestamp.now(tz='UTC')

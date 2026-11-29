@@ -1,5 +1,5 @@
 """Shared scores, preferences and probability guidance for the web UI."""
-UI_REVISION="unified-analysis-20261129"
+UI_REVISION="persistent-analysis-20261129"
 import html,json
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -93,7 +93,7 @@ def render_information(page):
         return
     if page=='About B.P. Sports':
         st.title('Sports, with a clearer picture.')
-        st.caption('App release · dashboard-unified-analysis-20261129')
+        st.caption('App release · dashboard-persistent-analysis-20261129')
         st.write('B.P. Sports brings NFL, college football, NHL, NBA and college basketball into one sports desk. Follow your teams, read the game story, and track each saved pick against the result.')
         st.subheader('Built on evidence')
         st.write('We publish probabilities before games and preserve those snapshots. Confirmed results build the live record. A model’s historical testing is shown separately so you can see the difference between development results and real prospective performance.')
@@ -170,8 +170,13 @@ def score_freshness(feed,now=None):
 
 @st.fragment(run_every='5s')
 def render_score_refresh():
-    feed=load_scores();stamp_value=feed.get('updated_at_utc');old=st.session_state.get('bp_score_version');st.session_state['bp_score_version']=stamp_value
-    if old and stamp_value and old!=stamp_value:
+    feed=load_scores();stamp_value=feed.get('updated_at_utc');old=st.session_state.get('bp_score_version')
+    # Keep the reader's scroll position stable. Polling may continue, but defer
+    # the full board repaint until X closes the analysis. Do not consume the
+    # new version here: the first poll after closing must still repaint.
+    reading=st.session_state.get('bp_active_analysis') is not None
+    if not reading:st.session_state['bp_score_version']=stamp_value
+    if old and stamp_value and old!=stamp_value and not reading:
         # Keep the fresh 60-second score cache across the full app rerun.
         # Clearing it here would refetch and change the timestamp indefinitely.
         st.rerun()
