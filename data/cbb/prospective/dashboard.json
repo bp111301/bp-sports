@@ -20,13 +20,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2231,
-    "settled_games": 1240,
-    "pending_games": 991,
-    "wins": 869,
+    "settled_games": 1241,
+    "pending_games": 990,
+    "wins": 870,
     "losses": 371,
-    "accuracy": 0.7008064516129032,
-    "brier": 0.18995804803995495,
-    "log_loss": 0.5588858463205557
+    "accuracy": 0.7010475423045931,
+    "brier": 0.18995653084573336,
+    "log_loss": 0.5588936656325775
   },
   "predictions": [
     {
@@ -50678,7 +50678,7 @@
       "created_at_utc": "2026-10-30T01:39:42.780087+00:00",
       "home_win_prob": 0.4336763885790449,
       "predicted_winner": "California Golden Bears",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "80b5befef9e1dc6901fcb27cf49f7a6ab60222a11759f681698639e89b10391f",
       "forecast_stage": "early_research_prior",
@@ -50694,7 +50694,18 @@
         "pace_diff": -6.148752520161288,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 54,
+      "away_score": 66,
+      "actual_winner": "California Golden Bears",
+      "correct": 1,
+      "brier": 0.18807521001096275,
+      "log_loss": 0.5685896125395113,
+      "verified_start_time_utc": "2026-11-29T01:00:00+00:00",
+      "settled_at_utc": "2026-11-29T03:11:32.622995+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261128&limit=1000&groups=50",
+      "result_source_event_sha256": "3866872b98a107bb6cd1e4c7b0038610e1783da77751757a561ed52f56e6c094"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401919851",
@@ -89638,5 +89649,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-11-29T03:02:19.389726+00:00"
+  "results_checked_at_utc": "2026-11-29T03:11:32.622995+00:00"
 }
