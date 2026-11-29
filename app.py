@@ -11,7 +11,7 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="drawer-navigation-20261129":
+if getattr(game_center_ui,"UI_REVISION",None)!="square-layout-20261129":
     import preview_data,matchup_preview_ui,matchup_details_ui
     importlib.reload(preview_data)
     import game_status
@@ -263,7 +263,7 @@ from product_ui import render_product_styles
 render_product_styles()
 board_view = "Detailed"
 if st.session_state.get("bp_page", "Board") == "Board":
-    board_view = st.radio("View", ["Compact", "Detailed"], horizontal=True, key="bp_board_view")
+    board_view = st.radio("View", ["Compact", "Detailed"], horizontal=True, label_visibility="collapsed", key="bp_board_view")
 
 if st.session_state.get("bp_page", "Board") != "Board":
     render_information(st.session_state["bp_page"])

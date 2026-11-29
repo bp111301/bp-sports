@@ -165,7 +165,7 @@ def render_compact(sport):
     if (sport == 'CBB' and cbb is None) or (key and not available.get(key)):
         st.warning(sport+' saved forecast feed is unavailable. Feeds update automatically; try again shortly.')
         return
-    st.markdown(f'<div class="board-intro"><div class="board-eyebrow">YOUR GAMEDAY</div><h1>{esc(sport)} games</h1><p>Find your matchup. See the pick. Read the story.</p></div>',unsafe_allow_html=True)
+    st.markdown(f'<div class="board-intro compact-board-intro"><h1>{esc(sport)} games</h1></div>',unsafe_allow_html=True)
     if sport in ('NHL','CBB'):st.caption(sport+' picks are experimental. Their results are tracked separately.')
     dates, default = date_options(board,now,sport)
     if not dates:

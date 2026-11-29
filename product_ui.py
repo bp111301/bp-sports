@@ -182,4 +182,38 @@ def render_product_styles():
 @media(prefers-reduced-motion:reduce){[role="dialog"]:has(.st-key-bp_drawer_content){animation:none!important}}
 @media(prefers-reduced-transparency:reduce){.stApp .st-key-bp_header{background:#142238}}
 @media(forced-colors:active){.stApp .st-key-bp_header{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}}
+/* Streamlit's negative markdown/caption margins assume a larger stack gap. */
+.stMainBlockContainer [data-testid="stMarkdownContainer"]:has(.compact-board-intro),
+.stMainBlockContainer [data-testid="stCaptionContainer"]{margin-bottom:0!important}
+/* Square surfaces; native radio indicators remain recognizable controls. */
+.stApp :is(.st-key-bp_header,.bp-nav,.bp-mark,.st-key-bp_sport,.bp-mini,.bp-mini-badge,.ov-sport,.ov-tag,.ov-detail,.ov-table-wrap,.ov-table,.story-compare,.bp-score,.bp-game-state,.hero,.card,.panel,.stat,.spotlight,.model-strip,.model-cell,.team-dot,.team-box),
+.stApp [data-testid="stButton"] button,.stApp [data-testid="stPopover"] button,
+.stApp .st-key-bp_sport [data-testid="stRadioOption"],.stApp .st-key-desk_status [data-testid="stRadioOption"],
+.stApp .st-key-bp_board_view [data-testid="stRadioOption"],
+.stApp [data-testid="stExpander"] > details,.stApp [data-testid="stExpander"] summary,
+.stApp :is(input,textarea),[data-baseweb="select"] > div,[data-baseweb="input"],[data-baseweb="base-input"],
+[data-testid="stPopoverBody"],[role="dialog"],[role="dialog"] button,
+[role="dialog"] :is(.story-compare,.bp-score,.bp-game-state,.ov-tag,.stat),[role="dialog"] [style*="border-radius"],
+[data-testid="stDataFrame"],[data-testid="stDataFrame"] > div,
+[data-testid="stAlert"],[data-testid="stAlert"] > div,[data-baseweb="tag"],[data-baseweb="popover"],[data-baseweb="calendar"],
+[role="dialog"] [data-testid="stExpander"] > details,[role="dialog"] [data-testid="stExpander"] summary,
+[data-testid="stSelectbox"] [role="group"],[data-testid="stMultiSelect"] [role="group"],[data-testid="stWidgetLabel"],
+.st-key-bp_toolbar [style*="border-radius"]{border-radius:0!important}
+.stApp .compact-board-intro{padding:6px 0 0}.stApp .compact-board-intro h1{font-size:1.5rem;line-height:1.2}
+.st-key-bp_board_view [data-testid="stRadioGroup"]{gap:6px}
+.st-key-bp_board_view [data-testid="stRadioOption"]{min-height:44px;padding:6px 10px;border:1px solid var(--bp-glass-edge);background:rgba(18,31,49,.65);box-sizing:border-box}
+.st-key-bp_board_view [data-testid="stRadioOption"][data-selected="true"]{background:#223e60;border-color:#9dc6f4}
+.st-key-bp_board_view [data-testid="stRadioOption"] p{font-size:.8rem}
+@media(max-width:640px){
+ .stApp .block-container{padding-top:.5rem}
+ .stMainBlockContainer [data-testid="stVerticalBlock"]{gap:6px}
+ .stApp .st-key-bp_header{padding:8px 10px}
+ .stApp .st-key-bp_sport{padding:4px!important}
+ .stApp .st-key-bp_toolbar{padding-bottom:0}
+ .stApp .st-key-bp_toolbar [data-testid="stMarkdownContainer"] p{margin:0}
+ .stApp .compact-board-intro{padding:3px 0 0}.stApp .compact-board-intro h1{font-size:1.3rem;line-height:1.2}
+ .stApp [data-testid="stCaptionContainer"] p{margin-bottom:0}
+ .stApp [data-testid="stExpander"] summary{min-height:44px;padding:8px 10px}
+ .stApp .bp-mini{margin-top:2px}
+}
 </style>''',unsafe_allow_html=True)
