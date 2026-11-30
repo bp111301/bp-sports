@@ -1,6 +1,6 @@
 {
   "version": "NHL_V2_EXPERIMENTAL_WATCHLIST",
-  "as_of_utc": "2026-11-29T19:15:35.462336+00:00",
+  "as_of_utc": "2026-11-30T07:19:13.385894+00:00",
   "new_prediction_rows": 0,
   "total_prediction_rows": 1170,
   "pending": 18,
@@ -11,29 +11,22 @@
   "weights_frozen": true,
   "metrics": [
     {
+      "candidate": "reference_control",
+      "games": 384,
+      "accuracy": 0.5885416666666666,
+      "brier": 0.24963901198166993
+    },
+    {
       "candidate": "decay2_logistic",
       "games": 384,
-      "correct": 232,
       "accuracy": 0.6041666666666666,
-      "brier": 0.24580631788264962,
-      "log_loss": 0.7140332751044022
+      "brier": 0.24580631788264964
     },
     {
       "candidate": "linear_regulation_blend",
       "games": 384,
-      "correct": 231,
       "accuracy": 0.6015625,
-      "brier": 0.24731544613328904,
-      "log_loss": 0.729393750389896
-    },
-    {
-      "candidate": "reference_control",
-      "games": 384,
-      "correct": 226,
-      "accuracy": 0.5885416666666666,
-      "brier": 0.24963901198166993,
-      "log_loss": 0.7765563690260574
+      "brier": 0.24731544613328907
     }
-  ],
-  "results_checked_at_utc": "2026-11-30T07:18:33.937236+00:00"
+  ]
 }
