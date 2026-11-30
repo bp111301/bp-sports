@@ -1,42 +1,42 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-11-30T02:42:21.169406+00:00",
+  "updated_at_utc": "2026-11-30T08:31:48.358784+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 987,
+  "eligible_future_games": 995,
   "within_capture_window": 10,
   "summary": {
     "saved_pairs": 1302,
-    "settled_pairs": 1288,
-    "pending_pairs": 14,
+    "settled_pairs": 1289,
+    "pending_pairs": 13,
     "control": {
-      "wins": 948,
+      "wins": 949,
       "losses": 340,
-      "accuracy": 0.7360248447204969,
-      "brier": 0.1726676050665822,
-      "log_loss": 0.5108845637697231
+      "accuracy": 0.7362296353762606,
+      "brier": 0.17253417707168686,
+      "log_loss": 0.5105087041862926
     },
     "challenger": {
-      "wins": 958,
+      "wins": 959,
       "losses": 330,
-      "accuracy": 0.7437888198757764,
-      "brier": 0.16379635385872804,
-      "log_loss": 0.48034246320190566
+      "accuracy": 0.7439875872769589,
+      "brier": 0.1636694619166145,
+      "log_loss": 0.4799817398581065
     },
     "challenger_minus_control": {
-      "accuracy": 0.00776397515527949,
-      "brier": -0.008871251207854175,
-      "log_loss": -0.030542100567817476
+      "accuracy": 0.007757951900698279,
+      "brier": -0.008864715155072367,
+      "log_loss": -0.03052696432818608
     },
     "pick_disagreements": 101,
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1236
+    "source_games_in_horizon": 1244
   },
   "excluded": {
     "division_or_conference_unknown": 232,
@@ -45,8 +45,8 @@
   },
   "coverage_by_day": {
     "2026-12-29": {
-      "source_games": 67,
-      "eligible": 47,
+      "source_games": 75,
+      "eligible": 55,
       "unconfirmed_tipoff": 0
     },
     "Unconfirmed source date/time": {
@@ -187,7 +187,7 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "d960e899a913da4b120bfc868d61ab4fc8246873b32937db95d8ce27afb6c2a2",
+    "sha256": "80b9d4516ef4f077e3c833822df2ece667ed2150ad84099df08fe9b97bb52ec8",
     "bytes": 759519,
     "archive_sha256": "3ed1ca6ec7e7de2c1e3ff6e9617380cd3470766d9ca2869d4bee56317043429c",
     "live_schedule_sources": [
@@ -207,13 +207,8 @@
         "games": 44
       },
       {
-        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261128&groups=50&limit=1000",
-        "sha256": "8e41b0d79ca38df50fa304e41c5c871154d363f4cd11682de81a76acba27af0f",
-        "games": 76
-      },
-      {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261129&groups=50&limit=1000",
-        "sha256": "7f1ef8fc44c6dbf518e81cd13343f0ead5ea29ba408453576a084054ee579c20",
+        "sha256": "887a1836d419170a5f2a9e20dafeed27800ec471f148e688efa8a72be712c55a",
         "games": 50
       },
       {
@@ -136073,7 +136068,7 @@
         "created_at_utc": "2026-11-29T02:16:06.842056+00:00",
         "home_win_prob": 0.9739439134467761,
         "predicted_winner": "Grand Canyon Lopes",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "2068d6c2d54ab92728cff8e3fa02139131d91df7b00a8488b383b7dd00ef559b",
         "features": {
@@ -136088,7 +136083,16 @@
           "pace_diff": 4.7436224489796075,
           "rest_diff": 0.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 91,
+        "away_score": 71,
+        "actual_winner": "Grand Canyon Lopes",
+        "correct": 1,
+        "brier": 0.0006789196464690948,
+        "log_loss": 0.026401560727817925,
+        "verified_start_time_utc": "2026-11-30T01:00:00+00:00",
+        "settled_at_utc": "2026-11-30T08:31:48.358784+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911348",
@@ -136106,7 +136110,7 @@
         "created_at_utc": "2026-11-29T02:16:06.842056+00:00",
         "home_win_prob": 0.9847474436773122,
         "predicted_winner": "Grand Canyon Lopes",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "2068d6c2d54ab92728cff8e3fa02139131d91df7b00a8488b383b7dd00ef559b",
         "features": {
@@ -136127,7 +136131,16 @@
           "transfer_share_diff": -0.049676870748299295,
           "prior_minutes_experience_diff": 2.649696727248639,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 91,
+        "away_score": 71,
+        "actual_winner": "Grand Canyon Lopes",
+        "correct": 1,
+        "brier": 0.00023264047437676508,
+        "log_loss": 0.015370073044811406,
+        "verified_start_time_utc": "2026-11-30T01:00:00+00:00",
+        "settled_at_utc": "2026-11-30T08:31:48.358784+00:00"
       }
     },
     {
