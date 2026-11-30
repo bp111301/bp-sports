@@ -20,13 +20,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2281,
-    "settled_games": 1287,
-    "pending_games": 994,
-    "wins": 905,
+    "settled_games": 1288,
+    "pending_games": 993,
+    "wins": 906,
     "losses": 382,
-    "accuracy": 0.7031857031857032,
-    "brier": 0.18886473575771762,
-    "log_loss": 0.5561176819637821
+    "accuracy": 0.703416149068323,
+    "brier": 0.18872587669462138,
+    "log_loss": 0.5557677767189473
   },
   "predictions": [
     {
@@ -54403,7 +54403,7 @@
       "created_at_utc": "2026-10-31T01:18:08.105611+00:00",
       "home_win_prob": 0.8999287129604615,
       "predicted_winner": "Grand Canyon Lopes",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "ad93e801be1d2e72bfc862726bd624ed298023ab435c92d54748dfee33ac69a9",
       "forecast_stage": "early_research_prior",
@@ -54419,7 +54419,18 @@
         "pace_diff": 3.871651785714292,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 91,
+      "away_score": 71,
+      "actual_winner": "Grand Canyon Lopes",
+      "correct": 1,
+      "brier": 0.010014262489749704,
+      "log_loss": 0.1054397266166409,
+      "verified_start_time_utc": "2026-11-30T01:00:00+00:00",
+      "settled_at_utc": "2026-11-30T03:03:51.080516+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261129&limit=1000&groups=50",
+      "result_source_event_sha256": "259de97fee9e81cb5ebcb96100df428c9906be5fa0fc97eb7a3f232bcee65ccb"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401921061",
@@ -91855,5 +91866,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-11-30T02:58:45.952017+00:00"
+  "results_checked_at_utc": "2026-11-30T03:03:51.080516+00:00"
 }
