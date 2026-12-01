@@ -2,13 +2,13 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-12-01T02:15:30.915219+00:00",
+  "updated_at_utc": "2026-12-01T08:18:23.666143+00:00",
   "coverage": {
-    "source_games_in_horizon": 1276
+    "source_games_in_horizon": 1279
   },
   "excluded": {
-    "division_or_conference_unknown": 237,
-    "tipoff_time_unconfirmed": 10,
+    "tipoff_time_unconfirmed": 11,
+    "division_or_conference_unknown": 238,
     "not_scheduled": 1
   },
   "grading_issues": [
@@ -19,9 +19,9 @@
   ],
   "capture_blocked_reason": null,
   "summary": {
-    "saved_games": 2332,
+    "saved_games": 2333,
     "settled_games": 1298,
-    "pending_games": 1034,
+    "pending_games": 1035,
     "wins": 915,
     "losses": 383,
     "accuracy": 0.7049306625577813,
@@ -93442,11 +93442,45 @@
         "rest_diff": 0.0,
         "experience_diff": -0.13353139262452252
       }
+    },
+    {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401927749",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401927749",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "235",
+      "away_team_id": "151",
+      "home_team": "Memphis Tigers",
+      "away_team": "East Carolina Pirates",
+      "neutral_site": false,
+      "start_time_utc": "2026-12-31T02:30:00+00:00",
+      "created_at_utc": "2026-12-01T08:18:23.666143+00:00",
+      "home_win_prob": 0.7995381887801779,
+      "predicted_winner": "Memphis Tigers",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "71993f33a96f619a52cae1116a89967666855ad9e45f2c2852cc00c756345d93",
+      "forecast_stage": "early_research_prior",
+      "features": {
+        "elo_diff": 132.90239766798777,
+        "home_advantage": 1.0,
+        "off_eff_diff": 6.811768487498483,
+        "def_eff_diff": 1.8789299804384143,
+        "efg_diff": 0.03350961724525431,
+        "tov_rate_diff": 0.004568229745978092,
+        "orb_rate_diff": 0.030462667603498472,
+        "ft_rate_diff": -0.024395029168789217,
+        "pace_diff": 1.2853828125000035,
+        "rest_diff": 0.0,
+        "experience_diff": 0.11778303565638382
+      }
     }
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "f94670cee2647a2f96eb4dabb2f18e73c8e34008cb821e9d28c13bf40d2aeefc",
+    "sha256": "71993f33a96f619a52cae1116a89967666855ad9e45f2c2852cc00c756345d93",
     "bytes": 770093,
     "archive_sha256": "2569403cea87768787440e06936f6218fa2345d8231b054266e603aa6f5faa51",
     "live_schedule_sources": [
@@ -93466,13 +93500,8 @@
         "games": 44
       },
       {
-        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261129&groups=50&limit=1000",
-        "sha256": "887a1836d419170a5f2a9e20dafeed27800ec471f148e688efa8a72be712c55a",
-        "games": 50
-      },
-      {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261130&groups=50&limit=1000",
-        "sha256": "e8ddf4e5b468bcae15cac330f525099f616d6f7b6ef271603b42a4c24eb6b2ba",
+        "sha256": "38e2108051f600a7b10906038d166ff429ff80ee964e148da5c2bca442fa9510",
         "games": 15
       },
       {
@@ -93614,6 +93643,11 @@
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261230&groups=50&limit=1000",
         "sha256": "1ee4b756cc7086525e2bd7a0e72004b33ca4cf0028f61b34a28608f1b79f25ec",
         "games": 50
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&groups=50&limit=1000",
+        "sha256": "684013577d5b630c36c20dd93465789a49d16655c5ad134415fdd0c2af892b24",
+        "games": 47
       }
     ],
     "identity_conflicts": [
@@ -93713,6 +93747,5 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ],
-  "results_checked_at_utc": "2026-12-01T08:15:44.152869+00:00"
+  ]
 }
