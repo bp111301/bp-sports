@@ -1,9 +1,9 @@
 {
   "version": "NHL_V2_EXPERIMENTAL_WATCHLIST",
-  "as_of_utc": "2026-12-01T12:09:52.176205+00:00",
-  "new_prediction_rows": 0,
-  "total_prediction_rows": 1197,
-  "pending": 3,
+  "as_of_utc": "2026-12-02T05:54:28.135029+00:00",
+  "new_prediction_rows": 9,
+  "total_prediction_rows": 1206,
+  "pending": 12,
   "settled": 1194,
   "invalid_timing": 0,
   "status": "research_only_not_promoted",
@@ -11,29 +11,22 @@
   "weights_frozen": true,
   "metrics": [
     {
+      "candidate": "reference_control",
+      "games": 398,
+      "accuracy": 0.5879396984924623,
+      "brier": 0.25552189750528326
+    },
+    {
       "candidate": "decay2_logistic",
       "games": 398,
-      "correct": 239,
       "accuracy": 0.6005025125628141,
-      "brier": 0.25086551091524656,
-      "log_loss": 0.7315588484454084
+      "brier": 0.25086551091524656
     },
     {
       "candidate": "linear_regulation_blend",
       "games": 398,
-      "correct": 238,
       "accuracy": 0.5979899497487438,
-      "brier": 0.2529432461548428,
-      "log_loss": 0.7543806089887362
-    },
-    {
-      "candidate": "reference_control",
-      "games": 398,
-      "correct": 234,
-      "accuracy": 0.5879396984924623,
-      "brier": 0.2555218975052832,
-      "log_loss": 0.8116759577307309
+      "brier": 0.25294324615484287
     }
-  ],
-  "results_checked_at_utc": "2026-12-02T05:53:49.000778+00:00"
+  ]
 }
