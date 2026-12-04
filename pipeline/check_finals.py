@@ -1,4 +1,5 @@
 """Settlement-only checks. Never create forecasts or load/refit model weights."""
+import gzip
 import argparse, csv, hashlib, importlib.util, io, json, math, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -118,6 +119,18 @@ def cfb_pending_events(pending,now):
     events.update(fetch_available(fetch,missing))
     return events.values()
 
+def cfb_schedule(url):
+    for attempt in range(3):
+        try:
+            response=get_response(url,timeout=30)
+            frame=pd.read_csv(io.BytesIO(response.content),compression='gzip')
+            if not {'game_id','home_team','away_team','start_date'}.issubset(frame.columns):
+                raise pd.errors.ParserError('CFB schedule schema unavailable')
+            return frame
+        except (requests.RequestException, gzip.BadGzipFile, EOFError, pd.errors.ParserError, pd.errors.EmptyDataError):
+            if attempt==2:raise
+            sleep(2 ** attempt)
+
 def cfb(now):
     paths=[Path('data/cfb/ledger/prediction_ledger.csv'),Path('data/cfb/v2_shadow/verified_prediction_ledger.csv')]
     frames=[pd.read_csv(p) for p in paths if p.exists()]
@@ -126,9 +139,8 @@ def cfb(now):
     # Overlay live ESPN states onto the full schedule so future kickoff metadata remains intact.
     schedule_url='https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_schedules/cfb_schedules_2026.csv.gz'
     try:
-        response=get_response(schedule_url,timeout=30)
-        schedule=pd.read_csv(io.BytesIO(response.content),compression='gzip');index={int(r['game_id']):r for r in schedule.to_dict('records')}
-    except requests.RequestException as error:
+        schedule=cfb_schedule(schedule_url);index={int(r['game_id']):r for r in schedule.to_dict('records')}
+    except (requests.RequestException, gzip.BadGzipFile, EOFError, pd.errors.ParserError, pd.errors.EmptyDataError) as error:
         REQUEST_ERRORS.append(dict(source=schedule_url,error=str(error)))
         # Saved identities are sufficient for official per-event lookup. Nothing
         # in this fallback is final until ESPN verifies that event and its teams.
@@ -142,8 +154,9 @@ def cfb(now):
         for side in ['home','away']:
             if old and old.get(side+'_team') not in [t[side]['team'].get('location'),t[side]['team'].get('displayName')]:
                 guard=module('research/cfb/settlement_guard.py')
-                if guard.team(old.get(side+'_team'))!=guard.team(t[side]['team'].get('location')):raise ValueError('CFB team identity mismatch')
-        index[int(e['id'])]={**old,'game_id':int(e['id']),'home_team':old.get('home_team',t['home']['team']['location']),'away_team':old.get('away_team',t['away']['team']['location']),'start_date':c['date'],'start_time_tbd':False,'completed':status.get('completed') is True and status.get('state')=='post','home_points':t['home'].get('score'),'away_points':t['away'].get('score')}
+                official=dict(game_id=int(e['id']),home_team=t['home']['team']['location'],away_team=t['away']['team']['location'],neutral_site=c.get('neutralSite',False))
+                if guard.team(old.get(side+'_team'))!=guard.team(t[side]['team'].get('location')) and not guard.neutral_reversal(old,official):raise ValueError('CFB team identity mismatch')
+        index[int(e['id'])]={**old,'game_id':int(e['id']),'home_team':t['home']['team']['location'],'away_team':t['away']['team']['location'],'start_date':c['date'],'start_time_tbd':False,'neutral_site':c.get('neutralSite',old.get('neutral_site',False)),'completed':status.get('completed') is True and status.get('state')=='post','home_points':t['home'].get('score'),'away_points':t['away'].get('score')}
     Path('runtime').mkdir(exist_ok=True);target='runtime/cfb_finals.csv';pd.DataFrame(index.values()).to_csv(target,index=False)
     for script in ['settle_predictions.py','settle_candidate_b_shadow.py']:
         subprocess.run([sys.executable,'research/cfb/'+script,'--schedule',target],check=True)

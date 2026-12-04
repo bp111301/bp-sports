@@ -4,12 +4,13 @@ from datetime import datetime,timezone
 from pathlib import Path
 import joblib,numpy as np,pandas as pd
 import cfb
+guard=cfb.module('receipt_settlement_guard',cfb.ROOT/'research/cfb/settlement_guard.py')
 
 def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)
 def sha(data):return hashlib.sha256(data).hexdigest()
 def timestamp(value):return pd.to_datetime(value,utc=True,errors='coerce')
 def values(row,features):return {f:None if pd.isna(row[f]) else float(row[f]) for f in features}
-def receipt_payloads(predictions,ledger,raw,bundle,source_hashes,model_sha,now):
+def receipt_payloads(predictions,ledger,raw,bundle,source_hashes,model_sha,now,schedule=None):
     if predictions.game_id.duplicated().any() or raw.game_id.duplicated().any() or ledger.game_id.duplicated().any():raise ValueError('Duplicate source or forecast game IDs')
     if bundle.get('version')!='CFB_V1':raise ValueError('Wrong frozen CFB version')
     if raw.season.ne(2026).any():raise ValueError('Wrong live input season')
@@ -25,7 +26,12 @@ def receipt_payloads(predictions,ledger,raw,bundle,source_hashes,model_sha,now):
         gid=str(r['game_id']);start=timestamp(r['kickoff_utc']);created=timestamp(r['snapshot_created_utc'])
         if pd.isna(start) or not created<start or start<=now:raise ValueError('Late or invalid CFB capture')
         original=old.loc[gid]
-        if (str(original.home_team),str(original.away_team))!=(str(r['home_team']),str(r['away_team'])):raise ValueError('Ledger team identity mismatch')
+        if (str(original.home_team),str(original.away_team))!=(str(r['home_team']),str(r['away_team'])):
+            actual=(schedule or {}).get(int(gid),{})
+            if not actual or not guard.neutral_reversal(original.to_dict(),actual) or (str(actual['home_team']),str(actual['away_team']))!=(str(r['home_team']),str(r['away_team'])):
+                raise ValueError('Ledger team identity mismatch')
+            if timestamp(original.snapshot_created_utc)==created:
+                raise ValueError('First capture cannot reverse team identity')
         first=timestamp(original.snapshot_created_utc)==created
         records.append({'receipt_key':str(r['prediction_id'])+':'+created.isoformat(),'prediction_id':str(r['prediction_id']),'game_id':gid,'model_version':'CFB_V1','bundle_sha256':model_sha,'forecast_captured_at_utc':created.isoformat(),'observed_at_utc':now.isoformat(),'kickoff_utc':start.isoformat(),'home_team':str(r['home_team']),'away_team':str(r['away_team']),'receipt_role':'official_first_capture_inputs' if first else 'later_refresh_inputs_not_original_forecast','official_first_captured_at_utc':timestamp(original.snapshot_created_utc).isoformat(),'home_win_prob':float(saved[i]),'component_probabilities':{'context':float(pc[i]),'prior':float(pp[i])},'component_weights':{'context':float(bundle['context_weight']),'prior':float(bundle['prior_weight'])},'feature_vectors':{'context':values(fx.iloc[i],cf),'prior':values(px.iloc[i],pf)},'source_sha256':source_hashes})
     return records
@@ -60,7 +66,7 @@ def main():
     if model_sha!=manifest['sha256']:raise ValueError('Frozen CFB bundle integrity failure')
     hashes={p:sha(Path(p).read_bytes()) for p in [a.raw,a.schedule,a.predictions]};before={p:sha(Path(p).read_bytes()) for p in [a.predictions,a.ledger,str(bundle_path)]}
     bundle=joblib.load(bundle_path);pred=pd.read_csv(a.predictions);ledger=pd.read_csv(a.ledger);raw=pd.read_csv(a.raw,low_memory=False);schedule=pd.read_csv(a.schedule,low_memory=False)
-    records=receipt_payloads(pred,ledger,raw,bundle,hashes,model_sha,now);out=Path(a.out_dir);n=append_receipts(out/'observations.jsonl',records);health=coverage(schedule,raw,pred,now);health['new_input_receipts']=n;health['first_capture_receipts']=sum(r['receipt_role']=='official_first_capture_inputs' for r in records)
+    records=receipt_payloads(pred,ledger,raw,bundle,hashes,model_sha,now,guard.schedule_index(schedule));out=Path(a.out_dir);n=append_receipts(out/'observations.jsonl',records);health=coverage(schedule,raw,pred,now);health['new_input_receipts']=n;health['first_capture_receipts']=sum(r['receipt_role']=='official_first_capture_inputs' for r in records)
     if any(sha(Path(p).read_bytes())!=h for p,h in before.items()):raise ValueError('Protected CFB artifacts changed while observing inputs')
     (out/'coverage.json').write_text(json.dumps(health,indent=2)+'\n');print(json.dumps(health,indent=2))
 if __name__=='__main__':main()

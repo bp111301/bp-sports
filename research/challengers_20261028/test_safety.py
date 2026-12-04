@@ -62,6 +62,17 @@ class ChallengerSafety(unittest.TestCase):
         now,pred,ledger,raw,bundle=self.fixture();ledger.snapshot_created_utc='2026-10-28T00:01Z'
         rows=receipts.receipt_payloads(pred,ledger,raw,bundle,{},'hash',now)
         self.assertEqual(rows[0]['receipt_role'],'later_refresh_inputs_not_original_forecast')
+    def test_neutral_refresh_reversal_requires_verified_schedule(self):
+        now,pred,ledger,raw,bundle=self.fixture()
+        ledger=ledger.assign(home_team='B',away_team='A',snapshot_created_utc='2026-10-28T00:01Z')
+        actual=dict(game_id=1,home_team='A',away_team='B',neutral_site=True)
+        before=ledger.copy(deep=True)
+        rows=receipts.receipt_payloads(pred,ledger,raw,bundle,{},'hash',now,{1:actual})
+        self.assertEqual(rows[0]['receipt_role'],'later_refresh_inputs_not_original_forecast')
+        pd.testing.assert_frame_equal(ledger,before)
+        for schedule in ({},{1:{**actual,'neutral_site':False}},{1:{**actual,'away_team':'C'}}):
+            with self.assertRaises(ValueError):
+                receipts.receipt_payloads(pred,ledger,raw,bundle,{},'hash',now,schedule)
     def test_stale_or_late_capture_rejected(self):
         now,pred,ledger,raw,bundle=self.fixture()
         for changed_now in [now+pd.Timedelta(hours=1),now+pd.Timedelta(minutes=15)]:

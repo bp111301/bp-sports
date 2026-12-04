@@ -48,9 +48,17 @@ def schedule_index(schedule):
     if s.game_id.duplicated().any():raise ValueError('Duplicate schedule game IDs')
     return {int(r['game_id']):r for r in s.to_dict('records')}
 
+def neutral_reversal(prediction, actual):
+    """Only the same neutral-site event may reverse its presentation order."""
+    return (str(prediction.get('game_id')) == str(actual.get('game_id'))
+            and flag(actual.get('neutral_site', False))
+            and team(prediction['home_team']) == team(actual['away_team'])
+            and team(prediction['away_team']) == team(actual['home_team']))
+
 def result_for(prediction,actual,now,freeze=None):
     if not actual or not flag(actual.get('completed',False)):return None
-    if team(prediction['home_team'])!=team(actual['home_team']) or team(prediction['away_team'])!=team(actual['away_team']):return None
+    reversed_order = neutral_reversal(prediction, actual)
+    if not reversed_order and (team(prediction['home_team'])!=team(actual['home_team']) or team(prediction['away_team'])!=team(actual['away_team'])):return None
     captured=pd.to_datetime(prediction['snapshot_created_utc'],utc=True,errors='coerce')
     kickoff=pd.to_datetime(actual['start_date'],utc=True,errors='coerce')
     if pd.isna(captured) or pd.isna(kickoff) or not captured<kickoff<now:return None
@@ -58,6 +66,7 @@ def result_for(prediction,actual,now,freeze=None):
     if freeze is not None and captured<pd.Timestamp(freeze):return None
     h=pd.to_numeric(actual.get('home_points'),errors='coerce');a=pd.to_numeric(actual.get('away_points'),errors='coerce')
     if not (np.isfinite(h) and np.isfinite(a) and min(h,a)>=0 and h!=a and float(h).is_integer() and float(a).is_integer()):return None
+    if reversed_order:h,a=a,h
     p=float(prediction['home_win_prob'])
     if not np.isfinite(p) or not 0<=p<=1:return None
     winner=prediction['home_team'] if h>a else prediction['away_team']
