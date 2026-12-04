@@ -276,3 +276,13 @@ def test_nfl_update_grades_only_confirmed_finals_and_keeps_legacy_forecast_cells
     assert '0.7000000000000000123' in path.read_text()
     final=path.read_bytes();m.nfl(NOW)
     assert path.read_bytes()==final
+
+
+def test_cfb_schedule_retries_malformed_download(monkeypatch):
+ import gzip
+ from types import SimpleNamespace
+ import pipeline.check_finals as checks
+ calls=iter([b'upstream error',gzip.compress(b'game_id,home_team,away_team,start_date\n1,A,B,2026-12-05\n')])
+ monkeypatch.setattr(checks,'get_response',lambda *a,**k:SimpleNamespace(content=next(calls)))
+ monkeypatch.setattr(checks,'sleep',lambda _:None)
+ assert checks.cfb_schedule('source').iloc[0].home_team=='A'

@@ -76,3 +76,15 @@ def test_cfb_result_writer_preserves_original_forecast_precision(tmp_path):
     module.write_results(path,before,after)
     assert '0.7000000000000000123' in path.read_text()
     assert pd.read_csv(path).iloc[0].correct==1
+
+
+def test_neutral_reversal_maps_scores_to_saved_forecast_order():
+ p=prediction();before=p.copy()
+ actual={**final(),'home_team':'Southern Miss','away_team':'Troy',
+         'home_points':20,'away_points':30,'neutral_site':True}
+ result=g.result_for(p,actual,NOW)
+ assert result['correct']==1 and result['actual_winner']=='Troy'
+ assert result['home_points_final']==30 and result['away_points_final']==20
+ assert result['brier']==pytest.approx(.09) and p==before
+ for update in ({'neutral_site':False},{'game_id':2},{'away_team':'Alabama'}):
+  assert g.result_for(p,{**actual,**update},NOW) is None
