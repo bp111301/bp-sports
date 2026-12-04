@@ -2,6 +2,8 @@
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import time
+import requests
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import collect as frozen
@@ -34,6 +36,18 @@ def observation(game,source,side,roster,captured,url,response_hash,snapshot_hash
         result.update(source_start_time_utc=source['start_time_utc'],schedule_time_reconciliation=reconciliation)
     return result
 
+def source_page(url):
+    for attempt in range(3):
+        try:
+            return request(url)
+        except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as error:
+            status = getattr(getattr(error, 'response', None), 'status_code', None)
+            if status == 403 or attempt == 2:
+                raise
+            if status is not None and status not in (408, 429) and status < 500:
+                raise
+            time.sleep(2 ** attempt)
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True);now=datetime.now(timezone.utc);day=now.astimezone(ZoneInfo('America/New_York')).date().isoformat()
     schedule_url=f'https://api-web.nhle.com/v1/schedule/{day}'
@@ -42,7 +56,13 @@ def main():
     for date in sorted({g['game_date'] for g in games}):
         url=f'https://www.dailyfaceoff.com/starting-goalies/{date}'
         try:
-            response=request(url);parsed=source_rows(page_data(response.text),date)
+            response=source_page(url);parsed=source_rows(page_data(response.text),date)
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 403:
+                warnings.append({'source_url':url,'warning':'optional_goalie_source_blocked','error':str(e)})
+                print('::warning::Optional goalie source denied access; confirmed goalie coverage is unavailable for '+date)
+                continue
+            errors.append({'source_url':url,'error':str(e)});continue
         except Exception as e:
             errors.append({'source_url':url,'error':str(e)});continue
         response_hash=hashlib.sha256(response.content).hexdigest()
@@ -75,6 +95,7 @@ def main():
     path.write_text(''.join(json.dumps(r,sort_keys=True)+'\n' for r in rows))
     summary={'as_of_utc':datetime.now(timezone.utc).isoformat(),'status':'collection_only_no_model_changes','new_observations':added,'total_observations':len(rows),'upcoming_schedule_games':len(games),'captured_sides':len(coverage),'eligible_confirmed_sides':sum(r['confirmed_eligible'] for r in coverage),'coverage':coverage,'errors':errors,'schedule_delay_caveat':'Polling can miss late confirmations; availability begins at our capture time, not publication time.'}
     summary['warnings']=warnings
+    summary['source_status']='blocked' if any(w.get('warning')=='optional_goalie_source_blocked' for w in warnings) else 'available'
     (OUT/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary,indent=2))
     if errors:raise SystemExit('Source/mapping/coverage errors recorded; inspect summary before using data')
 

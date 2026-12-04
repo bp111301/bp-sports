@@ -6,6 +6,31 @@ import unittest
 from collect_live import observation,append_observation,available_at,goalie_id,schedule_games,source_rows,timestamp,schedule_time_reconciliation
 
 class CaptureSafety(unittest.TestCase):
+    def test_blocked_optional_source_records_health_without_observations(self):
+        import tempfile
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        import requests
+        import collect_live as live
+        response=requests.Response();response.status_code=403
+        denied=requests.HTTPError('Forbidden',response=response)
+        with tempfile.TemporaryDirectory() as temp:
+            with patch.object(live,'OUT',Path(temp)), patch.object(live,'request',return_value=SimpleNamespace(content=b'schedule',json=lambda:{})), patch.object(live,'schedule_games',return_value=[{'game_date':'2026-12-04'}]), patch.object(live,'source_page',side_effect=denied):
+                live.main()
+            summary=json.loads(Path(temp,'summary.json').read_text())
+            self.assertEqual(summary['source_status'],'blocked')
+            self.assertEqual(summary['new_observations'],0)
+            self.assertEqual(summary['errors'],[])
+            self.assertEqual(summary['warnings'][0]['warning'],'optional_goalie_source_blocked')
+
+    def test_transient_source_error_retries(self):
+        from unittest.mock import patch
+        import requests
+        import collect_live as live
+        with patch.object(live,'request',side_effect=[requests.Timeout(), 'page']) as request, patch.object(live.time,'sleep'):
+            self.assertEqual(live.source_page('url'),'page')
+            self.assertEqual(request.call_count,2)
+
     def setUp(self):
         self.game={'game_id':2026020044,'game_date':'2026-10-06','start_time_utc':'2026-10-06T23:00:00Z','home_team':'TOR','away_team':'NSH'}
         self.side={'goalie_name':'Anthony Stolarz','source_goalie_id':123,'status':'Confirmed','source_reported_at_utc':'2026-10-06T15:00:00Z','report_source_name':'Reporter','report_source_url':'https://example.com/report'}
