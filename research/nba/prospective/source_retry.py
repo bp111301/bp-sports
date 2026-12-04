@@ -14,3 +14,22 @@ def fetch_scoreboard(fetch, url):
             if attempt == 2:
                 raise ValueError('NBA scoreboard unavailable after 3 attempts: ' + url) from error
             time.sleep(2 ** attempt)
+
+
+def fetch_parquet(fetch, url, optional=False):
+    """Validate downloaded bytes before any forecast or result logs are written."""
+    import io
+    import pandas as pd
+    for attempt in range(3):
+        try:
+            data = fetch(url, optional=True) if optional else fetch(url)
+            if data is None and optional:
+                return None
+            if len(data) < 8 or data[:4] != b'PAR1' or data[-4:] != b'PAR1':
+                raise ValueError('Source response is not a complete Parquet file')
+            pd.read_parquet(io.BytesIO(data))
+            return data
+        except (requests.RequestException, ValueError, OSError) as error:
+            if attempt == 2:
+                raise ValueError('NBA Parquet source unavailable after 3 attempts: ' + url) from error
+            time.sleep(2 ** attempt)

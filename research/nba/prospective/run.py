@@ -17,7 +17,7 @@ import baseline
 from baseline import FEATURES, build_features, load_games, metrics, truth
 from evaluate import verify_frozen
 from team_box_fallback import complete_boxes
-from source_retry import fetch_scoreboard
+from source_retry import fetch_scoreboard, fetch_parquet
 
 ROOT = baseline.ROOT
 OUT = ROOT / 'data/nba/prospective'
@@ -89,11 +89,11 @@ def fetch_sources(now, predictions, results):
         r.raise_for_status()
         receipts.append(dict(url=url, status=r.status_code, sha256=digest(r.content)))
         return r.content
-    schedule_bytes = get(f'{BASE}/espn_nba_schedules/nba_schedule_{SEASON}.parquet')
+    schedule_bytes = fetch_parquet(get, f'{BASE}/espn_nba_schedules/nba_schedule_{SEASON}.parquet')
     schedule = pd.read_parquet(io.BytesIO(schedule_bytes))
     assert set(pd.to_numeric(schedule.season).unique()) == {SEASON}
     assert not schedule.game_id.duplicated().any()
-    box_bytes = get(f'{BASE}/espn_nba_team_boxscores/team_box_{SEASON}.parquet', optional=True)
+    box_bytes = fetch_parquet(get, f'{BASE}/espn_nba_team_boxscores/team_box_{SEASON}.parquet', optional=True)
     settled = {r['game_id'] for r in results}
     day = now.astimezone(__import__('zoneinfo').ZoneInfo('America/New_York')).date()
     # Cross-check recent states and all pending dates; no forecast uses today's results.
