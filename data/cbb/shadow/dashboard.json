@@ -1,6 +1,6 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-05T07:56:25.024411+00:00",
+  "updated_at_utc": "2026-12-05T13:58:50.059862+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
@@ -36,11 +36,11 @@
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1324
+    "source_games_in_horizon": 1325
   },
   "excluded": {
     "tipoff_time_unconfirmed": 21,
-    "division_or_conference_unknown": 221
+    "division_or_conference_unknown": 222
   },
   "coverage_by_day": {
     "Unconfirmed source date/time": {
@@ -159,7 +159,7 @@
       "unconfirmed_tipoff": 0
     },
     "2026-12-09": {
-      "source_games": 53,
+      "source_games": 54,
       "eligible": 38,
       "unconfirmed_tipoff": 0
     },
@@ -186,9 +186,9 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "df725f1f827db3971c615d5d7d5d2b1356005654cd90316abdc8417172f26dc2",
-    "bytes": 812607,
-    "archive_sha256": "42d26b1e0aaea90595a96a71a2f6d7f690ebf91a9ebd3cf909ece58f0c3c79d2",
+    "sha256": "fda190eac2c120a69285f91f1a60be69273c2082820267f420e249e80d1a21d8",
+    "bytes": 817270,
+    "archive_sha256": "1a679fe67736203fadbbe9384ba729ea2374e23506d7244a700fbdf65e02bfcd",
     "live_schedule_sources": [
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261113&groups=50&limit=1000",
@@ -251,12 +251,7 @@
         "games": 102
       }
     ],
-    "identity_conflicts": [
-      {
-        "game_id": 401928470,
-        "reason": "Live/archive schedule identity mismatch: 401928470 archive={'home_id': 2348, 'away_id': 3166, 'season': 2027} live={'home_id': 2348, 'away_id': 2027, 'season': 2027}"
-      }
-    ]
+    "identity_conflicts": []
   },
   "history_sources": [
     {
@@ -502,33 +497,33 @@
     {
       "season": 2027,
       "schedule_rows": 6078,
-      "box_rows": 3618,
+      "box_rows": 3660,
       "sources": [
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-          "sha256": "42d26b1e0aaea90595a96a71a2f6d7f690ebf91a9ebd3cf909ece58f0c3c79d2",
-          "bytes": 812607
+          "sha256": "1a679fe67736203fadbbe9384ba729ea2374e23506d7244a700fbdf65e02bfcd",
+          "bytes": 817270
         },
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2027.parquet",
-          "sha256": "bc15f99d4fd4f54c343050ae38995ec9e18ed959d04701c9013545193f5c8a92",
-          "bytes": 360499
+          "sha256": "84a426c40b15300980b912be5fca7094a5be9a2a2c479d7d0d5e03aabc374280",
+          "bytes": 363874
         }
       ],
       "exclusions": {
-        "not_confirmed_final": 4268,
-        "division_or_conference_unknown": 368,
+        "not_confirmed_final": 4247,
+        "division_or_conference_unknown": 371,
         "missing_or_unpaired_box": 1
       },
-      "eligible_games": 1441,
-      "neutral_games": 272,
+      "eligible_games": 1459,
+      "neutral_games": 275,
       "players": {
         "season": 2027,
         "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2027.parquet",
-        "sha256": "94572bec121e43c301e85eb57cca0d08cab88d4842045ec1a159948550df6c1a",
-        "bytes": 1310995,
-        "eligible_team_games": 2882,
-        "complete_player_team_games": 2882,
+        "sha256": "e1e7d1b02ef72bd3ed0a1e437fce6cab8e9b57c1dd7e7918751129f917588cad",
+        "bytes": 1312848,
+        "eligible_team_games": 2918,
+        "complete_player_team_games": 2918,
         "exclusions": {}
       }
     }
