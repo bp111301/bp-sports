@@ -56,6 +56,10 @@ def prepare_compact(sport, payload, score_feed, now, cbb=None):
             d = r.details
             start = ts(d.get('kickoff_utc',d.get('start_time_utc')))
         board.at[index,'start'] = start
+    if sport == 'CFB':
+        from cfb_display_forecasts import project_row
+        forecasts = (payload.get('cfb_display', {}).get('data') or {})
+        board = pd.DataFrame([project_row(r, forecasts, now, r['start']) for r in board.to_dict('records')], columns=list(dict.fromkeys([*board.columns, 'confidence'])))
     board['confidence'] = board.p.where(board.p.ge(.5),1-board.p)
     board['date'] = board.start.map(lambda value:value.tz_convert('America/Chicago').strftime('%Y-%m-%d') if pd.notna(value) else 'Time TBD')
     return board.sort_values(['start','game_id'],na_position='last'), available
@@ -109,7 +113,7 @@ def compact_html(r, feed, now):
         state = 'Final' if h is not None and a is not None else 'Final · score unavailable'
     pick = r.home if r.p >= .5 else r.away
     grade_class = ('win' if (r.p>=.5)==r.y else 'loss') if r.settled else 'pending'
-    grade = ('Pick won' if grade_class=='win' else 'Pick lost') if r.settled else 'Final · Awaiting grading' if state.startswith('Final') else 'Saved pregame pick'
+    grade = ('Pick won' if grade_class=='win' else 'Pick lost') if r.settled else 'Final · Awaiting grading' if state.startswith('Final') else ('Latest pregame pick' if now < r.start else 'Locked at kickoff') if d.get('display_uses_latest_pregame') else 'Saved pregame pick'
     if state.startswith('Final · awaiting'):state='Final · Awaiting grading'
     if d.get('settlement_status') == 'tie':
         grade = 'Tie · excluded from record'
