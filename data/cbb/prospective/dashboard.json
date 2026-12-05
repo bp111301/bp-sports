@@ -19,13 +19,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2538,
-    "settled_games": 1450,
-    "pending_games": 1088,
-    "wins": 1019,
+    "settled_games": 1451,
+    "pending_games": 1087,
+    "wins": 1020,
     "losses": 431,
-    "accuracy": 0.7027586206896552,
-    "brier": 0.19022331433241335,
-    "log_loss": 0.5586815905324554
+    "accuracy": 0.7029634734665747,
+    "brier": 0.1901568776532454,
+    "log_loss": 0.5585486088076922
   },
   "predictions": [
     {
@@ -61720,7 +61720,7 @@
       "created_at_utc": "2026-11-05T06:54:56.543097+00:00",
       "home_win_prob": 0.6936934658552689,
       "predicted_winner": "Iona Gaels",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "295e82c2a0584bb30537c882a838cfc50bd3e89fa2db6e8dfd89fc7621c63ed6",
       "forecast_stage": "early_research_prior",
@@ -61736,7 +61736,18 @@
         "pace_diff": -1.6109094982078886,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 86,
+      "away_score": 82,
+      "actual_winner": "Iona Gaels",
+      "correct": 1,
+      "brier": 0.09382369285975731,
+      "log_loss": 0.3657251079011088,
+      "verified_start_time_utc": "2026-12-05T00:00:00+00:00",
+      "settled_at_utc": "2026-12-05T02:50:36.227737+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261204&limit=1000&groups=50",
+      "result_source_event_sha256": "230e7046630150e0157d4e4dacc054306f3a67fcbde77b16ae88238b8f966bf2"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401924765",
@@ -102212,5 +102223,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-05T02:45:19.289486+00:00"
+  "results_checked_at_utc": "2026-12-05T02:50:36.227737+00:00"
 }
