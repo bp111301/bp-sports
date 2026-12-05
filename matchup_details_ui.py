@@ -55,6 +55,8 @@ def render_details(payload,extras=None,now=None):
     st.caption(d['label']+(' · experimental' if sport in ('NHL','CBB') else ' · saved pregame forecast'))
     st.markdown(score_html(sport,d['game_id'],d['home'],d['away'],d['settled'],d['start'],now),unsafe_allow_html=True)
     preview_context=matchup_context(sport,d['preview'])
+    if sport=='CFB' and d['preview'].get('display_uses_latest_pregame'):
+        st.caption('Latest saved pregame forecast · locked at kickoff. Season records retain their original first-saved forecasts.')
     if sport=='NFL':
         from nfl_availability_ui import render_availability
         render_availability(d['game_id'])

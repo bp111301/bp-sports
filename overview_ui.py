@@ -18,6 +18,7 @@ SOURCES={
  'nfl_results':('main','data/current/result_check.json'),
  'nfl_availability':('main','data/current/nfl_availability.json'),
  'cfb':('main','data/cfb/ledger/prediction_ledger.csv'), 'cfb_update':('main','data/cfb/current/metadata.json'),
+ 'cfb_display':('main','data/cfb/input_receipts/display_forecasts.json'),
  'cfb_results':('main','data/cfb/result_check.json'),
  'nhl_results':('nhl-v1-research','data/nhl/result_check.json'),
  'nba_results':('nba-v1-research','data/nba/result_check.json'),
@@ -37,7 +38,7 @@ FROZEN_NBA=BASE_HASH
 FROZEN_NHL='d60b32b93d795cc0905f626489720640eeb4691002b40aa6b2b38440953d5cbe'
 FROZEN_SHADOW='43363558b09e708bd7e9131c87250dc65a67faf770bdcb3627e9b4ac8a9dd1c6'
 COLUMNS=['game_id','sport','group','home','away','p','created','start','settled','y','details']
-SPORT_SOURCES={'NFL':('nfl',),'CFB':('cfb',),'NHL':('nhl',),'NBA':('nba','nba_injury'),'CBB':('cbb',)}
+SPORT_SOURCES={'NFL':('nfl',),'CFB':('cfb','cfb_display'),'NHL':('nhl',),'NBA':('nba','nba_injury'),'CBB':('cbb',)}
 
 def esc(value):return html.escape(str(value),quote=True)
 def flag(value):return str(value).lower() in ('true','1','1.0','yes')

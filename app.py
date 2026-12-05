@@ -11,7 +11,7 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="persistent-analysis-20261129":
+if getattr(game_center_ui,"UI_REVISION",None)!="latest-cfb-pregame-20261204":
     import preview_data,matchup_preview_ui,matchup_details_ui,matchup_analysis
     importlib.reload(preview_data)
     importlib.reload(matchup_analysis)
@@ -535,6 +535,10 @@ elif sport == "CFB":
                 results=ledger.drop_duplicates("game_id").set_index("game_id")["correct"]
                 board["correct"]=board["game_id"].map(results)
             board["_settled"] = board.get("correct",pd.Series(index=board.index,dtype=float)).notna()
+            from cfb_display_forecasts import project_row
+            forecasts = game_center_ui.load_scores()
+            display_source = overview_ui.load_overview(('cfb_display',)).get('cfb_display', {}).get('data') or {}
+            board = pd.DataFrame([project_row(r, display_source, verified_start=(game_center_ui.context('CFB',r['game_id'],r['home_team'],r['away_team'],forecasts) or {}).get('start_time_utc')) for r in board.to_dict('records')])
             board["confidence"] = pd.to_numeric(board["confidence"], errors="coerce")
             board["home_win_prob"] = pd.to_numeric(board["home_win_prob"], errors="coerce")
             board["week"] = pd.to_numeric(board["week"], errors="coerce")

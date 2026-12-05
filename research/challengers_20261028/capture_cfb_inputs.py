@@ -68,5 +68,13 @@ def main():
     bundle=joblib.load(bundle_path);pred=pd.read_csv(a.predictions);ledger=pd.read_csv(a.ledger);raw=pd.read_csv(a.raw,low_memory=False);schedule=pd.read_csv(a.schedule,low_memory=False)
     records=receipt_payloads(pred,ledger,raw,bundle,hashes,model_sha,now,guard.schedule_index(schedule));out=Path(a.out_dir);n=append_receipts(out/'observations.jsonl',records);health=coverage(schedule,raw,pred,now);health['new_input_receipts']=n;health['first_capture_receipts']=sum(r['receipt_role']=='official_first_capture_inputs' for r in records)
     if any(sha(Path(p).read_bytes())!=h for p,h in before.items()):raise ValueError('Protected CFB artifacts changed while observing inputs')
+    display=cfb.module('cfb_display_forecasts',cfb.ROOT/'cfb_display_forecasts.py')
+    display_path=out/'display_forecasts.json'
+    previous=json.loads(display_path.read_text()) if display_path.exists() else {}
+    observed=[json.loads(line) for line in (out/'observations.jsonl').read_text().splitlines() if line]
+    latest=display.build_display(observed,ledger.to_dict('records'),schedule.to_dict('records'),previous,now,model_sha)
+    temporary=display_path.with_suffix('.json.partial')
+    temporary.write_text(json.dumps(latest,indent=2,allow_nan=False)+'\n')
+    temporary.replace(display_path)
     (out/'coverage.json').write_text(json.dumps(health,indent=2)+'\n');print(json.dumps(health,indent=2))
 if __name__=='__main__':main()

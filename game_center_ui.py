@@ -1,5 +1,5 @@
 """Shared scores, preferences and probability guidance for the web UI."""
-UI_REVISION="persistent-analysis-20261129"
+UI_REVISION="latest-cfb-pregame-20261204"
 import html,json
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -93,7 +93,7 @@ def render_information(page):
         return
     if page=='About B.P. Sports':
         st.title('Sports, with a clearer picture.')
-        st.caption('App release · dashboard-persistent-analysis-20261129')
+        st.caption('App release · dashboard-latest-cfb-pregame-20261204')
         st.write('B.P. Sports brings NFL, college football, NHL, NBA and college basketball into one sports desk. Follow your teams, read the game story, and track each saved pick against the result.')
         st.subheader('Built on evidence')
         st.write('We publish probabilities before games and preserve those snapshots. Confirmed results build the live record. A model’s historical testing is shown separately so you can see the difference between development results and real prospective performance.')
