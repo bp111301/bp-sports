@@ -19,13 +19,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2544,
-    "settled_games": 1499,
-    "pending_games": 1045,
-    "wins": 1053,
+    "settled_games": 1500,
+    "pending_games": 1044,
+    "wins": 1054,
     "losses": 446,
-    "accuracy": 0.7024683122081388,
-    "brier": 0.19190069479647523,
-    "log_loss": 0.5632016933847063
+    "accuracy": 0.7026666666666667,
+    "brier": 0.19177392794765244,
+    "log_loss": 0.562854717892049
   },
   "predictions": [
     {
@@ -64108,7 +64108,7 @@
       "created_at_utc": "2026-11-05T20:00:59.617905+00:00",
       "home_win_prob": 0.9581619603437362,
       "predicted_winner": "Michigan State Spartans",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "47de5a80be2b1043f3dce69657f9c88f9b928e499fac92a0171ad7949211cfb5",
       "forecast_stage": "early_research_prior",
@@ -64124,7 +64124,18 @@
         "pace_diff": -0.5351996527777629,
         "rest_diff": 0.0,
         "experience_diff": 0.6931471805599453
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 77,
+      "away_score": 67,
+      "actual_winner": "Michigan State Spartans",
+      "correct": 1,
+      "brier": 0.001750421562279099,
+      "log_loss": 0.04273845439885667,
+      "verified_start_time_utc": "2026-12-05T19:30:00+00:00",
+      "settled_at_utc": "2026-12-05T21:35:52.055337+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261205&limit=1000&groups=50",
+      "result_source_event_sha256": "6bf624c8b115675fb07b8af5a46d57ada0de7e6ea1dbacb6569a53303a30e16d"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401928362",
@@ -102928,5 +102939,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-05T21:30:49.959105+00:00"
+  "results_checked_at_utc": "2026-12-05T21:35:52.055337+00:00"
 }
