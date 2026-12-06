@@ -1,13 +1,13 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-06T07:43:35.514227+00:00",
+  "updated_at_utc": "2026-12-06T13:48:38.409142+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 985,
+  "eligible_future_games": 986,
   "within_capture_window": 34,
   "summary": {
     "saved_pairs": 1605,
@@ -39,14 +39,14 @@
     "source_games_in_horizon": 1221
   },
   "excluded": {
-    "tipoff_time_unconfirmed": 22,
+    "tipoff_time_unconfirmed": 21,
     "division_or_conference_unknown": 214
   },
   "coverage_by_day": {
     "Unconfirmed source date/time": {
-      "source_games": 22,
+      "source_games": 21,
       "eligible": 0,
-      "unconfirmed_tipoff": 22
+      "unconfirmed_tipoff": 21
     },
     "2027-01-04": {
       "source_games": 16,
@@ -59,8 +59,8 @@
       "unconfirmed_tipoff": 0
     },
     "2027-01-02": {
-      "source_games": 137,
-      "eligible": 130,
+      "source_games": 138,
+      "eligible": 131,
       "unconfirmed_tipoff": 0
     },
     "2027-01-01": {
@@ -186,9 +186,9 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "9eac92173e70996b6da023eced630d7ff9ea2d89bdc16430277ce042039257e1",
-    "bytes": 817270,
-    "archive_sha256": "1a679fe67736203fadbbe9384ba729ea2374e23506d7244a700fbdf65e02bfcd",
+    "sha256": "da0c4bc9fddc85696f5f36384f10e8c0e75e23bc9ef573f71bc878e24a70c072",
+    "bytes": 845115,
+    "archive_sha256": "c3e8ebaecc50fdb1c4fdacca87bd560377b2bd8b2ffde58cf69068a52f10f716",
     "live_schedule_sources": [
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261113&groups=50&limit=1000",
@@ -251,12 +251,7 @@
         "games": 36
       }
     ],
-    "identity_conflicts": [
-      {
-        "game_id": 401929280,
-        "reason": "Live/archive schedule identity mismatch: 401929280 archive={'home_id': 222, 'away_id': 2603, 'season': 2027} live={'home_id': 2603, 'away_id': 222, 'season': 2027}"
-      }
-    ]
+    "identity_conflicts": []
   },
   "history_sources": [
     {
@@ -502,38 +497,49 @@
     {
       "season": 2027,
       "schedule_rows": 6078,
-      "box_rows": 3660,
+      "box_rows": 3902,
       "sources": [
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-          "sha256": "1a679fe67736203fadbbe9384ba729ea2374e23506d7244a700fbdf65e02bfcd",
-          "bytes": 817270
+          "sha256": "c3e8ebaecc50fdb1c4fdacca87bd560377b2bd8b2ffde58cf69068a52f10f716",
+          "bytes": 845115
         },
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2027.parquet",
-          "sha256": "84a426c40b15300980b912be5fca7094a5be9a2a2c479d7d0d5e03aabc374280",
-          "bytes": 363874
+          "sha256": "3c4c13d1fed3085f08abaec31352f1fb828a85e403dfcdbbf705521d1c3fa302",
+          "bytes": 380766
         }
       ],
       "exclusions": {
-        "not_confirmed_final": 4247,
-        "division_or_conference_unknown": 371,
+        "not_confirmed_final": 4126,
+        "division_or_conference_unknown": 379,
         "missing_or_unpaired_box": 1
       },
-      "eligible_games": 1459,
-      "neutral_games": 275,
+      "eligible_games": 1572,
+      "neutral_games": 285,
       "players": {
         "season": 2027,
         "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2027.parquet",
-        "sha256": "e1e7d1b02ef72bd3ed0a1e437fce6cab8e9b57c1dd7e7918751129f917588cad",
-        "bytes": 1312848,
-        "eligible_team_games": 2918,
-        "complete_player_team_games": 2918,
+        "sha256": "4339d5cf715468d17ca981ce04e0303d5b2e65421b31483ef1f5612f3bc06d54",
+        "bytes": 1395818,
+        "eligible_team_games": 3144,
+        "complete_player_team_games": 3144,
         "exclusions": {}
       }
     }
   ],
-  "grading_issues": [],
+  "grading_issues": [
+    {
+      "model": "control",
+      "game_id": "401929280",
+      "reason": "result_identity_mismatch"
+    },
+    {
+      "model": "challenger",
+      "game_id": "401929280",
+      "reason": "result_identity_mismatch"
+    }
+  ],
   "capture_blocked_reason": null,
   "limitations": [
     "Source schedule coverage is partial; unconfirmed tipoffs are excluded",
