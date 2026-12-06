@@ -2,7 +2,7 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-12-06T03:21:39.066200+00:00",
+  "updated_at_utc": "2026-12-06T07:42:04.884976+00:00",
   "coverage": {
     "source_games_in_horizon": 1221
   },
@@ -14,17 +14,13 @@
     {
       "game_id": "401920567",
       "reason": "result_identity_mismatch"
-    },
-    {
-      "game_id": "401929280",
-      "reason": "result_identity_mismatch"
     }
   ],
   "capture_blocked_reason": null,
   "summary": {
-    "saved_games": 2559,
+    "saved_games": 2560,
     "settled_games": 1567,
-    "pending_games": 992,
+    "pending_games": 993,
     "wins": 1098,
     "losses": 469,
     "accuracy": 0.7007019783024888,
@@ -103908,11 +103904,45 @@
         "rest_diff": 0.0,
         "experience_diff": 0.0
       }
+    },
+    {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401917598",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401917598",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "2501",
+      "away_team_id": "2492",
+      "home_team": "Portland Pilots",
+      "away_team": "Pepperdine Waves",
+      "neutral_site": false,
+      "start_time_utc": "2027-01-03T01:00:00+00:00",
+      "created_at_utc": "2026-12-06T07:42:04.884976+00:00",
+      "home_win_prob": 0.630603513465398,
+      "predicted_winner": "Portland Pilots",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "15f76a10bdf7e80b67112e4f17ae3a1dd817f8aaf3665b4e0204a748e7451982",
+      "forecast_stage": "early_research_prior",
+      "features": {
+        "elo_diff": 41.97048009839955,
+        "home_advantage": 1.0,
+        "off_eff_diff": -4.981273014608092,
+        "def_eff_diff": -3.3674415476912145,
+        "efg_diff": 0.0010531006678957677,
+        "tov_rate_diff": 0.00850758475362523,
+        "orb_rate_diff": -0.06047177810674931,
+        "ft_rate_diff": -0.014937603080665496,
+        "pace_diff": 1.977611111111102,
+        "rest_diff": 0.0,
+        "experience_diff": 0.11778303565638382
+      }
     }
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "a9e0ee4b5faf70422f4011f59a8ef7b81ee1630a75350d26d79ea467ac63a850",
+    "sha256": "15f76a10bdf7e80b67112e4f17ae3a1dd817f8aaf3665b4e0204a748e7451982",
     "bytes": 817270,
     "archive_sha256": "1a679fe67736203fadbbe9384ba729ea2374e23506d7244a700fbdf65e02bfcd",
     "live_schedule_sources": [
@@ -103943,7 +103973,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261205&groups=50&limit=1000",
-        "sha256": "c3e1ba2f36f78a9337738ff451401e9249e84b638b598621e9beb0c44921bce3",
+        "sha256": "4778fa9a6b1ad4d776d7abed994e32fee196cc1fa055b7eceee2c47a96f10b26",
         "games": 121
       },
       {
@@ -104073,7 +104103,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270102&groups=50&limit=1000",
-        "sha256": "04288fc738b332e045aa83bfd14fa4bbb08c34ad9105e185b9320e5598d039b8",
+        "sha256": "e17fd58e0cb94665928d9f2f1abcffdf6304b603d63a5fb7bafc7e1ffac759c7",
         "games": 144
       },
       {
@@ -104085,6 +104115,11 @@
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270104&groups=50&limit=1000",
         "sha256": "74c4417326f0d15198e8c453800f6419f601614add183020b4074c3e7a0215ae",
         "games": 18
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270105&groups=50&limit=1000",
+        "sha256": "62bd16ee662d245c1954a13559d191e0d9a8c71fc48ac0acbdcc7ec7aa73eee2",
+        "games": 38
       }
     ],
     "identity_conflicts": [
@@ -104184,6 +104219,5 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ],
-  "results_checked_at_utc": "2026-12-06T07:37:44.113544+00:00"
+  ]
 }
