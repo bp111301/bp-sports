@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2564,
-    "settled_games": 1595,
-    "pending_games": 969,
-    "wins": 1118,
+    "settled_games": 1596,
+    "pending_games": 968,
+    "wins": 1119,
     "losses": 477,
-    "accuracy": 0.7009404388714734,
-    "brier": 0.19216827037020962,
-    "log_loss": 0.5635977325059803
+    "accuracy": 0.7011278195488722,
+    "brier": 0.19209993932166544,
+    "log_loss": 0.5634576879905419
   },
   "predictions": [
     {
@@ -67942,7 +67942,7 @@
       "created_at_utc": "2026-11-07T06:04:39.757706+00:00",
       "home_win_prob": 0.28829137499019375,
       "predicted_winner": "Murray State Racers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "07bf73784348a1c617c43cefce40cc346dfc7743e5b8378826a288080ef4dc97",
       "forecast_stage": "early_research_prior",
@@ -67958,7 +67958,18 @@
         "pace_diff": -1.1432571684587742,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 77,
+      "away_score": 88,
+      "actual_winner": "Murray State Racers",
+      "correct": 1,
+      "brier": 0.08311191689373651,
+      "log_loss": 0.34008668586625557,
+      "verified_start_time_utc": "2026-12-06T21:00:00+00:00",
+      "settled_at_utc": "2026-12-06T23:28:41.824428+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261206&limit=1000&groups=50",
+      "result_source_event_sha256": "5025e00c01ab6b84489006ae429e0ae0131207518e17c144d8f7b8401dd524a7"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920800",
@@ -104647,5 +104658,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-06T23:23:30.299254+00:00"
+  "results_checked_at_utc": "2026-12-06T23:28:41.824428+00:00"
 }
