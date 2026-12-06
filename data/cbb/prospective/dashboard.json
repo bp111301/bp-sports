@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2559,
-    "settled_games": 1558,
-    "pending_games": 1001,
-    "wins": 1090,
+    "settled_games": 1560,
+    "pending_games": 999,
+    "wins": 1092,
     "losses": 468,
-    "accuracy": 0.699614890885751,
-    "brier": 0.19206955635058517,
-    "log_loss": 0.5630247035700647
+    "accuracy": 0.7,
+    "brier": 0.19187042795307216,
+    "log_loss": 0.5625756024388489
   },
   "predictions": [
     {
@@ -66552,7 +66552,7 @@
       "created_at_utc": "2026-11-06T06:54:43.832646+00:00",
       "home_win_prob": 0.8020985834706287,
       "predicted_winner": "Howard Bison",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "c23bfc23250d4528fce15afe17b83d7306c504c0c4b55e8a473afce156398339",
       "forecast_stage": "early_research_prior",
@@ -66568,7 +66568,18 @@
         "pace_diff": 1.3685153256704865,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 64,
+      "away_score": 60,
+      "actual_winner": "Howard Bison",
+      "correct": 1,
+      "brier": 0.03916497066433172,
+      "log_loss": 0.22052375663671378,
+      "verified_start_time_utc": "2026-12-06T01:30:00+00:00",
+      "settled_at_utc": "2026-12-06T03:54:46.279170+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261205&limit=1000&groups=50",
+      "result_source_event_sha256": "1812c46157cfa1d9ab0233883aeee0a66beb92043f327816eee82626547b7890"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911474",
@@ -66654,7 +66665,7 @@
       "created_at_utc": "2026-11-06T06:54:43.832646+00:00",
       "home_win_prob": 0.8147060661637052,
       "predicted_winner": "UC Santa Barbara Gauchos",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "c23bfc23250d4528fce15afe17b83d7306c504c0c4b55e8a473afce156398339",
       "forecast_stage": "early_research_prior",
@@ -66670,7 +66681,18 @@
         "pace_diff": -8.189704301075253,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 72,
+      "away_score": 56,
+      "actual_winner": "UC Santa Barbara Gauchos",
+      "correct": 1,
+      "brier": 0.03433384191652919,
+      "log_loss": 0.20492788580679375,
+      "verified_start_time_utc": "2026-12-06T02:00:00+00:00",
+      "settled_at_utc": "2026-12-06T03:54:46.279170+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261205&limit=1000&groups=50",
+      "result_source_event_sha256": "7f91c28eaaacea71d482aedccbcba1e121f849fb6d3e0c3533ea27fc7db3c423"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401917383",
@@ -104086,5 +104108,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-06T03:49:44.538495+00:00"
+  "results_checked_at_utc": "2026-12-06T03:54:46.279170+00:00"
 }
