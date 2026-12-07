@@ -1,57 +1,57 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-07T02:40:49.761150+00:00",
+  "updated_at_utc": "2026-12-07T08:24:01.175329+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 988,
+  "eligible_future_games": 991,
   "within_capture_window": 14,
   "summary": {
     "saved_pairs": 1619,
-    "settled_pairs": 1601,
-    "pending_pairs": 18,
+    "settled_pairs": 1602,
+    "pending_pairs": 17,
     "control": {
-      "wins": 1171,
+      "wins": 1172,
       "losses": 430,
-      "accuracy": 0.7314178638351031,
-      "brier": 0.17488949930277176,
-      "log_loss": 0.5162163159672022
+      "accuracy": 0.731585518102372,
+      "brier": 0.1748163155706403,
+      "log_loss": 0.5160654765602207
     },
     "challenger": {
-      "wins": 1184,
+      "wins": 1185,
       "losses": 417,
-      "accuracy": 0.7395377888819488,
-      "brier": 0.16674194165665834,
-      "log_loss": 0.4881207143008569
+      "accuracy": 0.7397003745318352,
+      "brier": 0.16665778070255288,
+      "log_loss": 0.48793887045506384
     },
     "challenger_minus_control": {
-      "accuracy": 0.008119925046845666,
-      "brier": -0.008147557646113412,
-      "log_loss": -0.028095601666345282
+      "accuracy": 0.00811485642946319,
+      "brier": -0.00815853486808743,
+      "log_loss": -0.02812660610515688
     },
     "pick_disagreements": 133,
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1214
+    "source_games_in_horizon": 1218
   },
   "excluded": {
-    "tipoff_time_unconfirmed": 19,
+    "tipoff_time_unconfirmed": 20,
     "division_or_conference_unknown": 207
   },
   "coverage_by_day": {
-    "2027-01-05": {
-      "source_games": 34,
-      "eligible": 34,
-      "unconfirmed_tipoff": 0
-    },
     "Unconfirmed source date/time": {
-      "source_games": 19,
+      "source_games": 20,
       "eligible": 0,
-      "unconfirmed_tipoff": 19
+      "unconfirmed_tipoff": 20
+    },
+    "2027-01-05": {
+      "source_games": 37,
+      "eligible": 37,
+      "unconfirmed_tipoff": 0
     },
     "2027-01-04": {
       "source_games": 16,
@@ -186,7 +186,7 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "df932feb47b6a80c298b23b38e9f1b2a9250db86679d5860f924223795d912d6",
+    "sha256": "b54c59fc1737c483794ac46f832e12e80de5154791e016548a12b20a8db86227",
     "bytes": 845115,
     "archive_sha256": "c3e8ebaecc50fdb1c4fdacca87bd560377b2bd8b2ffde58cf69068a52f10f716",
     "live_schedule_sources": [
@@ -212,7 +212,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261206&groups=50&limit=1000",
-        "sha256": "fe726957705edacc824c71c7fca7c6f99be249dfad9a66c59a4047ffe5088cac",
+        "sha256": "02662df0b721210c418a5fdc33a7e707629f29798768b2451c5e10010bbfd8c0",
         "games": 41
       },
       {
@@ -168949,7 +168949,7 @@
         "created_at_utc": "2026-12-06T03:23:02.677826+00:00",
         "home_win_prob": 0.24010239571516132,
         "predicted_winner": "Vanderbilt Commodores",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b1dde8648d4b1bc2036be0c7c81beada55f8a709db084dffc180104fd3a9da0f",
         "features": {
@@ -168964,7 +168964,16 @@
           "pace_diff": -1.5784966583882323,
           "rest_diff": 0.0,
           "experience_diff": -0.10536051565782634
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 70,
+        "away_score": 87,
+        "actual_winner": "Vanderbilt Commodores",
+        "correct": 1,
+        "brier": 0.057649160428159915,
+        "log_loss": 0.274571585982984,
+        "verified_start_time_utc": "2026-12-07T01:00:00+00:00",
+        "settled_at_utc": "2026-12-07T08:24:01.175329+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401918059",
@@ -168982,7 +168991,7 @@
         "created_at_utc": "2026-12-06T03:23:02.677826+00:00",
         "home_win_prob": 0.17865075756810486,
         "predicted_winner": "Vanderbilt Commodores",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b1dde8648d4b1bc2036be0c7c81beada55f8a709db084dffc180104fd3a9da0f",
         "features": {
@@ -169003,7 +169012,16 @@
           "transfer_share_diff": 0.03541666666666665,
           "prior_minutes_experience_diff": -0.5417625266532555,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 70,
+        "away_score": 87,
+        "actual_winner": "Vanderbilt Commodores",
+        "correct": 1,
+        "brier": 0.031916093179657774,
+        "log_loss": 0.19680687334040123,
+        "verified_start_time_utc": "2026-12-07T01:00:00+00:00",
+        "settled_at_utc": "2026-12-07T08:24:01.175329+00:00"
       }
     },
     {
