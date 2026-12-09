@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2708,
-    "settled_games": 1658,
-    "pending_games": 1050,
-    "wins": 1172,
-    "losses": 486,
-    "accuracy": 0.706875753920386,
-    "brier": 0.18979811945205607,
-    "log_loss": 0.5577908305976942
+    "settled_games": 1660,
+    "pending_games": 1048,
+    "wins": 1173,
+    "losses": 487,
+    "accuracy": 0.7066265060240964,
+    "brier": 0.189868575234569,
+    "log_loss": 0.5579474539700403
   },
   "predictions": [
     {
@@ -71201,7 +71201,7 @@
       "created_at_utc": "2026-11-09T22:26:29.168982+00:00",
       "home_win_prob": 0.618748266544074,
       "predicted_winner": "Sacred Heart Pioneers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "cd5a671b974a484547784fc92327044d7294e945d02d2f6515633bf0776e7f3a",
       "forecast_stage": "early_research_prior",
@@ -71217,7 +71217,18 @@
         "pace_diff": 2.027604166666663,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 62,
+      "away_score": 63,
+      "actual_winner": "UMass Lowell River Hawks",
+      "correct": 0,
+      "brier": 0.38284941735129646,
+      "log_loss": 0.9642954043012102,
+      "verified_start_time_utc": "2026-12-09T16:00:00+00:00",
+      "settled_at_utc": "2026-12-09T21:18:27.771747+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261209&limit=1000&groups=50",
+      "result_source_event_sha256": "a784fd6ab40530b75d89c729438f6676545094871b4c6d263a9cc18c38dc6f22"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401925951",
@@ -71235,7 +71246,7 @@
       "created_at_utc": "2026-11-09T22:26:29.168982+00:00",
       "home_win_prob": 0.6628006219990784,
       "predicted_winner": "Weber State Wildcats",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "cd5a671b974a484547784fc92327044d7294e945d02d2f6515633bf0776e7f3a",
       "forecast_stage": "early_research_prior",
@@ -71251,7 +71262,18 @@
         "pace_diff": 4.345225806451566,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 76,
+      "away_score": 75,
+      "actual_winner": "Weber State Wildcats",
+      "correct": 1,
+      "brier": 0.1137034205242084,
+      "log_loss": 0.41128105498859074,
+      "verified_start_time_utc": "2026-12-09T19:00:00+00:00",
+      "settled_at_utc": "2026-12-09T21:18:27.771747+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261209&limit=1000&groups=50",
+      "result_source_event_sha256": "6e684a13b94236f2d79c62fcdcb78c8d6a8f5b10f9caf80aef85c41caab52278"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401926230",
@@ -110241,5 +110263,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-09T21:18:27.771747+00:00"
 }
