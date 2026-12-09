@@ -1,6 +1,6 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-09T04:55:42.866795+00:00",
+  "updated_at_utc": "2026-12-09T11:35:00.864998+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
@@ -11,26 +11,26 @@
   "within_capture_window": 38,
   "summary": {
     "saved_pairs": 1700,
-    "settled_pairs": 1656,
-    "pending_pairs": 44,
+    "settled_pairs": 1659,
+    "pending_pairs": 41,
     "control": {
-      "wins": 1214,
+      "wins": 1217,
       "losses": 442,
-      "accuracy": 0.7330917874396136,
-      "brier": 0.17308575601515838,
-      "log_loss": 0.5113091378154402
+      "accuracy": 0.733574442435202,
+      "brier": 0.17283109735319463,
+      "log_loss": 0.5107132370130254
     },
     "challenger": {
-      "wins": 1228,
+      "wins": 1231,
       "losses": 428,
-      "accuracy": 0.7415458937198067,
-      "brier": 0.1646299316338304,
-      "log_loss": 0.48227624348078224
+      "accuracy": 0.7420132610006027,
+      "brier": 0.1643739544227486,
+      "log_loss": 0.4816457068998154
     },
     "challenger_minus_control": {
-      "accuracy": 0.008454106280193163,
-      "brier": -0.00845582438132797,
-      "log_loss": -0.029032894334657944
+      "accuracy": 0.00843881856540074,
+      "brier": -0.008457142930446027,
+      "log_loss": -0.029067530113210005
     },
     "pick_disagreements": 140,
     "roster_unknown_pairs": 220
@@ -186,7 +186,7 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "4a04e4138f1c40b1e33b1d26defb0ceb708da20deaeb12066d7f900092c98f15",
+    "sha256": "4c148b09bab9e45fa615cb3557cba09c13c8cd1a1b3b850ad6e7d905eb0cc577",
     "bytes": 860104,
     "archive_sha256": "778dd8e65757c9a92a72a46e7b9849893818b6b1ccf92edab163d1481750930b",
     "live_schedule_sources": [
@@ -216,13 +216,8 @@
         "games": 41
       },
       {
-        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261207&groups=50&limit=1000",
-        "sha256": "e0fa58f33cea4f5d47a4ba14b44dd0806302802f80ac7d2ad3b23284c4cd2e12",
-        "games": 20
-      },
-      {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261208&groups=50&limit=1000",
-        "sha256": "69afba63d4cceaf82966fb37905008baaa72cdb805c9274816a880972194ae70",
+        "sha256": "80303299689e1c4c53e707132cc2e6e3025c8582b865e6e8e143f94e6fd34b3a",
         "games": 56
       },
       {
@@ -174734,7 +174729,7 @@
         "created_at_utc": "2026-12-08T08:10:30.266112+00:00",
         "home_win_prob": 0.7529413406211782,
         "predicted_winner": "San Jos\u00e9 State Spartans",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "745d9bbbcc340188a8971917520a31160cafc83f622926e7664a689e7964fae1",
         "features": {
@@ -174749,7 +174744,16 @@
           "pace_diff": -1.5802573529411745,
           "rest_diff": 0.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 80,
+        "away_score": 71,
+        "actual_winner": "San Jos\u00e9 State Spartans",
+        "correct": 1,
+        "brier": 0.061037981174060674,
+        "log_loss": 0.283767955118166,
+        "verified_start_time_utc": "2026-12-09T03:00:00+00:00",
+        "settled_at_utc": "2026-12-09T11:35:00.864998+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911475",
@@ -174767,7 +174771,7 @@
         "created_at_utc": "2026-12-08T08:10:30.266112+00:00",
         "home_win_prob": 0.7497500853433744,
         "predicted_winner": "San Jos\u00e9 State Spartans",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "745d9bbbcc340188a8971917520a31160cafc83f622926e7664a689e7964fae1",
         "features": {
@@ -174788,7 +174792,16 @@
           "transfer_share_diff": 0.3964255765199161,
           "prior_minutes_experience_diff": 2.136634779735358,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 80,
+        "away_score": 71,
+        "actual_winner": "San Jos\u00e9 State Spartans",
+        "correct": 1,
+        "brier": 0.0626250197856484,
+        "log_loss": 0.28801534752391617,
+        "verified_start_time_utc": "2026-12-09T03:00:00+00:00",
+        "settled_at_utc": "2026-12-09T11:35:00.864998+00:00"
       }
     },
     {
@@ -174821,7 +174834,7 @@
         "created_at_utc": "2026-12-08T08:10:30.266112+00:00",
         "home_win_prob": 0.8218511292602191,
         "predicted_winner": "Arizona State Sun Devils",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "745d9bbbcc340188a8971917520a31160cafc83f622926e7664a689e7964fae1",
         "features": {
@@ -174836,7 +174849,16 @@
           "pace_diff": -2.910729762124305,
           "rest_diff": 0.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 88,
+        "away_score": 63,
+        "actual_winner": "Arizona State Sun Devils",
+        "correct": 1,
+        "brier": 0.03173702014585917,
+        "log_loss": 0.19619600828392122,
+        "verified_start_time_utc": "2026-12-09T03:00:00+00:00",
+        "settled_at_utc": "2026-12-09T11:35:00.864998+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921736",
@@ -174854,7 +174876,7 @@
         "created_at_utc": "2026-12-08T08:10:30.266112+00:00",
         "home_win_prob": 0.9276708914417557,
         "predicted_winner": "Arizona State Sun Devils",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "745d9bbbcc340188a8971917520a31160cafc83f622926e7664a689e7964fae1",
         "features": {
@@ -174875,7 +174897,16 @@
           "transfer_share_diff": 0.4432358385783043,
           "prior_minutes_experience_diff": 1.7317259509474798,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 88,
+        "away_score": 63,
+        "actual_winner": "Arizona State Sun Devils",
+        "correct": 1,
+        "brier": 0.005231499944830283,
+        "log_loss": 0.07507825193951707,
+        "verified_start_time_utc": "2026-12-09T03:00:00+00:00",
+        "settled_at_utc": "2026-12-09T11:35:00.864998+00:00"
       }
     },
     {
@@ -174908,7 +174939,7 @@
         "created_at_utc": "2026-12-08T08:10:30.266112+00:00",
         "home_win_prob": 0.9367264152458556,
         "predicted_winner": "Washington Huskies",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "745d9bbbcc340188a8971917520a31160cafc83f622926e7664a689e7964fae1",
         "features": {
@@ -174923,7 +174954,16 @@
           "pace_diff": -2.7201063948306796,
           "rest_diff": 1.0,
           "experience_diff": 0.10536051565782634
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 87,
+        "away_score": 63,
+        "actual_winner": "Washington Huskies",
+        "correct": 1,
+        "brier": 0.004003546527639889,
+        "log_loss": 0.06536401883814924,
+        "verified_start_time_utc": "2026-12-09T03:00:00+00:00",
+        "settled_at_utc": "2026-12-09T11:35:00.864998+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401925924",
@@ -174941,7 +174981,7 @@
         "created_at_utc": "2026-12-08T08:10:30.266112+00:00",
         "home_win_prob": 0.9630259281889921,
         "predicted_winner": "Washington Huskies",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "745d9bbbcc340188a8971917520a31160cafc83f622926e7664a689e7964fae1",
         "features": {
@@ -174962,7 +175002,16 @@
           "transfer_share_diff": 0.5313888888888889,
           "prior_minutes_experience_diff": 3.5420918878760568,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 87,
+        "away_score": 63,
+        "actual_winner": "Washington Huskies",
+        "correct": 1,
+        "brier": 0.0013670819862855667,
+        "log_loss": 0.03767494315498965,
+        "verified_start_time_utc": "2026-12-09T03:00:00+00:00",
+        "settled_at_utc": "2026-12-09T11:35:00.864998+00:00"
       }
     },
     {
