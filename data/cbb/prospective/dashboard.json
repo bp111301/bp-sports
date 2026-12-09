@@ -2,9 +2,9 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-12-09T11:33:43.993849+00:00",
+  "updated_at_utc": "2026-12-09T21:21:06.561643+00:00",
   "coverage": {
-    "source_games_in_horizon": 1248
+    "source_games_in_horizon": 1246
   },
   "excluded": {
     "tipoff_time_unconfirmed": 13,
@@ -22,9 +22,9 @@
   ],
   "capture_blocked_reason": null,
   "summary": {
-    "saved_games": 2708,
+    "saved_games": 2709,
     "settled_games": 1660,
-    "pending_games": 1048,
+    "pending_games": 1049,
     "wins": 1173,
     "losses": 487,
     "accuracy": 0.7066265060240964,
@@ -109977,13 +109977,47 @@
         "rest_diff": 0.0,
         "experience_diff": 0.08701137698962969
       }
+    },
+    {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401919841",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401919841",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "2441",
+      "away_team_id": "2681",
+      "home_team": "New Haven Chargers",
+      "away_team": "Wagner Seahawks",
+      "neutral_site": false,
+      "start_time_utc": "2027-01-08T18:00:00+00:00",
+      "created_at_utc": "2026-12-09T21:21:06.561643+00:00",
+      "home_win_prob": 0.7948517827846037,
+      "predicted_winner": "New Haven Chargers",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "1ddadc53837c44a2eba1f584cbdd15a0958e26f5554dda1ea6cc006f62438895",
+      "forecast_stage": "early_research_prior",
+      "features": {
+        "elo_diff": 23.56762593542203,
+        "home_advantage": 1.0,
+        "off_eff_diff": 2.6492131140364847,
+        "def_eff_diff": -7.965490466446937,
+        "efg_diff": 0.019936947953018147,
+        "tov_rate_diff": -0.037003508176744915,
+        "orb_rate_diff": -0.08764258770942979,
+        "ft_rate_diff": 0.01584243845069777,
+        "pace_diff": -1.7203124999999915,
+        "rest_diff": 0.0,
+        "experience_diff": 0.0
+      }
     }
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "fc129f7c12ba658703415a2db16766a86140160bcb0414ecded78ae7a640938f",
-    "bytes": 860104,
-    "archive_sha256": "778dd8e65757c9a92a72a46e7b9849893818b6b1ccf92edab163d1481750930b",
+    "sha256": "1ddadc53837c44a2eba1f584cbdd15a0958e26f5554dda1ea6cc006f62438895",
+    "bytes": 880038,
+    "archive_sha256": "dcb7eaca5be7f47c85be81c19e2ad162ad50a559bd6ddd65a98698f6a61a8433",
     "live_schedule_sources": [
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261113&groups=50&limit=1000",
@@ -110027,7 +110061,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261209&groups=50&limit=1000",
-        "sha256": "77f093e825db644db41f997c80603c0a104635a1ad2dabc34dec35cd0a21ed93",
+        "sha256": "2c62b320593d2808581f9c988735f7a27a3e0feda07cd4aad52650a2009234b0",
         "games": 54
       },
       {
@@ -110037,7 +110071,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261211&groups=50&limit=1000",
-        "sha256": "b822b998479438d84d96050800b1a0a77a803b64fc847d3fb28143ac38bf1788",
+        "sha256": "51cd5427f459ae8f437e95d5f28f533fb87092b26fd0116f885aacf8290d5b62",
         "games": 17
       },
       {
@@ -110057,7 +110091,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261215&groups=50&limit=1000",
-        "sha256": "f7d987dca6f0805149c3a967cec990c194ce7af212a43787c1de30381c5cf246",
+        "sha256": "ea1053af48e14676d5bd51ca7063777bf02e06b239b0f5b5512e271447deea1a",
         "games": 45
       },
       {
@@ -110117,7 +110151,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261229&groups=50&limit=1000",
-        "sha256": "7b99022accb8ee5da702df8248506cf2922ab0e379c4db1258c8959e7f67df94",
+        "sha256": "ba03107bc9b5032ae5652f7f635d05fe84711c2bde164c007fe698117080c54d",
         "games": 77
       },
       {
@@ -110263,6 +110297,5 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ],
-  "results_checked_at_utc": "2026-12-09T21:18:27.771747+00:00"
+  ]
 }
