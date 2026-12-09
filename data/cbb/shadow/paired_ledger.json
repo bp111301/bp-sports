@@ -174485,7 +174485,7 @@
       "created_at_utc": "2026-12-08T18:37:16.926584+00:00",
       "home_win_prob": 0.5294935778254227,
       "predicted_winner": "Sacred Heart Pioneers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "e437a1a54d4d7190aca550e36f6a2e5d86a9c011f8b095705a74205be70ea88a",
       "features": {
@@ -174500,7 +174500,16 @@
         "pace_diff": 1.712883391203718,
         "rest_diff": 0.0,
         "experience_diff": -0.2006706954621511
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 62,
+      "away_score": 63,
+      "actual_winner": "UMass Lowell River Hawks",
+      "correct": 0,
+      "brier": 0.280363448958367,
+      "log_loss": 0.753945670369567,
+      "verified_start_time_utc": "2026-12-09T16:00:00+00:00",
+      "settled_at_utc": "2026-12-09T21:22:36.034407+00:00"
     },
     "challenger": {
       "prediction_id": "CBB_SHADOW_COMBINED_20261016:401923326",
@@ -174518,7 +174527,7 @@
       "created_at_utc": "2026-12-08T18:37:16.926584+00:00",
       "home_win_prob": 0.4053897150604449,
       "predicted_winner": "UMass Lowell River Hawks",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "e437a1a54d4d7190aca550e36f6a2e5d86a9c011f8b095705a74205be70ea88a",
       "features": {
@@ -174539,7 +174548,16 @@
         "transfer_share_diff": -0.14186363636363636,
         "prior_minutes_experience_diff": -1.4386616607962597,
         "rotation_known_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 62,
+      "away_score": 63,
+      "actual_winner": "UMass Lowell River Hawks",
+      "correct": 1,
+      "brier": 0.1643408210767887,
+      "log_loss": 0.5198490713266402,
+      "verified_start_time_utc": "2026-12-09T16:00:00+00:00",
+      "settled_at_utc": "2026-12-09T21:22:36.034407+00:00"
     }
   },
   {
@@ -174572,7 +174590,7 @@
       "created_at_utc": "2026-12-09T04:55:42.866795+00:00",
       "home_win_prob": 0.5082967176954778,
       "predicted_winner": "Weber State Wildcats",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "4a04e4138f1c40b1e33b1d26defb0ceb708da20deaeb12066d7f900092c98f15",
       "features": {
@@ -174587,7 +174605,16 @@
         "pace_diff": 5.385280676786834,
         "rest_diff": 0.0,
         "experience_diff": -0.09531017980432477
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 76,
+      "away_score": 75,
+      "actual_winner": "Weber State Wildcats",
+      "correct": 1,
+      "brier": 0.24177211782904065,
+      "log_loss": 0.6766899119660692,
+      "verified_start_time_utc": "2026-12-09T19:00:00+00:00",
+      "settled_at_utc": "2026-12-09T21:22:36.034407+00:00"
     },
     "challenger": {
       "prediction_id": "CBB_SHADOW_COMBINED_20261016:401925951",
@@ -174605,7 +174632,7 @@
       "created_at_utc": "2026-12-09T04:55:42.866795+00:00",
       "home_win_prob": 0.2960279730470616,
       "predicted_winner": "Washington State Cougars",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "4a04e4138f1c40b1e33b1d26defb0ceb708da20deaeb12066d7f900092c98f15",
       "features": {
@@ -174626,7 +174653,16 @@
         "transfer_share_diff": -0.4782808219178082,
         "prior_minutes_experience_diff": -1.9170278190859054,
         "rotation_known_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 76,
+      "away_score": 75,
+      "actual_winner": "Weber State Wildcats",
+      "correct": 0,
+      "brier": 0.4955766147322286,
+      "log_loss": 1.2173013255858844,
+      "verified_start_time_utc": "2026-12-09T19:00:00+00:00",
+      "settled_at_utc": "2026-12-09T21:22:36.034407+00:00"
     }
   },
   {
@@ -177757,6 +177793,93 @@
         "returning_share_diff": -0.08070502130813414,
         "transfer_share_diff": -0.018615588907417657,
         "prior_minutes_experience_diff": -0.8062437897571773,
+        "rotation_known_diff": 0.0
+      }
+    }
+  },
+  {
+    "game_id": "401917565",
+    "identities": {
+      "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+      "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+    },
+    "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+    "roster_context": {
+      "home_known": true,
+      "away_known": true,
+      "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+    },
+    "feature_state_as_of_utc": "2026-12-09T21:22:36.034407+00:00",
+    "control": {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401917565",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401917565",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "2501",
+      "away_team_id": "2320",
+      "home_team": "Portland Pilots",
+      "away_team": "Lamar Cardinals",
+      "neutral_site": false,
+      "start_time_utc": "2026-12-10T21:00:00+00:00",
+      "created_at_utc": "2026-12-09T21:22:36.034407+00:00",
+      "home_win_prob": 0.38905559597408934,
+      "predicted_winner": "Lamar Cardinals",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "960f3411832b9b023d9095fc890367933f1cd318ea3f97351ddcaa16b640a99b",
+      "features": {
+        "elo_diff": 18.87986213184763,
+        "home_advantage": 1.0,
+        "off_eff_diff": -9.015872714133252,
+        "def_eff_diff": 4.899720571020168,
+        "efg_diff": -0.0016720917812073077,
+        "tov_rate_diff": 0.01993309273920213,
+        "orb_rate_diff": -0.09611659549318224,
+        "ft_rate_diff": 0.07788740825519214,
+        "pace_diff": 2.2287356321839127,
+        "rest_diff": 6.0,
+        "experience_diff": 0.11778303565638382
+      }
+    },
+    "challenger": {
+      "prediction_id": "CBB_SHADOW_COMBINED_20261016:401917565",
+      "model_version": "CBB_SHADOW_COMBINED_20261016",
+      "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+      "game_id": "401917565",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "2501",
+      "away_team_id": "2320",
+      "home_team": "Portland Pilots",
+      "away_team": "Lamar Cardinals",
+      "neutral_site": false,
+      "start_time_utc": "2026-12-10T21:00:00+00:00",
+      "created_at_utc": "2026-12-09T21:22:36.034407+00:00",
+      "home_win_prob": 0.5684360709428675,
+      "predicted_winner": "Portland Pilots",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "960f3411832b9b023d9095fc890367933f1cd318ea3f97351ddcaa16b640a99b",
+      "features": {
+        "elo_diff": 18.87986213184763,
+        "home_advantage": 1.0,
+        "off_eff_diff": -9.015872714133252,
+        "def_eff_diff": 4.899720571020168,
+        "efg_diff": -0.0016720917812073077,
+        "tov_rate_diff": 0.01993309273920213,
+        "orb_rate_diff": -0.09611659549318224,
+        "ft_rate_diff": 0.07788740825519214,
+        "pace_diff": 2.2287356321839127,
+        "rest_diff": 6.0,
+        "experience_diff": 0.11778303565638382,
+        "adjusted_off_diff": -2.3565039713828497,
+        "adjusted_def_diff": 0.1642185064864492,
+        "returning_share_diff": 0.40417910447761196,
+        "transfer_share_diff": -0.039786780383795295,
+        "prior_minutes_experience_diff": 1.81914479545292,
         "rotation_known_diff": 0.0
       }
     }
