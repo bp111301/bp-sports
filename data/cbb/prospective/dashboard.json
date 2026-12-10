@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2709,
-    "settled_games": 1662,
-    "pending_games": 1047,
-    "wins": 1175,
+    "settled_games": 1663,
+    "pending_games": 1046,
+    "wins": 1176,
     "losses": 487,
-    "accuracy": 0.7069795427196149,
-    "brier": 0.18985562481145665,
-    "log_loss": 0.5579349204609353
+    "accuracy": 0.7071557426337943,
+    "brier": 0.18981097612838077,
+    "log_loss": 0.5578492868849538
   },
   "predictions": [
     {
@@ -71426,7 +71426,7 @@
       "created_at_utc": "2026-11-10T07:26:04.465988+00:00",
       "home_win_prob": 0.3400071541251018,
       "predicted_winner": "West Virginia Mountaineers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "c6695c25e2eac04314f7fd19562e79a79e5115b1f8e775d9ac6ae7787bb3c2a6",
       "forecast_stage": "early_research_prior",
@@ -71442,7 +71442,18 @@
         "pace_diff": 1.504473140495847,
         "rest_diff": 0.0,
         "experience_diff": 0.287682072451781
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 59,
+      "away_score": 93,
+      "actual_winner": "West Virginia Mountaineers",
+      "correct": 1,
+      "brier": 0.11560486485625072,
+      "log_loss": 0.41552628360390204,
+      "verified_start_time_utc": "2026-12-09T23:00:00+00:00",
+      "settled_at_utc": "2026-12-10T01:11:41.221034+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261209&limit=1000&groups=50",
+      "result_source_event_sha256": "1117e9c97a5f8f11abf75587917f1ca4d69baab5693b62725627373231a4b231"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401921034",
@@ -110320,5 +110331,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-10T01:06:41.565729+00:00"
+  "results_checked_at_utc": "2026-12-10T01:11:41.221034+00:00"
 }
