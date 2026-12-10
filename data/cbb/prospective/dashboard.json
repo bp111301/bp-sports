@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2709,
-    "settled_games": 1684,
-    "pending_games": 1025,
-    "wins": 1194,
+    "settled_games": 1686,
+    "pending_games": 1023,
+    "wins": 1196,
     "losses": 490,
-    "accuracy": 0.7090261282660333,
-    "brier": 0.18907698381617086,
-    "log_loss": 0.556072656931996
+    "accuracy": 0.7093712930011863,
+    "brier": 0.1888665915080377,
+    "log_loss": 0.5555285639595998
   },
   "predictions": [
     {
@@ -72416,7 +72416,7 @@
       "created_at_utc": "2026-11-10T07:26:04.465988+00:00",
       "home_win_prob": 0.8503385050675114,
       "predicted_winner": "Baylor Bears",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "c6695c25e2eac04314f7fd19562e79a79e5115b1f8e775d9ac6ae7787bb3c2a6",
       "forecast_stage": "early_research_prior",
@@ -72432,7 +72432,18 @@
         "pace_diff": -1.5219630320802935,
         "rest_diff": 0.0,
         "experience_diff": -0.287682072451781
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 85,
+      "away_score": 60,
+      "actual_winner": "Baylor Bears",
+      "correct": 1,
+      "brier": 0.02239856306542731,
+      "log_loss": 0.16212076751888121,
+      "verified_start_time_utc": "2026-12-10T01:00:00+00:00",
+      "settled_at_utc": "2026-12-10T03:08:44.634036+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261209&limit=1000&groups=50",
+      "result_source_event_sha256": "bc6faf412e8343a2a1322d5d864b8a52a0ac0d59c441fe32c896d3b493d2aaf3"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920956",
@@ -72495,7 +72506,7 @@
       "created_at_utc": "2026-11-10T07:26:04.465988+00:00",
       "home_win_prob": 0.9678445486053758,
       "predicted_winner": "Murray State Racers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "c6695c25e2eac04314f7fd19562e79a79e5115b1f8e775d9ac6ae7787bb3c2a6",
       "forecast_stage": "early_research_prior",
@@ -72511,7 +72522,18 @@
         "pace_diff": 0.28354166666665037,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 103,
+      "away_score": 67,
+      "actual_winner": "Murray State Racers",
+      "correct": 1,
+      "brier": 0.0010339730543920374,
+      "log_loss": 0.03268379488526296,
+      "verified_start_time_utc": "2026-12-10T01:00:00+00:00",
+      "settled_at_utc": "2026-12-10T03:08:44.634036+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261209&limit=1000&groups=50",
+      "result_source_event_sha256": "31c8089243384fde7f2f820423c45e62c590a64dbd4b3a81ba652898d5111f19"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401921688",
@@ -110562,5 +110584,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-10T03:03:32.764785+00:00"
+  "results_checked_at_utc": "2026-12-10T03:08:44.634036+00:00"
 }
