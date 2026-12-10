@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2709,
-    "settled_games": 1664,
-    "pending_games": 1045,
-    "wins": 1177,
+    "settled_games": 1665,
+    "pending_games": 1044,
+    "wins": 1178,
     "losses": 487,
-    "accuracy": 0.7073317307692307,
-    "brier": 0.18969843619865281,
-    "log_loss": 0.5575451467505317
+    "accuracy": 0.7075075075075075,
+    "brier": 0.18968266091810596,
+    "log_loss": 0.5575213744896302
   },
   "predictions": [
     {
@@ -71561,7 +71561,7 @@
       "created_at_utc": "2026-11-10T07:26:04.465988+00:00",
       "home_win_prob": 0.5957320268830071,
       "predicted_winner": "Kansas City Roos",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "c6695c25e2eac04314f7fd19562e79a79e5115b1f8e775d9ac6ae7787bb3c2a6",
       "forecast_stage": "early_research_prior",
@@ -71577,7 +71577,18 @@
         "pace_diff": 4.838309523809542,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 82,
+      "away_score": 69,
+      "actual_winner": "Kansas City Roos",
+      "correct": 1,
+      "brier": 0.16343259408812172,
+      "log_loss": 0.5179643323496773,
+      "verified_start_time_utc": "2026-12-09T23:30:00+00:00",
+      "settled_at_utc": "2026-12-10T01:37:11.132443+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261209&limit=1000&groups=50",
+      "result_source_event_sha256": "5f79c0a773cf4cfe96d220194c9a6a2ee67f8e7c5531b07ec0b29a362784a046"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401921887",
@@ -110342,5 +110353,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-10T01:27:40.967307+00:00"
+  "results_checked_at_utc": "2026-12-10T01:37:11.132443+00:00"
 }
