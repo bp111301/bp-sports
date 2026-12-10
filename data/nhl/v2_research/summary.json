@@ -11,22 +11,29 @@
   "weights_frozen": true,
   "metrics": [
     {
-      "candidate": "reference_control",
-      "games": 453,
-      "accuracy": 0.5894039735099338,
-      "brier": 0.2679504646841544
-    },
-    {
       "candidate": "decay2_logistic",
       "games": 453,
+      "correct": 272,
       "accuracy": 0.6004415011037527,
-      "brier": 0.2619753674368995
+      "brier": 0.2619753674368995,
+      "log_loss": 0.7774777147542359
     },
     {
       "candidate": "linear_regulation_blend",
       "games": 453,
+      "correct": 271,
       "accuracy": 0.5982339955849889,
-      "brier": 0.2648039546524209
+      "brier": 0.2648039546524209,
+      "log_loss": 0.814431845052902
+    },
+    {
+      "candidate": "reference_control",
+      "games": 453,
+      "correct": 267,
+      "accuracy": 0.5894039735099338,
+      "brier": 0.2679504646841544,
+      "log_loss": 0.9058016683149805
     }
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-10T13:38:04.628927+00:00"
 }
