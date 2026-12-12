@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2885,
-    "settled_games": 1728,
-    "pending_games": 1157,
-    "wins": 1229,
+    "settled_games": 1729,
+    "pending_games": 1156,
+    "wins": 1230,
     "losses": 499,
-    "accuracy": 0.7112268518518519,
-    "brier": 0.18802954559078539,
-    "log_loss": 0.5532528080090084
+    "accuracy": 0.7113938692886062,
+    "brier": 0.18802467425271518,
+    "log_loss": 0.5532516794949466
   },
   "predictions": [
     {
@@ -74351,7 +74351,7 @@
       "created_at_utc": "2026-11-12T19:59:48.999580+00:00",
       "home_win_prob": 0.4238006631275995,
       "predicted_winner": "George Washington Revolutionaries",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "296649cb8b039430540e468769fa2008d9aff35643536cdedad6fe64939eea9d",
       "forecast_stage": "early_research_prior",
@@ -74367,7 +74367,18 @@
         "pace_diff": -4.14298936950145,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 74,
+      "away_score": 77,
+      "actual_winner": "George Washington Revolutionaries",
+      "correct": 1,
+      "brier": 0.17960700206739308,
+      "log_loss": 0.5513016071959592,
+      "verified_start_time_utc": "2026-12-12T17:00:00+00:00",
+      "settled_at_utc": "2026-12-12T19:23:26.355533+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261212&limit=1000&groups=50",
+      "result_source_event_sha256": "3ebd03cfffe807b005aaaa0fd3674f7137d1952ef39280c94aa5ae2ceb658403"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401916293",
@@ -117025,5 +117036,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-12T19:18:24.297063+00:00"
+  "results_checked_at_utc": "2026-12-12T19:23:26.355533+00:00"
 }
