@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2885,
-    "settled_games": 1719,
-    "pending_games": 1166,
-    "wins": 1221,
+    "settled_games": 1720,
+    "pending_games": 1165,
+    "wins": 1222,
     "losses": 498,
-    "accuracy": 0.7102966841186736,
-    "brier": 0.18836220850503282,
-    "log_loss": 0.5539484602608684
+    "accuracy": 0.7104651162790697,
+    "brier": 0.18831634376247805,
+    "log_loss": 0.5538599882952444
   },
   "predictions": [
     {
@@ -74025,7 +74025,7 @@
       "created_at_utc": "2026-11-12T07:18:45.634516+00:00",
       "home_win_prob": 0.6691301595630668,
       "predicted_winner": "Colorado State Rams",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "2d4c223a666f8798bd2116e05389cab8d454ccdc25d90b526c2500d94ed6237b",
       "forecast_stage": "early_research_prior",
@@ -74041,7 +74041,18 @@
         "pace_diff": -1.8246673387096592,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 88,
+      "away_score": 84,
+      "actual_winner": "Colorado State Rams",
+      "correct": 1,
+      "brier": 0.10947485131076166,
+      "log_loss": 0.4017766793877034,
+      "verified_start_time_utc": "2026-12-12T01:00:00+00:00",
+      "settled_at_utc": "2026-12-12T03:46:15.460712+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261211&limit=1000&groups=50",
+      "result_source_event_sha256": "7cc1beb6d71066428e7632f3fcfb0341076b6b56dd21ce29f815b852a299315a"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401909803",
@@ -116931,5 +116942,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-12T03:41:08.404103+00:00"
+  "results_checked_at_utc": "2026-12-12T03:46:15.460712+00:00"
 }
