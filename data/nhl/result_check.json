@@ -1,10 +1,23 @@
 {
   "sport": "nhl",
-  "checked_at_utc": "2026-12-11T23:58:21.520167+00:00",
-  "attempted_at_utc": "2026-12-11T23:58:21.520167+00:00",
+  "checked_at_utc": "2026-12-12T00:03:34.081335+00:00",
+  "attempted_at_utc": "2026-12-12T00:03:34.081335+00:00",
   "last_success_at_utc": "2026-12-11T23:58:21.520167+00:00",
-  "status": "success",
-  "errors": [],
+  "status": "degraded",
+  "errors": [
+    {
+      "event_id": "2026020512",
+      "error": "429 Client Error: Too Many Requests for url: https://api-web.nhle.com/v1/gamecenter/2026020512/boxscore"
+    },
+    {
+      "event_id": "2026020511",
+      "error": "429 Client Error: Too Many Requests for url: https://api-web.nhle.com/v1/gamecenter/2026020511/boxscore"
+    },
+    {
+      "event_id": "2026020510",
+      "error": "429 Client Error: Too Many Requests for url: https://api-web.nhle.com/v1/gamecenter/2026020510/boxscore"
+    }
+  ],
   "lifecycle": [],
   "interval_minutes": 5,
   "forecasts_unchanged": true
