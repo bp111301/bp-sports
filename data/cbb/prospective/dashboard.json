@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 2885,
-    "settled_games": 1723,
-    "pending_games": 1162,
-    "wins": 1225,
+    "settled_games": 1724,
+    "pending_games": 1161,
+    "wins": 1226,
     "losses": 498,
-    "accuracy": 0.7109692396982008,
-    "brier": 0.18814794503097795,
-    "log_loss": 0.5534955429634154
+    "accuracy": 0.7111368909512761,
+    "brier": 0.18805929354690087,
+    "log_loss": 0.5532952280815602
   },
   "predictions": [
     {
@@ -74216,7 +74216,7 @@
       "created_at_utc": "2026-11-12T07:18:45.634516+00:00",
       "home_win_prob": 0.8120830330116435,
       "predicted_winner": "San Diego State Aztecs",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "2d4c223a666f8798bd2116e05389cab8d454ccdc25d90b526c2500d94ed6237b",
       "forecast_stage": "early_research_prior",
@@ -74232,7 +74232,18 @@
         "pace_diff": 3.58119612068964,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 81,
+      "away_score": 60,
+      "actual_winner": "San Diego State Aztecs",
+      "correct": 1,
+      "brier": 0.03531278648210306,
+      "log_loss": 0.20815268664488912,
+      "verified_start_time_utc": "2026-12-12T03:00:00+00:00",
+      "settled_at_utc": "2026-12-12T04:52:00.886125+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261211&limit=1000&groups=50",
+      "result_source_event_sha256": "7e515cc48ae680fa37e9978c640220327b8e10a777a5eaba7541326277817413"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401927391",
@@ -116975,5 +116986,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-12T04:46:57.550276+00:00"
+  "results_checked_at_utc": "2026-12-12T04:52:00.886125+00:00"
 }
