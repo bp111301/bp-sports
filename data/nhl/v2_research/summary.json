@@ -3,30 +3,37 @@
   "as_of_utc": "2026-12-13T02:56:39.171620+00:00",
   "new_prediction_rows": 0,
   "total_prediction_rows": 1455,
-  "pending": 27,
-  "settled": 1428,
+  "pending": 12,
+  "settled": 1443,
   "invalid_timing": 0,
   "status": "research_only_not_promoted",
   "historical_gate_passed": false,
   "weights_frozen": true,
   "metrics": [
     {
-      "candidate": "reference_control",
-      "games": 476,
-      "accuracy": 0.5882352941176471,
-      "brier": 0.2726483156193603
-    },
-    {
       "candidate": "decay2_logistic",
-      "games": 476,
-      "accuracy": 0.6029411764705882,
-      "brier": 0.26594910840188624
+      "games": 481,
+      "correct": 289,
+      "accuracy": 0.6008316008316008,
+      "brier": 0.2658561140505219,
+      "log_loss": 0.791977167881778
     },
     {
       "candidate": "linear_regulation_blend",
-      "games": 476,
-      "accuracy": 0.5966386554621849,
-      "brier": 0.26924167897183027
+      "games": 481,
+      "correct": 286,
+      "accuracy": 0.5945945945945946,
+      "brier": 0.2693011560737817,
+      "log_loss": 0.8358440059277142
+    },
+    {
+      "candidate": "reference_control",
+      "games": 481,
+      "correct": 282,
+      "accuracy": 0.5862785862785863,
+      "brier": 0.27267212535946045,
+      "log_loss": 0.9371596142558246
     }
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-13T05:59:24.592635+00:00"
 }
