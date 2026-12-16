@@ -105,3 +105,9 @@ Commits: setup commit follows; obtain with `git log --oneline -5`.
 - Final full local suite: **341 passed (20.37s)**.31confidence research tests remain passed; no research code changed after that verification. Protected SHA256s233/233 unchanged.
 - Additional detailed boards: **15/15** sport×390/768/1440 geometry checks passed, no exceptions/overflow/clipped status values/offscreen panels. Together with compact15views and records3views, all requested widths are covered. Evidence in DETAILED_SUMMARY.json; final subtitle/copy changes were focused-test checked and shorter than the tested labels.
 - Final refinement commit follows this report; use `git log -1` or PR39 head for its exact SHA. All code is on the isolated review branch. The final PR head CI is checked after push. No merge, deploy, model training or challenger promotion.
+
+## Final NHL missing-indicator regression
+- Refinement commit `d04ee93e5` passed GitHub read-only validation (run49700200387;341tests locally at that point). No producer ran on its PR event.
+- Added fail-closed handling for imputed power-play missing indicators and invalid optional provenance/reference bounds. This closes a presentation validation edge without changing a raw prediction.13targeted tests passed.
+- **Final complete local main suite:343passed (20.52s)**; confidence research31passed, protected baseline233/233 unchanged. Full log updated in evidence/main_tests.txt. Final source commit follows; PR39's head and checks are the review source of truth. PR38 remains focused-CI green.
+- No remaining implementation tasks outside documented blockers/limitations. No deployment or Phase2 training. Local Streamlit process is port8519; preview can be requested before any approved rollout.

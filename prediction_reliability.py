@@ -38,16 +38,26 @@ def assess_nhl_prediction(row, feature_snapshot=None, provenance=None, audit=Non
             failures.append('invalid_model_inputs')
         if any(value is None for value in features.values()):
             reasons.append('missing_model_inputs')
-    source = provenance or {}
+        for name,value in features.items():
+            if 'missing' in name.lower() and _finite(value) and float(value)>0:
+                if 'pp_rate' in name.lower() or 'power_play' in name.lower():
+                    failures.append('missing_or_imputed_power_play_statistics')
+                else:
+                    reasons.append('missing_model_inputs:'+name)
+    source = provenance if isinstance(provenance,dict) else {}
     if not source.get('source_sha256') or not source.get('bundle_sha256'):
         reasons.append('source_provenance_unavailable')
     bounds = source.get('feature_bounds', {})
+    if not isinstance(bounds,dict):
+        failures.append('invalid_feature_reference_bounds');bounds={}
     if features and isinstance(features, dict):
         for name, limits in bounds.items():
             value = features.get(name)
+            if not isinstance(limits,(list,tuple)) or len(limits)!=2 or not all(_finite(v) for v in limits) or float(limits[0])>float(limits[1]):
+                failures.append('invalid_feature_reference_bounds:'+name);continue
             if _finite(value) and len(limits) == 2 and not float(limits[0]) <= float(value) <= float(limits[1]):
                 review.append('unexpected_feature_distribution:' + name)
-    issue = audit or {}
+    issue = audit if isinstance(audit,dict) else {}
     if 'games' in issue:
         issue = issue['games'].get(str(row.get('game_id')), {})
     if issue.get('issue'):

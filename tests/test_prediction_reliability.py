@@ -28,3 +28,21 @@ class ReliabilityTests(unittest.TestCase):
     def test_documented_incident_survives_missing_snapshot(self):
         out=assess_nhl_prediction(self.row,audit={'games':{'2026020051':{'issue':'missing_power_play_sensitivity'}}})
         self.assertEqual(out['state'],'input_validation_failed')
+
+
+def test_imputed_zero_with_missing_power_play_indicator_is_not_trusted():
+    from prediction_reliability import assess_nhl_prediction
+    row={'game_id':'new-game','home_team':'SEA','away_team':'VGK','home_win_prob':.7}
+    state=assess_nhl_prediction(row,{'pp_rate_20_diff':0,'missingindicator_pp_rate_20_diff':1},
+        {'source_sha256':'source','bundle_sha256':'frozen'})
+    assert not state['show_probability'] and 'missing_or_imputed_power_play_statistics' in state['reasons']
+    assert row['home_win_prob']==.7
+
+
+def test_invalid_optional_provenance_and_distribution_bounds_fail_safely():
+    from prediction_reliability import assess_nhl_prediction
+    row={'home_team':'DET','away_team':'CHI','home_win_prob':.6}
+    for source in (float('nan'),{'source_sha256':'source','bundle_sha256':'frozen','feature_bounds':None},
+                   {'source_sha256':'source','bundle_sha256':'frozen','feature_bounds':{'pp_rate_20_diff':None}}):
+        state=assess_nhl_prediction(row,{'pp_rate_20_diff':0},source)
+        assert not state['show_probability']
