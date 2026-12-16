@@ -98,3 +98,10 @@ Commits: setup commit follows; obtain with `git log --oneline -5`.
 4. For additional edits, use this isolated worktree and targeted tests; repeat preservation and affected UI tests. Keep immutable data and event histories intact.
 
 - CI follow-up code commit `4eac67fb9`. Companion PR38 read-only check passed (run49699165539). Main initial producer-path CI also exposed a new optional metadata NaN edge in mixed CFB frames; normalization/type checks and a regression were added. Nineteen affected UI tests passed; updated full local suite340passed. Original code is unchanged except this explicit typed-metadata fix; no forecasts were regenerated in the implementation checkout.
+
+## Final refinement and review evidence
+- Code commit `4722cbde7` fixed optional NaN metadata; GitHub read-only validation run49699565210 passed340tests (25.75s). Companion run49699165539 passed focused preservation checks; producer jobs skipped on PR events.
+- Final refinement: current official QB review now blocks accepting an older apparently clean NFL revision; original saved data remains intact.21registry/history tests passed. The detailed NHL reliability subtitle now says confidence status; the CFB spotlight explicitly describes a raw saved estimate across saved games rather than the selected upcoming slate.20focused UI tests passed.
+- Final full local suite: **341 passed (20.37s)**.31confidence research tests remain passed; no research code changed after that verification. Protected SHA256s233/233 unchanged.
+- Additional detailed boards: **15/15** sport×390/768/1440 geometry checks passed, no exceptions/overflow/clipped status values/offscreen panels. Together with compact15views and records3views, all requested widths are covered. Evidence in DETAILED_SUMMARY.json; final subtitle/copy changes were focused-test checked and shorter than the tested labels.
+- Final refinement commit follows this report; use `git log -1` or PR39 head for its exact SHA. All code is on the isolated review branch. The final PR head CI is checked after push. No merge, deploy, model training or challenger promotion.

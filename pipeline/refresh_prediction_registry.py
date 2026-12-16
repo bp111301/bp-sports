@@ -142,8 +142,11 @@ def saved_feed(sport, read=fetch):
             for r in rows:
                 value=nfl_saved_start(r['game_id'],r['home_team'],r['away_team'],availability)
                 if str(value)!='NaT': r['kickoff_utc']=value.isoformat()
-                latest=availability.get('games',{}).get(str(r['game_id']),{}).get('latest_forecast',{})
-                if latest and latest.get('bundle_version')=='BP_V4_2026_FROZEN_20261005' and str(latest.get('qb_input_review_required')).lower()=='false' and latest.get('home_team')==r['home_team'] and latest.get('away_team')==r['away_team']:
+                entry=availability.get('games',{}).get(str(r['game_id']),{})
+                latest=entry.get('latest_forecast',{})
+                if entry.get('qb_review_required'):
+                    r['_input_blocked_reason']='Current official quarterback input requires review'
+                if not entry.get('qb_review_required') and latest and latest.get('bundle_version')=='BP_V4_2026_FROZEN_20261005' and str(latest.get('qb_input_review_required')).lower()=='false' and latest.get('home_team')==r['home_team'] and latest.get('away_team')==r['away_team']:
                     try:
                         checked=timestamp(latest['availability_checked_at_utc'])
                         capture=timestamp(latest['captured_at_utc'])
@@ -232,6 +235,9 @@ def reconcile(sport, schedule, rows, provenance, now):
                 model_version=model, predicted_winner=game['home_id'] if p>=.5 else game['away_id'],
                 raw_probability=max(p,1-p), prediction_timestamp=captured, source=dict(uri=row.get('_source_uri',provenance['uri']), sha256=hashlib.sha256(json.dumps({k:row.get(k) for k in ('game_id','home_team','away_team','home_win_prob','v4_adjusted_confidence','v4_pick','captured_at_utc','snapshot_created_utc','created_at_utc','receipt_sha256')},sort_keys=True).encode()).hexdigest()),
                 validation_status='valid', revision_reason='Observed verified saved forecast')
+            if row.get('_input_blocked_reason'):
+                pick['validation_status']='under_review'
+                game['blocked_reason']=row['_input_blocked_reason']
             if sport=='NHL':
                 from prediction_reliability import assess_nhl_prediction
                 assessment = assess_nhl_prediction(row)

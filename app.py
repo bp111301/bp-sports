@@ -569,7 +569,7 @@ elif sport == "CFB":
                 f'''<div class="hero">
                   <div class="eyebrow">2026 • CFB WEEKS {week_text} • FROZEN V1</div>
                   <div class="hero-title">The B.P. Sports College Football Board</div>
-                  <div class="hero-copy">CFB V1 ranks the upcoming slate with a market-free ensemble built from team efficiency, Elo, talent, returning production and a dynamic early-season prior. Every displayed pick is a timestamped pregame snapshot.</div>
+                  <div class="hero-copy">CFB V1 ranks saved matchups with a market-free ensemble built from team efficiency, Elo, talent, returning production and a dynamic early-season prior. Every displayed pick is a timestamped pregame snapshot.</div>
                   <div class="stat-grid">
                     <div class="stat"><div class="stat-v">{len(board)}</div><div class="stat-l">Games tracked</div></div>
                     <div class="stat"><div class="stat-v">{strong_count}</div><div class="stat-l">70%+ picks</div></div>
@@ -586,9 +586,9 @@ elif sport == "CFB":
             top_prob = probability_label("CFB",top.to_dict(),float(top["confidence"]))
             st.markdown(
                 f'''<div class="spotlight">
-                  <div><div class="spot-title">B.P. TOP CFB CONFIDENCE</div>
+                  <div><div class="spot-title">HIGHEST SAVED CFB ESTIMATE</div>
                   <div class="spot-match">{html.escape(str(top["away_team"]))} @ {html.escape(str(top["home_team"]))} → {html.escape(top_pick)}</div>
-                  <div class="spot-note">Frozen CFB V1's highest-confidence game on the current board.</div></div>
+                  <div class="spot-note">Highest raw estimate across saved games; the selected date below filters the game list.</div></div>
                   <div class="spot-prob">{html.escape(top_prob)}<small>CONFIDENCE STATUS</small></div>
                 </div>''',
                 unsafe_allow_html=True,

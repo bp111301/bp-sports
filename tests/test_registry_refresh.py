@@ -94,3 +94,19 @@ def test_original_ledger_import_is_explicitly_reconstructed_before_latest():
     assert observations[0]['snapshot']['raw_probability']==.6
     assert observations[1]['snapshot']['raw_probability']==.7
     assert not observations[1].get('reconstructed',False)
+
+
+def test_current_qb_review_prevents_accepting_an_old_clean_refresh():
+    import csv,io
+    from pipeline.refresh_prediction_registry import saved_feed
+    original=row();out=io.StringIO();writer=csv.DictWriter(out,fieldnames=list(original));writer.writeheader();writer.writerow(original)
+    latest=dict(original,bundle_version='BP_V4_2026_FROZEN_20261005',qb_input_review_required=False,
+                availability_checked_at_utc='2026-12-20T17:00:00Z',captured_at_utc='2026-12-20T17:30:00Z')
+    availability={'games':{'saved-nfl':dict(qb_review_required=True,latest_forecast=latest,
+        home={'team':'DET'},away={'team':'CHI'},kickoff_utc=START)}}
+    rows,source=saved_feed('NFL',lambda url:out.getvalue().encode() if url.endswith('.csv') else json.dumps(availability).encode())
+    assert rows[0]['captured_at_utc']==original['captured_at_utc']
+    schedule=official_schedule('NFL',NOW,lambda url:json.dumps({'events':[event()]}).encode())
+    picks,observations=reconcile('NFL',schedule,rows,source,NOW)
+    assert not observations and picks[0]['validation_status']=='under_review'
+    assert 'quarterback' in schedule[0]['blocked_reason']
