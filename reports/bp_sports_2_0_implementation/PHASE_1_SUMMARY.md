@@ -15,7 +15,7 @@ Status: implemented on `implementation/bp-sports-2-phase1` for review. **Not mer
 | Oversized matchup previews | Content-addressed index + selected-game retrieval, SHA256/size validation and visible fallback/freshness | New remote artifacts and hosted retrieval require approved merge/job/deployment |
 | All-five-sport coverage | Independent schedule matching, scope/identity validation, explicit missing/blocked/final/grading states | Unknown identities/scope do not become trustworthy forecasts; horizon is prior two days plus eight current/upcoming days |
 | Revision history | Append-only original/revisions/current/closing/result, observed clocks, reconstruction labels and kickoff locks | New collection starts after rollout; historical missing captures cannot be recovered as prospective data |
-| Workflow action/dependency risk | Reviewed action refs pinned, model-specific runtimes preserved; registry runtime pinned separately | No global vulnerability-clean claim; owner permissions and Dependabot APIs returned403 |
+| Workflow action/dependency risk | Reviewed action refs pinned, model-specific runtimes preserved; registry runtime pinned separately; PR tests separated from forecast generation | No global vulnerability-clean claim; owner permissions and Dependabot APIs returned403 |
 | Redundant polling/watchdog | Investigated and documented; semantic writes reduce durable churn | Existing schedules retained; overlapping watchdog still needs a separate operational change |
 | Dashboard reliability | Shared compact/detailed NHL labels, CFB scope warnings, corrected scores, history, coverage, analysis freshness | Existing tabs/navigation/cards/team colors/owner controls retained; local verification only |
 | Cached imported UI modules | Deployment revision guard bumped and new helpers included in reload chain | Local cold-start browser verification; production reload unverified |
@@ -24,4 +24,4 @@ Measured preview experiment: legacy archive18,000,695 bytes for2,389 games; inde
 
 Exact preservation baseline:233 existing model/data/historical-result files,111,017,895 bytes, unchanged SHA256s. New correction/registry outputs are separate derivative paths. See TEST_RESULTS.md and PRESERVATION_VERIFICATION.md for evidence and practical limits.
 
-Review order: companion NHL protection PR #38, main implementation PR (recorded in PHASE_1_PROGRESS.md), then owner-approved deployment and controlled workflow smoke. No production action was taken.
+Review order: companion NHL protection PR #38, main implementation PR #39, then owner-approved deployment and controlled workflow smoke. No production action was taken.

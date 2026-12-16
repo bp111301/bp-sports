@@ -14,7 +14,7 @@ Local implementation tests; no production CI or deployment success is implied.
 | Companion NHL protection branch | **4 passed**, preservation checker passed |
 | Existing protected files exact SHA256 comparison | **233/233 unchanged**,111,017,895 bytes |
 | Original forecast cell/model/evaluation publishing guard | Passed against base753ee335b |
-| External workflow action refs | **42** pinned immutable commit refs |
+| External workflow action refs | **44** pinned immutable commit refs |
 | Whitespace/error checks | `git diff --check` passed |
 
 Main command (scratch root): `/tmp/bp-audit-venv/bin/python -m pytest -q tests`. Scratch contains an NFL bundle decoded from existing base64 fragments; implementation checkout remains unchanged. Historical main audit baseline was271; current339 includes additional regressions and latest baseline tests, not a claim of model improvement.
@@ -30,3 +30,5 @@ Local browser evidence: `evidence/local_ui/` contains reproducible Playwright sc
 A retained imported UI module was discovered during the first long-running local process. The deployment revision guard now reloads the changed analysis/reliability helpers. Final browser verification uses a fresh process. Current remote feed data is read-only; new registry/preview paths are unavailable in production until approval, so fallback/unavailable states are expected and explicitly labeled.
 
 Logs: `/tmp/bp-phase1-{checkpoint1,checkpoint2,checkpoint3,lock-followup,confidence-final,full-final,research-final}.log`. Reports preserve results; temporary logs/screenshots are session-local. Local frozen CFB sklearn runtime mismatch remains a documented limit; no incompatible artifact rewrite, full backtest, training or challenger promotion ran.
+
+Review CI follow-up: the NHL companion initially hit an unrelated legacy NFL production job (pandas settlement dtype error). PR validation is now separate and read-only on both branches. Main PR #39 uses the same isolated full-suite approach, without refreshing or generating forecasts. Latest CI outcomes are recorded in PHASE_1_PROGRESS.md; older superseded checks remain part of GitHub history.
