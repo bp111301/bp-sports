@@ -111,3 +111,11 @@ Commits: setup commit follows; obtain with `git log --oneline -5`.
 - Added fail-closed handling for imputed power-play missing indicators and invalid optional provenance/reference bounds. This closes a presentation validation edge without changing a raw prediction.13targeted tests passed.
 - **Final complete local main suite:343passed (20.52s)**; confidence research31passed, protected baseline233/233 unchanged. Full log updated in evidence/main_tests.txt. Final source commit follows; PR39's head and checks are the review source of truth. PR38 remains focused-CI green.
 - No remaining implementation tasks outside documented blockers/limitations. No deployment or Phase2 training. Local Streamlit process is port8519; preview can be requested before any approved rollout.
+
+## Controlled rollout authorized
+- Owner explicitly approved the controlled rollout, NHL companion first, latest-head CI/preservation/regression gates, remote artifacts, hosted verification and workflow smoke tests. Phase2 remains unauthorized.
+- Initial refs: main753ee335b; NHL55621a736. PR38 head e55838c3f targets nhl-v1-research; PR39 head5bd55f653 targets main. Published latest-head CI checks passed; producer jobs intentionally skipped on PR events.
+- Required-check configuration inspection returns403 on both branches. All reported checks are green; normal merge API will enforce server-side protections. No admin bypass is authorized or used.
+- Starting deployment evidence and production baseline capture. Continue automatically through verification; preserve legitimate new rows/results during any rollback.
+- PR38 merged first into nhl-v1-research through the standard API with exact head guard. Merge commit:71d183cc92c0a6c29e12fbafa3fc896bdb4688a3. Companion local four-test suite and publishing preservation check passed immediately before merge.
+- Refetched latest main753ee335b; implementation is already based on it (no concurrent production commits to reconcile at this checkpoint). Exact233file hashes and publishing preservation against origin/main pass. Final diff adds only six new correction observations under data/reliability; zero existing model/data/evaluation files changed. Workflow differences match reviewed safeguards, action pins, read-only PR validation and new derivative registry/corrections jobs.
