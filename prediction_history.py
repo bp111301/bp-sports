@@ -53,6 +53,16 @@ def append_event(path, record):
             if old['event_id'] == event['event_id']:
                 return old, False
             if event.get('kind') == 'prediction' and old.get('kind') == 'prediction':
+                identity=('sport','game_id','model_id','model_version','home_id','away_id')
+                same_capture=(all(old.get(k)==event.get(k) for k in identity) and
+                              timestamp(old['prediction_timestamp'])==timestamp(event['prediction_timestamp']))
+                if same_capture:
+                    if (old['predicted_winner'] != event['predicted_winner'] or
+                            float(old['raw_probability']) != float(event['raw_probability'])):
+                        raise ValueError('Conflicting forecast values share a canonical capture; review required')
+                    # Preserve the first retained event and its source evidence.
+                    # A migration replay or changed receipt hash is not a revision.
+                    return old, False
                 omit={'event_id','observed_at_utc'}
                 if {k:v for k,v in old.items() if k not in omit} == {k:v for k,v in event.items() if k not in omit}:
                     return old, False

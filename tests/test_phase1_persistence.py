@@ -78,3 +78,29 @@ def test_confidence_health_transient_counts_do_not_rewrite(tmp_path):
     assert not write_json_if_changed(path,changed,ignored_fields=ignored)
     changed['errors']=['source blocked']
     assert write_json_if_changed(path,changed,ignored_fields=ignored)
+
+
+def test_alternating_report_calculator_ulp_does_not_write(tmp_path):
+    path=tmp_path/'summary.json'
+    original={'updated_at_utc':'first','v4':{'games':143,'accuracy':.6737588652482269,'brier':.20973800000000004,'log_loss':.6058300000000001}}
+    assert write_json_if_changed(path,original,report_metrics=True)
+    before=path.read_bytes();mtime=path.stat().st_mtime_ns
+    for i in range(100):
+        value={'updated_at_utc':str(i),'v4':{'games':143,'accuracy':.6737588652482268,'brier':.209738,'log_loss':.60583}} if i%2 else original
+        assert not write_json_if_changed(path,value,report_metrics=True)
+    assert path.read_bytes()==before and path.stat().st_mtime_ns==mtime
+    changed=json.loads(json.dumps(original));changed['v4']['games']=144
+    assert write_json_if_changed(path,changed,report_metrics=True)
+    changed['v4']['brier']=.2101
+    assert write_json_if_changed(path,changed,report_metrics=True)
+    assert json.loads(path.read_text())['v4']['brier']==.2101
+
+
+def test_metric_tolerance_is_opt_in_and_never_hides_probability_evidence(tmp_path):
+    path=tmp_path/'summary.json'
+    assert write_json_if_changed(path,{'brier':.2,'home_win_prob':.7,'source_sha':'a'},report_metrics=True)
+    assert write_json_if_changed(path,{'brier':.2,'home_win_prob':.7000000000000001,'source_sha':'a'},report_metrics=True)
+    assert write_json_if_changed(path,{'brier':.2,'home_win_prob':.7000000000000001,'source_sha':'b'},report_metrics=True)
+    exact=tmp_path/'ledger.json'
+    assert write_json_if_changed(exact,{'brier':.2})
+    assert write_json_if_changed(exact,{'brier':.20000000000000004})

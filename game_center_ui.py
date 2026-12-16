@@ -1,5 +1,5 @@
 """Shared scores, preferences and probability guidance for the web UI."""
-UI_REVISION="phase1-verified-rollout-20261216"
+UI_REVISION="phase1-verified-rollout-20261216-r2"
 import html,json
 from pathlib import Path
 from urllib.request import Request,urlopen

@@ -22,7 +22,7 @@ def write_json(path,value):
     # Load alongside this runner: research branches have a different pipeline package.
     spec=importlib.util.spec_from_file_location("bp_semantic_state",Path(__file__).with_name("semantic_state.py"))
     persistence=importlib.util.module_from_spec(spec);spec.loader.exec_module(persistence)
-    return persistence.write_json_if_changed(path,value)
+    return persistence.write_json_if_changed(path,value,report_metrics=Path(path).name=="summary.json")
 
 def write_settlements(path,before,after,mutable):
     """Preserve the original CSV forecast cell strings, including legacy precision."""

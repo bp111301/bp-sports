@@ -130,6 +130,48 @@ def verify_cbb_scope(games, now, read=fetch):
     return games
 
 
+def normalize_nfl_snapshots(rows):
+    """Select the first frozen forecast per canonical local game, without writes.
+
+    Repeated scheduled captures are expected. Only identical ordered identities
+    and the one known frozen model may share a group. Conflicts retain every row
+    with an explicit quarantine marker so reconciliation cannot hide them.
+    """
+    grouped={}
+    for row in rows:
+        grouped.setdefault(str(row.get('game_id','')),[]).append(row)
+    result=[]
+    frozen='BP_V4_2026_FROZEN_20261005'
+    for gid, snapshots in grouped.items():
+        reason=None
+        signatures=set()
+        captures={}
+        for row in snapshots:
+            signatures.add(tuple(str(row.get(k,'')) for k in
+                ('home_team','away_team','home_id','away_id','home_team_id','away_team_id')))
+            versions=[str(row[k]) for k in ('model_version','bundle_version','bundle_sha256') if row.get(k)]
+            if not gid or any(version!=frozen for version in versions):
+                reason='Conflicting or unknown NFL frozen model identity'
+            try:
+                captured=timestamp(row['captured_at_utc'])
+                confidence=float(row['v4_adjusted_confidence'])
+                if not math.isfinite(confidence) or not 0<=confidence<=1 or row['v4_pick'] not in (row['home_team'],row['away_team']):
+                    raise ValueError('Invalid forecast')
+                signature=(row['v4_pick'],confidence)
+                if captured in captures and captures[captured]!=signature:
+                    reason='Conflicting NFL forecasts share a capture timestamp'
+                captures[captured]=signature
+            except (ValueError,TypeError,KeyError):
+                reason='Invalid NFL saved forecast capture or probability'
+        if len(signatures)!=1:
+            reason='Conflicting NFL saved opponent identities or orientation'
+        if reason:
+            result.extend(dict(row,_snapshot_conflict=reason) for row in snapshots)
+        else:
+            result.append(dict(min(snapshots,key=lambda row:timestamp(row['captured_at_utc']))))
+    return result
+
+
 def saved_feed(sport, read=fetch):
     branch, path = SOURCES[sport]
     url = RAW + branch + '/' + path
@@ -137,6 +179,7 @@ def saved_feed(sport, read=fetch):
     if path.endswith('.csv'):
         rows = list(csv.DictReader(io.StringIO(raw.decode())))
         if sport=='NFL':
+            rows=normalize_nfl_snapshots(rows)
             from game_status import nfl_saved_start
             availability=get_json(RAW+'main/data/current/nfl_availability.json',read)
             for r in rows:
@@ -190,6 +233,29 @@ def reconcile(sport, schedule, rows, provenance, now):
     mandatory. Missing NFL kickoff remains a blocked identity, never inferred.
     """
     predictions, observations = [], []
+    if sport=='NFL':
+        # Also support callers supplying raw ledger rows directly. Already
+        # overlaid rows preserve their original capture for ordering.
+        grouped={}
+        for row in rows:
+            grouped.setdefault(str(row.get('game_id','')),[]).append(row)
+        normalized=[]
+        for items in grouped.values():
+            if any(r.get('_snapshot_conflict') for r in items):
+                normalized.extend(items)
+            else:
+                originals=[r.get('_original',r) for r in items]
+                checked=normalize_nfl_snapshots(originals)
+                overlay_check=normalize_nfl_snapshots(items)
+                if any(r.get('_snapshot_conflict') for r in overlay_check):
+                    normalized.extend(dict(r,_snapshot_conflict=next(c['_snapshot_conflict'] for c in overlay_check if c.get('_snapshot_conflict'))) for r in items)
+                elif any(r.get('_snapshot_conflict') for r in checked):
+                    normalized.extend(dict(r,_snapshot_conflict=checked[0]['_snapshot_conflict']) for r in items)
+                else:
+                    earliest=checked[0]['captured_at_utc']
+                    selected=next(r for r in items if r.get('_original',r)['captured_at_utc']==earliest)
+                    normalized.append(selected)
+        rows=normalized
     for game in schedule:
         matches = []
         for row in rows:
@@ -209,6 +275,9 @@ def reconcile(sport, schedule, rows, provenance, now):
                 if abs((timestamp(kickoff)-timestamp(game['start_time'])).total_seconds()) > 60: continue
             except (ValueError, TypeError): continue
             matches.append(row)
+        if any(r.get('_snapshot_conflict') for r in matches):
+            game['blocked_reason']=next(r['_snapshot_conflict'] for r in matches if r.get('_snapshot_conflict'))
+            continue
         if len(matches) > 1:
             game['blocked_reason'] = 'Multiple saved forecasts match official event; review required'
             continue
