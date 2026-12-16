@@ -1,5 +1,8 @@
 # Phase 1 verification
 
+**Deployment update (2026-12-16 UTC): Phase1 has since been approved, merged and deployed. Pre-deployment status below is historical. See [PHASE_1_DEPLOYMENT_REPORT.md](PHASE_1_DEPLOYMENT_REPORT.md) for final358-test CI, production verification, preservation evidence and residual risks. Phase2 has not started.**
+
+
 Local implementation tests; no production CI or deployment success is implied.
 
 | Check | Result |

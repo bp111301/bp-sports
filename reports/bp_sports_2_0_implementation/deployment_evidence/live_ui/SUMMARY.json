@@ -1,0 +1,48 @@
+{
+  "all_five_sports": true,
+  "widths": [
+    390,
+    768,
+    1440
+  ],
+  "initial_compact_views": 15,
+  "initial_detailed_views": 15,
+  "initial_findings": [
+    "Detailed CFB phone status exceeded panel by14px; repaired in PR42 and measured on final hosted revision",
+    "First CFB phone snapshot preceded feed population; targeted historical-game recheck passed",
+    "NHL desktop dialog exceeded initial10-second harness wait; targeted recheck passed"
+  ],
+  "final_hosted_status_rechecks": [
+    {
+      "sport": "CFB",
+      "passed": true
+    },
+    {
+      "sport": "NHL",
+      "passed": true
+    }
+  ],
+  "focused_dialog_rechecks": [
+    {
+      "sport": "CFB",
+      "width": 390,
+      "dialogPersisted": true,
+      "closedWithX": true
+    },
+    {
+      "sport": "NHL",
+      "width": 1440,
+      "dialogPersisted": true,
+      "closedWithX": true
+    }
+  ],
+  "corrected_score_cards_verified": 6,
+  "final_source_fingerprint": "a1a5f72b1f74b11eeda1e8a222a347986c095b320b024d0f0dbdb608cd5faa53",
+  "observed_checkout": "4751285aea986aa8805dc4fcb59aedb42ccf74d4",
+  "final_runtime_widths_verified": 3,
+  "limitations": [
+    "Selected matchups and bounded observation window, not every historical game",
+    "No new real postkickoff revision attempted; lock covered with production event timestamps and regression tests",
+    "Full suite ran in CI/local runtime, not inside hosted Python3.14 container"
+  ]
+}

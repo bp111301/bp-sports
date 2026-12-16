@@ -1,5 +1,8 @@
 # Remaining issues and blockers
 
+**Deployment update (2026-12-16 UTC): Phase1 has since been approved, merged and deployed. Pre-deployment status below is historical. See [PHASE_1_DEPLOYMENT_REPORT.md](PHASE_1_DEPLOYMENT_REPORT.md) for final358-test CI, production verification, preservation evidence and residual risks. Phase2 has not started.**
+
+
 1. **Approval/deployment pending.** Neither implementation PR is merged. New workflows have not run on production and new remote preview partitions are not yet published. Hosted Streamlit behavior cannot be verified as fixed without approved rollout.
 2. **NHL model limitations.** Frozen reference confidence is unreliable in audited extremes; missing PP/source features remain unavailable. Presentation safeguards do not repair the model or recover missing receipts. Phase2 requires a separately approved challenger.
 3. **Identity/source ownership.** Indiana–UCLA feature ownership remains unresolved. CBB401920567 changed opponents and401929280 neutral/orientation differences remain review cases. Never swap values or settle mismatched teams to clear a warning.
