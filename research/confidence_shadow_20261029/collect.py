@@ -16,6 +16,7 @@ from nhl_stats import report_rows
 def module(name,path):
  s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 cfb_validation=module('confidence_cfb_input_validation',ROOT/'research/cfb/input_validation.py')
+identity_quarantine=module('confidence_identity_quarantine',ROOT/'identity_quarantine.py')
 fit=module('shadow_fixed_bundle',ROOT/'research/confidence_projection_20261028/fit_final.py')
 e=fit.e
 audit=fit.e.audit
@@ -120,7 +121,7 @@ def cfb_inputs(existing):
  def official_summary(gid):
   data,r=fetch(f'https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event={gid}');header=json.loads(data)['header'];c=header['competitions'][0];sides={t['homeAway']:t for t in c['competitors']}
   if int(header['id'])!=gid:raise ValueError('Wrong ESPN CFB event identity')
-  return gid,{'game_id':gid,'home_id':int(sides['home']['id']),'away_id':int(sides['away']['id']),'home_score':sides['home'].get('score'),'away_score':sides['away'].get('score'),'start_time_utc':events.stamp(c['date']).isoformat(),'state':c['status']['type']['name'],'completed':c['status']['type']['completed'],'phase':c['status']['type']['state'],'source_receipt':r}
+  return gid,{'game_id':gid,'home_id':int(sides['home']['id']),'away_id':int(sides['away']['id']),'home_score':sides['home'].get('score'),'away_score':sides['away'].get('score'),'start_time_utc':events.stamp(c['date']).isoformat(),'state':c['status']['type']['name'],'completed':c['status']['type']['completed'],'phase':c['status']['type']['state'],'header_event_id':str(header['id']),'competition_event_id':str(c['id']),'neutral_site':c.get('neutralSite'),'source_receipt':r}
  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
   for gid,result in pool.map(official_summary,sorted(needed)):summaries[gid]=result;sources.append(result['source_receipt'])
  for s in supported.sort_values('exact_start').to_dict('records'):
@@ -263,7 +264,8 @@ def persist_reports(directory,summary,health):
  # retain every capture timestamp and their immutable content hashes.
  persistence=module('confidence_semantic',ROOT/'pipeline/semantic_state.py')
  transient=persistence.POLL_FIELDS|{'as_of_utc','observed_at_utc','new_targets',
-  'new_paired_forecasts','new_settlements','dropped_crossed_publish_margin','restored_runtime_inputs'}
+  'new_paired_forecasts','new_settlements','dropped_crossed_publish_margin','restored_runtime_inputs',
+  'current_source_receipt'}
  persistence.write_json_if_changed(Path(directory)/'summary.json',summary,ignored_fields=transient)
  persistence.write_json_if_changed(Path(directory)/'health.json',health,ignored_fields=transient)
 
@@ -277,7 +279,8 @@ def main():
  OUT.mkdir(parents=True,exist_ok=True)
  protected=[ROOT/'model/cfb/v1/frozen_bundle.joblib',ROOT/'data/cfb/ledger/prediction_ledger.csv',Path(args.nhl_root)/'model/nhl/v2_research/watchlist.joblib',Path(args.nhl_root)/'data/nhl/v2_research/prediction_ledger.csv']
  before={str(p):sha(p) for p in protected if p.exists()}
- fs=events.read_events(OUT/'forecasts.jsonl','forecast_key');ss=events.read_events(OUT/'settlements.jsonl','forecast_key');health={'checked_at_utc':now().isoformat(),'sports':{},'errors':[],'settlement_reviews':[],'frozen_sources':restored_sources};new_forecasts=[];new_settlements=[]
+ quarantines=identity_quarantine.load_quarantines(ROOT/'data/reliability/identity_quarantines.json')
+ fs=events.read_events(OUT/'forecasts.jsonl','forecast_key');ss=events.read_events(OUT/'settlements.jsonl','forecast_key');health={'checked_at_utc':now().isoformat(),'sports':{},'errors':[],'settlement_reviews':[],'identity_quarantines':[],'unresolved_identity_quarantine_count':0,'frozen_sources':restored_sources};new_forecasts=[];new_settlements=[]
  for sport in (['cfb','nhl'] if args.sport=='both' else [args.sport]):
   try:
    snapshot,official,coverage=(cfb_inputs if sport=='cfb' else nhl_inputs)(fs);health['sports'][sport]=coverage
@@ -289,7 +292,12 @@ def main():
      health['settlement_reviews'].append({'sport':sport,'forecast_key':key,'reason':str(exc),
                                           'saved_start_time_utc':f['start_time_utc'],
                                           'official_start_time_utc':official[int(f['game_id'])]['start_time_utc']})
-    except ValueError as exc:health['errors'].append({'sport':sport,'forecast_key':key,'error':'Settlement requires review: '+str(exc)})
+    except ValueError as exc:
+     # The original grader has rejected this event. Only an exact recorded
+     # historical incident may remain a visible unresolved quarantine.
+     incident=identity_quarantine.match_identity_quarantine(quarantines,f,official[int(f['game_id'])],str(exc))
+     if incident:health['identity_quarantines'].append(incident)
+     else:health['errors'].append({'sport':sport,'forecast_key':key,'error':'Settlement requires review: '+str(exc)})
    if any(sha(p)!=digest for p,digest in before.items()):raise ValueError('Protected reference or original ledger changed')
    append_time=now();eligible=[r for r in new_forecasts if events.stamp(r['start_time_utc'])>append_time+pd.Timedelta(minutes=10)]
    for r in eligible:events.validate_forecast(r,append_time)
@@ -301,10 +309,13 @@ def main():
    health['errors'].extend({'sport':sport,**gap} for gap in coverage.get('coverage_errors',[]))
   except Exception as exc:
    health['errors'].append({'sport':sport,'error':f'{type(exc).__name__}: {exc}'})
+ health['unresolved_identity_quarantine_count']=len(health['identity_quarantines'])
  summary=report(fs,ss)
  persist_reports(OUT,summary,health)
  print(json.dumps(health,indent=2),flush=True)
  if health['settlement_reviews']:
   print(f"::warning::{len(health['settlement_reviews'])} research settlements need start-time review. See the saved health report.")
+ if health['identity_quarantines']:
+  print(f"::warning::{len(health['identity_quarantines'])} acknowledged historical identity quarantines remain unresolved and excluded from grading. See incident IDs in health.json.")
  if health['errors']:raise SystemExit('Shadow source/provenance check failed; valid other-sport receipts were preserved')
 if __name__=='__main__':main()

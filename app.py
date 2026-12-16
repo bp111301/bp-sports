@@ -11,7 +11,7 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="phase1-stabilization-20261216":
+if getattr(game_center_ui,"UI_REVISION",None)!="phase1-verified-rollout-20261216":
     import preview_data,matchup_preview_ui,matchup_details_ui,matchup_analysis
     importlib.reload(preview_data)
     importlib.reload(matchup_analysis)
@@ -25,7 +25,7 @@ if getattr(game_center_ui,"UI_REVISION",None)!="phase1-stabilization-20261216":
     # Rebind score-loader imports retained by an existing Streamlit process.
     import navigation_ui
     importlib.reload(navigation_ui)
-    for name in ('prediction_reliability','dashboard_reliability','coverage_status_ui','registry_status_ui','cfb_display_forecasts','overview_ui','nfl_availability_ui','cbb_ui','compact_board_ui','nhl_ui','nba_ui','product_ui'):
+    for name in ('runtime_revision','prediction_reliability','dashboard_reliability','coverage_status_ui','registry_status_ui','cfb_display_forecasts','overview_ui','nfl_availability_ui','cbb_ui','compact_board_ui','nhl_ui','nba_ui','product_ui'):
         if name in sys.modules:importlib.reload(sys.modules[name])
 from game_center_ui import render_preferences, filter_favorites, score_html, confidence_html, render_score_refresh, render_header, render_host_chrome, board_route, render_information
 
@@ -526,10 +526,12 @@ elif sport == "CFB":
     c1, c2, c3 = st.tabs(["PREDICTIONS", "MODEL RECORD", "THE MODEL"])
 
     with c1:
-        if cfb_pred.empty:
-            st.error("The current CFB prediction feed is unavailable.")
+        ledger = load_csv("data/cfb/ledger/prediction_ledger.csv")
+        if cfb_pred.empty and ledger.empty:
+            st.info("No saved CFB forecasts are available. Check prediction coverage for supported or blocked games.")
         else:
-            ledger = load_csv("data/cfb/ledger/prediction_ledger.csv")
+            if cfb_pred.empty:
+                st.info("No current supported CFB forecasts. Historical saved games remain available below; postseason coverage is listed above.")
             with st.expander("How reliable are these confidence levels?"):
                 from confidence_ui import render_confidence_check
                 render_confidence_check(ledger, "CFB")

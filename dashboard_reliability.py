@@ -4,6 +4,13 @@ import math
 
 def assessment(sport, row):
     source = dict(row.get('details') or row)
+    if sport=='CFB':
+        from registry_status_ui import load_identity_quarantines
+        from identity_quarantine import quarantine_for_game
+        registry,_=load_identity_quarantines()
+        incident=quarantine_for_game(registry,'cfb',row.get('game_id',source.get('game_id'))) if registry is not None else None
+        if incident:
+            return dict(label=incident['label'],show_probability=False,reasons=[incident['reason']],state='identity_review')
     if sport != 'NHL':
         validation = source.get('input_validation')
         if not isinstance(validation,dict):validation={}
