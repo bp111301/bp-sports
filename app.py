@@ -11,7 +11,7 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="latest-cfb-pregame-20261204":
+if getattr(game_center_ui,"UI_REVISION",None)!="phase1-stabilization-20261216":
     import preview_data,matchup_preview_ui,matchup_details_ui,matchup_analysis
     importlib.reload(preview_data)
     importlib.reload(matchup_analysis)
@@ -25,7 +25,7 @@ if getattr(game_center_ui,"UI_REVISION",None)!="latest-cfb-pregame-20261204":
     # Rebind score-loader imports retained by an existing Streamlit process.
     import navigation_ui
     importlib.reload(navigation_ui)
-    for name in ('overview_ui','nfl_availability_ui','cbb_ui','compact_board_ui','nhl_ui','nba_ui','product_ui'):
+    for name in ('prediction_reliability','dashboard_reliability','coverage_status_ui','registry_status_ui','cfb_display_forecasts','overview_ui','nfl_availability_ui','cbb_ui','compact_board_ui','nhl_ui','nba_ui','product_ui'):
         if name in sys.modules:importlib.reload(sys.modules[name])
 from game_center_ui import render_preferences, filter_favorites, score_html, confidence_html, render_score_refresh, render_header, render_host_chrome, board_route, render_information
 
@@ -265,6 +265,10 @@ render_product_styles()
 board_view = "Detailed"
 if st.session_state.get("bp_page", "Board") == "Board":
     board_view = st.radio("View", ["Compact", "Detailed"], horizontal=True, label_visibility="collapsed", key="bp_board_view")
+
+if st.session_state.get("bp_page", "Board") == "Board":
+    from registry_status_ui import render_status
+    render_status(sport)
 
 if st.session_state.get("bp_page", "Board") != "Board":
     render_information(st.session_state["bp_page"])
@@ -539,6 +543,9 @@ elif sport == "CFB":
             forecasts = game_center_ui.load_scores()
             display_source = overview_ui.load_overview(('cfb_display',)).get('cfb_display', {}).get('data') or {}
             board = pd.DataFrame([project_row(r, display_source, verified_start=(game_center_ui.context('CFB',r['game_id'],r['home_team'],r['away_team'],forecasts) or {}).get('start_time_utc')) for r in board.to_dict('records')])
+            from coverage_status_ui import load_cfb_coverage,cfb_game_status
+            cfb_coverage=load_cfb_coverage()
+            board['input_validation']=[cfb_game_status(cfb_coverage,r['game_id']) or (r.get('input_validation') if isinstance(r.get('input_validation'),dict) else {}) for r in board.to_dict('records')]
             board["confidence"] = pd.to_numeric(board["confidence"], errors="coerce")
             board["home_win_prob"] = pd.to_numeric(board["home_win_prob"], errors="coerce")
             board["week"] = pd.to_numeric(board["week"], errors="coerce")
@@ -562,7 +569,7 @@ elif sport == "CFB":
                 f'''<div class="hero">
                   <div class="eyebrow">2026 • CFB WEEKS {week_text} • FROZEN V1</div>
                   <div class="hero-title">The B.P. Sports College Football Board</div>
-                  <div class="hero-copy">CFB V1 ranks the upcoming slate with a market-free ensemble built from team efficiency, Elo, talent, returning production and a dynamic early-season prior. Every displayed pick is a timestamped pregame snapshot.</div>
+                  <div class="hero-copy">CFB V1 ranks saved matchups with a market-free ensemble built from team efficiency, Elo, talent, returning production and a dynamic early-season prior. Every displayed pick is a timestamped pregame snapshot.</div>
                   <div class="stat-grid">
                     <div class="stat"><div class="stat-v">{len(board)}</div><div class="stat-l">Games tracked</div></div>
                     <div class="stat"><div class="stat-v">{strong_count}</div><div class="stat-l">70%+ picks</div></div>
@@ -575,13 +582,14 @@ elif sport == "CFB":
 
             top = board.iloc[0]
             top_pick = str(top["predicted_winner"])
-            top_prob = float(top["confidence"]) * 100
+            from dashboard_reliability import probability_label
+            top_prob = probability_label("CFB",top.to_dict(),float(top["confidence"]))
             st.markdown(
                 f'''<div class="spotlight">
-                  <div><div class="spot-title">B.P. TOP CFB CONFIDENCE</div>
+                  <div><div class="spot-title">HIGHEST SAVED CFB ESTIMATE</div>
                   <div class="spot-match">{html.escape(str(top["away_team"]))} @ {html.escape(str(top["home_team"]))} → {html.escape(top_pick)}</div>
-                  <div class="spot-note">Frozen CFB V1's highest-confidence game on the current board.</div></div>
-                  <div class="spot-prob">{top_prob:.1f}%<small>WIN CONFIDENCE</small></div>
+                  <div class="spot-note">Highest raw estimate across saved games; the selected date below filters the game list.</div></div>
+                  <div class="spot-prob">{html.escape(top_prob)}<small>CONFIDENCE STATUS</small></div>
                 </div>''',
                 unsafe_allow_html=True,
             )
@@ -639,11 +647,21 @@ elif sport == "CFB":
                     home = str(r["home_team"])
                     pick = str(r["predicted_winner"])
                     conf = float(r["confidence"])
+                    from dashboard_reliability import assessment
+                    reliability=assessment("CFB",r.to_dict())
+                    probability_text=f"{conf:.1%}" if reliability["show_probability"] else html.escape(reliability["label"])
+                    confidence_note=confidence_html(conf,"CFB") if reliability["show_probability"] else html.escape("; ".join(reliability["reasons"]))
                     home_prob = float(r["home_win_prob"])
                     away_prob = 1 - home_prob
+                    home_text=f"{home_prob:.1%}" if reliability["show_probability"] else "Unavailable"
+                    away_text=f"{away_prob:.1%}" if reliability["show_probability"] else "Unavailable"
+                    bar_width=conf*100 if reliability["show_probability"] else 0
                     tier, tier_class = confidence_tier(conf)
                     tier = "MODEL 70%+" if conf >= .70 else "MODEL 60%+" if conf >= .60 else "MODEL 55%+" if conf >= .55 else "CLOSE CALL"
                     accent = "#44d17a" if conf >= .70 else "#6ea8fe" if conf >= .60 else "#f5c451" if conf >= .55 else "#ff6b7a"
+                    if not reliability['show_probability']:
+                        tier='UNSUPPORTED' if reliability['state']=='unsupported' else 'INPUT REVIEW'
+                        tier_class='tier-lean'
                     kickoff = kickoff_ct(r['_display_kickoff']) if pd.notna(r['_display_kickoff']) else 'Kickoff TBD'
                     week = int(r["week"]) if pd.notna(r["week"]) else "—"
 
@@ -654,16 +672,16 @@ elif sport == "CFB":
                           <div class="match-row">{cfb_team_block(away)}<div class="at">@</div>{cfb_team_block(home, True)}</div>
                           <div class="pick-panel">
                             <div><div class="pick-label">B.P. SPORTS CFB V1 PICK</div><div class="pick-name">{html.escape(pick)}</div></div>
-                            <div class="prob">{conf*100:.1f}%<span>WIN CONFIDENCE</span></div>
+                            <div class="prob">{probability_text}<span>CONFIDENCE STATUS</span></div>
                           </div>
-                          <div class="bar"><div class="fill" style="width:{conf*100:.1f}%"></div></div>
+                          <div class="bar"><div class="fill" style="width:{bar_width:.1f}%"></div></div>
                           <div class="badges"><span class="badge badge-lock">PREGAME SNAPSHOT</span><span class="badge">MARKET-FREE PICK</span></div>
                           <div class="model-strip">
-                            <div class="model-cell"><div class="m">AWAY WIN</div><div class="v">{away_prob*100:.1f}%</div></div>
-                            <div class="model-cell"><div class="m">HOME WIN</div><div class="v">{home_prob*100:.1f}%</div></div>
+                            <div class="model-cell"><div class="m">AWAY WIN</div><div class="v">{away_text}</div></div>
+                            <div class="model-cell"><div class="m">HOME WIN</div><div class="v">{home_text}</div></div>
                             <div class="model-cell"><div class="m">MODEL</div><div class="v">CFB V1</div></div>
                           </div>
-                          {confidence_html(conf,"CFB")}
+                          {confidence_note}
                           <div class="layer-note">Snapshot ID: {html.escape(str(r.get("prediction_id", "")))}</div>
                         </div>''',
                         unsafe_allow_html=True,

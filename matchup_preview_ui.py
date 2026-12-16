@@ -1,5 +1,5 @@
 """Short editorial previews grounded in saved probabilities and sourced prior finals."""
-import html,json,math
+import html,json,math,hashlib,re
 from pathlib import Path
 from urllib.request import Request,urlopen
 import pandas as pd
@@ -8,6 +8,50 @@ from preview_data import game_id
 from matchup_analysis import analysis_sections, recent_results, checked_meetings, result_record
 PREVIEW_PATH=Path(__file__).parent/'data/matchup_previews.json'
 PREVIEW_URL='https://raw.githubusercontent.com/bp111301/bp-sports/main/data/matchup_previews.json'
+INDEX_URL=PREVIEW_URL.replace('matchup_previews.json','matchup_previews/index.json')
+INDEX_PATH=PREVIEW_PATH.parent/'matchup_previews/index.json'
+INDEX_LIMIT=2*1024*1024
+GAME_LIMIT=256*1024
+
+
+def _bounded_json(raw,limit):
+    if len(raw)>limit:raise ValueError('Analysis response exceeds declared limit')
+    value=json.loads(raw)
+    if not isinstance(value,dict):raise ValueError('Invalid analysis object')
+    return value
+
+
+def _remote(url,limit):
+    with urlopen(Request(url,headers={'User-Agent':'BP-Sports-Stories/2.0'}),timeout=8) as response:
+        return response.read(limit+1)
+
+
+def _entry(index,key):
+    entry=index.get('games',{}).get(key)
+    if not entry:raise ValueError('No analysis published for this game')
+    digest=entry.get('sha256','')
+    if not re.fullmatch('[0-9a-f]{64}',digest):raise ValueError('Invalid analysis digest')
+    if entry.get('path')!='games/'+digest+'.json':raise ValueError('Invalid analysis path')
+    if not 0<entry.get('bytes',0)<=GAME_LIMIT:raise ValueError('Invalid analysis size')
+    return entry
+
+
+def _checked_game(raw,entry,key):
+    if len(raw)!=entry['bytes'] or hashlib.sha256(raw).hexdigest()!=entry['sha256']:
+        raise ValueError('Analysis content verification failed')
+    value=_bounded_json(raw,GAME_LIMIT)
+    if value.get('sport','')+':'+str(value.get('game_id',''))!=key:raise ValueError('Analysis event mismatch')
+    return value
+
+
+def delivery_metadata(context,source,generated=None,reason=None,now=None):
+    now=pd.Timestamp.now(tz='UTC') if now is None else pd.to_datetime(now,utc=True)
+    observed=pd.to_datetime((context or {}).get('latest_context',context or {}).get('observed_at_utc'),utc=True,errors='coerce')
+    start=pd.to_datetime((context or {}).get('start_time_utc'),utc=True,errors='coerce')
+    # Frozen pregame analysis is expected after kickoff; don't label old completed games as failed refreshes.
+    stale=bool(pd.isna(observed) or observed>now or (pd.notna(start) and now<start and now-observed>pd.Timedelta(hours=2)))
+    return dict(source=source,generated_at_utc=generated,observed_at_utc=None if pd.isna(observed) else observed.isoformat(),stale=stale,reason=reason,cache_ttl_seconds=120)
+
 
 def valid_latest_context(context,sport,r,now=None):
     if not context:return None
@@ -23,7 +67,27 @@ def valid_latest_context(context,sport,r,now=None):
     except (ValueError,TypeError,KeyError):return None
 
 @st.cache_data(ttl=120,show_spinner=False)
-def load_previews():
+def load_previews(key=None):
+    if key is not None:
+        error=None
+        try:
+            index=_bounded_json(_remote(INDEX_URL,INDEX_LIMIT),INDEX_LIMIT)
+            entry=_entry(index,key)
+            context=_checked_game(_remote(INDEX_URL.rsplit('/',1)[0]+'/'+entry['path'],GAME_LIMIT),entry,key)
+            return {key:{**context,'_ui_delivery':delivery_metadata(context,'remote',index.get('generated_at_utc'))}}
+        except Exception as exc:error=type(exc).__name__+': '+str(exc)
+        try:
+            index=_bounded_json(INDEX_PATH.read_bytes(),INDEX_LIMIT);entry=_entry(index,key)
+            context=_checked_game((INDEX_PATH.parent/entry['path']).read_bytes(),entry,key)
+            return {key:{**context,'_ui_delivery':delivery_metadata(context,'bundled',index.get('generated_at_utc'),error)}}
+        except (OSError,ValueError,TypeError,KeyError):pass
+        try:
+            # Local-only migration fallback. Never download the legacy full-season feed for a game.
+            context=json.loads(PREVIEW_PATH.read_text()).get('games',{}).get(key)
+            if context:return {key:{**context,'_ui_delivery':delivery_metadata(context,'bundled legacy',reason=error)}}
+        except (OSError,ValueError,TypeError):pass
+        return {}
+    # Compatibility API only; normal matchup rendering always supplies a key.
     try:
         with urlopen(Request(PREVIEW_URL,headers={'User-Agent':'BP-Sports-Stories/1.0'}),timeout=8) as response:
             raw=response.read(16*1024*1024+1)
@@ -138,17 +202,36 @@ def comparison_html(sport,r,context):
 _CONTEXT_UNSET=object()
 
 def matchup_context(sport,r):
-    saved=load_previews().get(sport+':'+game_id(r['game_id']))
+    key=sport+':'+game_id(r['game_id'])
+    saved=load_previews(key).get(key)
     latest=valid_latest_context((saved or {}).get('latest_context'),sport,r)
     chosen=latest or valid_context(saved,sport,r)
-    return {**chosen,'_ui_context_updated':bool(latest)} if chosen else None
+    if not chosen:return None
+    delivery=(saved or {}).get('_ui_delivery',{})
+    if delivery:
+        # Recompute against the validated selected context, rather than a rejected latest context
+        # or the time a cached response first arrived.
+        delivery=delivery_metadata({k:v for k,v in chosen.items() if k!='latest_context'},delivery['source'],delivery.get('generated_at_utc'),delivery.get('reason'))
+    return {**chosen,'_ui_context_updated':bool(latest),'_ui_delivery':delivery}
 
-def render_preview(sport,r,model_label=None,context=_CONTEXT_UNSET,title='Matchup analysis'):
+def render_preview(sport,r,model_label=None,context=_CONTEXT_UNSET,title='Matchup analysis',show_probability=True):
     if context is _CONTEXT_UNSET:context=matchup_context(sport,r)
     st.markdown('#### '+title)
+    delivery=(context or {}).get('_ui_delivery',{})
+    if delivery:
+        status='Stale analysis' if delivery.get('stale') else 'Analysis source'
+        source=delivery.get('source','unknown')
+        refreshed=delivery.get('observed_at_utc') or 'unknown'
+        st.caption(f'{status}: {source} · Last successful context refresh: {refreshed} · Cached up to 120 seconds.')
+        if delivery.get('reason'):st.caption('Remote analysis unavailable; using saved context. '+delivery['reason'])
+    if not context:st.caption('Analysis data unavailable or failed event validation. The preserved pick remains available.')
     if context and context.get('venue'):st.caption(context['venue']+(' · Neutral site' if context.get('neutral_site') else ''))
     if not context:
-        for paragraph in matchup_story(sport,r,None,model_label):st.write(paragraph)
+        if show_probability:
+            for paragraph in matchup_story(sport,r,None,model_label):st.write(paragraph)
+        else:
+            st.write(str(r['away_team'])+' meets '+str(r['home_team'])+'. Sourced recent-results analysis is unavailable for this saved matchup.')
+            st.caption('The preserved raw estimate has not passed reliability checks; a trustworthy win probability is unavailable.')
         return
     sections=analysis_sections(sport,r,context)
     comparison_shown=False

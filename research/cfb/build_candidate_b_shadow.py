@@ -5,6 +5,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 import joblib,numpy as np,pandas as pd
 from settlement_guard import verify_bundle,eligible_snapshots
+from input_validation import filter_inputs, load_identity_history
 HERE=Path(__file__).parent
 def mod(name,file):
  s=importlib.util.spec_from_file_location(name,HERE/file);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
@@ -12,14 +13,21 @@ base=mod("base","backtest_baseline.py");pri=mod("pri","experiment_priors.py")
 def normcdf(x):
  x=np.asarray(x,float);return .5*(1+np.vectorize(math.erf)(x/np.sqrt(2)))
 def main():
- ap=argparse.ArgumentParser();ap.add_argument("--data-dir",default="runtime/cfb/matchup_line");ap.add_argument("--schedule",default="runtime/cfb/schedules/cfb_schedules_2026.csv.gz");ap.add_argument("--bundle",default="model/cfb/v2/candidate_b_bundle.joblib");ap.add_argument("--current",default="data/cfb/v2_shadow/current.csv");ap.add_argument("--ledger",default="data/cfb/v2_shadow/prediction_ledger.csv");ap.add_argument("--metadata",default="data/cfb/v2_shadow/metadata.json");ap.add_argument("--horizon-days",type=int,default=8);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument("--data-dir",default="runtime/cfb/matchup_line");ap.add_argument("--schedule",default="runtime/cfb/schedules/cfb_schedules_2026.csv.gz");ap.add_argument("--bundle",default="model/cfb/v2/candidate_b_bundle.joblib");ap.add_argument("--current",default="data/cfb/v2_shadow/current.csv");ap.add_argument("--ledger",default="data/cfb/v2_shadow/prediction_ledger.csv");ap.add_argument("--metadata",default="data/cfb/v2_shadow/metadata.json");ap.add_argument("--horizon-days",type=int,default=8);ap.add_argument("--input-receipts",default="data/cfb/input_receipts/observations.jsonl");a=ap.parse_args()
  manifest=verify_bundle(a.bundle,str(Path(a.bundle).parent/"candidate_b_manifest.json"))
  b=joblib.load(a.bundle)
  if b.get("version")!="CFB_V2_CANDIDATE_B" or b.get("status")!="PROSPECTIVE_SHADOW_ONLY":raise RuntimeError("Candidate B bundle identity/status mismatch")
  raw=pd.read_csv(Path(a.data_dir)/"cfb_matchup_line_2026.csv",low_memory=False);raw["season"]=pd.to_numeric(raw.season,errors="coerce");raw["week"]=pd.to_numeric(raw.week,errors="coerce");raw["game_id"]=pd.to_numeric(raw.game_id,errors="coerce")
- sch=pd.read_csv(a.schedule,low_memory=False);sch["game_id"]=pd.to_numeric(sch.game_id,errors="coerce");sch["kickoff"]=pd.to_datetime(sch.start_date,errors="coerce",utc=True);raw=raw.merge(sch[["game_id","kickoff","start_time_tbd"]].drop_duplicates("game_id"),on="game_id",how="left")
+ sch=pd.read_csv(a.schedule,low_memory=False);raw,validation=filter_inputs(raw,sch,load_identity_history(a.input_receipts,a.ledger));sch["game_id"]=pd.to_numeric(sch.game_id,errors="coerce");sch["kickoff"]=pd.to_datetime(sch.start_date,errors="coerce",utc=True);raw=raw.merge(sch[["game_id","kickoff","start_time_tbd"]].drop_duplicates("game_id"),on="game_id",how="left")
  now=pd.Timestamp.now(tz="UTC");f=raw[(raw.season==2026)&raw.kickoff.notna()&(raw.kickoff>now)&(raw.kickoff<=now+pd.Timedelta(days=a.horizon_days))].copy().reset_index(drop=True)
- if f.empty:raise SystemExit("No future 2026 games in shadow horizon")
+
+ if f.empty:
+     target=Path(a.current);target.parent.mkdir(parents=True,exist_ok=True)
+     columns=['prediction_id','model_version','snapshot_created_utc','game_id','season','week','kickoff_utc','kickoff_time_tbd','away_team','home_team','predicted_winner','home_win_prob','confidence','market_used_for_pick','status']
+     pd.DataFrame(columns=columns).to_csv(target,index=False)
+     target.with_name('input_validation.json').write_text(json.dumps({'states':validation,'eligible_games':0},indent=2)+'\n')
+     Path(a.metadata).write_text(json.dumps({'model_version':'CFB_V2_CANDIDATE_B','status':'PROSPECTIVE_SHADOW_ONLY','generated_at_utc':datetime.now(timezone.utc).isoformat(),'games':0,'legacy_ledger_preserved':True,'market_used_for_pick':False},indent=2)+'\n')
+     print('No eligible future games; unsupported or quarantined games receive no forecast.');return
  bx=base.build_matrix(f);px=pri.matrix(f,float(b["prior_k"]));cf=list(b["context_features"]);pf=list(b["prior_features"])
  pc=b["v1_context_model"].predict_proba(bx[cf])[:,1];pp=b["v1_prior_model"].predict_proba(px[pf])[:,1];pv=float(b["v1_context_weight"])*pc+float(b["v1_prior_weight"])*pp
  pred_margin=b["margin_model"].predict(bx[cf]);pm=normcdf(pred_margin/max(float(b["margin_sigma"]),1e-9));p=float(b["candidate_b_v1_weight"])*pv+float(b["candidate_b_margin_weight"])*pm
@@ -27,6 +35,7 @@ def main():
  out['kickoff_time_tbd']=f.start_time_tbd
  out=eligible_snapshots(out,pd.Timestamp.now(tz='UTC')).drop(columns='kickoff_time_tbd')
  cur=Path(a.current);cur.parent.mkdir(parents=True,exist_ok=True);out.to_csv(cur,index=False);led=Path(a.ledger)
+ cur.with_name('input_validation.json').write_text(json.dumps({'states':validation,'eligible_games':len(out)},indent=2)+'\n')
  if led.exists():
   old=pd.read_csv(led);ids=set(old.prediction_id.astype(str));add=out[~out.prediction_id.astype(str).isin(ids)];combined=pd.concat([old,add],ignore_index=True)
  else:combined=out.copy()

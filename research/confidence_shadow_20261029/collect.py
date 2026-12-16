@@ -15,6 +15,7 @@ from nhl_stats import report_rows
 
 def module(name,path):
  s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+cfb_validation=module('confidence_cfb_input_validation',ROOT/'research/cfb/input_validation.py')
 fit=module('shadow_fixed_bundle',ROOT/'research/confidence_projection_20261028/fit_final.py')
 e=fit.e
 audit=fit.e.audit
@@ -75,6 +76,20 @@ def strength_at(history,target):
  value=coef[lookup[int(target['home_team_id'])]]-coef[lookup[int(target['away_team_id'])]]
  return float(value),{'source_games':len(g),'source_max_date':str(pd.to_datetime(g.start_date,utc=True).max()) if len(g) else None,'target_source_calendar_date':str(date)}
 
+def cfb_target_coverage(eligible, raw, identity_history=()):
+ """Gate only new future targets; completed strength history stays untouched."""
+ if raw.game_id.map(cfb_validation.identifier).duplicated().any() or eligible.game_id.map(cfb_validation.identifier).duplicated().any():
+  raise ValueError('Duplicate CFB source identity')
+ inputs={cfb_validation.identifier(r['game_id']):r for r in raw.to_dict('records')}
+ states=[cfb_validation.classify_coverage(row,inputs.get(cfb_validation.identifier(row['game_id'])),receipts=identity_history) for row in eligible.to_dict('records')]
+ allowed={row['game_id'] for row in states if row['state']=='supported'}
+ supported=eligible[eligible.game_id.map(cfb_validation.identifier).isin(allowed)].copy()
+ return supported,states
+
+def cfb_coverage_errors(states):
+ return [{'game_id':r['game_id'],'state':r['state'],'error':'CFB supported shadow input requires review: '+ '; '.join(r['reasons'])}
+         for r in states if r['state'] in ('awaiting_required_data','temporarily_blocked')]
+
 def cfb_inputs(existing):
  sources=[]
  raw,r=table('https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_matchup_line/cfb_matchup_line_2026.csv');sources.append(r)
@@ -93,9 +108,8 @@ def cfb_inputs(existing):
  starts=pd.to_datetime(schedule.start_date,utc=True,format='mixed',errors='coerce');current=now();truth=lambda x:x.astype(str).str.lower().isin(['true','1','1.0'])
  eligible=schedule[starts.gt(current)&starts.le(current+pd.Timedelta(days=CONFIG['cfb_horizon_days']))&~truth(schedule.completed)&~truth(schedule.start_time_tbd)].copy()
  eligible['exact_start']=starts.loc[eligible.index]
- supported=eligible[truth(eligible.fbs_game)]
- missing=set(supported.game_id)-set(raw.game_id)
- if missing:raise ValueError('Missing FBS-vs-FBS shadow inputs: '+str(sorted(missing)))
+ identity_history=cfb_validation.load_identity_history(ROOT/'data/cfb/input_receipts/observations.jsonl',ROOT/'data/cfb/ledger/prediction_ledger.csv')
+ supported,coverage_states=cfb_target_coverage(eligible,raw,identity_history)
  targets=[];lookup=raw.set_index('game_id',drop=False)
  bases=set(e.cfb.base.PAIR_BASES+e.cfb.base.PRIOR_BASES+e.cfb.pri.BLEND_BASES)
  feature_cols={f'{prefix}{side}_{f}' for prefix in ['', 'prev_'] for side in ['home','away'] for f in bases}
@@ -126,7 +140,7 @@ def cfb_inputs(existing):
  if history.game_id.duplicated().any() or history[['home_points','away_points']].isna().any().any():raise ValueError('Invalid completed CFB strength history')
  snapshot={'sport':'cfb','input_snapshot_at_utc':now().isoformat(),'sources':sources,'targets':targets,'history':records(history)}
  official={gid:r for gid,r in summaries.items() if r['state']=='STATUS_FINAL' and r['completed'] and r['phase']=='post'}
- coverage={'supported_future_games':len(supported),'new_targets':len(targets),'unsupported_fbs_fcs_future_games':len(eligible[truth(eligible.fbs_participant)&~truth(eligible.fbs_game)])}
+ coverage={'supported_future_games':sum(r['state']!='unsupported' for r in coverage_states),'validated_future_games':len(supported),'games':coverage_states,'coverage_errors':cfb_coverage_errors(coverage_states),'unsupported_current_model_future_games':sum(r['state']=='unsupported' for r in coverage_states),'new_targets':len(targets),'unsupported_fbs_fcs_future_games':len(eligible[truth(eligible.fbs_participant)&~truth(eligible.fbs_game)])}
  return jsonable(snapshot),official,coverage
 
 def nhl_history_sources():
@@ -244,6 +258,15 @@ def report(forecasts,settled):
   results[sport]=entry
  return {'version':CONFIG['version'],'as_of_utc':nowstamp,'status':'prospective_confidence_research_only','comparison':'fresh reference and confidence challenger on the same captured inputs; original first forecasts unchanged','results':results}
 
+def persist_reports(directory,summary,health):
+ # Only derived reports use polling projection; forecasts/inputs/settlements
+ # retain every capture timestamp and their immutable content hashes.
+ persistence=module('confidence_semantic',ROOT/'pipeline/semantic_state.py')
+ transient=persistence.POLL_FIELDS|{'as_of_utc','observed_at_utc','new_targets',
+  'new_paired_forecasts','new_settlements','dropped_crossed_publish_margin','restored_runtime_inputs'}
+ persistence.write_json_if_changed(Path(directory)/'summary.json',summary,ignored_fields=transient)
+ persistence.write_json_if_changed(Path(directory)/'health.json',health,ignored_fields=transient)
+
 def main():
  a=argparse.ArgumentParser();a.add_argument('--reference-python',required=True);a.add_argument('--nhl-root',default=str(RUNTIME/'nhl_reference'));a.add_argument('--sport',choices=['cfb','nhl','both'],default='both');args=a.parse_args()
  versions={k:importlib.metadata.version(k) for k in RESEARCH_VERSIONS}
@@ -274,10 +297,13 @@ def main():
    health['sports'][sport]['new_paired_forecasts']=events.append(OUT/'forecasts.jsonl',eligible,'forecast_key')
    health['sports'][sport]['new_settlements']=events.append(OUT/'settlements.jsonl',new_settlements,'forecast_key')
    fs=events.read_events(OUT/'forecasts.jsonl','forecast_key');ss=events.read_events(OUT/'settlements.jsonl','forecast_key')
+   # Report genuine supported-game gaps after preserving valid captures and past settlements.
+   health['errors'].extend({'sport':sport,**gap} for gap in coverage.get('coverage_errors',[]))
   except Exception as exc:
    health['errors'].append({'sport':sport,'error':f'{type(exc).__name__}: {exc}'})
- summary=report(fs,ss);(OUT/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
- (OUT/'health.json').write_text(json.dumps(health,indent=2)+'\n');print(json.dumps(health,indent=2),flush=True)
+ summary=report(fs,ss)
+ persist_reports(OUT,summary,health)
+ print(json.dumps(health,indent=2),flush=True)
  if health['settlement_reviews']:
   print(f"::warning::{len(health['settlement_reviews'])} research settlements need start-time review. See the saved health report.")
  if health['errors']:raise SystemExit('Shadow source/provenance check failed; valid other-sport receipts were preserved')

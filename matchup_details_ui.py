@@ -40,7 +40,18 @@ def detail_payload(sport,row,model_label=None,settled=None):
     if sport=='CFB':preview.update(snapshot_created_utc=capture,kickoff_utc=source.get('kickoff_utc',start))
     if sport=='NBA':
         model_label={'injury':'NBA injury-adjusted','team':'NBA team model','legacy':'NBA V1'}.get(source.get('nba_pick_source'),model_label)
-    return dict(sport=sport,game_id=game_id(r['game_id']),home=home,away=away,p=p,pick=pick,prob=prob,capture=capture,start=start,settled=done,result=result,label=model_label or LABELS[sport],preview=preview)
+    from dashboard_reliability import assessment, lineage
+    if sport=='CFB':
+        from coverage_status_ui import load_cfb_coverage,cfb_game_status
+        validation=cfb_game_status(load_cfb_coverage(),r['game_id'])
+        if validation and validation['state'] in ('unsupported','temporarily_blocked','awaiting_required_data'):
+            source['input_validation']=validation
+            preview['input_validation']=validation
+    reliability=assessment(sport,{**r,'details':source})
+    history=lineage({**r,'details':source})
+    from dashboard_reliability import score_correction
+    correction=score_correction(sport,{**r,'details':source})
+    return dict(correction=correction,reliability=reliability,history=history,sport=sport,game_id=game_id(r['game_id']),home=home,away=away,p=p,pick=pick,prob=prob,capture=capture,start=start,settled=done,result=result,label=model_label or LABELS[sport],preview=preview)
 
 def render_details(payload,extras=None,now=None):
     d=payload;sport=d['sport']
@@ -53,7 +64,12 @@ def render_details(payload,extras=None,now=None):
 <h3 style="display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:1.15rem;line-height:1.4;margin:0;padding:0">
 <span style="background:{away_color};color:{text_color(away_color)};padding:5px 10px;border-radius:8px;overflow-wrap:anywhere">{esc(d['away'])}</span><span style="color:#a5b7d0;font-size:.9rem">{separator}</span><span style="background:{home_color};color:{text_color(home_color)};padding:5px 10px;border-radius:8px;overflow-wrap:anywhere">{esc(d['home'])}</span></h3></div>''',unsafe_allow_html=True)
     st.caption(d['label']+(' · experimental' if sport in ('NHL','CBB') else ' · saved pregame forecast'))
-    st.markdown(score_html(sport,d['game_id'],d['home'],d['away'],d['settled'],d['start'],now),unsafe_allow_html=True)
+    if d.get('correction'):
+        correction=d['correction']
+        st.write(f"Final · {d['away']} {correction['away_score']} — {d['home']} {correction['home_score']}")
+        st.caption('Official score correction · original settlement and win/loss counts preserved. Correction '+', '.join(correction['correction_ids']))
+    else:
+        st.markdown(score_html(sport,d['game_id'],d['home'],d['away'],d['settled'],d['start'],now),unsafe_allow_html=True)
     preview_context=matchup_context(sport,d['preview'])
     if sport=='CFB' and d['preview'].get('display_uses_latest_pregame'):
         st.caption('Latest saved pregame forecast · locked at kickoff. Season records retain their original first-saved forecasts.')
@@ -61,7 +77,15 @@ def render_details(payload,extras=None,now=None):
         from nfl_availability_ui import render_availability
         render_availability(d['game_id'])
         if d['preview'].get('display_uses_latest_pregame'):st.caption('Latest refreshed pregame forecast. The model record continues to use the original first saved snapshot.')
-    a,b=st.columns([1,1]);a.metric('Saved pick',d['pick']);b.metric('Saved confidence',f'{d["prob"]*100:.1f}%')
+    reliability=d.get('reliability',{'show_probability':True,'label':'Saved model estimate','reasons':[]})
+    a,b=st.columns([1,1]);a.metric('Saved pick',d['pick']);b.metric('Saved confidence',f'{d["prob"]*100:.1f}%' if reliability['show_probability'] else reliability['label'])
+    if not reliability['show_probability']:
+        st.warning(reliability['label']+' · '+'; '.join(reliability['reasons']).replace('_',' ')+'. The raw forecast remains preserved; this estimate has not passed input reliability checks.')
+    history=d.get('history',{})
+    st.caption(history.get('display_label','Original saved forecast'))
+    if history.get('original'):
+        original=history['original']
+        st.caption(f'Original saved pick: {original["pick"]} · {original["probability"]:.1%} · {original["captured_at_utc"]}. Season records use the original forecast.')
     if d['result']=='Win':st.success('Saved pick result: Win')
     elif d['result']=='Loss':st.error('Saved pick result: Loss')
     else:st.caption('Saved pick result: '+d['result'])
@@ -82,7 +106,8 @@ def render_details(payload,extras=None,now=None):
     from game_recap_ui import render_recap
     has_recap=render_recap(d,now)
     render_preview(sport,d['preview'],d['label'],context=preview_context,
-                   title='Matchup analysis · pregame' if has_recap else 'Matchup analysis')
+                   title='Matchup analysis · pregame' if has_recap else 'Matchup analysis',
+                   show_probability=reliability['show_probability'])
     if extras and extras.get('goalies'):
         from nhl_ui import goalie_text
         st.markdown('#### Saved goalie reports')
@@ -91,8 +116,29 @@ def render_details(payload,extras=None,now=None):
             st.write(name+': '+goalie_text(report))
             if report:st.caption('Captured '+str(report.get('captured_at_utc')))
         st.caption('Goalie reports are separate from the team-model probabilities above.')
+    with st.expander('Forecast history'):
+        from registry_status_ui import load_registry
+        registry=load_registry(sport,'projection')
+        records=[row for row in registry.get('games',[]) if str(row.get('game_id'))==str(d['game_id'])]
+        if not records:
+            st.caption('Durable revision history is unavailable for this game. The original forecast remains in its saved ledger; no closing revision is inferred.')
+        for record in records:
+            for key,label in [('original','First retained history record'),('current','Current validated record'),('closing','Closing validated record')]:
+                event=record.get(key)
+                if event:
+                    mode=event.get('provenance_mode','unverified')
+                    winner=event.get('predicted_winner')
+                    name=d['home'] if winner==event.get('home_id') else d['away'] if winner==event.get('away_id') else str(winner)
+                    if mode=='reconstructed':label+=' · reconstructed from preserved ledger'
+                    elif key=='original':label+=' · observed since registry rollout'
+                    st.write(label+': '+name+' · '+str(event.get('prediction_timestamp','time unavailable')))
+                    st.caption('Input validation: '+str(event.get('validation_status','unknown'))+' · revision '+str(event.get('event_id','unavailable')))
+            st.caption(str(record.get('revision_count',0))+' subsequent records. Historical evaluations continue to use their original cohorts.')
     with st.expander('About this pick & probability'):
-        st.markdown(confidence_html(d['prob'],sport,bool(audit)),unsafe_allow_html=True)
+        if reliability['show_probability']:
+            st.markdown(confidence_html(d['prob'],sport,bool(audit)),unsafe_allow_html=True)
+        else:
+            st.caption('The frozen raw model estimate is retained for audit and historical evaluation. A trustworthy win probability is unavailable for this input state.')
     capture=stamp(d['capture']);at=capture.tz_convert('America/Chicago').strftime('%b %d, %Y · %-I:%M %p CT') if pd.notna(capture) else 'unavailable'
     st.caption('Prediction saved: '+at+' · Game ID: '+d['game_id']+'. The saved pick and probability stay fixed after game time.')
 

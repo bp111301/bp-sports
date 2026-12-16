@@ -67,8 +67,8 @@ class ChallengerSafety(unittest.TestCase):
         ledger=ledger.assign(home_team='B',away_team='A',snapshot_created_utc='2026-10-28T00:01Z')
         actual=dict(game_id=1,home_team='A',away_team='B',neutral_site=True)
         before=ledger.copy(deep=True)
-        rows=receipts.receipt_payloads(pred,ledger,raw,bundle,{},'hash',now,{1:actual})
-        self.assertEqual(rows[0]['receipt_role'],'later_refresh_inputs_not_original_forecast')
+        with self.assertRaisesRegex(ValueError,'CFB input validation failed|feature ownership'):
+            receipts.receipt_payloads(pred,ledger,raw,bundle,{},'hash',now,{1:actual})
         pd.testing.assert_frame_equal(ledger,before)
         for schedule in ({},{1:{**actual,'neutral_site':False}},{1:{**actual,'away_team':'C'}}):
             with self.assertRaises(ValueError):
@@ -86,4 +86,16 @@ class ChallengerSafety(unittest.TestCase):
     def test_coverage_surfaces_missing_fcs_and_fbs_inputs(self):
         now,pred,ledger,raw,bundle=self.fixture();schedule=pd.DataFrame([dict(game_id=i,start_date='2026-10-29T01:00Z',fbs_game=i!=3,fbs_participant=True) for i in [1,2,3]])
         c=receipts.coverage(schedule,raw,pred,now);self.assertEqual(c['groups']['fbs_vs_fbs']['missing_feature_game_ids'],['2']);self.assertEqual(c['groups']['fbs_vs_fcs']['missing_feature_game_ids'],['3'])
+    def test_bowls_excluded_from_supported_health_but_supported_failures_remain(self):
+        now,pred,ledger,raw,bundle=self.fixture()
+        schedule=pd.DataFrame([dict(game_id=i,start_date='2026-10-29T01:00Z',fbs_game=True,fbs_participant=True,season_type='postseason' if i==2 else 'regular',home_team='Home',away_team='Away',home_id=10,away_id=20) for i in [1,2,3]])
+        report=receipts.coverage(schedule,raw,pred,now)
+        self.assertEqual(report['groups']['fbs_vs_fbs']['scheduled_games'],2)
+        self.assertEqual(report['groups']['fbs_vs_fbs']['missing_feature_game_ids'],['3'])
+        self.assertNotIn('2',report['groups']['fbs_vs_fbs']['missing_current_forecast_game_ids'])
+        self.assertEqual(report['state_counts']['unsupported'],1)
+        bowl=next(game for game in report['games'] if game['game_id']=='2')
+        self.assertEqual(bowl['home_team'],'Home');self.assertEqual(bowl['away_id'],'20')
+        self.assertEqual(bowl['start_time_utc'],'2026-10-29T01:00:00+00:00')
+        self.assertNotIn('home_win_prob',bowl)
 if __name__=='__main__':unittest.main()

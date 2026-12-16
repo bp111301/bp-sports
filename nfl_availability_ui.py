@@ -41,7 +41,7 @@ def project_row(row,payload=None,now=None):
     original=dict(r.get('details') or r)
     if created<=stamp(r.get('created',original.get('captured_at_utc'))):return r
     r.update(p=float(probability) if latest['v4_pick']==home else 1-float(probability),confidence=float(probability),created=created,
-             details={**original,**latest,'original_snapshot_captured_at_utc':original.get('captured_at_utc'),'display_uses_latest_pregame':True})
+             details={**original,**latest,'original_snapshot_captured_at_utc':original.get('captured_at_utc'),'original_home_win_prob':original.get('original_home_win_prob',r.get('p',float(original['v4_adjusted_confidence']) if original['v4_pick']==home else 1-float(original['v4_adjusted_confidence']))),'display_uses_latest_pregame':True})
     return r
 
 def card_note(game_id,now=None):

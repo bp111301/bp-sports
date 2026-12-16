@@ -55,3 +55,58 @@ def test_changed_start_is_logged_for_review_without_failing_collection(tmp_path,
     assert health['errors'] == []
     assert [r['forecast_key'] for r in health['settlement_reviews']] == ['cfb:42']
     assert m.events.read_events(tmp_path/'settlements.jsonl', 'forecast_key') == {}
+
+
+def cfb_gate_fixture():
+    regular=dict(game_id=100,home_team='Indiana',away_team='UCLA',home_id=84,away_id=26,
+                 season_type='regular',fbs_game=True,neutral_site=True)
+    bowl={**regular,'game_id':200,'season_type':'postseason','season_type_id':3}
+    raw=dict(game_id=100,home_team='Indiana',away_team='UCLA',home_team_id=84,away_team_id=26,
+             home_pregame_elo=1657,away_pregame_elo=2052)
+    return regular,bowl,raw
+
+
+def test_cfb_bowl_without_matchup_inputs_is_unsupported_and_does_not_fail():
+    regular,bowl,raw=cfb_gate_fixture()
+    supported,states=m.cfb_target_coverage(pd.DataFrame([regular,bowl]),pd.DataFrame([raw]))
+    assert supported.game_id.tolist()==[100]
+    assert next(row for row in states if row['game_id']=='200')['state']=='unsupported'
+    assert m.cfb_coverage_errors(states)==[]
+
+
+def test_cfb_missing_regular_inputs_still_produce_failure():
+    regular,bowl,raw=cfb_gate_fixture()
+    supported,states=m.cfb_target_coverage(pd.DataFrame([regular,bowl]),pd.DataFrame(columns=['game_id']))
+    assert supported.empty
+    errors=m.cfb_coverage_errors(states)
+    assert len(errors)==1 and errors[0]['game_id']=='100'
+    assert errors[0]['state']=='awaiting_required_data'
+
+
+def test_cfb_identity_conflict_and_archived_neutral_reversal_quarantine():
+    regular,bowl,raw=cfb_gate_fixture()
+    receipt=dict(game_id=100,home_team='UCLA',away_team='Indiana',feature_vectors={'context':{'elo_diff':-1024}})
+    for inputs,history in [({**raw,'home_team_id':26},[]),(raw,[receipt])]:
+        supported,states=m.cfb_target_coverage(pd.DataFrame([regular]),pd.DataFrame([inputs]),history)
+        assert supported.empty
+        assert m.cfb_coverage_errors(states)[0]['state']=='temporarily_blocked'
+    assert raw['home_pregame_elo']==1657
+
+
+def test_cfb_scope_failure_preserves_existing_past_settlement(tmp_path,monkeypatch):
+    monkeypatch.setattr(m,'OUT',tmp_path)
+    regular,bowl,raw=cfb_gate_fixture()
+    _,states=m.cfb_target_coverage(pd.DataFrame([regular,bowl]),pd.DataFrame(columns=['game_id']))
+    current=m.now();start=current-pd.Timedelta(days=1)
+    forecast=dict(forecast_key='saved:cfb:42',sport='cfb',game_id=42,home_id=2,away_id=3,
+                  start_time_utc=start.isoformat(),captured_at_utc=(start-pd.Timedelta(days=1)).isoformat(),reference_home_win_prob=.7,challenger_home_win_prob=.6)
+    m.events.append(tmp_path/'forecasts.jsonl',[forecast],'forecast_key')
+    official=dict(game_id=42,home_id=2,away_id=3,home_score=21,away_score=10,
+                  start_time_utc=start.isoformat(),state='STATUS_FINAL')
+    monkeypatch.setattr(m,'cfb_inputs',lambda existing:({'sport':'cfb'}, {42:official}, {'coverage_errors':m.cfb_coverage_errors(states)}))
+    monkeypatch.setattr(m,'forecasts',lambda *args:[])
+    monkeypatch.setattr(m.sys,'argv',['collect','--sport','cfb','--reference-python','unused'])
+    with pytest.raises(SystemExit):m.main()
+    assert len(m.events.read_events(tmp_path/'settlements.jsonl','forecast_key'))==1
+    health=json.loads((tmp_path/'health.json').read_text())
+    assert health['errors'][0]['game_id']=='100'

@@ -6,6 +6,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from pipeline.semantic_state import write_json_if_changed
 from game_status import espn_game,nhl_game,matches,nfl_saved_start
 from preview_data import game_id,stamp,team
 ROOT=Path(__file__).resolve().parents[1]
@@ -81,6 +82,6 @@ def build():
         else:g=fresh.get(key)
         if matches(g,r['sport'],r['home_team'],r['away_team']):saved[key]={**g,'game_id':r['game_id']}
         else:errors.append(key+' no verified regular-season status')
-    path.write_text(json.dumps(dict(updated_at_utc=checked,purpose='Presentation-only scores; saved probabilities and grading unchanged',games=saved,errors=errors),indent=2,allow_nan=False)+'\n')
+    write_json_if_changed(path,dict(updated_at_utc=checked,purpose='Presentation-only scores; saved probabilities and grading unchanged',games=saved,errors=sorted(set(errors))))
     print(json.dumps(dict(games=len(saved),errors=errors),indent=2))
 if __name__=='__main__':build()

@@ -23,7 +23,7 @@ jobs:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # A rerun must append to the current ledger, not replay an old checkout.
           ref: main
@@ -31,12 +31,12 @@ jobs:
         id: reference
         run: |
           echo "revision=$(python -c 'import json; print(json.load(open("research/confidence_shadow_20261029/config.json"))["nhl_reference_commit"])')" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ steps.reference.outputs.revision }}
           path: runtime/confidence_shadow/nhl_reference
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
           cache: pip
@@ -44,7 +44,7 @@ jobs:
             research/confidence_shadow_20261029/requirements-research.txt
             research/confidence_shadow_20261029/requirements-reference.txt
       - name: Cache immutable historical source inputs
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             runtime/challengers_20261028/cfb/matchup_line/cfb_matchup_line_2025.csv

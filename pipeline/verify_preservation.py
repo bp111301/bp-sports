@@ -60,6 +60,10 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--base',default='HEAD');args=parser.parse_args()
     changed=subprocess.check_output(['git','diff','--name-only',args.base],text=True).splitlines()
     for path in changed:
+        if path.startswith('versioned_runs/'):
+            prior=subprocess.run(['git','cat-file','-e',args.base+':'+path],capture_output=True)
+            if prior.returncode==0:
+                raise SystemExit('Published versioned research output changed: '+path)
         if path.startswith('model/') or (path.startswith('research/') and '/results/' in path):
             raise SystemExit('Frozen model or historical evaluation changed: '+path)
     for path,(keys,mutable) in RULES.items():

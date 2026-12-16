@@ -60,6 +60,12 @@ def prepare_compact(sport, payload, score_feed, now, cbb=None):
         from cfb_display_forecasts import project_row
         forecasts = (payload.get('cfb_display', {}).get('data') or {})
         board = pd.DataFrame([project_row(r, forecasts, now, r['start']) for r in board.to_dict('records')], columns=list(dict.fromkeys([*board.columns, 'confidence'])))
+    if sport=='CFB' and payload.get('cfb_coverage'):
+        from coverage_status_ui import cfb_game_status
+        for index,r in board.iterrows():
+            validation=cfb_game_status(payload['cfb_coverage'],r.game_id)
+            if validation:
+                details=dict(r.details);details['input_validation']=validation;board.at[index,'details']=details
     board['confidence'] = board.p.where(board.p.ge(.5),1-board.p)
     board['date'] = board.start.map(lambda value:value.tz_convert('America/Chicago').strftime('%Y-%m-%d') if pd.notna(value) else 'Time TBD')
     return board.sort_values(['start','game_id'],na_position='last'), available
@@ -111,6 +117,9 @@ def compact_html(r, feed, now):
         if final_h is not None and final_a is not None: h,a = final_h,final_a
         elif not status or status.get('state') != 'final': h=a=None
         state = 'Final' if h is not None and a is not None else 'Final · score unavailable'
+    from dashboard_reliability import score_correction
+    correction=score_correction(r.sport,r.to_dict())
+    if correction:h,a=correction['home_score'],correction['away_score']
     pick = r.home if r.p >= .5 else r.away
     grade_class = ('win' if (r.p>=.5)==r.y else 'loss') if r.settled else 'pending'
     grade = ('Pick won' if grade_class=='win' else 'Pick lost') if r.settled else 'Final · Awaiting grading' if state.startswith('Final') else ('Latest pregame pick' if now < r.start else 'Locked at kickoff') if d.get('display_uses_latest_pregame') else 'Saved pregame pick'
@@ -125,7 +134,7 @@ def compact_html(r, feed, now):
     away_color=team_color(r.sport,r.away,d.get('away_team_id'))
     home_color=team_color(r.sport,r.home,d.get('home_team_id'))
     pick_color=home_color if r.p>=.5 else away_color
-    availability_note=''
+    availability_note='<div class="bp-mini-reliability">Official score correction · saved grading unchanged</div>' if correction else ''
     probability_available=pd.notna(r.confidence) and 0<=r.confidence<=1
     probability_text=f'{r.confidence:.1%}' if probability_available else 'Unavailable'
     bar_style='' if probability_available else 'display:none'
@@ -136,11 +145,16 @@ def compact_html(r, feed, now):
         if not r.settled and context_for(r.game_id).get('qb_review_required'):
             probability_text='Review';bar_style='display:none'
         if d.get('display_uses_latest_pregame'):availability_note+='<div style="font-size:.60rem;color:#91bfff;margin-top:4px">Updated pregame pick</div>'
+    from dashboard_reliability import assessment
+    reliability=assessment(r.sport,r.to_dict())
+    if not reliability['show_probability']:
+        probability_text=esc(reliability['label']);bar_style='display:none';bar_width=0
+        availability_note+='<div class="bp-mini-reliability">'+esc('; '.join(reliability['reasons']).replace('_',' '))+'</div>'
     card = f'''<div class="bp-mini" style="--bp-away:{away_color};--bp-home:{home_color};--bp-pick:{accent_color(pick_color)};--bp-away-tint:{away_color}38;--bp-home-tint:{home_color}38">
       <div class="bp-mini-top"><span>{esc(r.sport)} · {esc(state)}</span><span>{esc(detail)}</span></div>
       <div class="bp-mini-team"><span class="bp-mini-badge" style="background:{away_color};color:{text_color(away_color)}">{esc(short_name(r.away,r.sport,d.get('away_team_id')))}</span><span class="bp-mini-name">{esc(team_label(r.sport,r.away))}</span><strong>{a if a is not None else '—'}</strong></div>
       <div class="bp-mini-team"><span class="bp-mini-badge" style="background:{home_color};color:{text_color(home_color)}">{esc(short_name(r.home,r.sport,d.get('home_team_id')))}</span><span class="bp-mini-name">{esc(team_label(r.sport,r.home))}</span><strong>{h if h is not None else '—'}</strong></div>
-      <div class="bp-mini-pick"><span class="bp-mini-selected">SAVED PICK <b>{esc(pick)}</b><small class="{grade_class}">{grade}</small></span><span class="bp-mini-confidence"><b>{probability_text}</b><small>WIN PROBABILITY</small></span></div>
+      <div class="bp-mini-pick"><span class="bp-mini-selected">SAVED PICK <b>{esc(pick)}</b><small class="{grade_class}">{grade}</small></span><span class="bp-mini-confidence"><b>{probability_text}</b><small>{"WIN PROBABILITY" if reliability["show_probability"] else "CONFIDENCE STATUS"}</small></span></div>
       <div class="bp-mini-bar" style="{bar_style}"><div style="width:{bar_width:.1f}%"></div></div>
       {availability_note}
       <div class="bp-mini-link"><span>Story & stats</span><span aria-hidden="true">↗</span></div>
@@ -163,6 +177,9 @@ def render_compact(sport):
     else:
         keys=SPORT_SOURCES[sport]+(('nfl_availability',) if sport=='NFL' else ())
         payload = load_overview(keys)
+    if sport=='CFB':
+        from coverage_status_ui import load_cfb_coverage
+        payload={**payload,'cfb_coverage':load_cfb_coverage()}
     board, available = prepare_compact(sport,payload,feed,now,cbb)
     key = {'NFL':'nfl','CFB':'cfb','NHL':'nhl','NBA':'nba'}.get(sport)
     if (sport == 'CBB' and cbb is None) or (key and not available.get(key)):
@@ -219,7 +236,7 @@ html,body,.stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"]{max-w
 .bp-mini-name{flex:1;min-width:0;font-size:.9rem;font-weight:750;overflow-wrap:normal;word-break:normal}.bp-mini-team strong{font-size:1.2rem}
 .bp-mini-pick{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #29394e;padding-top:10px;margin-top:11px;font-size:.7rem;color:#91a9c8}.bp-mini-pick b{color:#deebff}.bp-mini-pick small{font-size:.55rem;margin-left:5px}.bp-mini-pick .win{color:#82e9ad}.bp-mini-pick .loss{color:#ff9aa6}
 .bp-mini-selected{flex:1 1 150px;min-width:0;overflow-wrap:normal;word-break:normal}.bp-mini-selected b,.bp-mini-selected small{display:block;margin:3px 0 0}
-.bp-mini-confidence{flex:0 0 100px;text-align:right}.bp-mini-confidence b{font-size:1.3rem;font-weight:900}.bp-mini-confidence small{display:block;white-space:nowrap;margin:3px 0 0;letter-spacing:.05em}
+.bp-mini-confidence{flex:0 0 100px;text-align:right}.bp-mini-confidence b{font-size:1.05rem;font-weight:900;overflow-wrap:anywhere}.bp-mini-reliability{font-size:.68rem;color:#f0ce8a;margin-top:8px;overflow-wrap:anywhere}.bp-mini-confidence small{display:block;white-space:nowrap;margin:3px 0 0;letter-spacing:.05em}
 .bp-mini-bar{height:7px;background:#26364c;border-radius:99px;overflow:hidden;margin-top:11px}.bp-mini-bar>div{height:100%;border-radius:99px;background:linear-gradient(90deg,#6ea8fe,#c1d7ff)}
 .bp-mini{background:radial-gradient(ellipse at 0 0,var(--bp-away-tint),transparent 65%),radial-gradient(ellipse at 100% 100%,var(--bp-home-tint),transparent 65%),#101925;border-left:4px solid var(--bp-pick)}
 .bp-mini-badge{box-shadow:inset 0 0 0 1px #ffffff30}.bp-mini-confidence b{color:var(--bp-pick)}.bp-mini-bar>div{background:linear-gradient(90deg,var(--bp-pick),#d4e6ff)}

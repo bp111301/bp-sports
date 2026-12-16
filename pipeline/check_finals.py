@@ -19,7 +19,10 @@ def atomic_text(path,text):
     temporary=path.with_suffix(path.suffix+'.partial');temporary.write_text(text);temporary.replace(path)
 
 def write_json(path,value):
-    atomic_text(path,json.dumps(value,indent=2,allow_nan=False)+'\n')
+    # Load alongside this runner: research branches have a different pipeline package.
+    spec=importlib.util.spec_from_file_location("bp_semantic_state",Path(__file__).with_name("semantic_state.py"))
+    persistence=importlib.util.module_from_spec(spec);spec.loader.exec_module(persistence)
+    return persistence.write_json_if_changed(path,value)
 
 def write_settlements(path,before,after,mutable):
     """Preserve the original CSV forecast cell strings, including legacy precision."""

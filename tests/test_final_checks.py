@@ -254,7 +254,8 @@ def test_grading_does_not_advance_forecast_health(tmp_path,monkeypatch):
     m.nba(NOW+pd.Timedelta(hours=1))
     result=json.loads(path.read_text())
     assert result['updated_at_utc']=='2026-10-06T12:00Z'
-    assert result['results_checked_at_utc']==(NOW+pd.Timedelta(hours=1)).isoformat()
+    # Polling-only checks retain the last durable grading transition.
+    assert result['results_checked_at_utc']==NOW.isoformat()
 
 
 def test_nfl_update_grades_only_confirmed_finals_and_keeps_legacy_forecast_cells(tmp_path,monkeypatch):
@@ -286,3 +287,34 @@ def test_cfb_schedule_retries_malformed_download(monkeypatch):
  monkeypatch.setattr(checks,'get_response',lambda *a,**k:SimpleNamespace(content=next(calls)))
  monkeypatch.setattr(checks,'sleep',lambda _:None)
  assert checks.cfb_schedule('source').iloc[0].home_team=='A'
+
+
+def test_100_complete_grading_polls_create_zero_git_changes(tmp_path,monkeypatch):
+    import subprocess,sys
+    test_nba_final_check_appends_once_without_loading_or_changing_forecasts(tmp_path,monkeypatch)
+    monkeypatch.setattr(sys,'argv',['check_finals.py','nba'])
+    m.main()  # establish initial durable health status
+    subprocess.run(['git','init','-q'],check=True)
+    subprocess.run(['git','add','.'],check=True)
+    subprocess.run(['git','-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture'],check=True)
+    for _ in range(100):m.main()
+    assert subprocess.check_output(['git','status','--porcelain'])==b''
+    assert subprocess.check_output(['git','rev-list','--count','HEAD']).strip()==b'1'
+    assert len(Path('data/nba/prospective/results.jsonl').read_text().splitlines())==1
+
+
+def test_100_nfl_grading_checks_leave_git_clean(tmp_path,monkeypatch):
+    import subprocess
+    from types import SimpleNamespace
+    monkeypatch.chdir(tmp_path)
+    directory=Path('data/ledger');directory.mkdir(parents=True)
+    row=dict(prediction_id='nfl1',game_id='2026_01_DET_OTT',home_team='DET',away_team='OTT',captured_at_utc='2026-10-06T22:00Z',scored_at_utc='2026-10-07T03:00Z',settlement_status='final',actual_home_score=3,actual_away_score=2)
+    pd.DataFrame([row]).to_csv(directory/'prediction_ledger.csv',index=False)
+    monkeypatch.setattr(m,'get_response',lambda url:SimpleNamespace(text='game_id,home_team,away_team,gameday\n2026_01_DET_OTT,DET,OTT,2026-10-06\n'))
+    monkeypatch.setattr(m,'espn_events',lambda sport,dates:[])
+    monkeypatch.setattr(m,'module',lambda path:SimpleNamespace(metrics=lambda rows,*args:{'games':len(rows)}))
+    m.nfl(NOW)
+    subprocess.run(['git','init','-q'],check=True);subprocess.run(['git','add','.'],check=True)
+    subprocess.run(['git','-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture'],check=True)
+    for i in range(100):m.nfl(NOW+pd.Timedelta(minutes=i))
+    assert subprocess.check_output(['git','status','--porcelain'])==b''

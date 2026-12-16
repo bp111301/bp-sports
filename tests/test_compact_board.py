@@ -22,7 +22,8 @@ class CompactBoardTests(unittest.TestCase):
         refreshed,_=prepare_compact('NHL',payload,changed,now)
         self.assertEqual(board.iloc[0].p,refreshed.iloc[0].p)
         self.assertFalse(refreshed.iloc[0].settled)
-        self.assertIn('60.0%',compact_html(refreshed.iloc[0],changed,now))
+        self.assertIn('Limited data',compact_html(refreshed.iloc[0],changed,now))
+        self.assertNotIn('60.0%',compact_html(refreshed.iloc[0],changed,now))
         self.assertIn('Saved pregame pick',compact_html(refreshed.iloc[0],changed,now))
 
     def test_nba_board_preserves_injury_adjusted_saved_forecast(self):
