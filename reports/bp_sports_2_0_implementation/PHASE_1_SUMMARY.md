@@ -1,5 +1,8 @@
 # Phase 1 implementation review
 
+**Deployment update (2026-12-16 UTC): Phase1 has since been approved, merged and deployed. Pre-deployment status below is historical. See [PHASE_1_DEPLOYMENT_REPORT.md](PHASE_1_DEPLOYMENT_REPORT.md) for final358-test CI, production verification, preservation evidence and residual risks. Phase2 has not started.**
+
+
 Status: implemented on `implementation/bp-sports-2-phase1` for review. **Not merged or deployed.** This phase adds safeguards and infrastructure; it does not improve frozen model accuracy or promote a challenger.
 
 | Issue | Implementation outcome | Limit / verification |

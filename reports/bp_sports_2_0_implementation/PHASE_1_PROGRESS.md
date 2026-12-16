@@ -1,5 +1,7 @@
 # Phase 1 progress
 
+**Current status (2026-12-16 UTC): owner-approved Phase1 rollout deployed and independently verified. Earlier no-merge/no-deploy statements below describe the pre-approval checkpoints and are superseded. Read PHASE_1_DEPLOYMENT_REPORT.md for final evidence and limitations. Phase2 not started.**
+
 ## Baseline and safeguards
 - Worktree: `/workspace/bp-2-phase1`; branch: `implementation/bp-sports-2-phase1`.
 - Base: `753ee335b2c59844e77514c47ced6feec1201140` (origin/main at start).
@@ -141,3 +143,12 @@ Commits: setup commit follows; obtain with `git log --oneline -5`.
 - PR41 merged7eac079578ab6a645567264bae0ecbd9cba61682 after latest-head CI49705885578 passed358tests. Production corrected registry49706237211, corrections49706232270, scores49706221158, NFL49706221139 and five-sport grading49706395723 all pass. A later preview refresh49707111740 also passed.
 - Hosted source fingerprint independently matched at390/768/1440; observed Python3.14.11/Streamlit1.66.1/pandas3.1.2. All six official corrected score pairs and labels verified in actual cards. Final frozen artifact/ledger comparison passes.
 - Full hosted geometry sweep found one real remaining issue: Detailed CFB unsupported confidence label exceeded its326px phone panel by14px. A scoped reliability-status class reduces/wraps only textual statuses; ordinary numeric probabilities and team colors remain unchanged. A later mobile .prob nowrap rule was explicitly overridden; local390px CFB panel now scrollWidth==clientWidth326. This repair is reviewed in a final small UI PR before declaring no clipping.
+
+## Final controlled rollout checkpoint — verified
+- PR42 merged4751285aea986aa8805dc4fcb59aedb42ccf74d4 after CI49708528573 passed358tests. Final hosted CFB/NHL390px textual confidence panels measured without clipping; no exceptions. All-three-width final runtime fingerprint matches `a1a5f72b1f74b11eeda1e8a222a347986c095b320b024d0f0dbdb608cd5faa53` and checkout4751285.
+- Latest production NFL49708786418 and scores49708786664 passed on4751285. Five-sport checking49708229809 passed. Final evidence preserves initial failures and their remedies; no checks bypassed.
+- Final preservation snapshot03:18:44UTC:325frozen artifact entries unchanged,25ledger paths preserved, four append-only receipt prefixes intact, zero errors across six explicitly fetched branches. Legitimate new rows retained.
+- Remote preview index2399games validated, all local published hashes and five remote sport samples pass. Six official correction scorecards verified publicly. Lineage hashes/unique captures/kickoff locks pass, including16NFL games with original plus new observed captures.
+- Final report: PHASE_1_DEPLOYMENT_REPORT.md. Browser sweep30views plus targeted rechecks recorded under deployment_evidence/live_ui. Initial clipping and two harness timing limitations remain recorded alongside successful final rechecks.
+- Owner403settings/security, unresolved identity/feature reviews, runtime mismatch and unobserved long-term notification delivery remain explicit. No guessed grading, frozen model edit, historical rewrite or Phase2 development.
+- Resume: review final report; preserve evolving legitimate data in any rollback. Do not repeat full audit/backtests or start Phase2 without separate authorization. Report/evidence publication is the remaining administrative step.
