@@ -11,7 +11,7 @@ from matchup_preview_ui import render_preview
 from matchup_details_ui import details_button
 from cfb_board_ui import dated_board, date_choices, games_on_date, date_label
 import game_center_ui
-if getattr(game_center_ui,"UI_REVISION",None)!="phase1-verified-rollout-20261216-r2":
+if getattr(game_center_ui,"UI_REVISION",None)!="phase1-verified-rollout-20261216-r3":
     import preview_data,matchup_preview_ui,matchup_details_ui,matchup_analysis
     importlib.reload(preview_data)
     importlib.reload(matchup_analysis)
@@ -111,6 +111,7 @@ header[data-testid="stHeader"]{display:none}
 .pick-label{font-size:.61rem;color:var(--bp-muted);font-weight:900;letter-spacing:.1em}
 .pick-name{font-size:1.35rem;font-weight:1000;letter-spacing:-.03em;margin-top:2px}
 .prob{text-align:right;font-size:1.65rem;font-weight:1000;letter-spacing:-.045em}
+.bp-confidence-state{font-size:1rem!important;line-height:1.3;max-width:160px;min-width:0;white-space:normal!important;overflow-wrap:anywhere}
 .prob span{display:block;font-size:.58rem;color:var(--bp-muted);font-weight:850;letter-spacing:.08em}
 .bar{height:7px;background:#252c36;border-radius:99px;overflow:hidden;margin-top:11px}
 .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#78aaff,#c1d7ff)}
@@ -674,7 +675,7 @@ elif sport == "CFB":
                           <div class="match-row">{cfb_team_block(away)}<div class="at">@</div>{cfb_team_block(home, True)}</div>
                           <div class="pick-panel">
                             <div><div class="pick-label">B.P. SPORTS CFB V1 PICK</div><div class="pick-name">{html.escape(pick)}</div></div>
-                            <div class="prob">{probability_text}<span>CONFIDENCE STATUS</span></div>
+                            <div class="prob{' bp-confidence-state' if not reliability['show_probability'] else ''}">{probability_text}<span>CONFIDENCE STATUS</span></div>
                           </div>
                           <div class="bar"><div class="fill" style="width:{bar_width:.1f}%"></div></div>
                           <div class="badges"><span class="badge badge-lock">PREGAME SNAPSHOT</span><span class="badge">MARKET-FREE PICK</span></div>
