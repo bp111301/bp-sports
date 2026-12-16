@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-16T02:34:03.997053+00:00",
+  "checked_at_utc": "2026-12-16T02:51:17.543723+00:00",
   "sports": {
     "cfb": {
       "supported_future_games": 0,
@@ -180,27 +180,23 @@
       "unsupported_fbs_fcs_future_games": 0,
       "dropped_crossed_publish_margin": 0,
       "new_paired_forecasts": 0,
-      "new_settlements": 1
+      "new_settlements": 0
     },
     "nhl": {
       "supported_future_games": 4,
       "new_targets": 0,
-      "completed_current_games": 536,
+      "completed_current_games": 538,
       "official_count_fallback_game_ids": [
+        2026020536,
+        2026020541,
         2026020539
       ],
       "dropped_crossed_publish_margin": 0,
       "new_paired_forecasts": 0,
-      "new_settlements": 1
+      "new_settlements": 2
     }
   },
-  "errors": [
-    {
-      "sport": "cfb",
-      "forecast_key": "confidence_shadow_20261029:cfb:401869534",
-      "error": "Settlement requires review: Official settlement identity mismatch"
-    }
-  ],
+  "errors": [],
   "settlement_reviews": [
     {
       "sport": "cfb",
@@ -329,6 +325,27 @@
       "official_start_time_utc": "2026-12-04T23:00:00+00:00"
     }
   ],
+  "identity_quarantines": [
+    {
+      "incident_id": "CFB-401869534-HISTORICAL-IDENTITY-001",
+      "forecast_key": "confidence_shadow_20261029:cfb:401869534",
+      "sport": "cfb",
+      "game_id": 401869534,
+      "status": "unresolved",
+      "excluded_from_grading": true,
+      "reason": "Saved UCLA-home/Indiana-away forecast conflicts with the official Indiana-home/UCLA-away neutral-site event. Feature ownership remains unverified. Original forecast is preserved and this paired research forecast is excluded from grading pending evidence review.",
+      "saved_forecast_event_sha256": "8daf2be1b09af55a45290542dbb58909af18e7975afd99b85b98af27373f681e",
+      "official_identity_sha256": "990916344dc34284e7e719286a2f867e4a8d4441cd3052434341fc6aec508216",
+      "current_source_receipt": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869534",
+        "sha256": "98cdc95f04ce6aa407049de13edcb01a33de7055f376f4d564a6266f57a3e816",
+        "bytes": 584206,
+        "observed_at_utc": "2026-12-16T02:51:34.672266+00:00"
+      },
+      "acknowledgment_kind": "operational_audit_quarantine_only"
+    }
+  ],
+  "unresolved_identity_quarantine_count": 1,
   "frozen_sources": {
     "verified_original_inputs": 25,
     "restored_runtime_inputs": 0,
