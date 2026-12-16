@@ -38,3 +38,14 @@ Commits: setup commit follows; obtain with `git log --oneline -5`.
 3. Integrate agent contracts into existing cards/details without altering raw probabilities or historical grade records.
 4. Commit completed tested checkpoints using explicit file paths, updating this file with test commands/results and commit identifiers.
 5. Finish eight requested reports, full regression and local 390/768/1440 checks. Open review PR(s); do not merge/deploy.
+
+## Checkpoint 1 — safeguards implemented
+- NHL presentation assessment preserves raw values and hides estimates with missing/invalid PP/features/identity/provenance or audited unreliable extremes; documented Seattle regression covered.
+- CFB frozen non-bowl FBS scope is explicit. Upcoming unsupported bowls no longer count as missing supported inputs. Independent ordered IDs/names and archived identity evidence quarantine unresolved orientation changes without swaps.
+- Read-only diagnostic: 774 regular inputs accepted, four postseason source rows excluded, Indiana–UCLA quarantined; all seven audited future bowls unsupported. No source Elo correction was guessed.
+- Versioned research runner executes only explicitly requested research in disposable copies with source/data/model/output/runtime/date manifests. Historical outputs remain untouched. CFB legacy regeneration workflow changed to manual preservation verification; NHL companion branch being prepared separately.
+- Modified files: prediction_reliability.py; research/cfb/input_validation.py and both live builders; CFB receipt collector/tests; pipeline/versioned_research.py, verify_preservation.py; CFB legacy research workflow; safeguards tests; baseline hash and historical-version reports.
+- Test: `/tmp/bp-audit-venv/bin/python -m pytest -q tests/test_prediction_reliability.py tests/test_cfb_input_validation.py tests/test_versioned_research.py tests/test_cfb_research.py tests/test_cfb_settlement.py research/challengers_20261028/test_safety.py` — **45 passed**. Log `/tmp/bp-phase1-checkpoint1.log`.
+- Baseline manifest: 233 existing model/data/historical result files, 111,017,895 bytes. Original files have not been intentionally modified.
+- Blockers: feature ownership requires upstream evidence; local sklearn1.8 differs from frozen CFB build1.9.1 (no full inference/backtest used). Owner security API403 remains.
+- Checkpoint commit follows; use git log for hash. Next: semantic state/corrections checkpoint2; remaining integration and tests continue in parallel. No production merge/deployment.
