@@ -41,7 +41,7 @@ def receipt_payloads(predictions,ledger,raw,bundle,source_hashes,model_sha,now,s
                 raise ValueError('Ledger team identity mismatch')
             raise ValueError('Neutral orientation changed; archived feature ownership requires independent verification')
         first=timestamp(original.snapshot_created_utc)==created
-        records.append({'receipt_key':str(r['prediction_id'])+':'+created.isoformat(),'prediction_id':str(r['prediction_id']),'game_id':gid,'model_version':'CFB_V1','bundle_sha256':model_sha,'forecast_captured_at_utc':created.isoformat(),'observed_at_utc':now.isoformat(),'kickoff_utc':start.isoformat(),'home_team':str(r['home_team']),'away_team':str(r['away_team']),'receipt_role':'official_first_capture_inputs' if first else 'later_refresh_inputs_not_original_forecast','official_first_captured_at_utc':timestamp(original.snapshot_created_utc).isoformat(),'home_win_prob':float(saved[i]),'component_probabilities':{'context':float(pc[i]),'prior':float(pp[i])},'component_weights':{'context':float(bundle['context_weight']),'prior':float(bundle['prior_weight'])},'feature_vectors':{'context':values(fx.iloc[i],cf),'prior':values(px.iloc[i],pf)},'source_sha256':source_hashes})
+        records.append({'receipt_key':str(r['prediction_id'])+':'+created.isoformat(),'prediction_id':str(r['prediction_id']),'game_id':gid,'model_version':'CFB_V1','bundle_sha256':model_sha,'forecast_captured_at_utc':created.isoformat(),'observed_at_utc':now.isoformat(),'kickoff_utc':start.isoformat(),'home_team':str(r['home_team']),'away_team':str(r['away_team']),'receipt_role':'official_first_capture_inputs' if first else 'later_refresh_inputs_not_original_forecast','official_first_captured_at_utc':timestamp(original.snapshot_created_utc).isoformat(),'home_win_prob':float(saved[i]),'component_probabilities':{'context':float(pc[i]),'prior':float(pp[i])},'component_weights':{'context':float(bundle['context_weight']),'prior':float(bundle['prior_weight'])},'feature_vectors':{'context':values(fx.iloc[i],cf),'prior':values(px.iloc[i],pf)},'source_sha256':source_hashes,'input_validation_status':'valid' if schedule is not None else 'unverified'})
     return records
 def append_receipts(path,records):
     path=Path(path);known={}
@@ -67,6 +67,16 @@ def coverage(schedule,raw,predictions,now,archived_receipts=()):
     source={validation.identifier(r['game_id']):r for r in raw.to_dict('records')}
     saved={validation.identifier(r['game_id']):r for r in predictions.to_dict('records')}
     states=[validation.classify_coverage(r,source.get(validation.identifier(r['game_id'])),saved.get(validation.identifier(r['game_id'])),archived_receipts) for r in future.to_dict('records')]
+    independent={validation.identifier(r['game_id']):r for r in future.to_dict('records')}
+    for state in states:
+        event=independent[state['game_id']]
+        for field in ('home_team','away_team','home_id','away_id','season_type','status'):
+            value=event.get(field)
+            state[field]=None if value is None or pd.isna(value) else str(value)
+        kickoff=timestamp(event.get('start_date'))
+        state['start_time_utc']=None if pd.isna(kickoff) else kickoff.isoformat()
+        state['neutral_site']=validation.flag(event.get('neutral_site'))
+        state['start_time_tbd']=validation.flag(event.get('start_time_tbd'))
     unsupported={r['game_id'] for r in states if r['state']=='unsupported'}
     blocked={r['game_id'] for r in states if r['state']=='temporarily_blocked'}
     groups={}

@@ -18,7 +18,7 @@ def text(value):
 
 def identifier(value):
     value = text(value)
-    try: return str(int(value)) if float(value).is_integer() else value
+    try: return str(int(float(value))) if float(value).is_integer() else value
     except ValueError: return value
 
 def team(value): return ALIASES.get(text(value), text(value))

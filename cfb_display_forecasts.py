@@ -40,6 +40,10 @@ def build_display(receipts, ledger, schedule, previous, now, bundle_sha):
             continue
         if {record['home_team'], record['away_team']} != {original['home_team'], original['away_team']}:
             raise ValueError('CFB display team mismatch')
+        # A verified display order cannot establish ownership of archived features.
+        # Unresolved reversals must never become a new accepted display revision.
+        if (record['home_team'], record['away_team']) != (original['home_team'], original['away_team']):
+            continue
         probability = float(record['home_win_prob'])
         if not math.isfinite(probability) or not 0 <= probability <= 1:
             raise ValueError('Invalid CFB display probability')
@@ -50,7 +54,8 @@ def build_display(receipts, ledger, schedule, previous, now, bundle_sha):
         games[gid] = dict(game_id=gid, home_team=original['home_team'], away_team=original['away_team'],
                           home_win_prob=probability, captured_at_utc=created.isoformat(),
                           observed_at_utc=observed.isoformat(), kickoff_utc=cutoff.isoformat(),
-                          receipt_sha256=digest, bundle_sha256=bundle_sha)
+                          receipt_sha256=digest, bundle_sha256=bundle_sha,
+                          input_validation_status=record.get('input_validation_status','unverified'))
     return dict(games=games)
 
 
@@ -86,7 +91,10 @@ def project_row(row, forecasts, now=None, verified_start=None):
     source.update(home_win_prob=probability, confidence=max(probability, 1-probability),
                   predicted_winner=pick, snapshot_created_utc=created.isoformat(),
                   original_snapshot_captured_at_utc=original_created.isoformat(),
+                  original_home_win_prob=source.get('original_home_win_prob', result.get('p', source.get('home_win_prob'))),
                   display_uses_latest_pregame=True)
+    if latest.get('input_validation_status') != 'valid':
+        source['input_validation']={'state':'temporarily_blocked','reasons':['Archived display revision lacks independent input-validation evidence']}
     result.update(p=probability, home_win_prob=probability, confidence=max(probability, 1-probability),
                   predicted_winner=pick, created=created, snapshot_created_utc=created.isoformat())
     # Scores identify the actual winner independently of the original pick.

@@ -60,3 +60,14 @@ Commits: setup commit follows; obtain with `git log --oneline -5`.
 - Tests: final_checks + phase1_persistence + official_reconciliation + cfb_settlement — **44 passed**, log `/tmp/bp-phase1-checkpoint2.log`.
 - NHL companion draft PR: https://github.com/bp111301/bp-sports/pull/38, commit `e6d844e55`; four companion tests and preservation check passed. Not merged.
 - Remaining: preview/registry/revision/workflow integration checkpoint3; UI/full regression/preservation/PR checkpoint4. No deployment.
+
+## Checkpoint 3 — delivery, coverage, lineage and workflow infrastructure
+- Checkpoint 2 commit: `427e59219`.
+- Bounded content-addressed preview index (2MiB) + per-game payload (256KiB), verified hashes/identities, lazy retrieval, explicit freshness/fallback metadata. Existing bundled archive retained byte-for-byte. Current 2,389-game archive experiment: 18,000,695B archive vs 460,127B index + maximum 9,140B selected game (97.4% less transfer).
+- Official all-five-sport schedule/forecast reconciliation now creates derivative coverage and durable revision histories. Unknown scope/identity/input validation remains blocked; no missing historical picks backfilled. Reconstructed originals are labeled; observed revisions record first observation time and lock at earliest saved/official kickoff; live-state observations are rejected. Verified final result is a separate event.
+- New hourly/manual registry workflow persists semantic changes and per-sport source failures. NHL estimates without input evidence remain under review. CBB eligibility uses independently matched producer schedule conference IDs; unresolved events remain explicit blocked entries.
+- Read-only remote integration smoke used scratch outputs only. Sample as-of 2026-12-15T23Z: 14 CFB bowls unsupported; NFL16 available/14 blocked; NBA15 available/17 graded/42 awaiting; NHL20 blocked/54 awaiting; CBB346 available/36 graded/8 pending-grading/97 blocked. These are time-bounded diagnostics, not production state or final model performance.
+- Future CFB receipt revisions carry validation status; archived reversed-input candidates cannot create new display revisions. Old unverified display revisions remain preserved but flagged in presentation.
+- Reviewed workflow action refs pinned; frozen producer runtime requirements retained. Main score-archive writes use semantic comparison while live polling remains frequent. Owner APIs still403; watchdog overlap and shared-main writer races remain documented.
+- Tests: previews + registry + scope UI adapter + game center + live scores — **50 passed**, `/tmp/bp-phase1-checkpoint3.log`. Registry-focused tests:20 passed. Full scratch main suite currently **334 passed**; final checkpoint repeat follows remaining tests/docs.
+- Next: finish UI reliability projections, repeat final local browser sweep, exact preservation verification, complete reports and review PR. No merge or deployment.

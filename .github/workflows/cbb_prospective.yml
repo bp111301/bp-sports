@@ -15,16 +15,16 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: cbb-v1-research
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - run: pip install -r research/cbb/requirements.txt
       - name: Verify leakage, capture and grading rules
         run: python -m pytest -q research/cbb/test_develop.py research/cbb/test_holdout.py research/cbb/test_prospective.py research/cbb/test_live_schedule.py
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: runtime/cbb
           key: cbb-history-2020-2026-v1
@@ -40,7 +40,7 @@ jobs:
           git pull --rebase origin cbb-v1-research
           git push origin HEAD:cbb-v1-research
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
           path: operations-runner
@@ -54,16 +54,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: cbb-v2-challenger
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - run: pip install -r research/cbb/challenger/requirements.txt
       - name: Verify paired capture, frozen inference and leakage rules
         run: python -m pytest -q research/cbb/test_develop.py research/cbb/test_holdout.py research/cbb/test_prospective.py research/cbb/test_live_schedule.py research/cbb/challenger/test_challenger.py research/cbb/challenger/test_shadow.py
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         id: shadow-cache
         with:
           path: runtime/cbb
@@ -71,7 +71,7 @@ jobs:
           restore-keys: cbb-shadow-state-v1-
       - name: Capture and grade fixed shadow pairs without retraining
         run: python research/cbb/challenger/shadow.py
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: steps.shadow-cache.outputs.cache-hit != 'true' && hashFiles('runtime/cbb/shadow_state_2026.json.gz') != ''
         with:
           path: runtime/cbb

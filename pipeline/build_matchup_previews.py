@@ -1,7 +1,7 @@
 """Build sourced pregame stories; never load a model or write a forecast."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
-import argparse,io,json,sys,time
+import argparse,io,json,sys,time,hashlib
 from pathlib import Path
 import pandas as pd
 import requests
@@ -53,9 +53,39 @@ def collect_targets():
     return rows,errors
 
 
+def publish_partitions(result,directory):
+    """Publish content-addressed game objects before switching the bounded index."""
+    directory=Path(directory); games=directory/'games';games.mkdir(parents=True,exist_ok=True)
+    index={'schema_version':1,'generated_at_utc':result['updated_at_utc'],'games':{},'errors':result.get('errors',[])}
+    for key,context in result['games'].items():
+        raw=(json.dumps(context,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+        if len(raw)>256*1024:raise ValueError('Per-game analysis exceeds 256 KiB: '+key)
+        digest=hashlib.sha256(raw).hexdigest();relative='games/'+digest+'.json'
+        target=directory/relative
+        if not target.exists():target.write_bytes(raw)
+        index['games'][key]={'path':relative,'sha256':digest,'bytes':len(raw)}
+    raw=(json.dumps(index,sort_keys=True,separators=(',',':'))+'\n').encode()
+    if len(raw)>2*1024*1024:raise ValueError('Analysis index exceeds 2 MiB')
+    temporary=directory/'index.json.tmp';temporary.write_bytes(raw);temporary.replace(directory/'index.json')
+    return index
+
+
+def previous_partitions(directory):
+    path=Path(directory)/'index.json'
+    if not path.exists():return {}
+    index=json.loads(path.read_text());out={}
+    for key,entry in index.get('games',{}).items():
+        digest=entry['sha256']
+        if len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest) or entry['path']!='games/'+digest+'.json':raise ValueError('Invalid stored analysis path')
+        raw=(path.parent/entry['path']).read_bytes()
+        if len(raw)!=entry['bytes'] or hashlib.sha256(raw).hexdigest()!=digest:raise ValueError('Stored analysis hash mismatch')
+        out[key]=json.loads(raw)
+    return out
+
+
 def build(output=None):
     path=Path(output) if output else ROOT/'data/matchup_previews.json'
-    old=json.loads(path.read_text()) if path.exists() else {};saved=old.get('games',{});targets,errors=collect_targets()
+    old=json.loads(path.read_text()) if path.exists() else {};saved=old.get('games',{});saved.update(previous_partitions(path.parent/'matchup_previews'));targets,errors=collect_targets()
     hist={};meetings={};meta={};sources={};counts={}
     try:
         all_seasons=pd.read_csv(io.StringIO(get(NFL).text));frame=all_seasons[all_seasons.season.eq(2026)]
@@ -124,7 +154,8 @@ def build(output=None):
             saved[key]=original;counts[sport]=counts.get(sport,0)+1
         except (KeyError,ValueError,TypeError) as error:errors.append(key+' preview unavailable: '+type(error).__name__)
     result=dict(updated_at_utc=datetime.now(timezone.utc).isoformat(),purpose='Presentation-only team form and story context; forecasts and weights unchanged',games=saved,errors=errors)
-    path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+    publish_partitions(result,path.parent/'matchup_previews')
+    # The legacy archive is retained unchanged; new serving data lives in bounded partitions.
     print(json.dumps(dict(new_previews=counts,total_previews=len(saved),errors=errors[:12],error_count=len(errors)),indent=2))
 
 

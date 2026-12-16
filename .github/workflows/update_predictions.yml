@@ -32,7 +32,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # Queued refreshes must include grades saved since the run was triggered.
           # Keep pull-request validation pinned to its original merge commit.
@@ -46,7 +46,7 @@ jobs:
           else
             python pipeline/nfl_pregame_gate.py --health-output runtime/nfl_capture_health.json >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.11"

@@ -1,0 +1,96 @@
+import json
+import pytest
+from pipeline.refresh_prediction_registry import official_schedule, reconcile, refresh
+
+NOW='2026-12-20T18:00:00Z'
+START='2026-12-20T20:00:00Z'
+
+
+def event():
+    return dict(id='1',season={'type':2},competitions=[dict(date=START,status={'type':{'state':'pre'}},competitors=[
+        dict(homeAway='home',team={'id':'10','abbreviation':'DET','location':'Detroit','displayName':'Detroit'}),
+        dict(homeAway='away',team={'id':'11','abbreviation':'CHI','location':'Chicago','displayName':'Chicago'})])])
+
+
+def row():
+    return dict(game_id='saved-nfl',home_team='DET',away_team='CHI',kickoff_utc=START,
+        captured_at_utc='2026-12-20T17:00:00Z',v4_pick='DET',v4_adjusted_confidence='.6')
+
+
+def test_verified_schedule_mapping_and_pregame_observation():
+    schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
+    assert len(schedule)==1
+    picks, observations=reconcile('NFL',schedule,[row()],{'uri':'source','sha256':'hash'},NOW)
+    assert picks[0]['game_id']=='saved-nfl'
+    assert observations[0]['snapshot']['predicted_winner']=='10'
+
+
+def test_ambiguous_matches_and_late_observations_fail_safely():
+    schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
+    assert reconcile('NFL',schedule,[row(),row()],{'uri':'source'},NOW)==([],[])
+    assert 'Multiple' in schedule[0]['blocked_reason']
+    schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
+    picks, observations=reconcile('NFL',schedule,[row()],{'uri':'source'},START)
+    assert picks and not observations
+
+
+def test_nfl_missing_start_never_guessed():
+    schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
+    saved=row();saved.pop('kickoff_utc')
+    assert reconcile('NFL',schedule,[saved],{'uri':'source'},NOW)==([],[])
+
+
+def test_failure_health_persisted_once(tmp_path):
+    def unavailable(url): raise TimeoutError('source unavailable')
+    with pytest.raises(RuntimeError): refresh(tmp_path,NOW,unavailable)
+    files=list(tmp_path.rglob('health.json'))
+    assert len(files)==5
+    before={str(p):p.stat().st_mtime_ns for p in files}
+    with pytest.raises(RuntimeError): refresh(tmp_path,NOW,unavailable)
+    assert before=={str(p):p.stat().st_mtime_ns for p in files}
+
+
+def test_crossdivision_scope_is_not_assumed_from_scoreboard_group():
+    payload=event()
+    games=official_schedule('CFB',NOW,lambda u:json.dumps({'events':[payload]}).encode())
+    assert games[0]['supported'] is None
+    payload['season']['type']=3
+    games=official_schedule('CFB',NOW,lambda u:json.dumps({'events':[payload]}).encode())
+    assert games[0]['supported'] is False
+
+
+def test_missing_or_truncated_event_response_fails():
+    with pytest.raises(ValueError):
+        official_schedule('NFL',NOW,lambda u:b'{}')
+    with pytest.raises(ValueError):
+        official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]*1000}).encode())
+
+
+def test_live_state_prevents_revision_even_if_scheduled_time_future():
+    schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
+    schedule[0]['status']='live'
+    picks,observations=reconcile('NFL',schedule,[row()],{'uri':'source'},NOW)
+    assert picks and not observations
+
+
+def test_cbb_scope_requires_independent_ordered_canonical_pair():
+    import io
+    import pandas as pd
+    from pipeline.refresh_prediction_registry import verify_cbb_scope
+    raw=io.BytesIO()
+    pd.DataFrame([dict(game_id=1, home_id=10, away_id=11, date=START, home_conference_id=2,away_conference_id=3)]).to_parquet(raw)
+    game=dict(sport='CBB',provider_event_id='1',home_id='10',away_id='11',start_time=START,season_type=2,supported=None)
+    assert verify_cbb_scope([game],NOW,lambda u:raw.getvalue())[0]['supported'] is True
+    game=dict(game,home_id='11',away_id='10',supported=None)
+    assert verify_cbb_scope([game],NOW,lambda u:raw.getvalue())[0]['supported'] is None
+
+
+def test_original_ledger_import_is_explicitly_reconstructed_before_latest():
+    schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
+    latest=dict(row(),captured_at_utc='2026-12-20T17:30:00Z',v4_adjusted_confidence='.7',_original=row())
+    picks,observations=reconcile('NFL',schedule,[latest],{'uri':'original-ledger'},NOW)
+    assert len(observations)==2
+    assert observations[0]['reconstructed'] is True
+    assert observations[0]['snapshot']['raw_probability']==.6
+    assert observations[1]['snapshot']['raw_probability']==.7
+    assert not observations[1].get('reconstructed',False)
