@@ -1,0 +1,53 @@
+{
+  "schema_version": "bp_sports_identity_quarantines_v1",
+  "incidents": [
+    {
+      "incident_id": "CFB-401869534-HISTORICAL-IDENTITY-001",
+      "sport": "cfb",
+      "game_id": 401869534,
+      "forecast_key": "confidence_shadow_20261029:cfb:401869534",
+      "saved_forecast_event_sha256": "8daf2be1b09af55a45290542dbb58909af18e7975afd99b85b98af27373f681e",
+      "status": "unresolved",
+      "excluded_from_grading": true,
+      "expected_error": "Official settlement identity mismatch",
+      "reason": "Saved UCLA-home/Indiana-away forecast conflicts with the official Indiana-home/UCLA-away neutral-site event. Feature ownership remains unverified. Original forecast is preserved and this paired research forecast is excluded from grading pending evidence review.",
+      "saved_identity": {
+        "game_id": 401869534,
+        "home_id": 26,
+        "away_id": 84,
+        "home_team": "UCLA",
+        "away_team": "Indiana",
+        "captured_at_utc": "2026-11-29T19:25:52.661412+00:00",
+        "start_time_utc": "2026-12-06T01:00:00+00:00"
+      },
+      "official_identity": {
+        "game_id": 401869534,
+        "home_id": 84,
+        "away_id": 26,
+        "start_time_utc": "2026-12-06T01:00:00+00:00",
+        "state": "STATUS_FINAL",
+        "home_score": 31.0,
+        "away_score": 21.0,
+        "header_event_id": "401869534",
+        "competition_event_id": "401869534",
+        "neutral_site": true
+      },
+      "source_evidence": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869534",
+        "sha256": "505837afb8c80872b7d5f0f8c44d2322b65ada6ca1e2822936626c0f691a2b8b",
+        "observed_at_utc": "2026-12-16T02:40:08.535024+00:00",
+        "bytes": 584206,
+        "header_event_id": "401869534",
+        "competition_event_id": "401869534",
+        "neutral_site": true
+      },
+      "acknowledgment": {
+        "kind": "operational_audit_quarantine_only",
+        "recorded_at_utc": "2026-12-16T02:41:54.354517+00:00",
+        "basis": "Phase 1 operational audit: exact historical conflict independently verified. This acknowledgment authorizes quarantine visibility only; it does not resolve feature ownership, approve a corrected forecast, or authorize grading."
+      },
+      "official_identity_sha256": "990916344dc34284e7e719286a2f867e4a8d4441cd3052434341fc6aec508216"
+    }
+  ],
+  "registry_sha256": "ce2389d823e40c92b053ac861d29df4e2f30055f2d0b84ebbaa4522e8419658f"
+}
