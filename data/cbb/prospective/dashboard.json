@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3038,
-    "settled_games": 1879,
-    "pending_games": 1159,
-    "wins": 1347,
+    "settled_games": 1881,
+    "pending_games": 1157,
+    "wins": 1349,
     "losses": 532,
-    "accuracy": 0.7168706758914316,
-    "brier": 0.18519976471416857,
-    "log_loss": 0.5463709073951117
+    "accuracy": 0.7171717171717171,
+    "brier": 0.18509270691494506,
+    "log_loss": 0.5461531556780308
   },
   "predictions": [
     {
@@ -81319,7 +81319,7 @@
       "created_at_utc": "2026-11-16T06:37:29.307473+00:00",
       "home_win_prob": 0.7480227307636188,
       "predicted_winner": "Maryland Terrapins",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "d509c62f6080a2b306dda6779519390e1c1f88dac516b3667bebbad564699ebc",
       "forecast_stage": "early_research_prior",
@@ -81335,7 +81335,18 @@
         "pace_diff": -4.003979185797363,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 95,
+      "away_score": 51,
+      "actual_winner": "Maryland Terrapins",
+      "correct": 1,
+      "brier": 0.06349254421182374,
+      "log_loss": 0.29032191274797214,
+      "verified_start_time_utc": "2026-12-16T01:00:00+00:00",
+      "settled_at_utc": "2026-12-16T03:09:20.381331+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261215&limit=1000&groups=50",
+      "result_source_event_sha256": "b2bf42c88b93d723f715d61f68d9d268418055771c9e83b2e3872660351ad205"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920375",
@@ -81477,7 +81488,7 @@
       "created_at_utc": "2026-11-16T06:37:29.307473+00:00",
       "home_win_prob": 0.32485576011066025,
       "predicted_winner": "Drake Bulldogs",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "d509c62f6080a2b306dda6779519390e1c1f88dac516b3667bebbad564699ebc",
       "forecast_stage": "early_research_prior",
@@ -81493,7 +81504,18 @@
         "pace_diff": 0.38531250000001194,
         "rest_diff": 0.0,
         "experience_diff": 0.287682072451781
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 74,
+      "away_score": 79,
+      "actual_winner": "Drake Bulldogs",
+      "correct": 1,
+      "brier": 0.10553126487707484,
+      "log_loss": 0.3928289222128431,
+      "verified_start_time_utc": "2026-12-16T01:00:00+00:00",
+      "settled_at_utc": "2026-12-16T03:09:20.381331+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261215&limit=1000&groups=50",
+      "result_source_event_sha256": "30e95fa30470fa37818b6b3cf313edf3954d7a6c0586586acab13abb248ccd34"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401926872",
@@ -123850,5 +123872,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-16T03:00:31.667811+00:00"
+  "results_checked_at_utc": "2026-12-16T03:09:20.381331+00:00"
 }
