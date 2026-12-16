@@ -49,3 +49,14 @@ Commits: setup commit follows; obtain with `git log --oneline -5`.
 - Baseline manifest: 233 existing model/data/historical result files, 111,017,895 bytes. Original files have not been intentionally modified.
 - Blockers: feature ownership requires upstream evidence; local sklearn1.8 differs from frozen CFB build1.9.1 (no full inference/backtest used). Owner security API403 remains.
 - Checkpoint commit follows; use git log for hash. Next: semantic state/corrections checkpoint2; remaining integration and tests continue in parallel. No production merge/deployment.
+
+## Checkpoint 2 — semantic persistence and corrections
+- Commit 1: `afc1e92f1`; setup: `8de5c0bd4`.
+- Final checks/CFB settlement summaries and confidence research reports now compare durable state before writing. Poll timestamps/per-run counters are excluded only in explicitly scoped operational reports; immutable receipt timestamps remain intact.
+- Tests execute 100 unchanged checks each for NFL, CFB and NBA in temporary Git repositories: zero resulting Git changes, one confirmed settlement, no duplicate grade. NHL and shadow settlement paths retain unchanged row bytes.
+- Six NBA/CBB official score discrepancies reverified and recorded in a new append-only sidecar, with source hashes/time/review status. Original score observations, forecasts, and grades unchanged; no winner changes among these six.
+- New bounded scheduled/manual reconciler handles future correction chains and requires manual review for winner changes. CBB 401920567 remains identity review; it cannot grade against the changed opponents.
+- Modified files: pipeline semantic_state/result_corrections/reconcile_official_results/check_finals; CFB settlement, confidence collector; new correction workflow/sidecar; associated tests and evidence.
+- Tests: final_checks + phase1_persistence + official_reconciliation + cfb_settlement — **44 passed**, log `/tmp/bp-phase1-checkpoint2.log`.
+- NHL companion draft PR: https://github.com/bp111301/bp-sports/pull/38, commit `e6d844e55`; four companion tests and preservation check passed. Not merged.
+- Remaining: preview/registry/revision/workflow integration checkpoint3; UI/full regression/preservation/PR checkpoint4. No deployment.

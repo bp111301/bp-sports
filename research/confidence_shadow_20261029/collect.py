@@ -244,6 +244,15 @@ def report(forecasts,settled):
   results[sport]=entry
  return {'version':CONFIG['version'],'as_of_utc':nowstamp,'status':'prospective_confidence_research_only','comparison':'fresh reference and confidence challenger on the same captured inputs; original first forecasts unchanged','results':results}
 
+def persist_reports(directory,summary,health):
+ # Only derived reports use polling projection; forecasts/inputs/settlements
+ # retain every capture timestamp and their immutable content hashes.
+ persistence=module('confidence_semantic',ROOT/'pipeline/semantic_state.py')
+ transient=persistence.POLL_FIELDS|{'as_of_utc','observed_at_utc','new_targets',
+  'new_paired_forecasts','new_settlements','dropped_crossed_publish_margin','restored_runtime_inputs'}
+ persistence.write_json_if_changed(Path(directory)/'summary.json',summary,ignored_fields=transient)
+ persistence.write_json_if_changed(Path(directory)/'health.json',health,ignored_fields=transient)
+
 def main():
  a=argparse.ArgumentParser();a.add_argument('--reference-python',required=True);a.add_argument('--nhl-root',default=str(RUNTIME/'nhl_reference'));a.add_argument('--sport',choices=['cfb','nhl','both'],default='both');args=a.parse_args()
  versions={k:importlib.metadata.version(k) for k in RESEARCH_VERSIONS}
@@ -276,8 +285,9 @@ def main():
    fs=events.read_events(OUT/'forecasts.jsonl','forecast_key');ss=events.read_events(OUT/'settlements.jsonl','forecast_key')
   except Exception as exc:
    health['errors'].append({'sport':sport,'error':f'{type(exc).__name__}: {exc}'})
- summary=report(fs,ss);(OUT/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
- (OUT/'health.json').write_text(json.dumps(health,indent=2)+'\n');print(json.dumps(health,indent=2),flush=True)
+ summary=report(fs,ss)
+ persist_reports(OUT,summary,health)
+ print(json.dumps(health,indent=2),flush=True)
  if health['settlement_reviews']:
   print(f"::warning::{len(health['settlement_reviews'])} research settlements need start-time review. See the saved health report.")
  if health['errors']:raise SystemExit('Shadow source/provenance check failed; valid other-sport receipts were preserved')

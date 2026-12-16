@@ -88,3 +88,19 @@ def test_neutral_reversal_maps_scores_to_saved_forecast_order():
  assert result['brier']==pytest.approx(.09) and p==before
  for update in ({'neutral_site':False},{'game_id':2},{'away_team':'Alabama'}):
   assert g.result_for(p,{**actual,**update},NOW) is None
+
+
+def test_100_cfb_settlement_runs_leave_git_clean(tmp_path,monkeypatch):
+ import subprocess,sys
+ root=Path(__file__).resolve().parents[1]
+ monkeypatch.syspath_prepend(str(root/'research/cfb'))
+ spec=importlib.util.spec_from_file_location('phase1_cfb_settler',root/'research/cfb/settle_predictions.py');settler=importlib.util.module_from_spec(spec);spec.loader.exec_module(settler)
+ row=prediction();row.update(g.result_for(row,final(),NOW));row['status']='SETTLED'
+ ledger=tmp_path/'ledger.csv';schedule=tmp_path/'schedule.csv';summary=tmp_path/'summary.json'
+ pd.DataFrame([row]).to_csv(ledger,index=False);pd.DataFrame([final()]).to_csv(schedule,index=False)
+ monkeypatch.setattr(sys,'argv',['settle','--ledger',str(ledger),'--schedule',str(schedule),'--summary',str(summary)])
+ settler.main();monkeypatch.chdir(tmp_path)
+ subprocess.run(['git','init','-q'],check=True);subprocess.run(['git','add','.'],check=True)
+ subprocess.run(['git','-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture'],check=True)
+ for _ in range(100):settler.main()
+ assert subprocess.check_output(['git','status','--porcelain'])==b''

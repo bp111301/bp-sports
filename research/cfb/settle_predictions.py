@@ -1,5 +1,5 @@
 """Grade frozen CFB V1 snapshots only from completed, timing-valid schedule results."""
-import argparse,json
+import argparse,json,importlib.util
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -19,5 +19,8 @@ def main():
             d.at[i,'status']='SETTLED';count+=1
     write_results(a.ledger,original,d);scored=d[d.correct.notna()];summary=dict(model_version='CFB_V1',ledger_games=len(d),settled_games=len(scored),pending_games=len(d)-len(scored),updated_at_utc=now.isoformat(),grading_rule='Completed final, matched teams, verified actual kickoff after capture; immutable first snapshot')
     if len(scored):summary.update(wins=int(scored.correct.sum()),losses=int(len(scored)-scored.correct.sum()),accuracy=float(scored.correct.mean()),brier=float(scored.brier.mean()))
-    Path(a.summary).write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(dict(settled_now=count,**summary),indent=2))
+    spec=importlib.util.spec_from_file_location('bp_semantic_state',Path(__file__).resolve().parents[2]/'pipeline/semantic_state.py')
+    persistence=importlib.util.module_from_spec(spec);spec.loader.exec_module(persistence)
+    persistence.write_json_if_changed(a.summary,summary)
+    print(json.dumps(dict(settled_now=count,**summary),indent=2))
 if __name__=='__main__':main()
