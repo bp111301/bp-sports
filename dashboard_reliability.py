@@ -5,7 +5,8 @@ import math
 def assessment(sport, row):
     source = dict(row.get('details') or row)
     if sport != 'NHL':
-        validation = source.get('input_validation') or {}
+        validation = source.get('input_validation')
+        if not isinstance(validation,dict):validation={}
         if validation.get('state') in ('temporarily_blocked', 'input_validation_failed', 'identity_review', 'unsupported'):
             return dict(label='Unsupported by current model' if validation['state']=='unsupported' else 'Input validation failed', show_probability=False,
                         reasons=validation.get('reasons', []), state=validation['state'])

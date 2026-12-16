@@ -4,7 +4,7 @@ Local implementation tests; no production CI or deployment success is implied.
 
 | Check | Result |
 |---|---|
-| Final main suite in isolated scratch checkout | **339 passed**, 23.30s |
+| Final main suite in isolated scratch checkout | **340 passed**, 23.30s |
 | Confidence shadow/projection frozen research safeguards | **31 passed** |
 | Checkpoint1 input/research safeguards | **45 passed** |
 | Checkpoint2 final/persistence/correction tests | **44 passed** before later bound tests |
@@ -17,7 +17,7 @@ Local implementation tests; no production CI or deployment success is implied.
 | External workflow action refs | **44** pinned immutable commit refs |
 | Whitespace/error checks | `git diff --check` passed |
 
-Main command (scratch root): `/tmp/bp-audit-venv/bin/python -m pytest -q tests`. Scratch contains an NFL bundle decoded from existing base64 fragments; implementation checkout remains unchanged. Historical main audit baseline was271; current339 includes additional regressions and latest baseline tests, not a claim of model improvement.
+Main command (scratch root): `/tmp/bp-audit-venv/bin/python -m pytest -q tests`. Scratch contains an NFL bundle decoded from existing base64 fragments; implementation checkout remains unchanged. Historical main audit baseline was271; current340 includes additional regressions and latest baseline tests, not a claim of model improvement.
 
 Confidence command: `python -m pytest --import-mode=importlib -q research/confidence_shadow_20261029 research/confidence_projection_20261028/test_projection.py research/confidence_projection_20261028/test_final_bundle.py`. Challenger safety uses normal pytest import mode separately; combining its local `cfb` imports with importlib mode fails collection and was corrected. An initial full-test invocation from `/tmp` also failed collection; rerunning from the scratch repository root resolved paths. Initial raw-fragment NFL assembly was corrected to the existing workflow's base64 decode. These were harness issues, not model changes.
 

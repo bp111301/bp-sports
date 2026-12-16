@@ -58,3 +58,12 @@ render_details(detail_payload('NHL',r))
     text=' '.join(str(e.value) for group in (app.markdown,app.caption,app.warning) for e in group)
     assert '92.4%' not in text and '7.6%' not in text
     assert any(m.label=='Saved confidence' and m.value=='Confidence unavailable' for m in app.metric)
+
+
+def test_optional_dataframe_metadata_nan_does_not_crash_cards():
+    for value in (float('nan'),None,''):
+        row=dict(game_id='mixed-frame',home='Utah',away='Texas Tech',p=.6,
+                 input_validation=value)
+        assert assessment('CFB',row)['show_probability']
+    row['input_validation']={'state':'temporarily_blocked','reasons':['unverified input ownership']}
+    assert not assessment('CFB',row)['show_probability']

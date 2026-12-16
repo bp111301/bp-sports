@@ -88,7 +88,7 @@ Commits: setup commit follows; obtain with `git log --oneline -5`.
 - Checkpoint4 code/report commit: `51c1bb3c2`.
 - NHL companion draft PR: https://github.com/bp111301/bp-sports/pull/38. Initial protection commit `e6d844e55`; CI follow-up `e55838c3f` adds focused read-only PR validation. Its diff now includes the legacy generic NFL workflow (five files total); frozen/history files remain untouched.
 - Creating review PRs independently exposed the audited cross-sport CI problem again: NHL PR38 invoked a legacy NFL producer and failed on its float/string settlement dtype. This irrelevant producer path is now excluded for PR events, with targeted NHL preservation tests instead. Main PR39 also now has a separate read-only 339-test validation job; forecast generation is restricted to non-PR events. Production schedules/dispatch behavior unchanged.
-- Superseded main PR producer run49698941341 was cancelled to avoid unnecessary source downloads; it had no permission to commit forecast changes on PR events. Fresh PR CI is being checked after the follow-up push. Do not interpret the superseded failed/cancelled checks as final CI status.
+- Superseded main PR producer run49698941341 had already failed before a cancellation request could take effect; it was not cancelled. Its PR event could not commit forecast changes. The new read-only validation run replaces this producer path; old failed checks remain in GitHub history.
 - Final focused UI tests after preserving detailed CFB review metadata:20passed. No new model/data writes.
 
 ## Resume after review
@@ -96,3 +96,5 @@ Commits: setup commit follows; obtain with `git log --oneline -5`.
 2. All requested implementation checkpoints are complete; do not repeat audit/backtests. Review blockers and unresolved upstream identities. Do not begin Phase2.
 3. No merge or deployment has been authorized. Await explicit approval, then follow ROLLBACK_PLAN.md rollout/verification sequence. New registry/partition paths can legitimately show unavailable in current production until rollout.
 4. For additional edits, use this isolated worktree and targeted tests; repeat preservation and affected UI tests. Keep immutable data and event histories intact.
+
+- CI follow-up code commit `4eac67fb9`. Companion PR38 read-only check passed (run49699165539). Main initial producer-path CI also exposed a new optional metadata NaN edge in mixed CFB frames; normalization/type checks and a regression were added. Nineteen affected UI tests passed; updated full local suite340passed. Original code is unchanged except this explicit typed-metadata fix; no forecasts were regenerated in the implementation checkout.

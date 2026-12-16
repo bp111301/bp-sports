@@ -545,7 +545,7 @@ elif sport == "CFB":
             board = pd.DataFrame([project_row(r, display_source, verified_start=(game_center_ui.context('CFB',r['game_id'],r['home_team'],r['away_team'],forecasts) or {}).get('start_time_utc')) for r in board.to_dict('records')])
             from coverage_status_ui import load_cfb_coverage,cfb_game_status
             cfb_coverage=load_cfb_coverage()
-            board['input_validation']=[cfb_game_status(cfb_coverage,r['game_id']) or r.get('input_validation') or {} for r in board.to_dict('records')]
+            board['input_validation']=[cfb_game_status(cfb_coverage,r['game_id']) or (r.get('input_validation') if isinstance(r.get('input_validation'),dict) else {}) for r in board.to_dict('records')]
             board["confidence"] = pd.to_numeric(board["confidence"], errors="coerce")
             board["home_win_prob"] = pd.to_numeric(board["home_win_prob"], errors="coerce")
             board["week"] = pd.to_numeric(board["week"], errors="coerce")
