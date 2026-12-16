@@ -1,0 +1,631 @@
+{
+  "comparisons": [
+    {
+      "sport": "NBA",
+      "model": "frozen",
+      "evidence": "reused diagnostic",
+      "n": 49,
+      "accuracy": 0.5714285714285714,
+      "brier": 0.24150619414841887,
+      "log_loss": 0.6812360127688312
+    },
+    {
+      "sport": "NBA",
+      "model": "always_home",
+      "evidence": "reused diagnostic",
+      "n": 49,
+      "accuracy": 0.46938775510204084,
+      "brier": 0.530612244896898,
+      "log_loss": 14.661369881331636
+    },
+    {
+      "sport": "NBA",
+      "model": "coin",
+      "evidence": "reused diagnostic",
+      "n": 49,
+      "accuracy": 0.46938775510204084,
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453
+    },
+    {
+      "sport": "NBA",
+      "model": "elo_fixed",
+      "evidence": "reused diagnostic",
+      "n": 49,
+      "accuracy": 0.5714285714285714,
+      "brier": 0.2543061387017239,
+      "log_loss": 0.7130118967471631
+    },
+    {
+      "sport": "NBA",
+      "model": "logistic_elo",
+      "evidence": "reused diagnostic",
+      "n": 49,
+      "accuracy": 0.6122448979591837,
+      "brier": 0.24715847217709858,
+      "log_loss": 0.6937115388908963
+    },
+    {
+      "sport": "NBA",
+      "model": "logistic_elo_platt",
+      "evidence": "reused diagnostic",
+      "n": 49,
+      "accuracy": 0.5918367346938775,
+      "brier": 0.2405981559474168,
+      "log_loss": 0.6743298596914238
+    },
+    {
+      "sport": "NBA",
+      "model": "paired_control",
+      "evidence": "same diagnostic archived paired cohort",
+      "n": 29,
+      "accuracy": 0.5517241379310345,
+      "brier": 0.24452008919322957,
+      "log_loss": 0.6906730189672499
+    },
+    {
+      "sport": "NBA",
+      "model": "existing_challenger",
+      "evidence": "same diagnostic archived paired cohort",
+      "n": 29,
+      "accuracy": 0.6206896551724138,
+      "brier": 0.2346457963936461,
+      "log_loss": 0.6655015820126409
+    },
+    {
+      "sport": "CBB",
+      "model": "frozen",
+      "evidence": "reused diagnostic",
+      "n": 224,
+      "accuracy": 0.8035714285714286,
+      "brier": 0.141724188833817,
+      "log_loss": 0.43404121227035886
+    },
+    {
+      "sport": "CBB",
+      "model": "always_home",
+      "evidence": "reused diagnostic",
+      "n": 224,
+      "accuracy": 0.75,
+      "brier": 0.2499999999995,
+      "log_loss": 6.907760809474089
+    },
+    {
+      "sport": "CBB",
+      "model": "coin",
+      "evidence": "reused diagnostic",
+      "n": 224,
+      "accuracy": 0.75,
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453
+    },
+    {
+      "sport": "CBB",
+      "model": "elo_fixed",
+      "evidence": "reused diagnostic",
+      "n": 224,
+      "accuracy": 0.7857142857142857,
+      "brier": 0.16253767912558326,
+      "log_loss": 0.5010138109961179
+    },
+    {
+      "sport": "CBB",
+      "model": "hist_boost",
+      "evidence": "reused diagnostic",
+      "n": 224,
+      "accuracy": 0.78125,
+      "brier": 0.15574490177990472,
+      "log_loss": 0.4756556695719258
+    },
+    {
+      "sport": "CBB",
+      "model": "hist_boost_platt",
+      "evidence": "reused diagnostic",
+      "n": 224,
+      "accuracy": 0.7678571428571429,
+      "brier": 0.1568467256183284,
+      "log_loss": 0.4813167719241827
+    },
+    {
+      "sport": "CBB",
+      "model": "paired_control",
+      "evidence": "same diagnostic archived paired cohort",
+      "n": 224,
+      "accuracy": 0.8035714285714286,
+      "brier": 0.141724188833817,
+      "log_loss": 0.43404121227035886
+    },
+    {
+      "sport": "CBB",
+      "model": "existing_challenger",
+      "evidence": "same diagnostic archived paired cohort",
+      "n": 224,
+      "accuracy": 0.7767857142857143,
+      "brier": 0.1442346035137468,
+      "log_loss": 0.42687064306856737
+    }
+  ],
+  "attempts": [
+    {
+      "sport": "NBA",
+      "model": "logistic_full",
+      "training_seconds": 0.00754887599759968,
+      "validation": {
+        "n": 50,
+        "accuracy": 0.48,
+        "brier": 0.28349427827459733,
+        "log_loss": 0.7737842463453246
+      },
+      "features": [
+        "b2b_diff",
+        "def_diff",
+        "efg_diff",
+        "elo_diff",
+        "ftr_diff",
+        "history_diff",
+        "home_advantage",
+        "net5_diff",
+        "off_diff",
+        "orb_diff",
+        "pace_diff",
+        "rest_diff",
+        "tov_diff",
+        "win_diff"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "model": "logistic_elo",
+      "training_seconds": 0.004120083001907915,
+      "validation": {
+        "n": 50,
+        "accuracy": 0.58,
+        "brier": 0.26178448757207784,
+        "log_loss": 0.726659604066409
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "model": "logistic_no_rest",
+      "training_seconds": 0.004887641000095755,
+      "validation": {
+        "n": 50,
+        "accuracy": 0.52,
+        "brier": 0.28180643715928444,
+        "log_loss": 0.77508433085761
+      },
+      "features": [
+        "def_diff",
+        "efg_diff",
+        "elo_diff",
+        "ftr_diff",
+        "history_diff",
+        "home_advantage",
+        "net5_diff",
+        "off_diff",
+        "orb_diff",
+        "pace_diff",
+        "tov_diff",
+        "win_diff"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "model": "hist_boost",
+      "training_seconds": 0.02645639899856178,
+      "validation": {
+        "n": 50,
+        "accuracy": 0.48,
+        "brier": 0.2887479001123948,
+        "log_loss": 0.7968183144849913
+      },
+      "features": [
+        "b2b_diff",
+        "def_diff",
+        "efg_diff",
+        "elo_diff",
+        "ftr_diff",
+        "history_diff",
+        "home_advantage",
+        "net5_diff",
+        "off_diff",
+        "orb_diff",
+        "pace_diff",
+        "rest_diff",
+        "tov_diff",
+        "win_diff"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "probe": "rest",
+      "max_probability_change": 0.0,
+      "finite": true,
+      "qualified_fallback": false
+    },
+    {
+      "sport": "NBA",
+      "probe": "efficiency",
+      "max_probability_change": 0.0,
+      "finite": true,
+      "qualified_fallback": false
+    },
+    {
+      "sport": "CBB",
+      "model": "logistic_full",
+      "training_seconds": 0.004138320000492968,
+      "validation": {
+        "n": 308,
+        "accuracy": 0.6883116883116883,
+        "brier": 0.18615447721237569,
+        "log_loss": 0.5398793682532099
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage",
+        "off_eff_diff",
+        "def_eff_diff",
+        "efg_diff",
+        "tov_rate_diff",
+        "orb_rate_diff",
+        "ft_rate_diff",
+        "pace_diff",
+        "rest_diff",
+        "experience_diff"
+      ]
+    },
+    {
+      "sport": "CBB",
+      "model": "logistic_elo",
+      "training_seconds": 0.003236448006646242,
+      "validation": {
+        "n": 308,
+        "accuracy": 0.6688311688311688,
+        "brier": 0.19741867544870106,
+        "log_loss": 0.5680322920325073
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage"
+      ]
+    },
+    {
+      "sport": "CBB",
+      "model": "logistic_no_rest",
+      "training_seconds": 0.003955149004468694,
+      "validation": {
+        "n": 308,
+        "accuracy": 0.6753246753246753,
+        "brier": 0.1861047588073701,
+        "log_loss": 0.5383786288176442
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage",
+        "off_eff_diff",
+        "def_eff_diff",
+        "efg_diff",
+        "tov_rate_diff",
+        "orb_rate_diff",
+        "ft_rate_diff",
+        "pace_diff",
+        "experience_diff"
+      ]
+    },
+    {
+      "sport": "CBB",
+      "model": "hist_boost",
+      "training_seconds": 0.03515047599648824,
+      "validation": {
+        "n": 308,
+        "accuracy": 0.6915584415584416,
+        "brier": 0.18455685026343202,
+        "log_loss": 0.5362296911136228
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage",
+        "off_eff_diff",
+        "def_eff_diff",
+        "efg_diff",
+        "tov_rate_diff",
+        "orb_rate_diff",
+        "ft_rate_diff",
+        "pace_diff",
+        "rest_diff",
+        "experience_diff"
+      ]
+    },
+    {
+      "sport": "CBB",
+      "probe": "rest",
+      "max_probability_change": 0.12322701551317056,
+      "finite": true,
+      "qualified_fallback": false
+    },
+    {
+      "sport": "CBB",
+      "probe": "efficiency",
+      "max_probability_change": 0.30089939480146444,
+      "finite": true,
+      "qualified_fallback": false
+    }
+  ],
+  "exclusions": {
+    "NBA": [
+      [
+        "401910117",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910118",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910119",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910120",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910121",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910122",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910123",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910124",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910125",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910126",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910127",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910128",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401910129",
+        "pending_or_no_outcome"
+      ]
+    ],
+    "CBB": [
+      [
+        "401924720",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401920567",
+        "identity_review"
+      ],
+      [
+        "401926073",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401929280",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401906788",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401924708",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401909521",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911053",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401917180",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401920242",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401926136",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401902285",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401906766",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401909702",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401909723",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911054",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911055",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911267",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911385",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911945",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911946",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911947",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401920199",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401921145",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401921725",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401921758",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401921770",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401922236",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401922243",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401922256",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401928816",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401920713",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401920981",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401906857",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911948",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911949",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401919044",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401919834",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401921111",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401925834",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401911950",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401916310",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401921069",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401906873",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401917576",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401918953",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401920437",
+        "pending_or_no_outcome"
+      ],
+      [
+        "401926075",
+        "pending_or_no_outcome"
+      ]
+    ]
+  },
+  "selected_status": "research_only_no_untouched_holdout",
+  "uncertainty": [
+    {
+      "sport": "NBA",
+      "contrast": "validation-selected raw candidate minus frozen on full diagnostic",
+      "date_block_bootstrap_resamples": 1000,
+      "seed": 20261216,
+      "accuracy_delta_ci95": [
+        -0.03125,
+        0.16131211857018304
+      ]
+    },
+    {
+      "sport": "CBB",
+      "contrast": "validation-selected raw candidate minus frozen on full diagnostic",
+      "date_block_bootstrap_resamples": 1000,
+      "seed": 20261216,
+      "accuracy_delta_ci95": [
+        -0.06060606060606055,
+        0.010869565217391242
+      ]
+    }
+  ]
+}

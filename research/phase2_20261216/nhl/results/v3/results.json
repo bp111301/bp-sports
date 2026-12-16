@@ -1,0 +1,379 @@
+{
+  "id": "NHL_P2_20261216_V1",
+  "selected": "platt_all_logistic",
+  "status": "research_only_not_qualified",
+  "untouched_holdout": null,
+  "source_games": 9781,
+  "validation_scores": [
+    {
+      "candidate": "all_logistic",
+      "n": 2624,
+      "accuracy": 0.5994664634146342,
+      "brier": 0.2342606945455217,
+      "log_loss": 0.6603827955264654,
+      "ece": 0.025098437421651337,
+      "probability_min": 0.1664215700780966,
+      "probability_max": 0.868946644598913,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.5990853658536586,
+          "brier": 0.23427794360829246,
+          "log_loss": 0.6605430876551469,
+          "ece": 0.02117521243776071,
+          "probability_min": 0.1664215700780966,
+          "probability_max": 0.8671243450293373
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5998475609756098,
+          "brier": 0.23424344548275092,
+          "log_loss": 0.6602225033977839,
+          "ece": 0.032950727207109745,
+          "probability_min": 0.17483563366717106,
+          "probability_max": 0.868946644598913
+        }
+      ]
+    },
+    {
+      "candidate": "base_logistic",
+      "n": 2624,
+      "accuracy": 0.5903201219512195,
+      "brier": 0.23651859629642072,
+      "log_loss": 0.6653300430602603,
+      "ece": 0.02042252822941072,
+      "probability_min": 0.1693148794711375,
+      "probability_max": 0.8680674315699664,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.5952743902439024,
+          "brier": 0.23579234920815065,
+          "log_loss": 0.6639746271770254,
+          "ece": 0.01312725219315133,
+          "probability_min": 0.1693148794711375,
+          "probability_max": 0.8633647990734846
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5853658536585366,
+          "brier": 0.2372448433846908,
+          "log_loss": 0.6666854589434952,
+          "ece": 0.04044086165765737,
+          "probability_min": 0.21680106325483678,
+          "probability_max": 0.8680674315699664
+        }
+      ]
+    },
+    {
+      "candidate": "coin",
+      "n": 2624,
+      "accuracy": 0.551829268292683,
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453,
+      "ece": 0.05182926829268297,
+      "probability_min": 0.5,
+      "probability_max": 0.5,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.5411585365853658,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599453,
+          "ece": 0.041158536585365835,
+          "probability_min": 0.5,
+          "probability_max": 0.5
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5625,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599453,
+          "ece": 0.0625,
+          "probability_min": 0.5,
+          "probability_max": 0.5
+        }
+      ]
+    },
+    {
+      "candidate": "elo",
+      "n": 2624,
+      "accuracy": 0.5884146341463414,
+      "brier": 0.2391099083338336,
+      "log_loss": 0.6711429098656846,
+      "ece": 0.029681383302887655,
+      "probability_min": 0.16057470194343515,
+      "probability_max": 0.888938882151843,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.5945121951219512,
+          "brier": 0.2379684140836066,
+          "log_loss": 0.6687657204695293,
+          "ece": 0.03685650622239584,
+          "probability_min": 0.16057470194343515,
+          "probability_max": 0.8852564974832813
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5823170731707317,
+          "brier": 0.24025140258406064,
+          "log_loss": 0.6735200992618399,
+          "ece": 0.04032309404209302,
+          "probability_min": 0.18030470485394717,
+          "probability_max": 0.888938882151843
+        }
+      ]
+    },
+    {
+      "candidate": "guarded_logistic",
+      "n": 2624,
+      "accuracy": 0.5994664634146342,
+      "brier": 0.23428103343976783,
+      "log_loss": 0.660421310110964,
+      "ece": 0.02432538171064237,
+      "probability_min": 0.1664215700780966,
+      "probability_max": 0.868946644598913,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.5990853658536586,
+          "brier": 0.23423800670856373,
+          "log_loss": 0.6604615861240304,
+          "ece": 0.02057812593845067,
+          "probability_min": 0.1664215700780966,
+          "probability_max": 0.8671243450293373
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5998475609756098,
+          "brier": 0.234324060170972,
+          "log_loss": 0.6603810340978978,
+          "ece": 0.0326705136627352,
+          "probability_min": 0.17483563366717106,
+          "probability_max": 0.868946644598913
+        }
+      ]
+    },
+    {
+      "candidate": "hist_gradient_boost",
+      "n": 2624,
+      "accuracy": 0.5910823170731707,
+      "brier": 0.2363640623407406,
+      "log_loss": 0.6649304965569637,
+      "ece": 0.02383765431090947,
+      "probability_min": 0.27629639433925735,
+      "probability_max": 0.7925354760785412,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.6036585365853658,
+          "brier": 0.23530945434881628,
+          "log_loss": 0.6629385076581615,
+          "ece": 0.021628277573677763,
+          "probability_min": 0.27629639433925735,
+          "probability_max": 0.7749449840404745
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5785060975609756,
+          "brier": 0.23741867033266487,
+          "log_loss": 0.6669224854557658,
+          "ece": 0.030705802607182607,
+          "probability_min": 0.2803576142234882,
+          "probability_max": 0.7925354760785412
+        }
+      ]
+    },
+    {
+      "candidate": "home",
+      "n": 2624,
+      "accuracy": 0.551829268292683,
+      "brier": 0.4481707317073171,
+      "log_loss": 16.153710512805553,
+      "ece": 0.448170731707317,
+      "probability_min": 1.0,
+      "probability_max": 1.0,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.5411585365853658,
+          "brier": 0.45884146341463417,
+          "log_loss": 16.53832266787235,
+          "ece": 0.45884146341463417,
+          "probability_min": 1.0,
+          "probability_max": 1.0
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5625,
+          "brier": 0.4375,
+          "log_loss": 15.769098357738752,
+          "ece": 0.4375,
+          "probability_min": 1.0,
+          "probability_max": 1.0
+        }
+      ]
+    },
+    {
+      "candidate": "no_special_teams",
+      "n": 2624,
+      "accuracy": 0.5956554878048781,
+      "brier": 0.23452042460449563,
+      "log_loss": 0.6609083155630441,
+      "ece": 0.02759836803364187,
+      "probability_min": 0.17415486094883245,
+      "probability_max": 0.8693052262090246,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.6021341463414634,
+          "brier": 0.2342361857015322,
+          "log_loss": 0.660425816013204,
+          "ece": 0.014248499380747355,
+          "probability_min": 0.17415486094883245,
+          "probability_max": 0.8693052262090246
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5891768292682927,
+          "brier": 0.234804663507459,
+          "log_loss": 0.6613908151128841,
+          "ece": 0.04580235029608956,
+          "probability_min": 0.19009541449157294,
+          "probability_max": 0.8647455610337148
+        }
+      ]
+    },
+    {
+      "candidate": "platt_all_logistic",
+      "n": 2624,
+      "accuracy": 0.600609756097561,
+      "brier": 0.2340097174328446,
+      "log_loss": 0.6599605687701054,
+      "ece": 0.021502484986400776,
+      "probability_min": 0.17570067506714815,
+      "probability_max": 0.8474643009849406,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.6028963414634146,
+          "brier": 0.23432240346618624,
+          "log_loss": 0.6606629447181145,
+          "ece": 0.019040467511103214,
+          "probability_min": 0.17570067506714815,
+          "probability_max": 0.8474643009849406
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5983231707317073,
+          "brier": 0.23369703139950296,
+          "log_loss": 0.6592581928220963,
+          "ece": 0.024534041718819285,
+          "probability_min": 0.2135038524581108,
+          "probability_max": 0.8467967877717256
+        }
+      ]
+    },
+    {
+      "candidate": "random_forest",
+      "n": 2624,
+      "accuracy": 0.583079268292683,
+      "brier": 0.2373815317804387,
+      "log_loss": 0.6672805789190406,
+      "ece": 0.022164486433246294,
+      "probability_min": 0.29316788674614697,
+      "probability_max": 0.74673221320507,
+      "by_season": [
+        {
+          "season": "20232024",
+          "n": 1312,
+          "accuracy": 0.5891768292682927,
+          "brier": 0.23614744977404448,
+          "log_loss": 0.6647474350217949,
+          "ece": 0.015894054871132362,
+          "probability_min": 0.29316788674614697,
+          "probability_max": 0.74673221320507
+        },
+        {
+          "season": "20242025",
+          "n": 1312,
+          "accuracy": 0.5769817073170732,
+          "brier": 0.2386156137868329,
+          "log_loss": 0.6698137228162863,
+          "ece": 0.03184170216146228,
+          "probability_min": 0.31133146758381874,
+          "probability_max": 0.7358597684064629
+        }
+      ]
+    }
+  ],
+  "diagnostic": {
+    "classification": "reused_exposed_historical_not_untouched",
+    "selected": {
+      "n": 1312,
+      "accuracy": 0.5442073170731707,
+      "brier": 0.2503842889230154,
+      "log_loss": 0.6942952399445669,
+      "ece": 0.05198924792215779,
+      "probability_min": 0.21163321952666886,
+      "probability_max": 0.8440086492293867
+    },
+    "logistic_control": {
+      "n": 1312,
+      "accuracy": 0.5358231707317073,
+      "brier": 0.24883271719209643,
+      "log_loss": 0.6909974701463707,
+      "ece": 0.04582868769826676,
+      "probability_min": 0.23184688349881347,
+      "probability_max": 0.8187072097615608
+    },
+    "paired": {
+      "accuracy_delta": 0.00838414634146345,
+      "brier_delta": 0.001551571730918979,
+      "date_block_bootstrap_95": [
+        [
+          -0.014309669496789346,
+          -0.0010744587393207142
+        ],
+        [
+          0.028987261817033386,
+          0.004258158668721916
+        ]
+      ],
+      "resamples": 1000
+    }
+  },
+  "coverage": {
+    "validation": 1.0,
+    "excluded_identity_rows": 0,
+    "source_time_receipts_verified": false
+  },
+  "blocked_families": {
+    "goalie_aware": "No archived prediction-time confirmed/projected goalie receipts",
+    "xG_Corsi_Fenwick_GSAx": "No verified historical advanced source supplied"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "cpu_threads": 1
+  },
+  "production_activated": false
+}
