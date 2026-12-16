@@ -51,7 +51,11 @@ def test_shared_cards_show_saved_pick_and_grade_without_inventing_settlement(spo
         before=copy.deepcopy(r.to_dict())
         with patch('nfl_availability_ui.load_availability',return_value={}):
             card=compact_html(r,mapped,NOW)
-        assert 'SAVED PICK' in card and '70.0%' in card and 'WIN PROBABILITY' in card
+        assert 'SAVED PICK' in card
+        if sport=='NHL':
+            assert 'Limited data' in card and '70.0%' not in card and 'CONFIDENCE STATUS' in card
+        else:
+            assert '70.0%' in card and 'WIN PROBABILITY' in card
         assert '\n' not in card
         if r.game_id=='won':assert 'Pick won' in card
         elif r.game_id=='lost':assert 'Pick lost' in card
@@ -97,7 +101,7 @@ def test_overview_defaults_to_today_before_records_and_filters_the_selected_cent
 
 def test_card_with_unavailable_confidence_and_tied_result_remains_readable():
     board,feed=slate();r=board.iloc[0].copy();r.confidence=None
-    assert 'Unavailable' in compact_html(r,feed,NOW)
+    assert 'Limited data' in compact_html(r,feed,NOW)
     r.details={'settlement_status':'tie','actual_home_score':20,'actual_away_score':20}
     r.sport='NFL'
     with patch('nfl_availability_ui.load_availability',return_value={}):

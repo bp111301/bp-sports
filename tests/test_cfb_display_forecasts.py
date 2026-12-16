@@ -65,3 +65,12 @@ def test_compact_card_and_analysis_use_same_closing_pick():
  detail=detail_payload('CFB',row.to_dict())
  assert detail['pick']==original['away_team'] and detail['prob']==.6 and detail['result']=='Loss'
  assert payload['cfb']['data'][0]['home_win_prob']==.7
+
+
+def test_hash_valid_reversal_cannot_establish_feature_ownership():
+ r=receipt();r.pop('receipt_sha256')
+ r['home_team'],r['away_team']=r['away_team'],r['home_team']
+ r['receipt_sha256']=hashlib.sha256(json.dumps(r,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+ before=copy.deepcopy(r)
+ assert build_display([r],[ORIGINAL],[FIXTURE],{},'2026-12-05T00:30Z','frozen')['games']=={}
+ assert r==before

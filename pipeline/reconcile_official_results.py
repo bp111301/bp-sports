@@ -1,4 +1,11 @@
-"""Bounded official score reconciliation; reads forecasts, appends sidecars only."""
+"""Bounded official score reconciliation; reads forecasts, appends sidecars only.
+
+Default 7-day window, at most 1,000 events, four concurrent requests. The observed
+combined NBA/CBB historical peak is 431 finals per rolling seven days; the bound
+allows normal busy weeks without truncating coverage. Older previously corrected
+events and the unresolved opponent incident remain included. Exceeding the bound
+fails explicitly rather than silently omitting supported events.
+"""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -28,7 +35,7 @@ def load_branch(sport):
     return rows,ref
 
 
-def reconcile(rows_by_sport, corrections_path, fetch, now, lookback_days=7, max_events=300):
+def reconcile(rows_by_sport, corrections_path, fetch, now, lookback_days=7, max_events=1000):
     path=Path(corrections_path)
     corrections=[json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
     tracked={(r['sport'],r['game_id']) for r in corrections}|{('CBB','401920567')}
@@ -89,7 +96,7 @@ def fetch(url):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--lookback-days',type=int,default=7)
-    parser.add_argument('--max-events',type=int,default=300);args=parser.parse_args()
+    parser.add_argument('--max-events',type=int,default=1000);args=parser.parse_args()
     rows={};refs={}
     for sport in BRANCHES:rows[sport],refs[sport]=load_branch(sport)
     now=datetime.now(timezone.utc)

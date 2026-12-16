@@ -243,7 +243,12 @@ def game_cards(board,now):
         time=ct(r.start) if pd.notna(r.start) else 'Kickoff time on NFL board'
         note=audit_note(r.game_id,FROZEN_NHL) if r.sport=='NHL' else None
         audit=f'<div class="desk-detail" style="color:#f1d28f">Input concern · missing power-play feature. <a href="{esc(note["report_url"])}" target="_blank" rel="noopener noreferrer">View audit</a></div>' if note else ''
-        cards.append(f'<article class="desk-game" style="--accent:{accent};--away-tint:{away_color}24;--home-tint:{home_color}24"><div class="desk-top"><span class="desk-sport">{esc(r.sport)}</span><span class="desk-state {cls}">{state}</span></div><div class="desk-time">{esc(time)}</div>{scores}<div class="desk-match">{matchup}</div><div class="desk-pick"><div><small>SAVED PICK</small><strong>{esc(pick)}</strong></div><div class="desk-prob">{r.confidence*100:.1f}%<small>MODEL PROBABILITY</small></div></div><div class="desk-bar" aria-label="Win confidence {r.confidence*100:.1f}%"><div style="width:{r.confidence*100:.1f}%"></div></div><div class="desk-detail">{esc(detail)}</div>{confidence_html(r.confidence,r.sport,bool(note))}{audit}</article>')
+        from dashboard_reliability import assessment
+        reliability=assessment(r.sport,r._asdict())
+        probability=f'{r.confidence*100:.1f}%' if reliability['show_probability'] else esc(reliability['label'])
+        probability_bar=f'<div class="desk-bar" aria-label="Saved probability"><div style="width:{r.confidence*100:.1f}%"></div></div>' if reliability['show_probability'] else ''
+        confidence_note=confidence_html(r.confidence,r.sport,bool(note)) if reliability['show_probability'] else '<div class="desk-detail">'+esc('; '.join(reliability['reasons']).replace('_',' '))+'</div>'
+        cards.append(f'<article class="desk-game" style="--accent:{accent};--away-tint:{away_color}24;--home-tint:{home_color}24"><div class="desk-top"><span class="desk-sport">{esc(r.sport)}</span><span class="desk-state {cls}">{state}</span></div><div class="desk-time">{esc(time)}</div>{scores}<div class="desk-match">{matchup}</div><div class="desk-pick"><div><small>SAVED PICK</small><strong>{esc(pick)}</strong></div><div class="desk-prob">{probability}<small>MODEL PROBABILITY</small></div></div>{probability_bar}<div class="desk-detail">{esc(detail)}</div>{confidence_note}{audit}</article>')
     return '<div class="desk-grid">'+''.join(cards)+'</div>'
 
 def select_day(board,day,sport='All sports'):

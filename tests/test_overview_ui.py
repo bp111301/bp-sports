@@ -97,7 +97,7 @@ def test_game_cards_escape_teams_and_show_audit_without_changing_probability():
     board=pd.DataFrame([r]);board['confidence']=board.p
     html=ov.game_cards(board,now)
     assert '&lt;script&gt;' in html and '<script>' not in html
-    assert '92.4%' in html and 'missing power-play feature' in html and 'desk-state loss' in html
+    assert '92.4%' not in html and 'Confidence unavailable' in html and 'missing power-play feature' in html and 'desk-state loss' in html
     assert board.iloc[0].p==.923646349229591
 
 

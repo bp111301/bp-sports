@@ -75,3 +75,14 @@ def test_freshness_tracks_validated_context_when_latest_rejected(monkeypatch):
     assert selected['_ui_delivery']['stale'] is True
     assert selected['_ui_context_updated'] is False
     assert selected['_ui_delivery']['observed_at_utc']==pd.to_datetime(old).isoformat()
+
+
+def test_unreliable_probability_not_reintroduced_by_missing_story(monkeypatch):
+    written=[]
+    monkeypatch.setattr(ui.st,'write',lambda text:written.append(text))
+    monkeypatch.setattr(ui.st,'caption',lambda text:written.append(text))
+    monkeypatch.setattr(ui.st,'markdown',lambda *args,**kwargs:None)
+    row={'home_team':'SEA','away_team':'VGK','home_win_prob':.99}
+    ui.render_preview('NHL',row,context=None,show_probability=False)
+    assert 'trustworthy win probability is unavailable' in ' '.join(written)
+    assert '%' not in ' '.join(written)

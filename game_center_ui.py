@@ -1,5 +1,5 @@
 """Shared scores, preferences and probability guidance for the web UI."""
-UI_REVISION="latest-cfb-pregame-20261204"
+UI_REVISION="phase1-stabilization-20261216"
 import html,json
 from pathlib import Path
 from urllib.request import Request,urlopen

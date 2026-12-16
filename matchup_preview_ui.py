@@ -214,7 +214,7 @@ def matchup_context(sport,r):
         delivery=delivery_metadata({k:v for k,v in chosen.items() if k!='latest_context'},delivery['source'],delivery.get('generated_at_utc'),delivery.get('reason'))
     return {**chosen,'_ui_context_updated':bool(latest),'_ui_delivery':delivery}
 
-def render_preview(sport,r,model_label=None,context=_CONTEXT_UNSET,title='Matchup analysis'):
+def render_preview(sport,r,model_label=None,context=_CONTEXT_UNSET,title='Matchup analysis',show_probability=True):
     if context is _CONTEXT_UNSET:context=matchup_context(sport,r)
     st.markdown('#### '+title)
     delivery=(context or {}).get('_ui_delivery',{})
@@ -227,7 +227,11 @@ def render_preview(sport,r,model_label=None,context=_CONTEXT_UNSET,title='Matchu
     if not context:st.caption('Analysis data unavailable or failed event validation. The preserved pick remains available.')
     if context and context.get('venue'):st.caption(context['venue']+(' · Neutral site' if context.get('neutral_site') else ''))
     if not context:
-        for paragraph in matchup_story(sport,r,None,model_label):st.write(paragraph)
+        if show_probability:
+            for paragraph in matchup_story(sport,r,None,model_label):st.write(paragraph)
+        else:
+            st.write(str(r['away_team'])+' meets '+str(r['home_team'])+'. Sourced recent-results analysis is unavailable for this saved matchup.')
+            st.caption('The preserved raw estimate has not passed reliability checks; a trustworthy win probability is unavailable.')
         return
     sections=analysis_sections(sport,r,context)
     comparison_shown=False

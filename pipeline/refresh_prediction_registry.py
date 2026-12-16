@@ -215,6 +215,7 @@ def reconcile(sport, schedule, rows, provenance, now):
                 game['blocked_reason'] = 'Saved opponents or kickoff differ from official schedule; review required'
             continue
         row = matches[0]
+        kickoff = row.get('schedule_kickoff_utc') or row.get('kickoff_utc') or row.get('start_time_utc')
         if sport == 'NFL': game['game_id'] = str(row['game_id'])
         try:
             confidence = float(row['v4_adjusted_confidence']) if sport=='NFL' else None

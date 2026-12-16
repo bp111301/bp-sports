@@ -34,3 +34,22 @@ def test_opponent_conflict_not_corrected(tmp_path):
     health,n=reconcile({'NBA':[ROW]},path,lambda url:payload(other='c'),NOW)
     assert n==0 and health['issues'][0]['state']=='identity_review'
     assert not path.exists()
+
+
+def test_busy_week_exceeding_old_bound_is_fully_checked(tmp_path):
+    rows=[{**ROW,'game_id':str(i)} for i in range(400)]
+    observed=[]
+    def fetch(url):
+        gid=url.rsplit('=',1)[1];observed.append(gid)
+        event=payload(80);event['header']['id']=gid
+        return event
+    health,n=reconcile({'NBA':rows},tmp_path/'events.jsonl',fetch,NOW)
+    assert health['events_checked']==400 and len(set(observed))==400
+    assert health['status']=='success' and n==0
+
+
+def test_explicit_bound_does_not_silently_truncate(tmp_path):
+    import pytest
+    rows=[{**ROW,'game_id':str(i)} for i in range(3)]
+    with pytest.raises(ValueError,match='limit exceeded'):
+        reconcile({'NBA':rows},tmp_path/'events.jsonl',lambda url:None,NOW,max_events=2)
