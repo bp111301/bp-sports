@@ -4,6 +4,7 @@ Polling timestamps belong in runner logs, not the versioned state. Never use thi
 projection for immutable forecast receipts: capture timestamps are evidence.
 """
 import json
+import math
 import os
 import tempfile
 from pathlib import Path
@@ -20,12 +21,32 @@ def semantic(value, ignored_fields=POLL_FIELDS):
     return value
 
 
-def write_json_if_changed(path, value, ignored_fields=POLL_FIELDS):
+REPORT_METRICS = frozenset({'brier', 'log_loss', 'accuracy'})
+
+
+def report_equivalent(left, right, field=None):
+    """Ignore calculator ULP noise for aggregate report metrics only.
+
+    Fixed absolute 1e-14 tolerance has no effect on probabilities, counts, input
+    evidence or any other field. Values are never rounded in persisted output.
+    """
+    if isinstance(left, dict) and isinstance(right, dict):
+        return left.keys() == right.keys() and all(report_equivalent(left[k], right[k], k) for k in left)
+    if isinstance(left, list) and isinstance(right, list):
+        return len(left) == len(right) and all(report_equivalent(a, b) for a, b in zip(left, right))
+    if field in REPORT_METRICS and type(left) in (int, float) and type(right) in (int, float):
+        return math.isclose(left, right, rel_tol=0, abs_tol=1e-14)
+    return left == right
+
+
+def write_json_if_changed(path, value, ignored_fields=POLL_FIELDS, report_metrics=False):
     """Return False without touching bytes/mtime for an unchanged durable state."""
     path = Path(path)
     if path.exists():
         previous = json.loads(path.read_text())
-        if semantic(previous, ignored_fields) == semantic(value, ignored_fields):
+        old, new = semantic(previous, ignored_fields), semantic(value, ignored_fields)
+        unchanged = report_equivalent(old, new) if report_metrics else old == new
+        if unchanged:
             return False
     path.parent.mkdir(parents=True, exist_ok=True)
     encoded = json.dumps(value, indent=2, allow_nan=False) + '\n'

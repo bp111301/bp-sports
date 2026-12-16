@@ -89,3 +89,35 @@ def test_first_observation_clock_preserved_across_replays(tmp_path):
     assert duplicate==first
     assert duplicate['observed_at_utc']=='2026-12-20T19:00:00+00:00'
     assert read_events(path)==[first]
+
+
+@pytest.mark.parametrize('retained_reconstructed',[False,True])
+def test_reconstructed_original_replay_preserves_existing_event_and_source(tmp_path,retained_reconstructed):
+    path=tmp_path/'history.jsonl'
+    first,_=accept_prediction(path,pick(),observed_at=NOW,actual_start=START,reconstructed=retained_reconstructed)
+    original_bytes=path.read_bytes()
+    replay=dict(pick(),source={'uri':'https://other-receipt','sha256':'changed-grade-hash'},
+                revision_reason='Reconstructed original ledger')
+    event,changed=accept_prediction(path,replay,observed_at=START,actual_start=START,reconstructed=True)
+    assert not changed and event==first
+    assert path.read_bytes()==original_bytes
+    projection=project_history(read_events(path),sport='NFL',game_id='g',model_id='v4',model_version='sha',now=START)
+    assert projection['original']==first and projection['revisions']==[]
+
+
+@pytest.mark.parametrize('changes',[dict(raw_probability=.7),dict(predicted_winner='b')])
+def test_same_canonical_capture_conflicting_values_fail_without_history_write(tmp_path,changes):
+    path=tmp_path/'history.jsonl'
+    accept_prediction(path,pick(),observed_at=NOW,actual_start=START)
+    original_bytes=path.read_bytes()
+    with pytest.raises(ValueError,match='Conflicting forecast values'):
+        accept_prediction(path,dict(pick(),**changes),observed_at=START,actual_start=START,reconstructed=True)
+    assert path.read_bytes()==original_bytes
+
+
+def test_same_probability_distinct_capture_is_a_real_revision(tmp_path):
+    path=tmp_path/'history.jsonl'
+    first,_=accept_prediction(path,pick(),observed_at=NOW,actual_start=START)
+    second,changed=accept_prediction(path,dict(pick(),prediction_timestamp=NOW),observed_at=NOW,actual_start=START)
+    assert changed and first['event_id']!=second['event_id']
+    assert len(read_events(path))==2

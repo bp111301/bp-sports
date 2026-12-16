@@ -27,7 +27,7 @@ def test_verified_schedule_mapping_and_pregame_observation():
 
 def test_ambiguous_matches_and_late_observations_fail_safely():
     schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
-    assert reconcile('NFL',schedule,[row(),row()],{'uri':'source'},NOW)==([],[])
+    assert reconcile('NFL',schedule,[row(),dict(row(),game_id='other-local-id')],{'uri':'source'},NOW)==([],[])
     assert 'Multiple' in schedule[0]['blocked_reason']
     schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
     picks, observations=reconcile('NFL',schedule,[row()],{'uri':'source'},START)
@@ -110,3 +110,38 @@ def test_current_qb_review_prevents_accepting_an_old_clean_refresh():
     picks,observations=reconcile('NFL',schedule,rows,source,NOW)
     assert not observations and picks[0]['validation_status']=='under_review'
     assert 'quarterback' in schedule[0]['blocked_reason']
+
+
+def test_repeated_nfl_snapshots_select_original_and_preserve_latest_overlay():
+    import copy
+    schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
+    first=row()
+    later=dict(first,captured_at_utc='2026-12-20T17:10:00Z',v4_adjusted_confidence='.65')
+    latest=dict(first,captured_at_utc='2026-12-20T17:30:00Z',v4_adjusted_confidence='.7')
+    rows=[dict(latest,_original=later),dict(latest,_original=first)]
+    preserved=copy.deepcopy(rows)
+    picks,observations=reconcile('NFL',schedule,rows,{'uri':'source'},NOW)
+    assert len(picks)==1 and picks[0]['raw_probability']==.7
+    assert observations[0]['reconstructed'] is True
+    assert observations[0]['snapshot']['raw_probability']==.6
+    assert observations[0]['snapshot']['prediction_timestamp']==first['captured_at_utc']
+    assert observations[1]['snapshot']['raw_probability']==.7
+    assert rows==preserved
+
+
+def test_repeated_nfl_raw_rows_keep_earliest_without_inventing_latest():
+    schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
+    later=dict(row(),captured_at_utc='2026-12-20T17:30:00Z',v4_adjusted_confidence='.8')
+    picks,observations=reconcile('NFL',schedule,[later,row(),row()],{'uri':'source'},NOW)
+    assert len(picks)==1 and picks[0]['raw_probability']==.6
+    assert len(observations)==1
+
+
+@pytest.mark.parametrize('changes',[dict(home_team='CHI',away_team='DET'),dict(away_team='GB'),
+    dict(model_version='unknown'),dict(bundle_version='future-model'),dict(home_id='999')])
+def test_conflicting_nfl_snapshots_are_not_hidden_by_deduplication(changes):
+    schedule=official_schedule('NFL',NOW,lambda u:json.dumps({'events':[event()]}).encode())
+    conflicting=dict(row(),captured_at_utc='2026-12-20T17:30:00Z',**changes)
+    picks,observations=reconcile('NFL',schedule,[row(),conflicting],{'uri':'source'},NOW)
+    assert not picks and not observations
+    assert 'Conflicting' in schedule[0]['blocked_reason']
