@@ -1,0 +1,16 @@
+{
+  "unique_new_response_payloads": 25,
+  "payload_bytes": 2748175,
+  "pbp_payloads": 11,
+  "schedule_payloads": 14,
+  "verified_current_required_sample_games": 10,
+  "additional_completed_pilot_games": 1,
+  "required_sample_attempts": 831,
+  "normalized_semantic_observations": 41,
+  "network_body_download_count_source": "immutable unique raw payload receipts; stage_v2 network_requests field counts new response bodies, not same-host redirect HTTP hops",
+  "deterministic_http_request_upper_bound": 28,
+  "upper_bound_basis": "three schedule/now invocations each incur one same-host redirect; resolved date responses are cached after first fetch. No retry loops. This is a code-path bound, not a server request log.",
+  "max_budget_http_requests": 30,
+  "max_budget_bytes": 30000000,
+  "remaining_budget_no_more_requests_needed": true
+}

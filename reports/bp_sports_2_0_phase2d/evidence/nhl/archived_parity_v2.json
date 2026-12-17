@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "recorded_at": "2026-12-17T18:38:49.774149+00:00",
+  "frozen_checks": [
+    {
+      "path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/rating_control_bundle.json",
+      "sha256": "991de3d99caaf5b6c6937cd0c4573e06afeffff1ba648287d638001f47070a49"
+    },
+    {
+      "path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/geometry_manpower_bundle.json",
+      "sha256": "1ba3f3b741f7ef4ca61ed58ceeaad224ac830c26a7b9c5f3a4a99ff25e41ac1f"
+    },
+    {
+      "path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/shot_quality_bundle.json",
+      "sha256": "e8fd0f2917e8c962179c22f393fcac928968f35d7660c8206f246232024b453d"
+    },
+    {
+      "path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/team_goalie_bundle.json",
+      "sha256": "51040fcf4518b313a677ae9999c7b9171aef3d8cc3a9b6bcc3a46a843de7a735"
+    },
+    {
+      "path": "/workspace/bp-phase2c-data/nhl/v4/pregame.parquet",
+      "bytes": 65934,
+      "sha256": "e505c45fad5b5792b901ce578e774efdca75c985a522c9313c38de415ec3474a"
+    },
+    {
+      "path": "/workspace/bp-phase2c-data/nhl/v4/shot_logistic.pkl",
+      "bytes": 1911,
+      "sha256": "87ce17c716896ea3b42b7bee0333559c23e3a8a078eaa6c57211b61c57b90c9d"
+    },
+    {
+      "path": "/workspace/bp-phase2c-data/nhl/v4/shot_nonlinear.pkl",
+      "bytes": 79193,
+      "sha256": "8512248e16d37e652325567754b40b0671c3122ece141801d903f202d59d0ee6"
+    },
+    {
+      "path": "/workspace/bp-phase2c-data/nhl/v4/shots.parquet",
+      "bytes": 531603,
+      "sha256": "331b13db32ae08b3f78dc234aec89ccc484972c7af4dfebe94c2e5a5f2c2e052"
+    },
+    {
+      "path": "/workspace/bp-phase2c-data/nhl/v4/shots_with_predictions.parquet",
+      "bytes": 937401,
+      "sha256": "a4df7d7d809cc29b7faebcf789b8ae51c45cad55e3b4c5932703c35f8a6ac2ed"
+    },
+    {
+      "path": "research/phase2c_20261217/nhl_research.py",
+      "sha256": "ab337db0da0509d2606f9cad67c845a6ba7661d08dec7f2dadfad8c42a536f7a"
+    },
+    {
+      "path": "research/phase2c_20261217/nhl_supplement.py",
+      "sha256": "082f7b093daafecdbfc068ebd1c8cbad67772d96497c9b49937fd70b9c815c99"
+    },
+    {
+      "path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/shot_logistic_weights.json",
+      "sha256": "86d9c2d0c660dec974cc41370f808cd4069f53fb35c9edd6f91d5c9f406f4a7e"
+    }
+  ],
+  "archived_games": 591,
+  "archived_shots": 48372,
+  "shot_feature_max_abs_error": 0.0,
+  "feature_max_abs_errors": {
+    "elo_diff": 0.0,
+    "rest_diff": 0.0,
+    "b2b_diff": 0.0,
+    "goal_diff5": 0.0,
+    "win_rate5": 0.0,
+    "history_count_diff": 0.0,
+    "neutral": 0.0,
+    "sq_diff": 1.7763568394002505e-15
+  },
+  "frozen_game_replay": {
+    "shot_quality": {
+      "rows": 591,
+      "max_absolute_probability_error": 2.220446049250313e-16,
+      "bundle_sha256": "e8fd0f2917e8c962179c22f393fcac928968f35d7660c8206f246232024b453d"
+    },
+    "rating_control": {
+      "rows": 591,
+      "max_absolute_probability_error": 5.551115123125783e-17,
+      "bundle_sha256": "991de3d99caaf5b6c6937cd0c4573e06afeffff1ba648287d638001f47070a49"
+    }
+  },
+  "frozen_shot_probability_max_abs_error": 0.0,
+  "feature_names": [
+    "elo_diff",
+    "rest_diff",
+    "b2b_diff",
+    "goal_diff5",
+    "win_rate5",
+    "history_count_diff",
+    "neutral",
+    "sq_diff"
+  ],
+  "shot_feature_names": [
+    "distance",
+    "angle",
+    "own_skaters",
+    "opp_skaters",
+    "period",
+    "rebound_proxy",
+    "previous_dt",
+    "previous_distance",
+    "type_wrist",
+    "type_slap",
+    "type_snap",
+    "type_backhand",
+    "type_tip-in",
+    "type_deflected",
+    "type_wrap-around",
+    "type_other"
+  ],
+  "units": {
+    "distance": "feet, hypot(x-from-attacking-goal89,y)",
+    "angle": "degrees from goal-centre, abs(y)/max(abs(dx),.1)",
+    "sq_diff": "difference of five-game mean sums of frozen per-unblocked-attempt research goal probabilities",
+    "elo_diff": "delayed Elo(home-away+55home,0neutral)/400",
+    "rest_diff": "difference in min7,max0,prior schedule day gap minus1",
+    "goal_diff5": "difference of last5 goal margins shrunk by n+3",
+    "win_rate5": "difference of last5 (wins+1.5)/(n+3)"
+  },
+  "no_fit_or_weight_mutation": true,
+  "seconds": 4.078958704980323
+}

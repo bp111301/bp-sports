@@ -1,0 +1,55 @@
+{
+  "new_semantic_observations": 447,
+  "rows": [
+    {
+      "sport": "NHL",
+      "collectors": "Official schedule/PBP, completed team/goalie facts",
+      "new_semantic_observations": 41,
+      "verified_availability": "25 payloads; 10 required PBP games; archived/current parity",
+      "limitations": "One target; full-scope coverage, continuous freshness, private retention and rights unverified",
+      "candidate_shadow_status": "Original validator blocked; compatibility version locally works; Gate B incomplete",
+      "next_action": "Approve scoped data preparation only after storage/rights review"
+    },
+    {
+      "sport": "NBA",
+      "collectors": "Provider injury statuses; official PDF receipts",
+      "new_semantic_observations": 114,
+      "verified_availability": "112 exact provider statuses plus two documents",
+      "limitations": "No official-player crosswalk or game-roster proof; automatic index blocked; no observed transition",
+      "candidate_shadow_status": "Existing models retained; failed new candidates inactive",
+      "next_action": "Collect permitted timed statuses; keep unknown statuses unknown"
+    },
+    {
+      "sport": "NFL",
+      "collectors": "Official injury/practice tables",
+      "new_semantic_observations": 278,
+      "verified_availability": "8 QB and 41 OL rows; exact official player paths",
+      "limitations": "268 game statuses unknown; GSIS/PFR crosswalk absent; weather403",
+      "candidate_shadow_status": "Frozen V4 retained; no new shadow candidate",
+      "next_action": "Resolve source identity and forecast access without tuning old failures"
+    },
+    {
+      "sport": "CFB",
+      "collectors": "Current affiliation/aggregate team statistics",
+      "new_semantic_observations": 2,
+      "verified_availability": "Selected-team sample; empty current slate explicit",
+      "limitations": "No verified QB/opt-out/coaching availability; no postseason model support",
+      "candidate_shadow_status": "Frozen V1 retained; bowls remain unsupported",
+      "next_action": "Collect verified future evidence; retain quarantine"
+    },
+    {
+      "sport": "CBB",
+      "collectors": "Events/venues, current affiliation/statistics",
+      "new_semantic_observations": 12,
+      "verified_availability": "Ten event identities plus two selected-team facts",
+      "limitations": "Provider venues are not verified true neutral; no game roster",
+      "candidate_shadow_status": "Existing frozen model/challenger retained; no new shadow",
+      "next_action": "Build dated venue/affiliation/roster evidence"
+    }
+  ],
+  "publication_clocks_known": 0,
+  "live_injury_transitions_observed": 0,
+  "qualifying_predictions": 0,
+  "unattended_collection_active": false,
+  "shadow_active": false
+}

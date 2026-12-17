@@ -1,0 +1,296 @@
+{
+  "version": "phase2d-event-aware-budget-v1",
+  "enabled": false,
+  "workflow_installed": false,
+  "shadow_enabled": false,
+  "selected_team_scope_assumption": "four teams for directory examples, two NFL venues, not all-league coverage",
+  "resource_unit": "decimal MB; 30-day month",
+  "collector_scenarios": [
+    {
+      "sport": "NHL",
+      "family": "schedule",
+      "active_window_hours": 6,
+      "poll_interval_minutes": 30,
+      "requests_per_poll": 1,
+      "days_per_week": 7,
+      "payload_kb_assumed": 100,
+      "requests_per_active_day": 12.0,
+      "average_requests_per_calendar_day": 12.0,
+      "network_mb_per_active_day_assumed": 1.2,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "NHL",
+      "family": "completed_game_events_and_one_correction_check",
+      "games_per_day_assumed": 8,
+      "requests_per_game": 2,
+      "days_per_week": 7,
+      "payload_kb_assumed": 250,
+      "requests_per_active_day": 16,
+      "average_requests_per_calendar_day": 16.0,
+      "network_mb_per_active_day_assumed": 4.0,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "NHL",
+      "family": "selected_team_directory",
+      "selected_teams": 4,
+      "polls_per_team_per_active_day": 1,
+      "days_per_week": 7,
+      "payload_kb_assumed": 25,
+      "requests_per_active_day": 4,
+      "average_requests_per_calendar_day": 4.0,
+      "network_mb_per_active_day_assumed": 0.1,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "NBA",
+      "family": "official_injury_index",
+      "active_window_hours": 6,
+      "poll_interval_minutes": 15,
+      "requests_per_poll": 1,
+      "days_per_week": 7,
+      "payload_kb_assumed": 150,
+      "requests_per_active_day": 24.0,
+      "average_requests_per_calendar_day": 24.0,
+      "network_mb_per_active_day_assumed": 3.6,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "NBA",
+      "family": "new_injury_documents_only",
+      "new_documents_per_active_day_assumed": 6,
+      "days_per_week": 7,
+      "payload_kb_assumed": 200,
+      "requests_per_active_day": 6,
+      "average_requests_per_calendar_day": 6.0,
+      "network_mb_per_active_day_assumed": 1.2,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "NBA",
+      "family": "schedule",
+      "active_window_hours": 6,
+      "poll_interval_minutes": 30,
+      "requests_per_poll": 1,
+      "days_per_week": 7,
+      "payload_kb_assumed": 100,
+      "requests_per_active_day": 12.0,
+      "average_requests_per_calendar_day": 12.0,
+      "network_mb_per_active_day_assumed": 1.2,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "NBA",
+      "family": "selected_team_directory",
+      "selected_teams": 4,
+      "polls_per_team_per_active_day": 1,
+      "days_per_week": 7,
+      "payload_kb_assumed": 100,
+      "requests_per_active_day": 4,
+      "average_requests_per_calendar_day": 4.0,
+      "network_mb_per_active_day_assumed": 0.4,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "NFL",
+      "family": "schedule_and_changes",
+      "active_window_hours": 4,
+      "poll_interval_minutes": 30,
+      "requests_per_poll": 1,
+      "days_per_week": 4,
+      "payload_kb_assumed": 100,
+      "requests_per_active_day": 8.0,
+      "average_requests_per_calendar_day": 4.571428571428571,
+      "network_mb_per_active_day_assumed": 0.8,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "NFL",
+      "family": "selected_team_injury_practice_documents",
+      "selected_teams": 4,
+      "polls_per_team_per_active_day": 1,
+      "days_per_week": 3,
+      "payload_kb_assumed": 200,
+      "requests_per_active_day": 4,
+      "average_requests_per_calendar_day": 1.7142857142857142,
+      "network_mb_per_active_day_assumed": 0.8,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "NFL",
+      "family": "forecast_for_selected_verified_venues",
+      "selected_teams": 2,
+      "polls_per_team_per_active_day": 2,
+      "days_per_week": 3,
+      "payload_kb_assumed": 50,
+      "requests_per_active_day": 4,
+      "average_requests_per_calendar_day": 1.7142857142857142,
+      "network_mb_per_active_day_assumed": 0.2,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "CFB",
+      "family": "schedule_and_provider_venue",
+      "active_window_hours": 6,
+      "poll_interval_minutes": 30,
+      "requests_per_poll": 1,
+      "days_per_week": 2,
+      "payload_kb_assumed": 200,
+      "requests_per_active_day": 12.0,
+      "average_requests_per_calendar_day": 3.4285714285714284,
+      "network_mb_per_active_day_assumed": 2.4,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "CFB",
+      "family": "selected_team_directory",
+      "selected_teams": 4,
+      "polls_per_team_per_active_day": 1,
+      "days_per_week": 1,
+      "payload_kb_assumed": 100,
+      "requests_per_active_day": 4,
+      "average_requests_per_calendar_day": 0.5714285714285714,
+      "network_mb_per_active_day_assumed": 0.4,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "CBB",
+      "family": "schedule_and_provider_venue",
+      "active_window_hours": 6,
+      "poll_interval_minutes": 30,
+      "requests_per_poll": 1,
+      "days_per_week": 7,
+      "payload_kb_assumed": 250,
+      "requests_per_active_day": 12.0,
+      "average_requests_per_calendar_day": 12.0,
+      "network_mb_per_active_day_assumed": 3.0,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "CBB",
+      "family": "selected_team_directory",
+      "selected_teams": 4,
+      "polls_per_team_per_active_day": 1,
+      "days_per_week": 2,
+      "payload_kb_assumed": 100,
+      "requests_per_active_day": 4,
+      "average_requests_per_calendar_day": 1.1428571428571428,
+      "network_mb_per_active_day_assumed": 0.4,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    },
+    {
+      "sport": "CBB",
+      "family": "selected_completed_team_efficiency",
+      "games_per_day_assumed": 4,
+      "requests_per_game": 1,
+      "days_per_week": 7,
+      "payload_kb_assumed": 100,
+      "requests_per_active_day": 4,
+      "average_requests_per_calendar_day": 4.0,
+      "network_mb_per_active_day_assumed": 0.4,
+      "enabled": false,
+      "availability_note": "Budget scenario only; collector/source readiness governed by registry, not this row."
+    }
+  ],
+  "sport_summaries": [
+    {
+      "sport": "NHL",
+      "average_requests_per_day_assumed": 32.0,
+      "monthly_requests_30days_assumed": 960.0,
+      "monthly_transferred_mb_assumed": 159.0,
+      "monthly_unique_raw_mb_if_10_to_100pct_new": [
+        15.9,
+        159.0
+      ]
+    },
+    {
+      "sport": "NBA",
+      "average_requests_per_day_assumed": 46.0,
+      "monthly_requests_30days_assumed": 1380.0,
+      "monthly_transferred_mb_assumed": 192.0,
+      "monthly_unique_raw_mb_if_10_to_100pct_new": [
+        19.200000000000003,
+        192.0
+      ]
+    },
+    {
+      "sport": "NFL",
+      "average_requests_per_day_assumed": 8.0,
+      "monthly_requests_30days_assumed": 240.0,
+      "monthly_transferred_mb_assumed": 26.571428571428573,
+      "monthly_unique_raw_mb_if_10_to_100pct_new": [
+        2.6571428571428575,
+        26.571428571428573
+      ]
+    },
+    {
+      "sport": "CFB",
+      "average_requests_per_day_assumed": 4.0,
+      "monthly_requests_30days_assumed": 120.0,
+      "monthly_transferred_mb_assumed": 22.285714285714285,
+      "monthly_unique_raw_mb_if_10_to_100pct_new": [
+        2.2285714285714286,
+        22.285714285714285
+      ]
+    },
+    {
+      "sport": "CBB",
+      "average_requests_per_day_assumed": 17.142857142857142,
+      "monthly_requests_30days_assumed": 514.2857142857142,
+      "monthly_transferred_mb_assumed": 105.42857142857143,
+      "monthly_unique_raw_mb_if_10_to_100pct_new": [
+        10.542857142857144,
+        105.42857142857143
+      ]
+    }
+  ],
+  "total_average_requests_per_day_assumed": 107.14285714285714,
+  "total_requests_per_month_30days_assumed": 3214.285714285714,
+  "network_mb_month_assumed": 505.2857142857143,
+  "workflow_minutes_scenarios": [
+    {
+      "batch_runs_per_active_day": 24,
+      "run_seconds_assumed": 30,
+      "minutes_per_30day_month": 360
+    },
+    {
+      "batch_runs_per_active_day": 24,
+      "run_seconds_assumed": 60,
+      "minutes_per_30day_month": 720
+    },
+    {
+      "batch_runs_per_active_day": 24,
+      "run_seconds_assumed": 120,
+      "minutes_per_30day_month": 1440
+    }
+  ],
+  "billing_note": "These are wall-clock compute sensitivities, not provider or GitHub billed quotes; job/minimum rounding/OS multipliers and included quota are account-specific and unverified. No purchases made. Owner must approve any paid overage/resources.",
+  "storage_note": "Raw hashes deduplicate only identical bytes; HTTP dynamic content may be entirely new. Every poll receipt is retained independently; cap/window/retention review required. SQLite process locks protect one host only. Private durable checkpoint required before unattended runner use.",
+  "blocked_unbudgeted_sources": [
+    "verified starting-goalie announcements",
+    "verified NBA lineups/inactives",
+    "CFB opt-outs/coaching announcements",
+    "independent historical arena affiliation"
+  ],
+  "retention_proposal": {
+    "semantic_observations": "retain throughout qualification and audit; no destructive expiry before durable approved backup",
+    "poll_receipts": "retain with acquisition and revision history; compress old partitions without changing original payload hashes",
+    "raw_bytes": "source-specific rights/retention review; preserve required audit evidence privately, no assumed redistribution permission",
+    "github_artifacts": "optional short-lived private transport only; account retention limit unknown, never sole permanent archive"
+  }
+}

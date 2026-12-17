@@ -1,0 +1,4289 @@
+{
+  "schema_version": "phase2d-monitoring-v1",
+  "generated_at": "2026-12-17T18:31:51.638165+00:00",
+  "as_of": "2027-01-31T23:00:00+00:00",
+  "cohort_id": "candidate",
+  "model_id": "candidate",
+  "model_version": "fixture-v1",
+  "sport": "NHL",
+  "classification": "fixture",
+  "activation_approved": false,
+  "control_cohort_id": "control",
+  "registered_eligible_games": 8,
+  "not_yet_due_games": 1,
+  "unknown_schedule_games": [],
+  "invalid_prediction_records": [],
+  "window_policy": "UTC expected prediction cutoff; registered future games stay pending until due; unknown schedule stays visible in denominator",
+  "cumulative": {
+    "eligible_games": 7,
+    "predicted_games": 5,
+    "prediction_records_created": 6,
+    "blocked_games": 1,
+    "ever_blocked_games": 1,
+    "missing_games": 1,
+    "coverage": 0.7142857142857143,
+    "graded_games": 5,
+    "initial": {
+      "n": 5,
+      "wins": 4,
+      "losses": 1,
+      "accuracy": 0.8,
+      "accuracy_wilson95": [
+        0.37553462976252533,
+        0.9637758913675698
+      ],
+      "brier": 0.2,
+      "log_loss": 0.5919186453876236,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": 0.2000000000000001,
+      "reliability": [
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 5,
+          "mean_home_probability": 0.6,
+          "home_win_rate": 0.8,
+          "home_win_rate_wilson95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 5,
+          "mean_confidence": 0.6,
+          "accuracy": 0.8
+        }
+      ],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "closing": {
+      "n": 5,
+      "wins": 3,
+      "losses": 2,
+      "accuracy": 0.6,
+      "accuracy_wilson95": [
+        0.2307242812760128,
+        0.882379225767352
+      ],
+      "brier": 0.266,
+      "log_loss": 0.7305480814996127,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": 0.26,
+      "reliability": [
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 1,
+          "mean_home_probability": 0.3,
+          "home_win_rate": 1.0,
+          "home_win_rate_wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 4,
+          "mean_home_probability": 0.6,
+          "home_win_rate": 0.75,
+          "home_win_rate_wilson95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 4,
+          "mean_confidence": 0.6,
+          "accuracy": 0.75
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 1,
+          "mean_confidence": 0.7,
+          "accuracy": 0.0
+        }
+      ],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "calibrated_initial_subset": {
+      "n": 0,
+      "wins": 0,
+      "losses": 0,
+      "accuracy": null,
+      "accuracy_wilson95": null,
+      "brier": null,
+      "log_loss": null,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": null,
+      "reliability": [],
+      "confidence_buckets": [],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "calibrated_closing_subset": {
+      "n": 0,
+      "wins": 0,
+      "losses": 0,
+      "accuracy": null,
+      "accuracy_wilson95": null,
+      "brier": null,
+      "log_loss": null,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": null,
+      "reliability": [],
+      "confidence_buckets": [],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "initial_vs_closing": {
+      "helpful_flips": 0,
+      "harmful_flips": 1
+    },
+    "paired_initial": {
+      "n": 5,
+      "helpful_flips": 4,
+      "harmful_flips": 1,
+      "accuracy_delta": 0.6,
+      "brier_delta": -0.11999999999999997,
+      "paired_95ci": {
+        "accuracy_delta": [
+          0.14285714285714285,
+          1.0
+        ],
+        "brier_delta": [
+          -0.19999999999999996,
+          -0.028571428571428564
+        ]
+      },
+      "week_clusters": 4,
+      "few_cluster_warning": true,
+      "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+      "candidate": {
+        "n": 5,
+        "wins": 4,
+        "losses": 1,
+        "accuracy": 0.8,
+        "accuracy_wilson95": [
+          0.37553462976252533,
+          0.9637758913675698
+        ],
+        "brier": 0.2,
+        "log_loss": 0.5919186453876236,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.2000000000000001,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 5,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 0.8,
+            "home_win_rate_wilson95": [
+              0.37553462976252533,
+              0.9637758913675698
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 5,
+            "mean_confidence": 0.6,
+            "accuracy": 0.8
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "control": {
+        "n": 5,
+        "wins": 1,
+        "losses": 4,
+        "accuracy": 0.2,
+        "accuracy_wilson95": [
+          0.03622410863243014,
+          0.6244653702374747
+        ],
+        "brier": 0.32,
+        "log_loss": 0.8351977102525222,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 5,
+            "mean_home_probability": 0.4,
+            "home_win_rate": 0.8,
+            "home_win_rate_wilson95": [
+              0.37553462976252533,
+              0.9637758913675698
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 5,
+            "mean_confidence": 0.6,
+            "accuracy": 0.2
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      }
+    },
+    "paired_closing": {
+      "n": 5,
+      "helpful_flips": 3,
+      "harmful_flips": 1,
+      "accuracy_delta": 0.4,
+      "brier_delta": -0.05399999999999999,
+      "paired_95ci": {
+        "accuracy_delta": [
+          0.0,
+          1.0
+        ],
+        "brier_delta": [
+          -0.19999999999999996,
+          0.04749999999999997
+        ]
+      },
+      "week_clusters": 4,
+      "few_cluster_warning": true,
+      "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+      "candidate": {
+        "n": 5,
+        "wins": 3,
+        "losses": 2,
+        "accuracy": 0.6,
+        "accuracy_wilson95": [
+          0.2307242812760128,
+          0.882379225767352
+        ],
+        "brier": 0.266,
+        "log_loss": 0.7305480814996127,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.26,
+        "reliability": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_home_probability": 0.3,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 4,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 0.75,
+            "home_win_rate_wilson95": [
+              0.30064184258240184,
+              0.9544127391902995
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 4,
+            "mean_confidence": 0.6,
+            "accuracy": 0.75
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "mean_confidence": 0.7,
+            "accuracy": 0.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "control": {
+        "n": 5,
+        "wins": 1,
+        "losses": 4,
+        "accuracy": 0.2,
+        "accuracy_wilson95": [
+          0.03622410863243014,
+          0.6244653702374747
+        ],
+        "brier": 0.32,
+        "log_loss": 0.8351977102525222,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 5,
+            "mean_home_probability": 0.4,
+            "home_win_rate": 0.8,
+            "home_win_rate_wilson95": [
+              0.37553462976252533,
+              0.9637758913675698
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 5,
+            "mean_confidence": 0.6,
+            "accuracy": 0.2
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      }
+    },
+    "unmatched_or_ungraded_reasons": {},
+    "official_correction_games": 1,
+    "receipt_age": {
+      "n": 5,
+      "max_seconds": 2095200.0,
+      "mean_seconds": 421920.0
+    },
+    "feature_age": {
+      "n": 0,
+      "max_seconds": null,
+      "mean_seconds": null
+    },
+    "feature_freshness_unknown_observations": 5,
+    "inference_failures": 0,
+    "source_failures": 1,
+    "preliminary": true,
+    "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+  },
+  "daily": [
+    {
+      "period": "2027-01-05",
+      "eligible_games": 1,
+      "predicted_games": 1,
+      "prediction_records_created": 1,
+      "blocked_games": 0,
+      "ever_blocked_games": 0,
+      "missing_games": 0,
+      "coverage": 1.0,
+      "graded_games": 1,
+      "initial": {
+        "n": 1,
+        "wins": 0,
+        "losses": 1,
+        "accuracy": 0.0,
+        "accuracy_wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "brier": 0.36,
+        "log_loss": 0.916290731874155,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.6,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 0.0,
+            "home_win_rate_wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 0.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 1,
+        "wins": 0,
+        "losses": 1,
+        "accuracy": 0.0,
+        "accuracy_wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "brier": 0.36,
+        "log_loss": 0.916290731874155,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.6,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 0.0,
+            "home_win_rate_wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 0.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 0
+      },
+      "paired_initial": {
+        "n": 1,
+        "helpful_flips": 0,
+        "harmful_flips": 1,
+        "accuracy_delta": -1.0,
+        "brier_delta": 0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            -1.0,
+            -1.0
+          ],
+          "brier_delta": [
+            0.19999999999999996,
+            0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 0.0,
+              "home_win_rate_wilson95": [
+                0.0,
+                0.7934506856227626
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 0.0,
+              "home_win_rate_wilson95": [
+                0.0,
+                0.7934506856227626
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 1,
+        "helpful_flips": 0,
+        "harmful_flips": 1,
+        "accuracy_delta": -1.0,
+        "brier_delta": 0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            -1.0,
+            -1.0
+          ],
+          "brier_delta": [
+            0.19999999999999996,
+            0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 0.0,
+              "home_win_rate_wilson95": [
+                0.0,
+                0.7934506856227626
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 0.0,
+              "home_win_rate_wilson95": [
+                0.0,
+                0.7934506856227626
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 1,
+      "receipt_age": {
+        "n": 1,
+        "max_seconds": 3600.0,
+        "mean_seconds": 3600.0
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 1,
+      "inference_failures": 0,
+      "source_failures": 0,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    },
+    {
+      "period": "2027-01-10",
+      "eligible_games": 1,
+      "predicted_games": 1,
+      "prediction_records_created": 1,
+      "blocked_games": 0,
+      "ever_blocked_games": 0,
+      "missing_games": 0,
+      "coverage": 1.0,
+      "graded_games": 1,
+      "initial": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 0
+      },
+      "paired_initial": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 0,
+      "receipt_age": {
+        "n": 1,
+        "max_seconds": 3600.0,
+        "mean_seconds": 3600.0
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 1,
+      "inference_failures": 0,
+      "source_failures": 0,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    },
+    {
+      "period": "2027-01-15",
+      "eligible_games": 1,
+      "predicted_games": 1,
+      "prediction_records_created": 1,
+      "blocked_games": 0,
+      "ever_blocked_games": 0,
+      "missing_games": 0,
+      "coverage": 1.0,
+      "graded_games": 1,
+      "initial": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 0
+      },
+      "paired_initial": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 0,
+      "receipt_age": {
+        "n": 1,
+        "max_seconds": 3600.0,
+        "mean_seconds": 3600.0
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 1,
+      "inference_failures": 0,
+      "source_failures": 0,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    },
+    {
+      "period": "2027-01-20",
+      "eligible_games": 1,
+      "predicted_games": 1,
+      "prediction_records_created": 1,
+      "blocked_games": 0,
+      "ever_blocked_games": 0,
+      "missing_games": 0,
+      "coverage": 1.0,
+      "graded_games": 1,
+      "initial": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 0
+      },
+      "paired_initial": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 0,
+      "receipt_age": {
+        "n": 1,
+        "max_seconds": 3600.0,
+        "mean_seconds": 3600.0
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 1,
+      "inference_failures": 0,
+      "source_failures": 0,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    },
+    {
+      "period": "2027-01-25",
+      "eligible_games": 1,
+      "predicted_games": 1,
+      "prediction_records_created": 2,
+      "blocked_games": 0,
+      "ever_blocked_games": 0,
+      "missing_games": 0,
+      "coverage": 1.0,
+      "graded_games": 1,
+      "initial": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 1,
+        "wins": 0,
+        "losses": 1,
+        "accuracy": 0.0,
+        "accuracy_wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "brier": 0.48999999999999994,
+        "log_loss": 1.2039728043259361,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.7,
+        "reliability": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_home_probability": 0.3,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "mean_confidence": 0.7,
+            "accuracy": 0.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 1
+      },
+      "paired_initial": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 1,
+        "helpful_flips": 0,
+        "harmful_flips": 0,
+        "accuracy_delta": 0.0,
+        "brier_delta": 0.12999999999999995,
+        "paired_95ci": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "brier_delta": [
+            0.12999999999999995,
+            0.12999999999999995
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.48999999999999994,
+          "log_loss": 1.2039728043259361,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.7,
+          "reliability": [
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 1,
+              "mean_home_probability": 0.3,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 1,
+              "mean_confidence": 0.7,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 0,
+      "receipt_age": {
+        "n": 1,
+        "max_seconds": 2095200.0,
+        "mean_seconds": 2095200.0
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 1,
+      "inference_failures": 0,
+      "source_failures": 0,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    },
+    {
+      "period": "2027-01-28",
+      "eligible_games": 1,
+      "predicted_games": 0,
+      "prediction_records_created": 0,
+      "blocked_games": 1,
+      "ever_blocked_games": 1,
+      "missing_games": 0,
+      "coverage": 0.0,
+      "graded_games": 0,
+      "initial": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 0
+      },
+      "paired_initial": {
+        "n": 0,
+        "helpful_flips": 0,
+        "harmful_flips": 0,
+        "accuracy_delta": null,
+        "brier_delta": null,
+        "paired_95ci": null,
+        "week_clusters": 0,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "accuracy": null,
+          "accuracy_wilson95": null,
+          "brier": null,
+          "log_loss": null,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": null,
+          "reliability": [],
+          "confidence_buckets": [],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "accuracy": null,
+          "accuracy_wilson95": null,
+          "brier": null,
+          "log_loss": null,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": null,
+          "reliability": [],
+          "confidence_buckets": [],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 0,
+        "helpful_flips": 0,
+        "harmful_flips": 0,
+        "accuracy_delta": null,
+        "brier_delta": null,
+        "paired_95ci": null,
+        "week_clusters": 0,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "accuracy": null,
+          "accuracy_wilson95": null,
+          "brier": null,
+          "log_loss": null,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": null,
+          "reliability": [],
+          "confidence_buckets": [],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "accuracy": null,
+          "accuracy_wilson95": null,
+          "brier": null,
+          "log_loss": null,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": null,
+          "reliability": [],
+          "confidence_buckets": [],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 0,
+      "receipt_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 0,
+      "inference_failures": 0,
+      "source_failures": 1,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    },
+    {
+      "period": "2027-01-30",
+      "eligible_games": 1,
+      "predicted_games": 0,
+      "prediction_records_created": 0,
+      "blocked_games": 0,
+      "ever_blocked_games": 0,
+      "missing_games": 1,
+      "coverage": 0.0,
+      "graded_games": 0,
+      "initial": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 0
+      },
+      "paired_initial": {
+        "n": 0,
+        "helpful_flips": 0,
+        "harmful_flips": 0,
+        "accuracy_delta": null,
+        "brier_delta": null,
+        "paired_95ci": null,
+        "week_clusters": 0,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "accuracy": null,
+          "accuracy_wilson95": null,
+          "brier": null,
+          "log_loss": null,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": null,
+          "reliability": [],
+          "confidence_buckets": [],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "accuracy": null,
+          "accuracy_wilson95": null,
+          "brier": null,
+          "log_loss": null,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": null,
+          "reliability": [],
+          "confidence_buckets": [],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 0,
+        "helpful_flips": 0,
+        "harmful_flips": 0,
+        "accuracy_delta": null,
+        "brier_delta": null,
+        "paired_95ci": null,
+        "week_clusters": 0,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "accuracy": null,
+          "accuracy_wilson95": null,
+          "brier": null,
+          "log_loss": null,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": null,
+          "reliability": [],
+          "confidence_buckets": [],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "accuracy": null,
+          "accuracy_wilson95": null,
+          "brier": null,
+          "log_loss": null,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": null,
+          "reliability": [],
+          "confidence_buckets": [],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 0,
+      "receipt_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 0,
+      "inference_failures": 0,
+      "source_failures": 0,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    }
+  ],
+  "weekly": [
+    {
+      "period": "2027-W01",
+      "eligible_games": 2,
+      "predicted_games": 2,
+      "prediction_records_created": 2,
+      "blocked_games": 0,
+      "ever_blocked_games": 0,
+      "missing_games": 0,
+      "coverage": 1.0,
+      "graded_games": 2,
+      "initial": {
+        "n": 2,
+        "wins": 1,
+        "losses": 1,
+        "accuracy": 0.5,
+        "accuracy_wilson95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ],
+        "brier": 0.26,
+        "log_loss": 0.7135581778200728,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.09999999999999998,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 2,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 0.5,
+            "home_win_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 2,
+            "mean_confidence": 0.6,
+            "accuracy": 0.5
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 2,
+        "wins": 1,
+        "losses": 1,
+        "accuracy": 0.5,
+        "accuracy_wilson95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ],
+        "brier": 0.26,
+        "log_loss": 0.7135581778200728,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.09999999999999998,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 2,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 0.5,
+            "home_win_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 2,
+            "mean_confidence": 0.6,
+            "accuracy": 0.5
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 0
+      },
+      "paired_initial": {
+        "n": 2,
+        "helpful_flips": 1,
+        "harmful_flips": 1,
+        "accuracy_delta": 0.0,
+        "brier_delta": 0.0,
+        "paired_95ci": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "brier_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 2,
+          "wins": 1,
+          "losses": 1,
+          "accuracy": 0.5,
+          "accuracy_wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "brier": 0.26,
+          "log_loss": 0.7135581778200728,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.09999999999999998,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 2,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 0.5,
+              "home_win_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 2,
+              "mean_confidence": 0.6,
+              "accuracy": 0.5
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 2,
+          "wins": 1,
+          "losses": 1,
+          "accuracy": 0.5,
+          "accuracy_wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "brier": 0.26,
+          "log_loss": 0.7135581778200728,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.09999999999999998,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 2,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 0.5,
+              "home_win_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 2,
+              "mean_confidence": 0.6,
+              "accuracy": 0.5
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 2,
+        "helpful_flips": 1,
+        "harmful_flips": 1,
+        "accuracy_delta": 0.0,
+        "brier_delta": 0.0,
+        "paired_95ci": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "brier_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 2,
+          "wins": 1,
+          "losses": 1,
+          "accuracy": 0.5,
+          "accuracy_wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "brier": 0.26,
+          "log_loss": 0.7135581778200728,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.09999999999999998,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 2,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 0.5,
+              "home_win_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 2,
+              "mean_confidence": 0.6,
+              "accuracy": 0.5
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 2,
+          "wins": 1,
+          "losses": 1,
+          "accuracy": 0.5,
+          "accuracy_wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "brier": 0.26,
+          "log_loss": 0.7135581778200728,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.09999999999999998,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 2,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 0.5,
+              "home_win_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 2,
+              "mean_confidence": 0.6,
+              "accuracy": 0.5
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 1,
+      "receipt_age": {
+        "n": 2,
+        "max_seconds": 3600.0,
+        "mean_seconds": 3600.0
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 2,
+      "inference_failures": 0,
+      "source_failures": 0,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    },
+    {
+      "period": "2027-W02",
+      "eligible_games": 1,
+      "predicted_games": 1,
+      "prediction_records_created": 1,
+      "blocked_games": 0,
+      "ever_blocked_games": 0,
+      "missing_games": 0,
+      "coverage": 1.0,
+      "graded_games": 1,
+      "initial": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 0
+      },
+      "paired_initial": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 0,
+      "receipt_age": {
+        "n": 1,
+        "max_seconds": 3600.0,
+        "mean_seconds": 3600.0
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 1,
+      "inference_failures": 0,
+      "source_failures": 0,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    },
+    {
+      "period": "2027-W03",
+      "eligible_games": 1,
+      "predicted_games": 1,
+      "prediction_records_created": 1,
+      "blocked_games": 0,
+      "ever_blocked_games": 0,
+      "missing_games": 0,
+      "coverage": 1.0,
+      "graded_games": 1,
+      "initial": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 0
+      },
+      "paired_initial": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 0,
+      "receipt_age": {
+        "n": 1,
+        "max_seconds": 3600.0,
+        "mean_seconds": 3600.0
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 1,
+      "inference_failures": 0,
+      "source_failures": 0,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    },
+    {
+      "period": "2027-W04",
+      "eligible_games": 3,
+      "predicted_games": 1,
+      "prediction_records_created": 2,
+      "blocked_games": 1,
+      "ever_blocked_games": 1,
+      "missing_games": 1,
+      "coverage": 0.3333333333333333,
+      "graded_games": 1,
+      "initial": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "closing": {
+        "n": 1,
+        "wins": 0,
+        "losses": 1,
+        "accuracy": 0.0,
+        "accuracy_wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "brier": 0.48999999999999994,
+        "log_loss": 1.2039728043259361,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.7,
+        "reliability": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_home_probability": 0.3,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "mean_confidence": 0.7,
+            "accuracy": 0.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_initial_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "calibrated_closing_subset": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy": null,
+        "accuracy_wilson95": null,
+        "brier": null,
+        "log_loss": null,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": null,
+        "reliability": [],
+        "confidence_buckets": [],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "initial_vs_closing": {
+        "helpful_flips": 0,
+        "harmful_flips": 1
+      },
+      "paired_initial": {
+        "n": 1,
+        "helpful_flips": 1,
+        "harmful_flips": 0,
+        "accuracy_delta": 1.0,
+        "brier_delta": -0.19999999999999996,
+        "paired_95ci": {
+          "accuracy_delta": [
+            1.0,
+            1.0
+          ],
+          "brier_delta": [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy": 1.0,
+          "accuracy_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "brier": 0.16000000000000003,
+          "log_loss": 0.5108256237659907,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.4,
+          "reliability": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_home_probability": 0.6,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 1.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "paired_closing": {
+        "n": 1,
+        "helpful_flips": 0,
+        "harmful_flips": 0,
+        "accuracy_delta": 0.0,
+        "brier_delta": 0.12999999999999995,
+        "paired_95ci": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "brier_delta": [
+            0.12999999999999995,
+            0.12999999999999995
+          ]
+        },
+        "week_clusters": 1,
+        "few_cluster_warning": true,
+        "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+        "candidate": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.48999999999999994,
+          "log_loss": 1.2039728043259361,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.7,
+          "reliability": [
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 1,
+              "mean_home_probability": 0.3,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 1,
+              "mean_confidence": 0.7,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        },
+        "control": {
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "accuracy": 0.0,
+          "accuracy_wilson95": [
+            0.0,
+            0.7934506856227626
+          ],
+          "brier": 0.36,
+          "log_loss": 0.916290731874155,
+          "infinite_log_loss_count": 0,
+          "ece_probability_10_bins": 0.6,
+          "reliability": [
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_home_probability": 0.4,
+              "home_win_rate": 1.0,
+              "home_win_rate_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_confidence": 0.6,
+              "accuracy": 0.0
+            }
+          ],
+          "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+        }
+      },
+      "unmatched_or_ungraded_reasons": {},
+      "official_correction_games": 0,
+      "receipt_age": {
+        "n": 1,
+        "max_seconds": 2095200.0,
+        "mean_seconds": 2095200.0
+      },
+      "feature_age": {
+        "n": 0,
+        "max_seconds": null,
+        "mean_seconds": null
+      },
+      "feature_freshness_unknown_observations": 1,
+      "inference_failures": 0,
+      "source_failures": 1,
+      "preliminary": true,
+      "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+    }
+  ],
+  "rolling_7_days": {
+    "eligible_games": 3,
+    "predicted_games": 1,
+    "prediction_records_created": 2,
+    "blocked_games": 1,
+    "ever_blocked_games": 1,
+    "missing_games": 1,
+    "coverage": 0.3333333333333333,
+    "graded_games": 1,
+    "initial": {
+      "n": 1,
+      "wins": 1,
+      "losses": 0,
+      "accuracy": 1.0,
+      "accuracy_wilson95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "brier": 0.16000000000000003,
+      "log_loss": 0.5108256237659907,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": 0.4,
+      "reliability": [
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 1,
+          "mean_home_probability": 0.6,
+          "home_win_rate": 1.0,
+          "home_win_rate_wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 1,
+          "mean_confidence": 0.6,
+          "accuracy": 1.0
+        }
+      ],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "closing": {
+      "n": 1,
+      "wins": 0,
+      "losses": 1,
+      "accuracy": 0.0,
+      "accuracy_wilson95": [
+        0.0,
+        0.7934506856227626
+      ],
+      "brier": 0.48999999999999994,
+      "log_loss": 1.2039728043259361,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": 0.7,
+      "reliability": [
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 1,
+          "mean_home_probability": 0.3,
+          "home_win_rate": 1.0,
+          "home_win_rate_wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 1,
+          "mean_confidence": 0.7,
+          "accuracy": 0.0
+        }
+      ],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "calibrated_initial_subset": {
+      "n": 0,
+      "wins": 0,
+      "losses": 0,
+      "accuracy": null,
+      "accuracy_wilson95": null,
+      "brier": null,
+      "log_loss": null,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": null,
+      "reliability": [],
+      "confidence_buckets": [],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "calibrated_closing_subset": {
+      "n": 0,
+      "wins": 0,
+      "losses": 0,
+      "accuracy": null,
+      "accuracy_wilson95": null,
+      "brier": null,
+      "log_loss": null,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": null,
+      "reliability": [],
+      "confidence_buckets": [],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "initial_vs_closing": {
+      "helpful_flips": 0,
+      "harmful_flips": 1
+    },
+    "paired_initial": {
+      "n": 1,
+      "helpful_flips": 1,
+      "harmful_flips": 0,
+      "accuracy_delta": 1.0,
+      "brier_delta": -0.19999999999999996,
+      "paired_95ci": {
+        "accuracy_delta": [
+          1.0,
+          1.0
+        ],
+        "brier_delta": [
+          -0.19999999999999996,
+          -0.19999999999999996
+        ]
+      },
+      "week_clusters": 1,
+      "few_cluster_warning": true,
+      "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+      "candidate": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 1.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "control": {
+        "n": 1,
+        "wins": 0,
+        "losses": 1,
+        "accuracy": 0.0,
+        "accuracy_wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "brier": 0.36,
+        "log_loss": 0.916290731874155,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.6,
+        "reliability": [
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 1,
+            "mean_home_probability": 0.4,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 0.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      }
+    },
+    "paired_closing": {
+      "n": 1,
+      "helpful_flips": 0,
+      "harmful_flips": 0,
+      "accuracy_delta": 0.0,
+      "brier_delta": 0.12999999999999995,
+      "paired_95ci": {
+        "accuracy_delta": [
+          0.0,
+          0.0
+        ],
+        "brier_delta": [
+          0.12999999999999995,
+          0.12999999999999995
+        ]
+      },
+      "week_clusters": 1,
+      "few_cluster_warning": true,
+      "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+      "candidate": {
+        "n": 1,
+        "wins": 0,
+        "losses": 1,
+        "accuracy": 0.0,
+        "accuracy_wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "brier": 0.48999999999999994,
+        "log_loss": 1.2039728043259361,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.7,
+        "reliability": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_home_probability": 0.3,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "mean_confidence": 0.7,
+            "accuracy": 0.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "control": {
+        "n": 1,
+        "wins": 0,
+        "losses": 1,
+        "accuracy": 0.0,
+        "accuracy_wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "brier": 0.36,
+        "log_loss": 0.916290731874155,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.6,
+        "reliability": [
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 1,
+            "mean_home_probability": 0.4,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_confidence": 0.6,
+            "accuracy": 0.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      }
+    },
+    "unmatched_or_ungraded_reasons": {},
+    "official_correction_games": 0,
+    "receipt_age": {
+      "n": 1,
+      "max_seconds": 2095200.0,
+      "mean_seconds": 2095200.0
+    },
+    "feature_age": {
+      "n": 0,
+      "max_seconds": null,
+      "mean_seconds": null
+    },
+    "feature_freshness_unknown_observations": 1,
+    "inference_failures": 0,
+    "source_failures": 1,
+    "preliminary": true,
+    "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+  },
+  "rolling_30_days": {
+    "eligible_games": 7,
+    "predicted_games": 5,
+    "prediction_records_created": 6,
+    "blocked_games": 1,
+    "ever_blocked_games": 1,
+    "missing_games": 1,
+    "coverage": 0.7142857142857143,
+    "graded_games": 5,
+    "initial": {
+      "n": 5,
+      "wins": 4,
+      "losses": 1,
+      "accuracy": 0.8,
+      "accuracy_wilson95": [
+        0.37553462976252533,
+        0.9637758913675698
+      ],
+      "brier": 0.2,
+      "log_loss": 0.5919186453876236,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": 0.2000000000000001,
+      "reliability": [
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 5,
+          "mean_home_probability": 0.6,
+          "home_win_rate": 0.8,
+          "home_win_rate_wilson95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 5,
+          "mean_confidence": 0.6,
+          "accuracy": 0.8
+        }
+      ],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "closing": {
+      "n": 5,
+      "wins": 3,
+      "losses": 2,
+      "accuracy": 0.6,
+      "accuracy_wilson95": [
+        0.2307242812760128,
+        0.882379225767352
+      ],
+      "brier": 0.266,
+      "log_loss": 0.7305480814996127,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": 0.26,
+      "reliability": [
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 1,
+          "mean_home_probability": 0.3,
+          "home_win_rate": 1.0,
+          "home_win_rate_wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 4,
+          "mean_home_probability": 0.6,
+          "home_win_rate": 0.75,
+          "home_win_rate_wilson95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 4,
+          "mean_confidence": 0.6,
+          "accuracy": 0.75
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 1,
+          "mean_confidence": 0.7,
+          "accuracy": 0.0
+        }
+      ],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "calibrated_initial_subset": {
+      "n": 0,
+      "wins": 0,
+      "losses": 0,
+      "accuracy": null,
+      "accuracy_wilson95": null,
+      "brier": null,
+      "log_loss": null,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": null,
+      "reliability": [],
+      "confidence_buckets": [],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "calibrated_closing_subset": {
+      "n": 0,
+      "wins": 0,
+      "losses": 0,
+      "accuracy": null,
+      "accuracy_wilson95": null,
+      "brier": null,
+      "log_loss": null,
+      "infinite_log_loss_count": 0,
+      "ece_probability_10_bins": null,
+      "reliability": [],
+      "confidence_buckets": [],
+      "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+    },
+    "initial_vs_closing": {
+      "helpful_flips": 0,
+      "harmful_flips": 1
+    },
+    "paired_initial": {
+      "n": 5,
+      "helpful_flips": 4,
+      "harmful_flips": 1,
+      "accuracy_delta": 0.6,
+      "brier_delta": -0.11999999999999997,
+      "paired_95ci": {
+        "accuracy_delta": [
+          0.14285714285714285,
+          1.0
+        ],
+        "brier_delta": [
+          -0.19999999999999996,
+          -0.028571428571428564
+        ]
+      },
+      "week_clusters": 4,
+      "few_cluster_warning": true,
+      "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+      "candidate": {
+        "n": 5,
+        "wins": 4,
+        "losses": 1,
+        "accuracy": 0.8,
+        "accuracy_wilson95": [
+          0.37553462976252533,
+          0.9637758913675698
+        ],
+        "brier": 0.2,
+        "log_loss": 0.5919186453876236,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.2000000000000001,
+        "reliability": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 5,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 0.8,
+            "home_win_rate_wilson95": [
+              0.37553462976252533,
+              0.9637758913675698
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 5,
+            "mean_confidence": 0.6,
+            "accuracy": 0.8
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "control": {
+        "n": 5,
+        "wins": 1,
+        "losses": 4,
+        "accuracy": 0.2,
+        "accuracy_wilson95": [
+          0.03622410863243014,
+          0.6244653702374747
+        ],
+        "brier": 0.32,
+        "log_loss": 0.8351977102525222,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 5,
+            "mean_home_probability": 0.4,
+            "home_win_rate": 0.8,
+            "home_win_rate_wilson95": [
+              0.37553462976252533,
+              0.9637758913675698
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 5,
+            "mean_confidence": 0.6,
+            "accuracy": 0.2
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      }
+    },
+    "paired_closing": {
+      "n": 5,
+      "helpful_flips": 3,
+      "harmful_flips": 1,
+      "accuracy_delta": 0.4,
+      "brier_delta": -0.05399999999999999,
+      "paired_95ci": {
+        "accuracy_delta": [
+          0.0,
+          1.0
+        ],
+        "brier_delta": [
+          -0.19999999999999996,
+          0.04749999999999997
+        ]
+      },
+      "week_clusters": 4,
+      "few_cluster_warning": true,
+      "method": "500 paired UTC-week block bootstrap draws; descriptive only; few clusters, repeated teams and multiple interim looks limit inference",
+      "candidate": {
+        "n": 5,
+        "wins": 3,
+        "losses": 2,
+        "accuracy": 0.6,
+        "accuracy_wilson95": [
+          0.2307242812760128,
+          0.882379225767352
+        ],
+        "brier": 0.266,
+        "log_loss": 0.7305480814996127,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.26,
+        "reliability": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_home_probability": 0.3,
+            "home_win_rate": 1.0,
+            "home_win_rate_wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 4,
+            "mean_home_probability": 0.6,
+            "home_win_rate": 0.75,
+            "home_win_rate_wilson95": [
+              0.30064184258240184,
+              0.9544127391902995
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 4,
+            "mean_confidence": 0.6,
+            "accuracy": 0.75
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "mean_confidence": 0.7,
+            "accuracy": 0.0
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      },
+      "control": {
+        "n": 5,
+        "wins": 1,
+        "losses": 4,
+        "accuracy": 0.2,
+        "accuracy_wilson95": [
+          0.03622410863243014,
+          0.6244653702374747
+        ],
+        "brier": 0.32,
+        "log_loss": 0.8351977102525222,
+        "infinite_log_loss_count": 0,
+        "ece_probability_10_bins": 0.4,
+        "reliability": [
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 5,
+            "mean_home_probability": 0.4,
+            "home_win_rate": 0.8,
+            "home_win_rate_wilson95": [
+              0.37553462976252533,
+              0.9637758913675698
+            ]
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 5,
+            "mean_confidence": 0.6,
+            "accuracy": 0.2
+          }
+        ],
+        "uncertainty_note": "Wilson intervals are descriptive conditional binomial intervals; repeated teams/time dependence is not corrected."
+      }
+    },
+    "unmatched_or_ungraded_reasons": {},
+    "official_correction_games": 1,
+    "receipt_age": {
+      "n": 5,
+      "max_seconds": 2095200.0,
+      "mean_seconds": 421920.0
+    },
+    "feature_age": {
+      "n": 0,
+      "max_seconds": null,
+      "mean_seconds": null
+    },
+    "feature_freshness_unknown_observations": 5,
+    "inference_failures": 0,
+    "source_failures": 1,
+    "preliminary": true,
+    "preliminary_threshold_note": "1000 is a reporting label only, not an independent qualification power requirement."
+  },
+  "qualification_claim": false,
+  "public_accuracy_totals_changed": false,
+  "statistical_note": "Preliminary operational summaries, not a sequentially valid stopping rule or production qualification. Missing/blocked cases remain in eligible denominators; paired controls require exact ordered identities and normalized cutoff timestamps."
+}

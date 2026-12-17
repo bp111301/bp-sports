@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-12-17T18:46:59.622559+00:00",
+  "stage": "source-bound operational replay before any new v3 forecast",
+  "failure": "full target JSON was compared only against last overlapping catalogue representation; broadcast/odds metadata differ across acquired source pages although every model-relevant identity/start/status/neutral field agrees",
+  "resolution": "Require exact target JSON match to at least one actually acquired catalogue representation, while snapshot conflict validation still requires all model-relevant fields to agree. No model input/probability change or source refetch.",
+  "original_smoke_v2_preserved": true,
+  "log_sha256": "1dfe45510d9115bc5fa5058f04d622c5403e01bd61d9c2388863467a5a833f75"
+}

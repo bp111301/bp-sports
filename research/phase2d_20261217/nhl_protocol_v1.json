@@ -1,0 +1,18 @@
+{
+  "version": "phase2d-nhl-operational-v1",
+  "frozen_candidate": "nhl-phase2c-v4-shot_quality",
+  "candidate_bundle_sha256": "e8fd0f2917e8c962179c22f393fcac928968f35d7660c8206f246232024b453d",
+  "method": "No retraining or calibration. Replay the exact frozen shot extractor and JSON coefficients; compare archived source and team features. Current complete prior official schedule supports delayed Elo/history. Only the target teams' five most recent statistically eligible completed PBPs are needed for sq_diff.",
+  "source": "Official public NHL API previously sampled/accepted with limitations; ongoing/commercial and redistribution rights unresolved. No restricted payloads in Git.",
+  "acquisition_budget": {"max_requests": 30,"max_total_bytes": 30000000,"min_interval_seconds": 1,"request_timeout_seconds": 15,"max_pbp_bytes": 2500000},
+  "target_selection": "Earliest scheduled FUT/PRE regular-season game in the fresh official current week with gameScheduleState OK; deterministic before predictions or outcomes.",
+  "feature_calendar": "Freeze Phase2C rule: exclude target UTC day and entire preceding UTC day from statistical updates; prior known schedule dates define rest/B2B. No target outcome, participants, actual starter or shot data used.",
+  "knowledge_gate": "Every acquired input must be observed/acquired before actual forecast creation, created before T-minus60 and actual start. Source publication remains null unless independently supplied; no retrospective claim.",
+  "current_source_age_policy": "Manual bounded snapshot requires all acquired source receipts within24h. This is an explicit conservative test policy, not a proven continuous freshness SLO.",
+  "blocking": ["unknown identity/order/start","target begun or postponed","changed target opponents/start","missing full season calendar","unresolved older scheduled results","missing required last-five PBP","geometry/manpower/context gaps","partial API failure","invalid/nonfinite/saturated probability","stale receipts"],
+  "fallback": "No median/default or confidence cap may rescue missing required game inputs. Frozen first-event context defaults and known empty-net exclusion are retained exactly. Unknown target goalie is not an input and does not require a starter guess.",
+  "output": "One write-once current operational-test prediction if all input gates pass, otherwise explicit blocked record. Not an approved qualification cohort; no retrospective selection/grading based on its result.",
+  "shadow_activation": false,
+  "scheduled_collection": false,
+  "independent_superiority_claim": false
+}
