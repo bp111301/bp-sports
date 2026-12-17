@@ -34,3 +34,10 @@
 - GateA: retain valid science/failures, with NHL shot quality, CFB opponent proxy and exploratory CBB four factors as limited research leads. GateB: none currently recommended; live source/identity/freshness/parity plus probability reliability unmet. GateC: no independent prospective qualification or promotion. No Phase2D/3 begun.
 - All22 reports completed. Remaining administrative steps: commit source/results, build and hash-check compact review ZIP, push isolated branch, open draft PR stacked on Phase2B, and record actual check status. No automatic CI pass expected on research-target PR.
 - Resume using EXECUTIVE_SUMMARY, REPRODUCE and canonical versions above. Never overwrite earlier outputs; verify hashes before reuse. Only source/qualification review and separately authorized future data/candidate activation remain; no extra tournament on these exposed outcomes.
+
+## Checkpoint 8 — review package validated
+
+- Research source/results commit: `03622d7ef` (full SHA in evidence/code_reference.json).
+- Archive `reports/bp_sports_2_0_phase2c/B.P._Sports_2.0_Phase_2C_Research_Review.zip`: 1,610,432 bytes,197 entries, all22 required reports. SHA-256 `3d88910c99a60a32f76cb82005aab85a5ea0faf6dee9facb791fac1028cce6c0`.
+- Independent readback verified CRC, all internal hashes and every catalog entry against current files. Scientific generated PNG/PDF figures are included; raw provider PDFs/bodies/bulk tables/databases/binary models/secrets remain excluded.
+- Next: push isolated research branch and open stacked draft PR against `research/bp-sports-2-phase2b`; record actual PR/head/check status. No production merge or activation.
