@@ -1,0 +1,11 @@
+# Leakage prevention
+
+Default formal as-of accepts only data actually known by the requested cutoff, with verified identity and appropriate effective time. Future corrections cannot replace earlier source versions; current downloads cannot backdate first-seen history. Publication unknown staysnull. Retrospective estimates, including unverified x G/EPA/CPOEtraining vintages, cannot silently become PIT evidence.
+
+All source-derived rolling features exclude the target game and same/future declared day. Source-time precision is explicit: NBA actual UTC start, NHL canonicalprefixactual UTC start, new CFB awarestarts, CBB awarestarts; old CFB calendar-only records remain blocked for precise cutoffs. Seasons/team transfers reset where declared. Incomplete schedules provide observed gaps/lower-information histories, not invented exact rest. Missing values/denominators are explicit; legitimate zero events are not dropped as corrupt.
+
+Correctness discoveries were fixed in new local versions: NBA date-only future-minute issue; NHL wrong-net/empty-net/sparse-rest issues; CFB date-only precision and valid sack-only rows; CBB known pair conflicts before publication. Previous local outputs and all Phase 2Aoutputs were preserved. The NHL intermediate CSV path overwrite/restoration is transparently annotated with exact matching original hashes; no Phase 2Aorproduction record was affected.
+
+Goalie and player queries require independently known target identity/roster/announcement states. Actual future starters/minutes cannot define an earlier lineup. Unknown/projected/confirmed scenarios remain distinct. Raw PDF clock labels and HTTPheaders do not prove publication; two downloaded reports are not a validated historical availability-transition cohort. Actual weather is not a forecast.
+
+Small deterministic tests mutate future/current outcomes, event clocks, identities, denominators, source versions, duplicate observations and partial failures. Rawhashes, immutable/versioned stores, same-clock conflict checks,100 no-op polls and resumable download validators prevent silent corruption/churn. All baseline regressions and historical preservation checks are required before final handoff.

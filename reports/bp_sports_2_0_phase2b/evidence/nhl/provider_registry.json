@@ -1,0 +1,112 @@
+[
+  {
+    "provider": "Official NHL",
+    "official_url": "https://api-web.nhle.com/v1/",
+    "sports": [
+      "NHL"
+    ],
+    "available_features": "PBP shotgeometry,team/player/goalie IDs,goalie shots/saves",
+    "historical_coverage": "2024\u201325 SEA82games acquired",
+    "format": "JSON API",
+    "access_requirements": "Public API accessible; redistribution rights/publication vintages notestablished; raw stayslocal",
+    "free_paid": "No purchase made; licensing unknown orrequired",
+    "license_redistribution": "Public API accessible; redistribution rights/publication vintages notestablished; raw stayslocal",
+    "rate_limits": "1second between NHLrequests; unknownpublishedlimit",
+    "update_frequency": "completedgame/liveevent API",
+    "publication_timestamp_availability": "unavailable",
+    "historical_revision_behavior": "unknown; one-observation hashes retained",
+    "identity_mapping": "official game/team/playerIDs + rosterGrole verified",
+    "reliability": "82validated payloads; zeroinvalididentities",
+    "integration_complexity": "bounded resumablelocaladapter; no productionregistration",
+    "live_inference_suitability": "completedgameinputs feasible with futureobservedclocks; notstartinggoalieannouncement",
+    "classification": "Accepted with limitations"
+  },
+  {
+    "provider": "MoneyPuck",
+    "official_url": "https://moneypuck.com/data.htm",
+    "sports": [
+      "NHL"
+    ],
+    "available_features": "xG,shotquality,GSAx",
+    "historical_coverage": "not acquired",
+    "format": "HTML/CSV advertised; blockedorunused",
+    "access_requirements": "HTTP200 licensewall explicitlyasks data-licenseagreement before scraping; stopped",
+    "free_paid": "No purchase made; licensing unknown orrequired",
+    "license_redistribution": "HTTP200 licensewall explicitlyasks data-licenseagreement before scraping; stopped",
+    "rate_limits": "see robots/access evidence",
+    "update_frequency": "unverified",
+    "publication_timestamp_availability": "unavailable",
+    "historical_revision_behavior": "unknown; one-observation hashes retained",
+    "identity_mapping": "not evaluated",
+    "reliability": "access/licensing insufficient",
+    "integration_complexity": "bounded resumablelocaladapter; no productionregistration",
+    "live_inference_suitability": "not accepted",
+    "classification": "Requires approval or paid access"
+  },
+  {
+    "provider": "Natural Stat Trick",
+    "official_url": "https://www.naturalstattrick.com/robots.txt",
+    "sports": [
+      "NHL"
+    ],
+    "available_features": "xG,scoringchances,5v5",
+    "historical_coverage": "not acquired",
+    "format": "HTML/CSV advertised; blockedorunused",
+    "access_requirements": "robots restricts game/dl/gameflow routes and240secondcrawl-delay; no extraction",
+    "free_paid": "No purchase made; licensing unknown orrequired",
+    "license_redistribution": "robots restricts game/dl/gameflow routes and240secondcrawl-delay; no extraction",
+    "rate_limits": "see robots/access evidence",
+    "update_frequency": "unverified",
+    "publication_timestamp_availability": "unavailable",
+    "historical_revision_behavior": "unknown; one-observation hashes retained",
+    "identity_mapping": "not evaluated",
+    "reliability": "access/licensing insufficient",
+    "integration_complexity": "bounded resumablelocaladapter; no productionregistration",
+    "live_inference_suitability": "not accepted",
+    "classification": "Rejected"
+  },
+  {
+    "provider": "Hockey Reference",
+    "official_url": "https://www.hockey-reference.com/robots.txt",
+    "sports": [
+      "NHL"
+    ],
+    "available_features": "historical team/playerstats",
+    "historical_coverage": "not acquired",
+    "format": "HTML/CSV advertised; blockedorunused",
+    "access_requirements": "robots restricts relevantboxscore,gamelog,scoring paths; no bypass",
+    "free_paid": "No purchase made; licensing unknown orrequired",
+    "license_redistribution": "robots restricts relevantboxscore,gamelog,scoring paths; no bypass",
+    "rate_limits": "see robots/access evidence",
+    "update_frequency": "unverified",
+    "publication_timestamp_availability": "unavailable",
+    "historical_revision_behavior": "unknown; one-observation hashes retained",
+    "identity_mapping": "not evaluated",
+    "reliability": "access/licensing insufficient",
+    "integration_complexity": "bounded resumablelocaladapter; no productionregistration",
+    "live_inference_suitability": "not accepted",
+    "classification": "Rejected"
+  },
+  {
+    "provider": "hockeyR independent xG project",
+    "official_url": "https://github.com/danmorse314/hockeyR",
+    "sports": [
+      "NHL"
+    ],
+    "available_features": "Published independentxG model documentation; estimatedshotxG advertised",
+    "historical_coverage": "Documentation example loads2011:2022; no newdatasetvalidated",
+    "format": "R package, CSV data advertised; README/API metadata sampled",
+    "access_requirements": "Public GitHub documentation; data/modellicense clarification required",
+    "free_paid": "No paidservice used; no assumeddata grant",
+    "license_redistribution": "PackageMIT verified; separate data/model repos no declaredlicense inmetadata",
+    "rate_limits": "Small cachedGitHub samples; no bulkdata",
+    "update_frequency": "DataREADME saysnightly, not verified",
+    "publication_timestamp_availability": "No historicalarrivalproof",
+    "historical_revision_behavior": "Versionedrepo potentiallytraceable, actualdata notacquired",
+    "identity_mapping": "NotvalidatedforxG data",
+    "reliability": "README/provider claims only; API/license evidence retained",
+    "integration_complexity": "Requires pinnedmodel weights/trainingvintage/license andschema verification",
+    "live_inference_suitability": "Unverified",
+    "classification": "Research only"
+  }
+]

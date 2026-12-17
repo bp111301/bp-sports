@@ -1,0 +1,24 @@
+{
+  "policy": "phase2b-semantic-v2",
+  "identity_stream_fields": [
+    "source_id",
+    "canonical_entity_id",
+    "provider_entity_id",
+    "event_id",
+    "feature_id"
+  ],
+  "excluded_from_state_fingerprint": [
+    "first_observed_time",
+    "acquisition_time",
+    "raw_payload_hash",
+    "source_url",
+    "publication_time",
+    "revision_time",
+    "publication_evidence"
+  ],
+  "raw_receipt_policy": "raw bytes plus claimed source metadata preserved separately; clock/header/URI-only changes do not create state transition",
+  "source_version_meaning": "stable schema/model semantic version; do not use poll clock or incidental ETag as feature schema version",
+  "legacy_store_action": "fail without mutation; explicit new version/migration required",
+  "old_integration_v2": "retained unchanged; new current policy uses core_integration_v3",
+  "tests": "test_report_clock_url_only_updates_do_not_create_feature_transition + legacy policy test +100 no-op polls"
+}

@@ -1,0 +1,11 @@
+# Source access and licensing
+
+Successful bounded integrations: official NHL JSON event/roster/schedule API s; nflverse player stats/snap counts/schedules; public Sports Dataverse NBA player/CFB passing and schedule/CBB team-box archives; ESPN identity/scoreboard/incident samples; official NBA injury index and two PDF s. Raw payloads and derived bulk tables remain outside Git. Public access is technical evidence, not full legal clearance or proof of original historical availability.
+
+Money Puck returned an explicit license notice rather than requested data; no x G payload or agreement was bypassed. Natural Stat Trick/Hockey Reference and Basketball Reference restricted relevant robots routes. Bart Torvik restricted JSON/results/time-machine paths; Sports Reference 403 stopped. CFBD 401 requires credentials/owner action; a key is not assumed to require payment. NBAStats/PBPStats samples timed out; that is a bounded access result, not a claim those providers are universally unavailable.
+
+Independent hockey R documentation/package MIT and model training 2011–2022 were inspected. Current exported model vintage and separate model/data licenses were not established, so no weights/x Gdata were acquired. Package/code license does not automatically license provider data. CBBGit Hubrepository LICENSEmetadata reported CC-BY 4.0; inherited ESPN/source rights and historical vintages remain caveats. No restricted vendor mirror was used as a workaround.
+
+Known crawl restrictions were respected, sources with 401/403/429 fail safely, and no credentials, paid API/subscription, cloud resource purchase, access-control circumvention, contact message or production integration was initiated. Numeric rate allowances remain unknown for several successful public endpoints; manual bounded serial acquisition is not permission for a commercial automated feed. NHL used roughlyone-second inter-request pacing and strict byte/status budgets.
+
+Owner review is required before redistribution/commercial use where rights are unresolved, any credentialed/paid acquisition, or scheduled capture. Compact aggregate evidence/code/manifests in the review archive omit raw/restricted content. Source and licensing URL s/evidence hashes are in provider_inventory and source_access_results; read original terms before expanding use.

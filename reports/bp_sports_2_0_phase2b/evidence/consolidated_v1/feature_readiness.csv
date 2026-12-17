@@ -1,0 +1,23 @@
+sport,family,grade,constraints,source
+NHL,completeprefix prior-game geometry/special-team exposure counts,B,Finite prefix coverage; proper attacking-net coordinates; no historical publication or xG claim,evidence/nhl/prefix_2024_v1/coverage.json
+NHL,goalie ability/workload profiles with unknown/projected/confirmed API,B,"Past-game raw goalie facts only; independent pre-cutoff receipt needed to select projected/confirmed, none empirically acquired",NHL_DATA_ACQUISITION.md
+NHL,"goalie projections/confirmations, current injury/scratch state",C,Future canonical timestamped announcements; never box-score actualstarter proxy,NHL_DATA_ACQUISITION.md
+NHL,third-party xG/GSAx and hockeyR model/data use,D,"MoneyPuck askslicense; independenthockeyR dataset/model licenses/currentvintage unverified, no weights imported",evidence/nhl/hockeyr_probe.json
+NBA,prior-day player minute/shot/point/turnover history,B,Known canonical player-team roster at cutoff; full-day embargo; no original publication vintage proof; never select future actual participants,evidence/nba/feature_readiness.json
+NBA,injury status and transitions,C,Future immutable reports with first-seen clocks and verified player-ID mapping; no fixed availability probabilities,evidence/nba/feature_readiness.json
+NBA,replacement minute redistribution,B,Mechanical testable hypothesis using prior profiles and externally validated absent IDs; no causal impact/quality weights established,evidence/nba/feature_readiness.json
+NBA,starting lineup / calibrated availability / replacement impact,C,Missing historical announcement clocks and same-cutoff source identity; actual minutes/starting status are not pregame observations,evidence/nba/feature_readiness.json
+NFL,prior-game QB EPA/completion/sack/rush history,B,"Earlier completed games and team QB aggregate, not known futurestarter; retrospective EPA model/vintage unknown",evidence/football/readiness.json
+NFL,prior-two-game OL roster retention,B,"PFR IDs linked within source only; trailing snapshots, not targetgame availability; underlying licensing rights unresolved",evidence/football/readiness.json
+NFL,line injuries / confirmed QB / forecast weather,C,Timestamped pregame history absent; actualweather/actualstarter fields excluded,evidence/football/readiness.json
+CFB,schedule/classification/venue + prior observed-game gap/scoring history (known rest withheld),B,"Strict earlier-date construction; current retrospective schedule classification vintage incomplete; event dates only, exact kickoff completeness0%; source-calendar reconstruction only; precise asof blocked",evidence/football/readiness.json
+CFB,season aggregate EPA/roster/QB starters/weather in archive,E,No historical asof vintages; possible final-season/realized labels; excluded from feature builder,evidence/football/readiness.json
+CFB,postseason optouts/portal/confirmed availability,C,No trustworthy pregame roster histories; bowls remain unsupported,evidence/football/readiness.json
+CFB,CFBDauthenticated advanced acquisition,D,401authrequired; no key/paidauthorization,evidence/football/readiness.json
+CFB,aware-schedule joined team QB prior3 completion/dropback/sack counts,B,"Exact team IDs joined, earlierUTCday only; publicationvintage absent; no stableindividualplayerID/confirmedstarter",evidence/football/readiness.json
+CFB,prior-game providerEPA/CPOE,B,"Retrospective developmentdiagnostic only; provider expectationmodeltrainingseason/version unknown, cannotclaimPIT estimate or formal independenttest",evidence/football/readiness.json
+CBB,prior-game team scoring/rest,B,"sampled earlier-date reconstruction; incomplete schedules make rest a lower-information proxy, not exact official rest",evidence/cbb/feature_readiness.json
+CBB,venue consistency and neutral flag,B,provider IDs/flags retained; independent historical affiliation absent; strictclassunknown,evidence/cbb/feature_readiness.json
+CBB,player continuity,C,two incident box samples insufficient prior-player history or pregame roster evidence,evidence/cbb/feature_readiness.json
+CBB,opponent-adjusted efficiency,C,complete earlier opponent histories not acquired; do not call points mean adjusted efficiency,evidence/cbb/feature_readiness.json
+CBB,prior-day estimated possessions and unadjusted team efficiency,B,Full2024archive6240games; no historical publication clocks or confirmed full schedule/opponent histories; no adjusted-efficiency or player-roster claim,evidence/cbb/feature_readiness.json

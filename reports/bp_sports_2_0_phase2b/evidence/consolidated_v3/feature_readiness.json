@@ -1,0 +1,198 @@
+[
+  {
+    "sport": "NHL",
+    "family": "completeprefix prior-game geometry/special-team exposure counts",
+    "grade": "B",
+    "constraints": "Finite prefix coverage; proper attacking-net coordinates; no historical publication or xG claim",
+    "source": "evidence/nhl/prefix_2024_v1/coverage.json"
+  },
+  {
+    "sport": "NHL",
+    "family": "goalie ability/workload profiles with unknown/projected/confirmed API",
+    "grade": "B",
+    "constraints": "Past-game raw goalie facts only; independent pre-cutoff receipt needed to select projected/confirmed, none empirically acquired",
+    "source": "NHL_DATA_ACQUISITION.md"
+  },
+  {
+    "sport": "NHL",
+    "family": "goalie projections/confirmations, current injury/scratch state",
+    "grade": "C",
+    "constraints": "Future canonical timestamped announcements; never box-score actualstarter proxy",
+    "source": "NHL_DATA_ACQUISITION.md"
+  },
+  {
+    "sport": "NHL",
+    "family": "third-party xG/GSAx and hockeyR model/data use",
+    "grade": "D",
+    "constraints": "MoneyPuck askslicense; independenthockeyR dataset/model licenses/currentvintage unverified, no weights imported",
+    "source": "evidence/nhl/hockeyr_probe.json"
+  },
+  {
+    "sport": "NBA",
+    "family": "prior-day player minute/shot/point/turnover history",
+    "grade": "B",
+    "constraints": "Known canonical player-team roster at cutoff; full-day embargo; no original publication vintage proof; never select future actual participants",
+    "source": "evidence/nba/feature_readiness.json"
+  },
+  {
+    "sport": "NBA",
+    "family": "injury status and transitions",
+    "grade": "C",
+    "constraints": "Future immutable reports with first-seen clocks and verified player-ID mapping; no fixed availability probabilities",
+    "source": "evidence/nba/feature_readiness.json"
+  },
+  {
+    "sport": "NBA",
+    "family": "replacement minute redistribution",
+    "grade": "B",
+    "constraints": "Mechanical testable hypothesis using prior profiles and externally validated absent IDs; no causal impact/quality weights established",
+    "source": "evidence/nba/feature_readiness.json"
+  },
+  {
+    "sport": "NBA",
+    "family": "starting lineup / calibrated availability / replacement impact",
+    "grade": "C",
+    "constraints": "Missing historical announcement clocks and same-cutoff source identity; actual minutes/starting status are not pregame observations",
+    "source": "evidence/nba/feature_readiness.json"
+  },
+  {
+    "sport": "NFL",
+    "family": "prior-game QB EPA/completion/sack/rush history",
+    "grade": "B",
+    "constraints": "Earlier completed games and team QB aggregate, not known futurestarter; retrospective EPA model/vintage unknown",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "NFL",
+    "family": "prior-two-game OL roster retention",
+    "grade": "B",
+    "constraints": "PFR IDs linked within source only; trailing snapshots, not targetgame availability; underlying licensing rights unresolved",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "NFL",
+    "family": "line injuries / confirmed QB / forecast weather",
+    "grade": "C",
+    "constraints": "Timestamped pregame history absent; actualweather/actualstarter fields excluded",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "CFB",
+    "family": "schedule/classification/venue + prior observed-game gap/scoring history (known rest withheld)",
+    "grade": "B",
+    "constraints": "Strict earlier-date construction; current retrospective schedule classification vintage incomplete; event dates only, exact kickoff completeness0%; source-calendar reconstruction only; precise asof blocked",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "CFB",
+    "family": "season aggregate EPA/roster/QB starters/weather in archive",
+    "grade": "E",
+    "constraints": "No historical asof vintages; possible final-season/realized labels; excluded from feature builder",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "CFB",
+    "family": "postseason optouts/portal/confirmed availability",
+    "grade": "C",
+    "constraints": "No trustworthy pregame roster histories; bowls remain unsupported",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "CFB",
+    "family": "CFBDauthenticated advanced acquisition",
+    "grade": "D",
+    "constraints": "401authrequired; no key/paidauthorization",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "CFB",
+    "family": "aware-schedule joined team QB prior3 completion/dropback/sack counts",
+    "grade": "B",
+    "constraints": "Exact team IDs joined, earlierUTCday only; publicationvintage absent; no stableindividualplayerID/confirmedstarter",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "CFB",
+    "family": "prior-game providerEPA/CPOE",
+    "grade": "B",
+    "constraints": "Retrospective developmentdiagnostic only; provider expectationmodeltrainingseason/version unknown, cannotclaimPIT estimate or formal independenttest",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "NFL",
+    "family": "2024archivedQB/OLinjuryreport/practice statuses withGSISIDs",
+    "grade": "B",
+    "constraints": "6215rows,201QB/1119OL; date_modifiednotverifiedpublication; missingstatusunknown; noliveavailabilityprobabilitycalibration",
+    "source": "evidence/football/readiness.json"
+  },
+  {
+    "sport": "CBB",
+    "family": "prior-game team scoring/rest",
+    "grade": "B",
+    "constraints": "sampled earlier-date reconstruction; incomplete schedules make rest a lower-information proxy, not exact official rest",
+    "source": "evidence/cbb/feature_readiness.json"
+  },
+  {
+    "sport": "CBB",
+    "family": "venue consistency and neutral flag",
+    "grade": "B",
+    "constraints": "provider IDs/flags retained; independent historical affiliation absent; strictclassunknown",
+    "source": "evidence/cbb/feature_readiness.json"
+  },
+  {
+    "sport": "CBB",
+    "family": "player continuity",
+    "grade": "C",
+    "constraints": "two incident box samples insufficient prior-player history or pregame roster evidence",
+    "source": "evidence/cbb/feature_readiness.json"
+  },
+  {
+    "sport": "CBB",
+    "family": "opponent-adjusted efficiency",
+    "grade": "C",
+    "constraints": "complete earlier opponent histories not acquired; do not call points mean adjusted efficiency",
+    "source": "evidence/cbb/feature_readiness.json"
+  },
+  {
+    "sport": "CBB",
+    "family": "prior-day estimated possessions and unadjusted team efficiency",
+    "grade": "B",
+    "constraints": "Full2024archive6240games; no historical publication clocks or confirmed full schedule/opponent histories; no adjusted-efficiency or player-roster claim",
+    "source": "evidence/cbb/feature_readiness.json"
+  },
+  {
+    "sport": "NHL",
+    "family": "actual target box goalie as earlier confirmed starter",
+    "grade": "E",
+    "constraints": "Explicitly forbidden; future announcement receipts needed",
+    "source": "LEAKAGE_PREVENTION_REPORT.md"
+  },
+  {
+    "sport": "NBA",
+    "family": "actual target minutes/participants as earlier roster or expected-minute inputs",
+    "grade": "E",
+    "constraints": "Future participation may not define a pregame roster",
+    "source": "LEAKAGE_PREVENTION_REPORT.md"
+  },
+  {
+    "sport": "NFL",
+    "family": "postgame observed weather as an archived pregame forecast",
+    "grade": "E",
+    "constraints": "173nonmissing actual temp/wind records have no forecast issuance receipts",
+    "source": "LEAKAGE_PREVENTION_REPORT.md"
+  },
+  {
+    "sport": "CFB",
+    "family": "final-season aggregates or future-starter labels as earlier feature evidence",
+    "grade": "E",
+    "constraints": "Exclude future knowledge; EPA/CPOE version evidence remains unresolved",
+    "source": "LEAKAGE_PREVENTION_REPORT.md"
+  },
+  {
+    "sport": "CBB",
+    "family": "current arena affiliation as automatic historical true-neutral proof",
+    "grade": "E",
+    "constraints": "Dated authoritative arena/event evidence required",
+    "source": "LEAKAGE_PREVENTION_REPORT.md"
+  }
+]

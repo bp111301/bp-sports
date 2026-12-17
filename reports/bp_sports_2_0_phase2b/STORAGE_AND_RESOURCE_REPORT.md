@@ -1,0 +1,9 @@
+# Storage and resources
+
+Measured research cache: 230,200,303 bytes across 2,110 files at`/workspace/bp-phase2b-data`, including retained versions and some named/content-addressed copies. Selected canonical featurepayloads total 2,309,470 bytes; this is not unique networkdownloadsize. No rawlarge payloads or featurebulk tables are committed to Git. All sources have hashes and local manifests; local cache is not a hosted backup guarantee.
+
+Raw: content-addressed bytes and immutable JSON receipts. Validated/features: season/entity partitioned Parquet or bounded CSV with write-once versionpaths. SQLite: local semanticmetadata/observation chains. Research: manifests pin source/transform/output hashes and acceptance policy. IncrementalFeatures reuses unchanged validated source/transform partitions; RawFetcher resumes only against stable byte validators. Cachepointers/partialfiles are operational metadata, never historical predictions.
+
+Compute: existing Linux 3 CPUresearch environment,1 numericthread/process, no GPU/model tournament. Cachedfeature builds are bounded tabular transforms; no paid API, subscription, storage service or cloud allocation purchased. Exact packageversions in research/phase2b_20261216/requirements-research.txt, with inherited Phase 2Adependencies for regression only. Production requirements stay unchanged.
+
+Planning only: NHL public PBP averaged roughly 0.1–0.2 MB/game in tested source, so a full~1312 game season could be~0.13–0.26 GB beforeduplicatecachecopies. At one request/second plusobserved HTTP latency, full seasontakes tensofminutes; verifyprovider limits/rights before expansion. NBA player archives tested roughly 0.7 MB/season; expanded raw/statcache sizes vary withschema. Capturestorage depends on actualchangedpayloads, notnumberofsemanticchanges; measurepilotbeforecommitting a permanentretentionbudget. No forecast data is removed to save space.

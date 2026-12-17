@@ -1,0 +1,23 @@
+{
+  "canonical_features": "/workspace/bp-phase2b-data/football/features_v4",
+  "prior_versions_preserved": [
+    "features_v1",
+    "features_v2",
+    "features_v3"
+  ],
+  "changes": [
+    "CFBobserved_gap_days separate; rest_days null unless independentlyvalidated team-season completeness",
+    "Complete-history days off = max(0,gapdays-1); no offbyone",
+    "History keyed byseason,canonicalteamID; season transitions reset",
+    "Invalid/missing/nonpositive/nonintegralCFBteamIDs rejected",
+    "Neutral flags parseexplicittrue/false,unknowninvalidstrings rejected",
+    "NFLmetadata priorparticipants only; targetstartinglineup remainsunknown"
+  ],
+  "games_unchanged": {
+    "NFL": 272,
+    "CFB": 764
+  },
+  "tests_passed": 15,
+  "new_acquisition": false,
+  "model_training": false
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "provider_name": "SportsDataverse hoopR ESPN player archives",
+    "official_url": "https://github.com/sportsdataverse/sportsdataverse-data",
+    "sports": [
+      "NBA"
+    ],
+    "available_features": "Past player minutes/shots/points/turnovers, prior-day profiles",
+    "historical_date_coverage": "2022\u201323 through2024\u201325 sampled player archive; current2026-12-16 injury reports where applicable",
+    "data_format": "Parquet / JSON / PDF depending endpoint",
+    "access_requirements": "Public unauthenticated sample",
+    "free_or_paid": "No paid acquisition; public samples only",
+    "licensing_and_redistribution": "Provider data rights not independently licensed; code licenses do not license underlying data. Raw payloads remain local; no redistribution of raw content",
+    "rate_limits": "No verified numeric allowance; bounded serial sample requests,>=1second spacing,15second timeout,no retry on denial",
+    "update_frequency": "Per completed game or official report release; SLA unverified",
+    "publication_timestamp_availability": "Historical player archive null; PDF report label retained separately from unproven publication/arrival",
+    "historical_revision_behavior": "Archives may be revised; no original vintage replay established; content hashes preserve this acquisition only",
+    "identity_mapping": "ESPN canonical athlete/team IDs; cross-provider injury name mapping unverified",
+    "reliability": "Three new bounded parquet downloads; all source clocks retrospective. Provider season_type2 includes1231games in2024/25 (cup finals possible); not independently verified standings classification",
+    "integration_complexity": "Moderate: canonical IDs, scope and temporal gates required",
+    "suitability_for_live_inference": "Sample endpoint usable; no polling activated",
+    "classification": "Accepted with limitations"
+  },
+  {
+    "provider_name": "ESPN public summary and team catalog",
+    "official_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/",
+    "sports": [
+      "NBA"
+    ],
+    "available_features": "Authoritative provider athlete/team IDs and past box scores",
+    "historical_date_coverage": "2022\u201323 through2024\u201325 sampled player archive; current2026-12-16 injury reports where applicable",
+    "data_format": "Parquet / JSON / PDF depending endpoint",
+    "access_requirements": "Public unauthenticated sample",
+    "free_or_paid": "No paid acquisition; public samples only",
+    "licensing_and_redistribution": "Provider data rights not independently licensed; code licenses do not license underlying data. Raw payloads remain local; no redistribution of raw content",
+    "rate_limits": "No verified numeric allowance; bounded serial sample requests,>=1second spacing,15second timeout,no retry on denial",
+    "update_frequency": "Per completed game or official report release; SLA unverified",
+    "publication_timestamp_availability": "Historical player archive null; PDF report label retained separately from unproven publication/arrival",
+    "historical_revision_behavior": "Archives may be revised; no original vintage replay established; content hashes preserve this acquisition only",
+    "identity_mapping": "ESPN canonical athlete/team IDs; cross-provider injury name mapping unverified",
+    "reliability": "30official catalog teams; 30/30ordered player-team IDs crosschecked on one game; no full cross-provider crosswalk",
+    "integration_complexity": "Moderate: canonical IDs, scope and temporal gates required",
+    "suitability_for_live_inference": "Sample endpoint usable; no polling activated",
+    "classification": "Accepted with limitations"
+  },
+  {
+    "provider_name": "Official NBA injury reports",
+    "official_url": "https://official.nba.com/nba-injury-report-2025-26-season/",
+    "sports": [
+      "NBA"
+    ],
+    "available_features": "Two timestamp-labeled injury-report PDF observations",
+    "historical_date_coverage": "2022\u201323 through2024\u201325 sampled player archive; current2026-12-16 injury reports where applicable",
+    "data_format": "Parquet / JSON / PDF depending endpoint",
+    "access_requirements": "Public unauthenticated sample",
+    "free_or_paid": "No paid acquisition; public samples only",
+    "licensing_and_redistribution": "Provider data rights not independently licensed; code licenses do not license underlying data. Raw payloads remain local; no redistribution of raw content",
+    "rate_limits": "No verified numeric allowance; bounded serial sample requests,>=1second spacing,15second timeout,no retry on denial",
+    "update_frequency": "Per completed game or official report release; SLA unverified",
+    "publication_timestamp_availability": "Historical player archive null; PDF report label retained separately from unproven publication/arrival",
+    "historical_revision_behavior": "Archives may be revised; no original vintage replay established; content hashes preserve this acquisition only",
+    "identity_mapping": "ESPN canonical athlete/team IDs; cross-provider injury name mapping unverified",
+    "reliability": "Downloaded two PDFs; source labels12:00/12:30AM, historical first-publication time unproven, text has no stable canonical player IDs. No historical early/late availability feature asserted",
+    "integration_complexity": "Moderate: canonical IDs, scope and temporal gates required",
+    "suitability_for_live_inference": "Sample endpoint usable; no polling activated",
+    "classification": "Research only"
+  },
+  {
+    "provider_name": "NBA Stats",
+    "official_url": "https://stats.nba.com/",
+    "sports": [
+      "NBA"
+    ],
+    "available_features": "Player minutes/rotation/impact endpoint candidate",
+    "historical_date_coverage": "2022\u201323 through2024\u201325 sampled player archive; current2026-12-16 injury reports where applicable",
+    "data_format": "Parquet / JSON / PDF depending endpoint",
+    "access_requirements": "Public unauthenticated sample",
+    "free_or_paid": "No paid acquisition; public samples only",
+    "licensing_and_redistribution": "Provider data rights not independently licensed; code licenses do not license underlying data. Raw payloads remain local; no redistribution of raw content",
+    "rate_limits": "No verified numeric allowance; bounded serial sample requests,>=1second spacing,15second timeout,no retry on denial",
+    "update_frequency": "Per completed game or official report release; SLA unverified",
+    "publication_timestamp_availability": "Historical player archive null; PDF report label retained separately from unproven publication/arrival",
+    "historical_revision_behavior": "Archives may be revised; no original vintage replay established; content hashes preserve this acquisition only",
+    "identity_mapping": "ESPN canonical athlete/team IDs; cross-provider injury name mapping unverified",
+    "reliability": "Single bounded public sample timed out; not proof provider globally unavailable",
+    "integration_complexity": "Moderate: canonical IDs, scope and temporal gates required",
+    "suitability_for_live_inference": "Not demonstrated in this environment",
+    "classification": "Unavailable"
+  },
+  {
+    "provider_name": "PBP Stats",
+    "official_url": "https://api.pbpstats.com/",
+    "sports": [
+      "NBA"
+    ],
+    "available_features": "Public lineup/on-off candidate",
+    "historical_date_coverage": "2022\u201323 through2024\u201325 sampled player archive; current2026-12-16 injury reports where applicable",
+    "data_format": "Parquet / JSON / PDF depending endpoint",
+    "access_requirements": "Public unauthenticated sample",
+    "free_or_paid": "No paid acquisition; public samples only",
+    "licensing_and_redistribution": "Provider data rights not independently licensed; code licenses do not license underlying data. Raw payloads remain local; no redistribution of raw content",
+    "rate_limits": "No verified numeric allowance; bounded serial sample requests,>=1second spacing,15second timeout,no retry on denial",
+    "update_frequency": "Per completed game or official report release; SLA unverified",
+    "publication_timestamp_availability": "Historical player archive null; PDF report label retained separately from unproven publication/arrival",
+    "historical_revision_behavior": "Archives may be revised; no original vintage replay established; content hashes preserve this acquisition only",
+    "identity_mapping": "ESPN canonical athlete/team IDs; cross-provider injury name mapping unverified",
+    "reliability": "Single bounded public sample timed out; no rate-limit/auth bypass attempted",
+    "integration_complexity": "Moderate: canonical IDs, scope and temporal gates required",
+    "suitability_for_live_inference": "Not demonstrated in this environment",
+    "classification": "Unavailable"
+  },
+  {
+    "provider_name": "Basketball Reference",
+    "official_url": "https://www.basketball-reference.com/",
+    "sports": [
+      "NBA"
+    ],
+    "available_features": "Historical player/lineup archive candidate",
+    "historical_date_coverage": "2022\u201323 through2024\u201325 sampled player archive; current2026-12-16 injury reports where applicable",
+    "data_format": "Parquet / JSON / PDF depending endpoint",
+    "access_requirements": "Public unauthenticated sample",
+    "free_or_paid": "No paid acquisition; public samples only",
+    "licensing_and_redistribution": "Provider data rights not independently licensed; code licenses do not license underlying data. Raw payloads remain local; no redistribution of raw content",
+    "rate_limits": "No verified numeric allowance; bounded serial sample requests,>=1second spacing,15second timeout,no retry on denial",
+    "update_frequency": "Per completed game or official report release; SLA unverified",
+    "publication_timestamp_availability": "Historical player archive null; PDF report label retained separately from unproven publication/arrival",
+    "historical_revision_behavior": "Archives may be revised; no original vintage replay established; content hashes preserve this acquisition only",
+    "identity_mapping": "ESPN canonical athlete/team IDs; cross-provider injury name mapping unverified",
+    "reliability": "robots.txt explicitly disallows gamelog/on-off/lineup paths and GPTBot; only robots retrieved, no restricted data requested",
+    "integration_complexity": "Moderate: canonical IDs, scope and temporal gates required",
+    "suitability_for_live_inference": "Not acquired under stated restrictions",
+    "classification": "Rejected"
+  }
+]
