@@ -1,0 +1,234 @@
+[
+  {
+    "sport": "NHL",
+    "model": "shot_quality",
+    "mode": "raw",
+    "n": 174,
+    "wins": 109,
+    "losses": 65,
+    "accuracy": 0.6264367816091954,
+    "brier": 0.23492877544115184,
+    "log_loss": 0.6630469289455587,
+    "baseline_accuracy": 0.5747126436781609,
+    "baseline_brier": 0.23534562639862386,
+    "baseline_log_loss": 0.6637854278139306,
+    "accuracy_delta": 0.051724137931034475,
+    "brier_delta": -0.0004168509574720147,
+    "log_loss_delta": -0.0007384988683718507,
+    "paired_uncertainty": {
+      "accuracy_improvement": 0.05172413793103448,
+      "brier_reduction": 0.0004168509574719956,
+      "accuracy_95ci": [
+        0.019417475728155338,
+        0.06666666666666667
+      ],
+      "brier_reduction_95ci": [
+        -0.0029727877534457565,
+        0.005261204416662355
+      ],
+      "bootstrap_unit": "UTC week, paired games; conditional on development; few clusters and repeated teams limit inference",
+      "weeks": 5,
+      "replicates": 1000,
+      "discordant": 11
+    },
+    "coverage": 1.0,
+    "data_eligibility": "L2 reconstructed; research shot model is L1-derived context",
+    "independent_holdout": null,
+    "shadow_eligible": false,
+    "accuracy_ci95": [
+      0.019417475728155338,
+      0.06666666666666667
+    ],
+    "frozen_model": "NHL reference control",
+    "original_prospective_accuracy": 0.5876
+  },
+  {
+    "sport": "NBA",
+    "model": "NBA-B_pooled2024_2025",
+    "mode": "raw",
+    "n": 2462,
+    "wins": 1611,
+    "losses": 851,
+    "accuracy": 0.6543460601137286,
+    "brier": 0.21547346813067872,
+    "log_loss": 0.6189360869662058,
+    "baseline_accuracy": 0.656783103168156,
+    "baseline_brier": 0.21491651497165687,
+    "baseline_log_loss": 0.6179155207957321,
+    "accuracy_delta": -0.002437043054427379,
+    "brier_delta": 0.0005569531590218502,
+    "log_loss_delta": 0.0010205661704737468,
+    "paired_uncertainty": {
+      "method": "1000 paired UTC-week clusters across two disjoint evaluation seasons; descriptive pooling of fixed NBA-B hypothesis, no refitting",
+      "accuracy_delta_ci95": [
+        -0.011735980516759016,
+        0.006360626668019988
+      ],
+      "brier_delta_ci95": [
+        -0.0005045792917990633,
+        0.0016079265882974272
+      ]
+    },
+    "coverage": 1,
+    "data_eligibility": "L2 two-fold reconstructed development; no verified game roster",
+    "independent_holdout": null,
+    "shadow_eligible": false,
+    "accuracy_ci95": [
+      -0.011735980516759016,
+      0.006360626668019988
+    ],
+    "frozen_model": "NBA displayed primary",
+    "original_prospective_accuracy": 0.6479
+  },
+  {
+    "sport": "NFL",
+    "model": "qb_counts",
+    "mode": "raw",
+    "n": 90,
+    "wins": 62,
+    "losses": 28,
+    "accuracy": 0.6888888888888889,
+    "brier": 0.21187743503084383,
+    "log_loss": 0.6142761707780716,
+    "baseline_accuracy": 0.7444444444444445,
+    "baseline_brier": 0.20044611280973593,
+    "baseline_log_loss": 0.5911563121721813,
+    "accuracy_delta": -0.05555555555555558,
+    "brier_delta": 0.011431322221107904,
+    "log_loss_delta": 0.023119858605890276,
+    "paired_uncertainty": {
+      "accuracy": {
+        "delta": -0.05555555555555555,
+        "weekly_cluster_bootstrap_95ci": [
+          -0.18610123119015048,
+          0.044444444444444446
+        ]
+      },
+      "brier": {
+        "delta": 0.011431322221107869,
+        "weekly_cluster_bootstrap_95ci": [
+          -0.003863613046531311,
+          0.027696162303605717
+        ]
+      },
+      "log_loss": {
+        "delta": 0.023119858605890168,
+        "weekly_cluster_bootstrap_95ci": [
+          -0.010687284611188588,
+          0.06002600312078805
+        ]
+      },
+      "clusters": 6,
+      "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+    },
+    "coverage": 1.0,
+    "data_eligibility": "L2 constrained chronological development",
+    "independent_holdout": null,
+    "shadow_eligible": false,
+    "accuracy_ci95": [
+      -0.18610123119015048,
+      0.044444444444444446
+    ],
+    "frozen_model": "NFL V4",
+    "original_prospective_accuracy": 0.6738
+  },
+  {
+    "sport": "CFB",
+    "model": "qb_counts",
+    "mode": "raw",
+    "n": 152,
+    "wins": 106,
+    "losses": 46,
+    "accuracy": 0.6973684210526315,
+    "brier": 0.2077895022097503,
+    "log_loss": 0.6066883871891886,
+    "baseline_accuracy": 0.6776315789473685,
+    "baseline_brier": 0.20444523030417394,
+    "baseline_log_loss": 0.5986571084959394,
+    "accuracy_delta": 0.019736842105263053,
+    "brier_delta": 0.003344271905576346,
+    "log_loss_delta": 0.008031278693249155,
+    "paired_uncertainty": {
+      "accuracy": {
+        "delta": 0.019736842105263157,
+        "weekly_cluster_bootstrap_95ci": [
+          -0.015155380333951763,
+          0.05581395348837209
+        ]
+      },
+      "brier": {
+        "delta": 0.003344271905576362,
+        "weekly_cluster_bootstrap_95ci": [
+          0.0007625958391874003,
+          0.006876147233984603
+        ]
+      },
+      "log_loss": {
+        "delta": 0.008031278693249199,
+        "weekly_cluster_bootstrap_95ci": [
+          -0.0011455403427644735,
+          0.013963421596638055
+        ]
+      },
+      "clusters": 5,
+      "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+    },
+    "coverage": 1.0,
+    "data_eligibility": "L2 constrained chronological development",
+    "independent_holdout": null,
+    "shadow_eligible": false,
+    "accuracy_ci95": [
+      -0.015155380333951763,
+      0.05581395348837209
+    ],
+    "frozen_model": "CFB V1",
+    "original_prospective_accuracy": 0.6865
+  },
+  {
+    "sport": "CBB",
+    "model": "opponent_adjusted",
+    "mode": "raw",
+    "n": 2243,
+    "wins": 1365,
+    "losses": 878,
+    "accuracy": 0.6085599643334819,
+    "brier": 0.2322229997816249,
+    "log_loss": 0.6570998508520147,
+    "baseline_accuracy": 0.6754346856888096,
+    "baseline_brier": 0.22646254901317975,
+    "baseline_log_loss": 0.673511296155978,
+    "accuracy_delta": -0.06687472135532768,
+    "brier_delta": 0.005760450768445141,
+    "log_loss_delta": -0.016411445303963323,
+    "paired_uncertainty": {
+      "accuracy_delta": -0.06687472135532768,
+      "brier_delta": 0.005760450768445116,
+      "log_loss_delta": -0.016411445303963327,
+      "accuracy_delta_ci95": [
+        -0.10159777285402323,
+        -0.034447476987421274
+      ],
+      "brier_delta_ci95": [
+        -0.009814373456123536,
+        0.01862557424114799
+      ],
+      "log_loss_delta_ci95": [
+        -0.06686682282697505,
+        0.016431193895301094
+      ],
+      "bootstrap": "1000 paired UTC-week-block draws, unadjusted exploratory intervals",
+      "weeks": 11,
+      "winner_discordance": 0.4244315648684797
+    },
+    "coverage": 1,
+    "data_eligibility": "L2 mixed provider scope; historical venue unknown",
+    "independent_holdout": null,
+    "shadow_eligible": false,
+    "accuracy_ci95": [
+      -0.10159777285402323,
+      -0.034447476987421274
+    ],
+    "frozen_model": "CBB V1 / existing challenger retained",
+    "original_prospective_accuracy": 0.7144
+  }
+]

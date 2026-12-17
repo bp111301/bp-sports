@@ -1,0 +1,62 @@
+{
+  "version": "nhl-phase2c-v3",
+  "evidence_level": "L2 constrained chronological development; historical source vintages absent; no untouched independent holdout",
+  "cohort": "591 regular-season games; 2024-10-04 UTC <= start < 2025-01-01 UTC; all 32 teams",
+  "cutoff": "Statistics exclude target UTC day AND entire previous UTC day, ensuring >=24h source-event embargo even for midnight target starts. Rest/back-to-back use only prior scheduled dates under retrospective schedule-known assumption.",
+  "team_splits": {
+    "train_end_exclusive": "2024-11-09",
+    "validation_start": "2024-11-10",
+    "validation_end_exclusive": "2024-11-23",
+    "calibration_start": "2024-11-24",
+    "calibration_end_exclusive": "2024-12-06",
+    "evaluation_start": "2024-12-07",
+    "evaluation_end_exclusive": "2025-01-01"
+  },
+  "shot_splits": {
+    "train_end_exclusive": "2024-10-20",
+    "calibration_start": "2024-10-21",
+    "calibration_end_exclusive": "2024-10-31",
+    "evaluation_start": "2024-11-01",
+    "evaluation_end_exclusive": "2025-01-01"
+  },
+  "shot_target": "goal among goal/shot-on-goal/missed-shot non-shootout attempts with valid coordinates, orientation and both goalies present; not all attempts",
+  "shot_models": [
+    "regularized logistic C=1 with distance, angle, manpower, period, shot type and same-team prior-shot timing/location proxies",
+    "HistGradientBoosting max_iter=80 max_leaf_nodes=7 learning_rate=.07 l2_regularization=10, categorical one-hot; fixed config, no search"
+  ],
+  "team_models": [
+    "fixed Elo K=20 H=55",
+    "regularized C=1 rating/rest/recent-goal-differential control",
+    "+geometry and manpower",
+    "+chronologically frozen independent shot-quality history",
+    "+prior team pooled-goalie SV% and workload"
+  ],
+  "shot_team_history_policy": "Only model trained before 2024-10-20 may score attempts dated >=2024-10-21; Oct20 is a 24h estimator knowledge embargo. Team aggregates exclude target and previous UTC day. Prior schedule metadata may determine rest, not target outcomes.",
+  "hypotheses": [
+    "geometry/manpower adds probability value beyond stable rating control",
+    "independent shot-quality prior histories add value",
+    "team pooled goalie histories add value without actual starter selection"
+  ],
+  "selection": "Retain research candidates if validation Brier improves vs rating control and evaluation Brier direction agrees; no shadow recommendation without verified live input/vintage/rights. Report all variants regardless of result.",
+  "calibration": "Team Platt C=1 uses Nov24-Dec5, Dec6 guard before Dec7 evaluation; validation Nov10-Nov22, Nov23 guard before calibration; train ends Nov8, Nov9 guard before validation. Preserve raw/calibrated, no further calibration selection.",
+  "stopping": "One fixed logistic config per team family and two fixed shot models; no search or retuning after evaluation. Combined families only if >=2 individually improve validation Brier; one combined fit maximum.",
+  "uncertainty": "fixed-seed bootstrap resampling whole UTC weeks, paired candidate/control; 1000 replicates; intervals conditional on exposed development cohort, approximate with few weeks/repeated teams",
+  "robustness": [
+    "geometry missing",
+    "PP missing",
+    "PK missing",
+    "unknown goalie",
+    "all advanced features missing",
+    "stale source >7d",
+    "invalid canonical identity blocked",
+    "Seattle incident-style missing PP/PK/goalie"
+  ],
+  "blocked": [
+    "historical confirmed/projected starters without independent announcement",
+    "licensed xG/GSAx",
+    "formal/PIT/prospective qualification",
+    "production or shadow activation"
+  ],
+  "shot_calibration_embargo": "Oct20 and Oct31 are guard days between shot train/calibration/evaluation; scoring histories may use raw frozen estimator from Oct21 onward, never future estimator. Shot diagnostics L1 event-context research.",
+  "correction_note": "v3 protocol adds learner-fit boundary guard days after source-embargo review; one exact-config rerun, no outcome-selected model/parameter changes. Prior results retained as superseded."
+}

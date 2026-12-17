@@ -1,0 +1,87 @@
+{
+  "team": {
+    "rating_control": {
+      "accuracy_wilson_95ci": [
+        0.5004204268350415,
+        0.6457772043159548
+      ],
+      "warning": "Wilson assumes independent games; paired week intervals separately account partly for dependence; only five evaluation weeks",
+      "bundle_replay_max_abs_error": 1.1102230246251565e-16,
+      "inference_batch_seconds": 0.000569861993426457,
+      "inference_seconds_per_game": 9.642334914153249e-07
+    },
+    "geometry_manpower": {
+      "accuracy_wilson_95ci": [
+        0.4718029976702284,
+        0.6181647753457694
+      ],
+      "warning": "Wilson assumes independent games; paired week intervals separately account partly for dependence; only five evaluation weeks",
+      "bundle_replay_max_abs_error": 1.6653345369377348e-16,
+      "inference_batch_seconds": 0.00042798199865501374,
+      "inference_seconds_per_game": 7.241658183671975e-07
+    },
+    "shot_quality": {
+      "accuracy_wilson_95ci": [
+        0.5525560899615387,
+        0.694855285832455
+      ],
+      "warning": "Wilson assumes independent games; paired week intervals separately account partly for dependence; only five evaluation weeks",
+      "bundle_replay_max_abs_error": 1.1102230246251565e-16,
+      "inference_batch_seconds": 0.000338159006787464,
+      "inference_seconds_per_game": 5.721810605540846e-07
+    },
+    "team_goalie": {
+      "accuracy_wilson_95ci": [
+        0.5292835573740065,
+        0.6731439319119885
+      ],
+      "warning": "Wilson assumes independent games; paired week intervals separately account partly for dependence; only five evaluation weeks",
+      "bundle_replay_max_abs_error": 1.6653345369377348e-16,
+      "inference_batch_seconds": 0.00028945799567736685,
+      "inference_seconds_per_game": 4.897766424320928e-07
+    },
+    "elo_fixed": {
+      "accuracy_wilson_95ci": [
+        0.5004204268350415,
+        0.6457772043159548
+      ],
+      "warning": "Wilson assumes independent games; paired week intervals separately account partly for dependence; only five evaluation weeks"
+    }
+  },
+  "shot": {
+    "shot_logistic": {
+      "game_cluster_bootstrap_1000": {
+        "brier_reduction_95ci": [
+          0.0028339480959936516,
+          0.0035474101992237425
+        ],
+        "log_loss_reduction_95ci": [
+          0.024124866153085043,
+          0.02773327142715144
+        ],
+        "games": 427
+      },
+      "inference_seconds_per_shot": 1.6691945191904314e-06,
+      "qualifier": "Conditional shot target; repeated shooter/teams not fully independent. Historical event vintages unverified. No all-attempt xG/GSAx or prospective claim."
+    },
+    "shot_nonlinear": {
+      "game_cluster_bootstrap_1000": {
+        "brier_reduction_95ci": [
+          0.003896841128060676,
+          0.004670408033688863
+        ],
+        "log_loss_reduction_95ci": [
+          0.02806066003588093,
+          0.03197303493972612
+        ],
+        "games": 427
+      },
+      "inference_seconds_per_shot": 3.6304767100506647e-06,
+      "qualifier": "Conditional shot target; repeated shooter/teams not fully independent. Historical event vintages unverified. No all-attempt xG/GSAx or prospective claim."
+    }
+  },
+  "guard_day_games": 22,
+  "raw_vs_calibrated_choice": "Both reported; calibrators failed to improve team results and are rejected for live use; no refitting/search",
+  "source_day_embargo": "statistics from date <= target UTC date -2; learner train/calibration blocks separated by one full guard UTC day",
+  "cutoff_precision": "scheduled start in retrospective archive; no original publication evidence"
+}

@@ -1,0 +1,679 @@
+{
+  "elo": {
+    "all_feature_source_missing_unvalidated_model_output": {
+      "n": 2243,
+      "wins": 1355,
+      "losses": 888,
+      "accuracy": 0.6041016495764601,
+      "brier": 0.2606080318621189,
+      "log_loss": 0.7230447906584286,
+      "ece": 0.14644174714424485,
+      "calibration_slope": 0.2102116281487116,
+      "calibration_intercept": 0.19083907520349713,
+      "reliability": [
+        {
+          "lo": 0.7,
+          "n": 2243,
+          "mean_p": 0.7505433967207049,
+          "home_win_rate": 0.6041016495764601
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.7,
+          "n": 2243,
+          "mean_confidence": 0.7505433967207049,
+          "accuracy": 0.6041016495764601
+        }
+      ],
+      "min_p": 0.750543396720705,
+      "max_p": 0.750543396720705
+    },
+    "zero_nominal_home_intercept": {
+      "n": 2243,
+      "wins": 1435,
+      "losses": 808,
+      "accuracy": 0.6397681676326349,
+      "brier": 0.2286815745867027,
+      "log_loss": 0.6596715962673033,
+      "ece": 0.11820635971093446,
+      "calibration_slope": 0.5278932540709074,
+      "calibration_intercept": 0.444963309199189,
+      "reliability": [
+        {
+          "lo": 0.0,
+          "n": 197,
+          "mean_p": 0.055502466926811635,
+          "home_win_rate": 0.2182741116751269
+        },
+        {
+          "lo": 0.1,
+          "n": 216,
+          "mean_p": 0.15079600871202878,
+          "home_win_rate": 0.42592592592592593
+        },
+        {
+          "lo": 0.2,
+          "n": 230,
+          "mean_p": 0.2484281748376819,
+          "home_win_rate": 0.508695652173913
+        },
+        {
+          "lo": 0.3,
+          "n": 202,
+          "mean_p": 0.35045225636151733,
+          "home_win_rate": 0.5643564356435643
+        },
+        {
+          "lo": 0.4,
+          "n": 197,
+          "mean_p": 0.4495723447202408,
+          "home_win_rate": 0.583756345177665
+        },
+        {
+          "lo": 0.5,
+          "n": 231,
+          "mean_p": 0.5503592281406766,
+          "home_win_rate": 0.5930735930735931
+        },
+        {
+          "lo": 0.6,
+          "n": 246,
+          "mean_p": 0.6507812743335436,
+          "home_win_rate": 0.6219512195121951
+        },
+        {
+          "lo": 0.7,
+          "n": 244,
+          "mean_p": 0.7488451878733587,
+          "home_win_rate": 0.7131147540983607
+        },
+        {
+          "lo": 0.8,
+          "n": 255,
+          "mean_p": 0.8496389431155317,
+          "home_win_rate": 0.8117647058823529
+        },
+        {
+          "lo": 0.9,
+          "n": 225,
+          "mean_p": 0.9413467043754283,
+          "home_win_rate": 0.9022222222222223
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.5,
+          "n": 428,
+          "mean_confidence": 0.5503907238098337,
+          "accuracy": 0.5116822429906542
+        },
+        {
+          "lo": 0.6,
+          "n": 448,
+          "mean_confidence": 0.6502250841540743,
+          "accuracy": 0.5379464285714286
+        },
+        {
+          "lo": 0.7,
+          "n": 474,
+          "mean_confidence": 0.7501682397224319,
+          "accuracy": 0.6054852320675106
+        },
+        {
+          "lo": 0.8,
+          "n": 471,
+          "mean_confidence": 0.8494394747614913,
+          "accuracy": 0.70276008492569
+        },
+        {
+          "lo": 0.9,
+          "n": 422,
+          "mean_confidence": 0.9428175888622975,
+          "accuracy": 0.8459715639810427
+        }
+      ],
+      "min_p": 0.0036129260337024577,
+      "max_p": 0.9946379905809416
+    },
+    "recommended_operational_policy": "block model-specific prediction if required history source stale/missing/identity invalid; do not silently use these stress outputs; report actionable reason. Unknown venue requires explicit nominal-side assumption or blocked scope."
+  },
+  "efficiency": {
+    "all_feature_source_missing_unvalidated_model_output": {
+      "n": 2243,
+      "wins": 1355,
+      "losses": 888,
+      "accuracy": 0.6041016495764601,
+      "brier": 0.2621022605595703,
+      "log_loss": 0.7270625516138439,
+      "ece": 0.15145763105274834,
+      "calibration_slope": 0.20965780567327805,
+      "calibration_intercept": 0.1857868980132617,
+      "reliability": [
+        {
+          "lo": 0.7,
+          "n": 2243,
+          "mean_p": 0.7555592806292084,
+          "home_win_rate": 0.6041016495764601
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.7,
+          "n": 2243,
+          "mean_confidence": 0.7555592806292084,
+          "accuracy": 0.6041016495764601
+        }
+      ],
+      "min_p": 0.7555592806292084,
+      "max_p": 0.7555592806292084
+    },
+    "zero_nominal_home_intercept": {
+      "n": 2243,
+      "wins": 971,
+      "losses": 1272,
+      "accuracy": 0.4329023629068212,
+      "brier": 0.370294954769605,
+      "log_loss": 1.0275917456458887,
+      "ece": 0.3994730825553197,
+      "calibration_slope": 1.0397317216390325,
+      "calibration_intercept": 2.124779516217957,
+      "reliability": [
+        {
+          "lo": 0.0,
+          "n": 505,
+          "mean_p": 0.06531418686991433,
+          "home_win_rate": 0.3584158415841584
+        },
+        {
+          "lo": 0.1,
+          "n": 801,
+          "mean_p": 0.14644961291747582,
+          "home_win_rate": 0.5543071161048689
+        },
+        {
+          "lo": 0.2,
+          "n": 487,
+          "mean_p": 0.24446994548288875,
+          "home_win_rate": 0.7063655030800822
+        },
+        {
+          "lo": 0.3,
+          "n": 248,
+          "mean_p": 0.3420686935875907,
+          "home_win_rate": 0.8064516129032258
+        },
+        {
+          "lo": 0.4,
+          "n": 109,
+          "mean_p": 0.4429513067318491,
+          "home_win_rate": 0.8990825688073395
+        },
+        {
+          "lo": 0.5,
+          "n": 54,
+          "mean_p": 0.5460574585088886,
+          "home_win_rate": 0.9074074074074074
+        },
+        {
+          "lo": 0.6,
+          "n": 25,
+          "mean_p": 0.6391147334174253,
+          "home_win_rate": 1.0
+        },
+        {
+          "lo": 0.7,
+          "n": 9,
+          "mean_p": 0.7337277178088574,
+          "home_win_rate": 1.0
+        },
+        {
+          "lo": 0.8,
+          "n": 3,
+          "mean_p": 0.8296518267396461,
+          "home_win_rate": 1.0
+        },
+        {
+          "lo": 0.9,
+          "n": 2,
+          "mean_p": 0.9815017915689133,
+          "home_win_rate": 1.0
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.5,
+          "n": 163,
+          "mean_confidence": 0.5534074253110948,
+          "accuracy": 0.36809815950920244
+        },
+        {
+          "lo": 0.6,
+          "n": 273,
+          "mean_confidence": 0.6562081770172642,
+          "accuracy": 0.2673992673992674
+        },
+        {
+          "lo": 0.7,
+          "n": 496,
+          "mean_confidence": 0.7551344476010341,
+          "accuracy": 0.3064516129032258
+        },
+        {
+          "lo": 0.8,
+          "n": 804,
+          "mean_confidence": 0.8534612133499014,
+          "accuracy": 0.44776119402985076
+        },
+        {
+          "lo": 0.9,
+          "n": 507,
+          "mean_confidence": 0.934870491546018,
+          "accuracy": 0.6429980276134122
+        }
+      ],
+      "min_p": 0.006395099553129526,
+      "max_p": 0.9933152275097986
+    },
+    "recommended_operational_policy": "block model-specific prediction if required history source stale/missing/identity invalid; do not silently use these stress outputs; report actionable reason. Unknown venue requires explicit nominal-side assumption or blocked scope."
+  },
+  "opponent_adjusted": {
+    "all_feature_source_missing_unvalidated_model_output": {
+      "n": 2243,
+      "wins": 1355,
+      "losses": 888,
+      "accuracy": 0.6041016495764601,
+      "brier": 0.2628592672342523,
+      "log_loss": 0.7291190596721984,
+      "ece": 0.1539364176496011,
+      "calibration_slope": 0.20934253917448079,
+      "calibration_intercept": 0.18331971964826052,
+      "reliability": [
+        {
+          "lo": 0.7,
+          "n": 2243,
+          "mean_p": 0.7580380672260612,
+          "home_win_rate": 0.6041016495764601
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.7,
+          "n": 2243,
+          "mean_confidence": 0.7580380672260612,
+          "accuracy": 0.6041016495764601
+        }
+      ],
+      "min_p": 0.758038067226061,
+      "max_p": 0.758038067226061
+    },
+    "zero_nominal_home_intercept": {
+      "n": 2243,
+      "wins": 964,
+      "losses": 1279,
+      "accuracy": 0.42978154257690593,
+      "brier": 0.38013051291453664,
+      "log_loss": 1.066916102513533,
+      "ece": 0.4122885800216374,
+      "calibration_slope": 1.0128202052283761,
+      "calibration_intercept": 2.2042998891201497,
+      "reliability": [
+        {
+          "lo": 0.0,
+          "n": 624,
+          "mean_p": 0.0626376054780725,
+          "home_win_rate": 0.3605769230769231
+        },
+        {
+          "lo": 0.1,
+          "n": 791,
+          "mean_p": 0.14546098697142434,
+          "home_win_rate": 0.595448798988622
+        },
+        {
+          "lo": 0.2,
+          "n": 428,
+          "mean_p": 0.2440097620188111,
+          "home_win_rate": 0.7242990654205608
+        },
+        {
+          "lo": 0.3,
+          "n": 199,
+          "mean_p": 0.34196312238925364,
+          "home_win_rate": 0.8190954773869347
+        },
+        {
+          "lo": 0.4,
+          "n": 115,
+          "mean_p": 0.4421662235811712,
+          "home_win_rate": 0.9130434782608695
+        },
+        {
+          "lo": 0.5,
+          "n": 45,
+          "mean_p": 0.5459060440879575,
+          "home_win_rate": 0.9111111111111111
+        },
+        {
+          "lo": 0.6,
+          "n": 29,
+          "mean_p": 0.6374215439915991,
+          "home_win_rate": 0.9655172413793104
+        },
+        {
+          "lo": 0.7,
+          "n": 8,
+          "mean_p": 0.7562844524206301,
+          "home_win_rate": 1.0
+        },
+        {
+          "lo": 0.8,
+          "n": 2,
+          "mean_p": 0.8465601259777431,
+          "home_win_rate": 1.0
+        },
+        {
+          "lo": 0.9,
+          "n": 2,
+          "mean_p": 0.980430328185529,
+          "home_win_rate": 1.0
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.5,
+          "n": 160,
+          "mean_confidence": 0.5544791017007713,
+          "accuracy": 0.31875
+        },
+        {
+          "lo": 0.6,
+          "n": 228,
+          "mean_confidence": 0.6554147518433987,
+          "accuracy": 0.2807017543859649
+        },
+        {
+          "lo": 0.7,
+          "n": 436,
+          "mean_confidence": 0.7559956364112705,
+          "accuracy": 0.2889908256880734
+        },
+        {
+          "lo": 0.8,
+          "n": 793,
+          "mean_confidence": 0.8545188897321045,
+          "accuracy": 0.4060529634300126
+        },
+        {
+          "lo": 0.9,
+          "n": 626,
+          "mean_confidence": 0.9374999917540797,
+          "accuracy": 0.6405750798722045
+        }
+      ],
+      "min_p": 0.005196377528303704,
+      "max_p": 0.9927962568698727
+    },
+    "recommended_operational_policy": "block model-specific prediction if required history source stale/missing/identity invalid; do not silently use these stress outputs; report actionable reason. Unknown venue requires explicit nominal-side assumption or blocked scope."
+  },
+  "no_shrink": {
+    "all_feature_source_missing_unvalidated_model_output": {
+      "n": 2243,
+      "wins": 1355,
+      "losses": 888,
+      "accuracy": 0.6041016495764601,
+      "brier": 0.2632588521625435,
+      "log_loss": 0.730210335022109,
+      "ece": 0.1552288813561562,
+      "calibration_slope": 0.20916752174687336,
+      "calibration_intercept": 0.18204109260647497,
+      "reliability": [
+        {
+          "lo": 0.7,
+          "n": 2243,
+          "mean_p": 0.7593305309326163,
+          "home_win_rate": 0.6041016495764601
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.7,
+          "n": 2243,
+          "mean_confidence": 0.7593305309326163,
+          "accuracy": 0.6041016495764601
+        }
+      ],
+      "min_p": 0.7593305309326164,
+      "max_p": 0.7593305309326164
+    },
+    "zero_nominal_home_intercept": {
+      "n": 2243,
+      "wins": 891,
+      "losses": 1352,
+      "accuracy": 0.39723584485064645,
+      "brier": 0.42243095218282617,
+      "log_loss": 1.1536895305739672,
+      "ece": 0.4454779984367643,
+      "calibration_slope": 1.6665579228471992,
+      "calibration_intercept": 3.388086977594704,
+      "reliability": [
+        {
+          "lo": 0.0,
+          "n": 342,
+          "mean_p": 0.08233926163693213,
+          "home_win_rate": 0.3654970760233918
+        },
+        {
+          "lo": 0.1,
+          "n": 1438,
+          "mean_p": 0.14510041292073383,
+          "home_win_rate": 0.5952712100139083
+        },
+        {
+          "lo": 0.2,
+          "n": 385,
+          "mean_p": 0.2357138438933992,
+          "home_win_rate": 0.7792207792207793
+        },
+        {
+          "lo": 0.3,
+          "n": 65,
+          "mean_p": 0.32864009149177853,
+          "home_win_rate": 0.9384615384615385
+        },
+        {
+          "lo": 0.4,
+          "n": 10,
+          "mean_p": 0.4356610778544695,
+          "home_win_rate": 1.0
+        },
+        {
+          "lo": 0.5,
+          "n": 1,
+          "mean_p": 0.5270473836410425,
+          "home_win_rate": 1.0
+        },
+        {
+          "lo": 0.9,
+          "n": 2,
+          "mean_p": 0.9916671191909026,
+          "home_win_rate": 1.0
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.5,
+          "n": 11,
+          "mean_confidence": 0.5609487822814861,
+          "accuracy": 0.09090909090909091
+        },
+        {
+          "lo": 0.6,
+          "n": 65,
+          "mean_confidence": 0.6713599085082215,
+          "accuracy": 0.06153846153846154
+        },
+        {
+          "lo": 0.7,
+          "n": 385,
+          "mean_confidence": 0.7642861561066008,
+          "accuracy": 0.22077922077922077
+        },
+        {
+          "lo": 0.8,
+          "n": 1438,
+          "mean_confidence": 0.8548995870792662,
+          "accuracy": 0.4047287899860918
+        },
+        {
+          "lo": 0.9,
+          "n": 344,
+          "mean_confidence": 0.9180910080190435,
+          "accuracy": 0.6366279069767442
+        }
+      ],
+      "min_p": 0.03789154259736124,
+      "max_p": 0.9927961983200169
+    },
+    "recommended_operational_policy": "block model-specific prediction if required history source stale/missing/identity invalid; do not silently use these stress outputs; report actionable reason. Unknown venue requires explicit nominal-side assumption or blocked scope."
+  },
+  "four_factors": {
+    "all_feature_source_missing_unvalidated_model_output": {
+      "n": 2243,
+      "wins": 1355,
+      "losses": 888,
+      "accuracy": 0.6041016495764601,
+      "brier": 0.3492986777275233,
+      "log_loss": 1.128056529134943,
+      "ece": 0.33186718905619983,
+      "calibration_slope": 0.1383238036661949,
+      "calibration_intercept": 0.05157078824882691,
+      "reliability": [
+        {
+          "lo": 0.9,
+          "n": 2243,
+          "mean_p": 0.9359688386326599,
+          "home_win_rate": 0.6041016495764601
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.9,
+          "n": 2243,
+          "mean_confidence": 0.9359688386326599,
+          "accuracy": 0.6041016495764601
+        }
+      ],
+      "min_p": 0.9359688386326599,
+      "max_p": 0.9359688386326599
+    },
+    "zero_nominal_home_intercept": {
+      "n": 2243,
+      "wins": 1316,
+      "losses": 927,
+      "accuracy": 0.5867142220240749,
+      "brier": 0.24067732930333674,
+      "log_loss": 0.6757470817942103,
+      "ece": 0.19026930474807893,
+      "calibration_slope": 1.0973782765657734,
+      "calibration_intercept": 0.9387951370318806,
+      "reliability": [
+        {
+          "lo": 0.0,
+          "n": 49,
+          "mean_p": 0.07061580587669024,
+          "home_win_rate": 0.12244897959183673
+        },
+        {
+          "lo": 0.1,
+          "n": 222,
+          "mean_p": 0.15670140794949172,
+          "home_win_rate": 0.2972972972972973
+        },
+        {
+          "lo": 0.2,
+          "n": 378,
+          "mean_p": 0.25252178476945203,
+          "home_win_rate": 0.4576719576719577
+        },
+        {
+          "lo": 0.3,
+          "n": 443,
+          "mean_p": 0.351700357175954,
+          "home_win_rate": 0.54627539503386
+        },
+        {
+          "lo": 0.4,
+          "n": 447,
+          "mean_p": 0.4476436494467703,
+          "home_win_rate": 0.6756152125279642
+        },
+        {
+          "lo": 0.5,
+          "n": 347,
+          "mean_p": 0.5461773872775337,
+          "home_win_rate": 0.7146974063400576
+        },
+        {
+          "lo": 0.6,
+          "n": 214,
+          "mean_p": 0.6455935441222846,
+          "home_win_rate": 0.8457943925233645
+        },
+        {
+          "lo": 0.7,
+          "n": 101,
+          "mean_p": 0.7456063785297469,
+          "home_win_rate": 0.9405940594059405
+        },
+        {
+          "lo": 0.8,
+          "n": 38,
+          "mean_p": 0.8388195118181789,
+          "home_win_rate": 1.0
+        },
+        {
+          "lo": 0.9,
+          "n": 4,
+          "mean_p": 0.9407251786847105,
+          "home_win_rate": 1.0
+        }
+      ],
+      "confidence_buckets": [
+        {
+          "lo": 0.5,
+          "n": 794,
+          "mean_confidence": 0.549655972396219,
+          "accuracy": 0.49496221662468515
+        },
+        {
+          "lo": 0.6,
+          "n": 657,
+          "mean_confidence": 0.6474182042819199,
+          "accuracy": 0.5814307458143074
+        },
+        {
+          "lo": 0.7,
+          "n": 479,
+          "mean_confidence": 0.747083527324951,
+          "accuracy": 0.6263048016701461
+        },
+        {
+          "lo": 0.8,
+          "n": 260,
+          "mean_confidence": 0.8426439572473217,
+          "accuracy": 0.7461538461538462
+        },
+        {
+          "lo": 0.9,
+          "n": 53,
+          "mean_confidence": 0.9302401174864344,
+          "accuracy": 0.8867924528301887
+        }
+      ],
+      "min_p": 0.01969270692260809,
+      "max_p": 0.9891726782560218
+    },
+    "recommended_operational_policy": "block model-specific prediction if required history source stale/missing/identity invalid; do not silently use these stress outputs; report actionable reason. Unknown venue requires explicit nominal-side assumption or blocked scope."
+  }
+}

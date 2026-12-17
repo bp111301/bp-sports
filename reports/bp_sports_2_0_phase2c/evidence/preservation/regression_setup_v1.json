@@ -1,0 +1,48 @@
+{
+  "scratch": "/workspace/phase2c-regression-20261217-v1",
+  "bundle_sha256": "e048a8ab2602c911cb8cd6027f6b944273ffe9761dfcdda15da6325c39d6efc3",
+  "legacy_fixture_copies": [
+    {
+      "source": "research/confidence_20261028/results/cfb/results.json",
+      "scratch_target": "/workspace/phase2c-regression-20261217-v1/runtime/confidence_20261028/cfb/results.json",
+      "sha256": "c8ba5a753792c42fa142423dbcfb455522cd6c6fcb4184cee1e77ccb495743b0"
+    },
+    {
+      "source": "research/confidence_20261028/results/nhl/results.json",
+      "scratch_target": "/workspace/phase2c-regression-20261217-v1/runtime/confidence_20261028/nhl/results.json",
+      "sha256": "42175f385fa8af0aec6f08eb1cbd774aa2f5be7f87b3f33d10090cd9f5cd94a0"
+    }
+  ],
+  "source_file_hashes": {
+    "research/phase2c_20261217/build_review_archive.py": "79a9e9b6085a232e3a4371afc6c7019825eba1085e5ab3d375e2171a06154c07",
+    "research/phase2c_20261217/capture/__init__.py": "51221ecb08d2d595595b1d61f00110cecdd143fe1274525491bbd7ad3f1f5568",
+    "research/phase2c_20261217/capture/collectors.py": "b6b7e36a60e32382489a2e0d6bd06a927a33bd30a10d8cf1e30e8a6f794e0b85",
+    "research/phase2c_20261217/capture/nhl_recovery.py": "e37f6afe88e66a79ed1af4044edbe7834773cf1eaab2e695a0dc94d4a9ede5fc",
+    "research/phase2c_20261217/capture/poll.py": "1fb354a42f72bd19c40784cff23bdf73272e5864fbec3cbfbf240fbe13dc033c",
+    "research/phase2c_20261217/capture/renormalize_v2.py": "cde77771d60ac877aeaf5f2ca3faffca729c5b1f3ce29273f952d046f6a1d721",
+    "research/phase2c_20261217/capture/smoke.py": "f5fb0b3caf1c1200ee3fde234b18fa75376defad1d45a220a7db921762bf0f16",
+    "research/phase2c_20261217/cbb.py": "004458c839cbb061c156807d80b1d807dd42ca1dc32f525f8897e9af90bbe3f8",
+    "research/phase2c_20261217/consolidate.py": "381895d8e843987eb55b026c9fbed34122abf117f89960aecb7f347157cac377",
+    "research/phase2c_20261217/football/audit.py": "fdc1c87043c1921296aa2ca502a826c7cc4ed7e1e927fd0041a6916369e9f92d",
+    "research/phase2c_20261217/football/research.py": "cb0c02b804e112075b4ce788f31de19c8ab706efd8dcbe946b869ede09a8b5fd",
+    "research/phase2c_20261217/football/research_v1_superseded.py": "0f50a5054fcfa6ed96bc06d132ef86506197db20add79778cd3cf1d505eb89c4",
+    "research/phase2c_20261217/football/safeguards.py": "27ae6552542eedba7a9bf1c3d04221ba939821f540692144e559131e47d89bb3",
+    "research/phase2c_20261217/governance.py": "97894607ee2435e4dc200529e14b875220ec021a8610efa6098d8439a472defb",
+    "research/phase2c_20261217/nba.py": "2e50c33f8a757981b9b27a64a1753519aa4cf72e08bae0c9dc392325a69a7d1e",
+    "research/phase2c_20261217/nba_finalize.py": "9f4e7e4125eaac6421403d556b915f692e959f0d4d82fdc9eba61dc341fea966",
+    "research/phase2c_20261217/nba_replay.py": "67da6b29e23984be793c39184e93d6747462c6a595586b6e5cf16a5512a09af5",
+    "research/phase2c_20261217/nba_v1_pre_embargo.py": "85e8e98c637b62f8dabbcde5c6eccb05f7141b7fe8a9d3bfb911389796e614d7",
+    "research/phase2c_20261217/nba_v2_pre_population.py": "1cad427253ca2a2a92844c463aabfd285fea6ed791ee5c93437f27d9406320ed",
+    "research/phase2c_20261217/nhl_reports.py": "135fa24d4c9926d4b201014574140bb21ef698cee0db49d877cffe3592f5dd36",
+    "research/phase2c_20261217/nhl_research.py": "ab337db0da0509d2606f9cad67c845a6ba7661d08dec7f2dadfad8c42a536f7a",
+    "research/phase2c_20261217/nhl_research_v2_failed.py": "bb7c38a8777233fbcfa510c16ad6362716d9a4096c783f09ae5516fb591b04f7",
+    "research/phase2c_20261217/nhl_research_v3_superseded.py": "6cca636842b308f9380f06026039c3226da0cc720a125e926148532905a203f9",
+    "research/phase2c_20261217/nhl_supplement.py": "082f7b093daafecdbfc068ebd1c8cbad67772d96497c9b49937fd70b9c815c99",
+    "research/phase2c_20261217/preservation.py": "0d55a641f341750a9d6f729dbc2795aa6c39efdeca7e98fea562666a3a0b3cec"
+  },
+  "commands": [
+    "/tmp/bp-audit-venv/bin/python -m pytest -q tests/",
+    "/tmp/bp-audit-venv/bin/python -m pytest -q research/confidence_20261028/test_calibration.py research/confidence_projection_20261028/test_projection.py research/confidence_projection_20261028/test_final_bundle.py research/confidence_shadow_20261029/test_events.py research/confidence_shadow_20261029/test_collector.py research/confidence_shadow_20261029/test_frozen_history.py research/confidence_shadow_20261029/test_official_counts.py research/confidence_shadow_20261029/test_nhl_stats.py"
+  ],
+  "note": "Run commands with cwd=scratch and numeric thread environment variables=1. This helper executes no tests and generates no forecasts/evaluations."
+}

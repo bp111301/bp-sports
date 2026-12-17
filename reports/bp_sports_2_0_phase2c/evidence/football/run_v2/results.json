@@ -1,0 +1,5080 @@
+{
+  "nfl": {
+    "sport": "nfl",
+    "scope_games": 272,
+    "blocked_ties_or_missing_scores": [],
+    "splits": {
+      "train": {
+        "n": 124,
+        "min_day": "2024-09-05",
+        "max_day": "2024-10-31"
+      },
+      "calibration": {
+        "n": 58,
+        "min_day": "2024-11-03",
+        "max_day": "2024-11-28"
+      },
+      "evaluation": {
+        "n": 90,
+        "min_day": "2024-11-29",
+        "max_day": "2025-01-05"
+      }
+    },
+    "experiments": {
+      "control": {
+        "model": "control",
+        "columns": [
+          "rating_diff",
+          "home_advantage",
+          "margin_diff",
+          "rest_diff",
+          "history_count_diff"
+        ],
+        "train_n": 124,
+        "calibration_n": 58,
+        "evaluation_n": 90,
+        "training_seconds": 0.004106191001483239,
+        "inference_seconds_per_game": 1.5389337833668736e-05,
+        "raw": {
+          "n": 90,
+          "wins": 67,
+          "losses": 23,
+          "accuracy": 0.7444444444444445,
+          "brier": 0.20044611280973593,
+          "log_loss": 0.5911563121721813,
+          "ece": 0.11096386193975823,
+          "calibration_slope": 1.4312229703792905,
+          "calibration_intercept": 0.21251662315282643,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 1,
+              "mean_p_home": 0.148521521023551,
+              "home_win_rate": 1.0
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 26,
+              "mean_p_home": 0.330208265936849,
+              "home_win_rate": 0.2692307692307692
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 36,
+              "mean_p_home": 0.5090781327710032,
+              "home_win_rate": 0.4722222222222222
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 24,
+              "mean_p_home": 0.6785717626917219,
+              "home_win_rate": 0.9166666666666666
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 3,
+              "mean_p_home": 0.8304120979703574,
+              "home_win_rate": 1.0
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 36,
+              "mean_confidence": 0.5488885741334496,
+              "accuracy": 0.6388888888888888
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 37,
+              "mean_confidence": 0.6476957168369714,
+              "accuracy": 0.8378378378378378
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 13,
+              "mean_confidence": 0.7488896820981007,
+              "accuracy": 0.7692307692307693
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 4,
+              "mean_confidence": 0.8356786932218803,
+              "accuracy": 0.75
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibrated": {
+          "n": 90,
+          "wins": 65,
+          "losses": 25,
+          "accuracy": 0.7222222222222222,
+          "brier": 0.19009939427016834,
+          "log_loss": 0.5709305665293224,
+          "ece": 0.05627708649088607,
+          "calibration_slope": 0.9204278348197779,
+          "calibration_intercept": 0.06793281755623239,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 6,
+              "mean_p_home": 0.1351810662940902,
+              "home_win_rate": 0.16666666666666666
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 24,
+              "mean_p_home": 0.3028379260563116,
+              "home_win_rate": 0.2916666666666667
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 17,
+              "mean_p_home": 0.4993518039602667,
+              "home_win_rate": 0.4117647058823529
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 29,
+              "mean_p_home": 0.6947042051087305,
+              "home_win_rate": 0.7931034482758621
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 14,
+              "mean_p_home": 0.8760968026729614,
+              "home_win_rate": 0.8571428571428571
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 17,
+              "mean_confidence": 0.5412521618920764,
+              "accuracy": 0.47058823529411764
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 29,
+              "mean_confidence": 0.6455984249738098,
+              "accuracy": 0.7586206896551724
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 24,
+              "mean_confidence": 0.7564982249400511,
+              "accuracy": 0.75
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 12,
+              "mean_confidence": 0.835024734240851,
+              "accuracy": 0.8333333333333334
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 8,
+              "mean_confidence": 0.9292465035958384,
+              "accuracy": 0.875
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibration_block_raw": {
+          "n": 58,
+          "wins": 46,
+          "losses": 12,
+          "accuracy": 0.7931034482758621,
+          "brier": 0.19401198291753585,
+          "log_loss": 0.5751799493031564,
+          "ece": 0.13772491676971324,
+          "calibration_slope": 1.7174243912473541,
+          "calibration_intercept": 0.16143416124992035,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 1,
+              "mean_p_home": 0.19853309237960598,
+              "home_win_rate": 0.0
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 19,
+              "mean_p_home": 0.36365449320837095,
+              "home_win_rate": 0.21052631578947367
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 23,
+              "mean_p_home": 0.5077002005835441,
+              "home_win_rate": 0.6521739130434783
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 14,
+              "mean_p_home": 0.683310492331113,
+              "home_win_rate": 0.7857142857142857
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 1,
+              "mean_p_home": 0.8764717846381903,
+              "home_win_rate": 1.0
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 23,
+              "mean_confidence": 0.5541285468702066,
+              "accuracy": 0.782608695652174
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 30,
+              "mean_confidence": 0.6443788547316861,
+              "accuracy": 0.7666666666666667
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 3,
+              "mean_confidence": 0.775181959908648,
+              "accuracy": 1.0
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 2,
+              "mean_confidence": 0.8389693461292922,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "paired_raw_vs_control": {
+          "accuracy": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "paired_calibrated_vs_calibrated_control": {
+          "accuracy": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "evaluation_coverage": 1.0,
+        "advanced_all_missing_fallback_count": 0,
+        "feature_missingness": {},
+        "evidence_level": "L2 constrained chronological development",
+        "time_blocks": {
+          "2024-11": {
+            "n": 1,
+            "wins": 1,
+            "losses": 0,
+            "accuracy": 1.0,
+            "brier": 0.04887493636635022,
+            "log_loss": 0.2498427819682533,
+            "ece": 0.22107676577684554,
+            "calibration_slope": null,
+            "calibration_intercept": null,
+            "reliability_bins": [
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 1,
+                "mean_p_home": 0.7789232342231545,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 1,
+                "mean_confidence": 0.7789232342231545,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2024-12": {
+            "n": 73,
+            "wins": 59,
+            "losses": 14,
+            "accuracy": 0.8082191780821918,
+            "brier": 0.18215567541828215,
+            "log_loss": 0.5507319218816592,
+            "ece": 0.13867736834059258,
+            "calibration_slope": 2.179733450689011,
+            "calibration_intercept": 0.2500644936412847,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 22,
+                "mean_p_home": 0.3316305614002992,
+                "home_win_rate": 0.22727272727272727
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 30,
+                "mean_p_home": 0.503512975692031,
+                "home_win_rate": 0.4666666666666667
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 19,
+                "mean_p_home": 0.6641100700491727,
+                "home_win_rate": 1.0
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 2,
+                "mean_p_home": 0.8298612008849857,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 30,
+                "mean_confidence": 0.5465605203450767,
+                "accuracy": 0.7
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 33,
+                "mean_confidence": 0.6462307125356638,
+                "accuracy": 0.8787878787878788
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 8,
+                "mean_confidence": 0.7495756833063486,
+                "accuracy": 0.875
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 2,
+                "mean_confidence": 0.8298612008849857,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2025-01": {
+            "n": 16,
+            "wins": 7,
+            "losses": 9,
+            "accuracy": 0.4375,
+            "brier": 0.2933694319359553,
+            "log_loss": 0.7969246885104342,
+            "ece": 0.1775345794826833,
+            "calibration_slope": -0.07878172494326896,
+            "calibration_intercept": 0.25963166604700105,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 1,
+                "mean_p_home": 0.148521521023551,
+                "home_win_rate": 1.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 4,
+                "mean_p_home": 0.322385640887873,
+                "home_win_rate": 0.5
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 6,
+                "mean_p_home": 0.5369039181658639,
+                "home_win_rate": 0.5
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 4,
+                "mean_p_home": 0.7221769348609733,
+                "home_win_rate": 0.5
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 1,
+                "mean_p_home": 0.8315138921411005,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 6,
+                "mean_confidence": 0.5605288430753148,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 4,
+                "mean_confidence": 0.6597820023227586,
+                "accuracy": 0.5
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 4,
+                "mean_confidence": 0.7400092916503416,
+                "accuracy": 0.5
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 2,
+                "mean_confidence": 0.8414961855587748,
+                "accuracy": 0.5
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          }
+        },
+        "robustness": {
+          "all_advanced_missing": {
+            "n": 90,
+            "wins": 67,
+            "losses": 23,
+            "accuracy": 0.7444444444444445,
+            "brier": 0.20044611280973593,
+            "log_loss": 0.5911563121721813,
+            "ece": 0.11096386193975823,
+            "calibration_slope": 1.4312229703792905,
+            "calibration_intercept": 0.21251662315282643,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 1,
+                "mean_p_home": 0.148521521023551,
+                "home_win_rate": 1.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 26,
+                "mean_p_home": 0.330208265936849,
+                "home_win_rate": 0.2692307692307692
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 36,
+                "mean_p_home": 0.5090781327710032,
+                "home_win_rate": 0.4722222222222222
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 24,
+                "mean_p_home": 0.6785717626917219,
+                "home_win_rate": 0.9166666666666666
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 3,
+                "mean_p_home": 0.8304120979703574,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 36,
+                "mean_confidence": 0.5488885741334496,
+                "accuracy": 0.6388888888888888
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 37,
+                "mean_confidence": 0.6476957168369714,
+                "accuracy": 0.8378378378378378
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 13,
+                "mean_confidence": 0.7488896820981007,
+                "accuracy": 0.7692307692307693
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 4,
+                "mean_confidence": 0.8356786932218803,
+                "accuracy": 0.75
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "finite": true,
+          "invalid_identity": "blocked before feature construction",
+          "stale_advanced_after_35_days": "not observed in this single-season evaluation; policy blocks advanced family and falls back to control",
+          "unknown_target_starter": "all games; no target identities used"
+        },
+        "paired_calibrated_vs_raw_self": {
+          "accuracy": {
+            "delta": -0.022222222222222223,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.07235692771084337,
+              0.022228464419475652
+            ]
+          },
+          "brier": {
+            "delta": -0.0103467185395676,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.02884076302088261,
+              0.012654056014799062
+            ]
+          },
+          "log_loss": {
+            "delta": -0.020225745642858915,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.07372344030126741,
+              0.05147287792716617
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "gate_A_research": true,
+        "gate_B_shadow": false,
+        "gate_C_production": false,
+        "retained_hypothesis": true
+      },
+      "qb_counts": {
+        "model": "qb_counts",
+        "columns": [
+          "rating_diff",
+          "home_advantage",
+          "margin_diff",
+          "rest_diff",
+          "history_count_diff",
+          "qb_history_games_diff",
+          "qb_prior3_completion_diff",
+          "qb_prior3_sack_rate_diff"
+        ],
+        "train_n": 124,
+        "calibration_n": 58,
+        "evaluation_n": 90,
+        "training_seconds": 0.003048940998269245,
+        "inference_seconds_per_game": 1.5476358188410615e-05,
+        "raw": {
+          "n": 90,
+          "wins": 62,
+          "losses": 28,
+          "accuracy": 0.6888888888888889,
+          "brier": 0.21187743503084383,
+          "log_loss": 0.6142761707780716,
+          "ece": 0.0839338630983222,
+          "calibration_slope": 0.9361470833411973,
+          "calibration_intercept": 0.23175148327084583,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 4,
+              "mean_p_home": 0.14706239851002595,
+              "home_win_rate": 0.25
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 26,
+              "mean_p_home": 0.30506949011684326,
+              "home_win_rate": 0.38461538461538464
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 28,
+              "mean_p_home": 0.5074114341196271,
+              "home_win_rate": 0.4642857142857143
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 28,
+              "mean_p_home": 0.6951695347298574,
+              "home_win_rate": 0.8214285714285714
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 4,
+              "mean_p_home": 0.8328327082533689,
+              "home_win_rate": 0.75
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 28,
+              "mean_confidence": 0.5407631232360487,
+              "accuracy": 0.6071428571428571
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 30,
+              "mean_confidence": 0.6476357297490911,
+              "accuracy": 0.6333333333333333
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 24,
+              "mean_confidence": 0.7543278473718896,
+              "accuracy": 0.8333333333333334
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 8,
+              "mean_confidence": 0.8428851548716714,
+              "accuracy": 0.75
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibrated": {
+          "n": 90,
+          "wins": 61,
+          "losses": 29,
+          "accuracy": 0.6777777777777778,
+          "brier": 0.21113152108803931,
+          "log_loss": 0.6129162627127425,
+          "ece": 0.04005870970886686,
+          "calibration_slope": 0.7496033086596086,
+          "calibration_intercept": 0.02357987998095482,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 7,
+              "mean_p_home": 0.15055091388761707,
+              "home_win_rate": 0.2857142857142857
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 21,
+              "mean_p_home": 0.3220484599554292,
+              "home_win_rate": 0.3333333333333333
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 21,
+              "mean_p_home": 0.5317990955093909,
+              "home_win_rate": 0.5238095238095238
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 24,
+              "mean_p_home": 0.7057801898969714,
+              "home_win_rate": 0.625
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 17,
+              "mean_p_home": 0.8637851548911277,
+              "home_win_rate": 0.8823529411764706
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 21,
+              "mean_confidence": 0.5534461672120646,
+              "accuracy": 0.5714285714285714
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 22,
+              "mean_confidence": 0.6441031535012345,
+              "accuracy": 0.5454545454545454
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 23,
+              "mean_confidence": 0.7393668487580932,
+              "accuracy": 0.7391304347826086
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 20,
+              "mean_confidence": 0.8473561328427583,
+              "accuracy": 0.8
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 4,
+              "mean_confidence": 0.9208421447701716,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibration_block_raw": {
+          "n": 58,
+          "wins": 40,
+          "losses": 18,
+          "accuracy": 0.6896551724137931,
+          "brier": 0.19386455258020874,
+          "log_loss": 0.567010357977337,
+          "ece": 0.07640671677816066,
+          "calibration_slope": 1.2886429218428639,
+          "calibration_intercept": 0.27947513983732936,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 5,
+              "mean_p_home": 0.1380031173919495,
+              "home_win_rate": 0.0
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 13,
+              "mean_p_home": 0.30767263839495856,
+              "home_win_rate": 0.3076923076923077
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 22,
+              "mean_p_home": 0.4896139836235912,
+              "home_win_rate": 0.5454545454545454
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 16,
+              "mean_p_home": 0.6685148900182443,
+              "home_win_rate": 0.8125
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 2,
+              "mean_p_home": 0.895467917340526,
+              "home_win_rate": 1.0
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 22,
+              "mean_confidence": 0.5480004085882085,
+              "accuracy": 0.5
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 17,
+              "mean_confidence": 0.6307862832229535,
+              "accuracy": 0.7058823529411765
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 12,
+              "mean_confidence": 0.7477605938639362,
+              "accuracy": 0.8333333333333334
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 6,
+              "mean_confidence": 0.8608806521365082,
+              "accuracy": 1.0
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 1,
+              "mean_confidence": 0.9356363349022548,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "paired_raw_vs_control": {
+          "accuracy": {
+            "delta": -0.05555555555555555,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.18610123119015048,
+              0.044444444444444446
+            ]
+          },
+          "brier": {
+            "delta": 0.011431322221107869,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.003863613046531311,
+              0.027696162303605717
+            ]
+          },
+          "log_loss": {
+            "delta": 0.023119858605890168,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.010687284611188588,
+              0.06002600312078805
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "paired_calibrated_vs_calibrated_control": {
+          "accuracy": {
+            "delta": -0.044444444444444446,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.15476190476190477,
+              0.042105263157894736
+            ]
+          },
+          "brier": {
+            "delta": 0.021032126817871002,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.0015181796730053823,
+              0.05173863922577043
+            ]
+          },
+          "log_loss": {
+            "delta": 0.041985696183420074,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.006145956033036479,
+              0.10696394039306965
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "evaluation_coverage": 1.0,
+        "advanced_all_missing_fallback_count": 0,
+        "feature_missingness": {
+          "qb_history_games_diff": 0.0,
+          "qb_prior3_completion_diff": 0.0,
+          "qb_prior3_sack_rate_diff": 0.0
+        },
+        "evidence_level": "L2 constrained chronological development",
+        "time_blocks": {
+          "2024-11": {
+            "n": 1,
+            "wins": 1,
+            "losses": 0,
+            "accuracy": 1.0,
+            "brier": 0.05243846701014383,
+            "log_loss": 0.2600597321471,
+            "ece": 0.2289944693876772,
+            "calibration_slope": null,
+            "calibration_intercept": null,
+            "reliability_bins": [
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 1,
+                "mean_p_home": 0.7710055306123228,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 1,
+                "mean_confidence": 0.7710055306123228,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2024-12": {
+            "n": 73,
+            "wins": 54,
+            "losses": 19,
+            "accuracy": 0.7397260273972602,
+            "brier": 0.18801969342750377,
+            "log_loss": 0.5592342744362983,
+            "ece": 0.11611691317511154,
+            "calibration_slope": 1.4757037668755006,
+            "calibration_intercept": 0.30700830145120256,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 3,
+                "mean_p_home": 0.1531269361375515,
+                "home_win_rate": 0.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 23,
+                "mean_p_home": 0.3056645299234293,
+                "home_win_rate": 0.34782608695652173
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 23,
+                "mean_p_home": 0.5082989721853978,
+                "home_win_rate": 0.43478260869565216
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 23,
+                "mean_p_home": 0.6856794718647485,
+                "home_win_rate": 0.9130434782608695
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 1,
+                "mean_p_home": 0.8728104657655689,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 23,
+                "mean_confidence": 0.541798649777427,
+                "accuracy": 0.6086956521739131
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 26,
+                "mean_confidence": 0.641771987942903,
+                "accuracy": 0.6923076923076923
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 20,
+                "mean_confidence": 0.7527135989067434,
+                "accuracy": 0.9
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 4,
+                "mean_confidence": 0.8533574143382286,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2025-01": {
+            "n": 16,
+            "wins": 7,
+            "losses": 9,
+            "accuracy": 0.4375,
+            "brier": 0.33069331659737644,
+            "log_loss": 0.8875433502518482,
+            "ece": 0.30216242629190404,
+            "calibration_slope": -0.28198585589699965,
+            "calibration_intercept": 0.33130633255658243,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 1,
+                "mean_p_home": 0.12886878562744938,
+                "home_win_rate": 1.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 3,
+                "mean_p_home": 0.3005075182663506,
+                "home_win_rate": 0.6666666666666666
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 5,
+                "mean_p_home": 0.5033287590170819,
+                "home_win_rate": 0.6
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 4,
+                "mean_p_home": 0.7307783972336171,
+                "home_win_rate": 0.25
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 3,
+                "mean_p_home": 0.8195067890826354,
+                "home_win_rate": 0.6666666666666666
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 5,
+                "mean_confidence": 0.5359997011457084,
+                "accuracy": 0.6
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 4,
+                "mean_confidence": 0.685750051489314,
+                "accuracy": 0.25
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 3,
+                "mean_confidence": 0.759530276059387,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 4,
+                "mean_confidence": 0.8324128954051142,
+                "accuracy": 0.5
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          }
+        },
+        "robustness": {
+          "all_advanced_missing": {
+            "n": 90,
+            "wins": 67,
+            "losses": 23,
+            "accuracy": 0.7444444444444445,
+            "brier": 0.20044611280973593,
+            "log_loss": 0.5911563121721813,
+            "ece": 0.11096386193975823,
+            "calibration_slope": 1.4312229703792905,
+            "calibration_intercept": 0.21251662315282643,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 1,
+                "mean_p_home": 0.148521521023551,
+                "home_win_rate": 1.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 26,
+                "mean_p_home": 0.330208265936849,
+                "home_win_rate": 0.2692307692307692
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 36,
+                "mean_p_home": 0.5090781327710032,
+                "home_win_rate": 0.4722222222222222
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 24,
+                "mean_p_home": 0.6785717626917219,
+                "home_win_rate": 0.9166666666666666
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 3,
+                "mean_p_home": 0.8304120979703574,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 36,
+                "mean_confidence": 0.5488885741334496,
+                "accuracy": 0.6388888888888888
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 37,
+                "mean_confidence": 0.6476957168369714,
+                "accuracy": 0.8378378378378378
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 13,
+                "mean_confidence": 0.7488896820981007,
+                "accuracy": 0.7692307692307693
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 4,
+                "mean_confidence": 0.8356786932218803,
+                "accuracy": 0.75
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "finite": true,
+          "invalid_identity": "blocked before feature construction",
+          "stale_advanced_after_35_days": "not observed in this single-season evaluation; policy blocks advanced family and falls back to control",
+          "unknown_target_starter": "all games; no target identities used"
+        },
+        "paired_calibrated_vs_raw_self": {
+          "accuracy": {
+            "delta": -0.011111111111111112,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.06521739130434782,
+              0.031578947368421054
+            ]
+          },
+          "brier": {
+            "delta": -0.0007459139428044634,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.0196470468386562,
+              0.018451593311589864
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0013599080653290173,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.05287707261722146,
+              0.05365301014254701
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "gate_A_research": true,
+        "gate_B_shadow": false,
+        "gate_C_production": false,
+        "retained_hypothesis": false
+      },
+      "qb_epa": {
+        "model": "qb_epa",
+        "columns": [
+          "rating_diff",
+          "home_advantage",
+          "margin_diff",
+          "rest_diff",
+          "history_count_diff",
+          "qb_prior3_epa_per_dropback_diff",
+          "qb_prior3_rush_epa_per_carry_diff"
+        ],
+        "train_n": 124,
+        "calibration_n": 58,
+        "evaluation_n": 90,
+        "training_seconds": 0.0030447739991359413,
+        "inference_seconds_per_game": 1.69431149441988e-05,
+        "raw": {
+          "n": 90,
+          "wins": 63,
+          "losses": 27,
+          "accuracy": 0.7,
+          "brier": 0.20797134927523173,
+          "log_loss": 0.6069919176072487,
+          "ece": 0.09685831262390333,
+          "calibration_slope": 1.1145436412330265,
+          "calibration_intercept": 0.2800792246998947,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 4,
+              "mean_p_home": 0.1648679794509551,
+              "home_win_rate": 0.25
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 24,
+              "mean_p_home": 0.32166770583088306,
+              "home_win_rate": 0.4166666666666667
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 36,
+              "mean_p_home": 0.4915258868468466,
+              "home_win_rate": 0.4444444444444444
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 23,
+              "mean_p_home": 0.6973778236991361,
+              "home_win_rate": 0.8695652173913043
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 3,
+              "mean_p_home": 0.8528323291700114,
+              "home_win_rate": 1.0
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 36,
+              "mean_confidence": 0.5465114243302607,
+              "accuracy": 0.6388888888888888
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 27,
+              "mean_confidence": 0.6432551863323487,
+              "accuracy": 0.7037037037037037
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 20,
+              "mean_confidence": 0.7475887487082763,
+              "accuracy": 0.75
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 6,
+              "mean_confidence": 0.8297838989661906,
+              "accuracy": 0.8333333333333334
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 1,
+              "mean_confidence": 0.9203216759090699,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibrated": {
+          "n": 90,
+          "wins": 64,
+          "losses": 26,
+          "accuracy": 0.7111111111111111,
+          "brier": 0.2077128423652332,
+          "log_loss": 0.6167368597562078,
+          "ece": 0.10962557088399955,
+          "calibration_slope": 0.6088290280323728,
+          "calibration_intercept": 0.05760228570902543,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 12,
+              "mean_p_home": 0.114455762307749,
+              "home_win_rate": 0.4166666666666667
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 16,
+              "mean_p_home": 0.3159565108992409,
+              "home_win_rate": 0.375
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 20,
+              "mean_p_home": 0.4958521669031099,
+              "home_win_rate": 0.3
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 19,
+              "mean_p_home": 0.6895262740707705,
+              "home_win_rate": 0.631578947368421
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 23,
+              "mean_p_home": 0.9009986019028711,
+              "home_win_rate": 0.9130434782608695
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 20,
+              "mean_confidence": 0.5496326659812876,
+              "accuracy": 0.7
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 22,
+              "mean_confidence": 0.6458114843746741,
+              "accuracy": 0.5454545454545454
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 13,
+              "mean_confidence": 0.7567571059010731,
+              "accuracy": 0.7692307692307693
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 17,
+              "mean_confidence": 0.8498401719072219,
+              "accuracy": 0.8235294117647058
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 18,
+              "mean_confidence": 0.9390119874250153,
+              "accuracy": 0.7777777777777778
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibration_block_raw": {
+          "n": 58,
+          "wins": 45,
+          "losses": 13,
+          "accuracy": 0.7758620689655172,
+          "brier": 0.1796512868042503,
+          "log_loss": 0.541970779469443,
+          "ece": 0.1690009035555743,
+          "calibration_slope": 1.987061508629482,
+          "calibration_intercept": 0.3789660524668995,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 2,
+              "mean_p_home": 0.17376621556050564,
+              "home_win_rate": 0.0
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 16,
+              "mean_p_home": 0.3103660493261855,
+              "home_win_rate": 0.125
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 27,
+              "mean_p_home": 0.4953663399215513,
+              "home_win_rate": 0.6296296296296297
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 11,
+              "mean_p_home": 0.6757507570218002,
+              "home_win_rate": 0.9090909090909091
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 2,
+              "mean_p_home": 0.851593654497491,
+              "home_win_rate": 1.0
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 27,
+              "mean_confidence": 0.5444359093032537,
+              "accuracy": 0.6296296296296297
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 17,
+              "mean_confidence": 0.6454120777566648,
+              "accuracy": 0.8235294117647058
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 10,
+              "mean_confidence": 0.7495396216157535,
+              "accuracy": 1.0
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 4,
+              "mean_confidence": 0.8389137194684927,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "paired_raw_vs_control": {
+          "accuracy": {
+            "delta": -0.044444444444444446,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.09876543209876543,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.007525236465495796,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.002551841059537317,
+              0.01814563237415738
+            ]
+          },
+          "log_loss": {
+            "delta": 0.015835605435067325,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.006829780837798574,
+              0.038833005916450745
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "paired_calibrated_vs_calibrated_control": {
+          "accuracy": {
+            "delta": -0.011111111111111112,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.07233377956269522,
+              0.042105263157894736
+            ]
+          },
+          "brier": {
+            "delta": 0.017613448095064876,
+            "weekly_cluster_bootstrap_95ci": [
+              0.001019435357748177,
+              0.03217356909402564
+            ]
+          },
+          "log_loss": {
+            "delta": 0.04580629322688541,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.005522844749871262,
+              0.0887529761230959
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "evaluation_coverage": 1.0,
+        "advanced_all_missing_fallback_count": 13,
+        "feature_missingness": {
+          "qb_prior3_epa_per_dropback_diff": 0.2777777777777778,
+          "qb_prior3_rush_epa_per_carry_diff": 0.5666666666666667
+        },
+        "evidence_level": "L1 provider model-vintage exploratory",
+        "time_blocks": {
+          "2024-11": {
+            "n": 1,
+            "wins": 1,
+            "losses": 0,
+            "accuracy": 1.0,
+            "brier": 0.037255795778504935,
+            "log_loss": 0.2144534261185026,
+            "ece": 0.1930176048408666,
+            "calibration_slope": null,
+            "calibration_intercept": null,
+            "reliability_bins": [
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 1,
+                "mean_p_home": 0.8069823951591334,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 1,
+                "mean_confidence": 0.8069823951591334,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2024-12": {
+            "n": 73,
+            "wins": 55,
+            "losses": 18,
+            "accuracy": 0.7534246575342466,
+            "brier": 0.1908279954200258,
+            "log_loss": 0.5677778889206244,
+            "ece": 0.10775419108605852,
+            "calibration_slope": 1.656980965206038,
+            "calibration_intercept": 0.37416919208574656,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 3,
+                "mean_p_home": 0.17939105066990316,
+                "home_win_rate": 0.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 20,
+                "mean_p_home": 0.3190617493655782,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 31,
+                "mean_p_home": 0.4858064609853328,
+                "home_win_rate": 0.45161290322580644
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 18,
+                "mean_p_home": 0.6955383105288533,
+                "home_win_rate": 0.9444444444444444
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 1,
+                "mean_p_home": 0.8311929164418306,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 31,
+                "mean_confidence": 0.5449042845709933,
+                "accuracy": 0.7096774193548387
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 21,
+                "mean_confidence": 0.6437798399887086,
+                "accuracy": 0.7142857142857143
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 17,
+                "mean_confidence": 0.7422987036732304,
+                "accuracy": 0.8235294117647058
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 4,
+                "mean_confidence": 0.8232549411080303,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2025-01": {
+            "n": 16,
+            "wins": 7,
+            "losses": 9,
+            "accuracy": 0.4375,
+            "brier": 0.2968576233331542,
+            "log_loss": 0.8104395792080185,
+            "ece": 0.17340759982307039,
+            "calibration_slope": -0.028810749731692592,
+            "calibration_intercept": 0.2560190663330176,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 1,
+                "mean_p_home": 0.12129876579411093,
+                "home_win_rate": 1.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 4,
+                "mean_p_home": 0.33469748815740763,
+                "home_win_rate": 0.5
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 5,
+                "mean_p_home": 0.5269863271882327,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 5,
+                "mean_p_home": 0.7040000711121548,
+                "home_win_rate": 0.6
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 1,
+                "mean_p_home": 0.9203216759090699,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 5,
+                "mean_confidence": 0.5564756908377195,
+                "accuracy": 0.2
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 6,
+                "mean_confidence": 0.6414188985350889,
+                "accuracy": 0.6666666666666666
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 3,
+                "mean_confidence": 0.7775656705735364,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 1,
+                "mean_confidence": 0.8787012342058891,
+                "accuracy": 0.0
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 1,
+                "mean_confidence": 0.9203216759090699,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          }
+        },
+        "robustness": {
+          "all_advanced_missing": {
+            "n": 90,
+            "wins": 67,
+            "losses": 23,
+            "accuracy": 0.7444444444444445,
+            "brier": 0.20044611280973593,
+            "log_loss": 0.5911563121721813,
+            "ece": 0.11096386193975823,
+            "calibration_slope": 1.4312229703792905,
+            "calibration_intercept": 0.21251662315282643,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 1,
+                "mean_p_home": 0.148521521023551,
+                "home_win_rate": 1.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 26,
+                "mean_p_home": 0.330208265936849,
+                "home_win_rate": 0.2692307692307692
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 36,
+                "mean_p_home": 0.5090781327710032,
+                "home_win_rate": 0.4722222222222222
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 24,
+                "mean_p_home": 0.6785717626917219,
+                "home_win_rate": 0.9166666666666666
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 3,
+                "mean_p_home": 0.8304120979703574,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 36,
+                "mean_confidence": 0.5488885741334496,
+                "accuracy": 0.6388888888888888
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 37,
+                "mean_confidence": 0.6476957168369714,
+                "accuracy": 0.8378378378378378
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 13,
+                "mean_confidence": 0.7488896820981007,
+                "accuracy": 0.7692307692307693
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 4,
+                "mean_confidence": 0.8356786932218803,
+                "accuracy": 0.75
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "finite": true,
+          "invalid_identity": "blocked before feature construction",
+          "stale_advanced_after_35_days": "not observed in this single-season evaluation; policy blocks advanced family and falls back to control",
+          "unknown_target_starter": "all games; no target identities used"
+        },
+        "paired_calibrated_vs_raw_self": {
+          "accuracy": {
+            "delta": 0.011111111111111112,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.04597701149425287,
+              0.0707251082251082
+            ]
+          },
+          "brier": {
+            "delta": -0.00025850690999851576,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.025150329340291454,
+              0.02796974991678823
+            ]
+          },
+          "log_loss": {
+            "delta": 0.009744942148959178,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.07294647219044181,
+              0.11248258880255893
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "gate_A_research": true,
+        "gate_B_shadow": false,
+        "gate_C_production": false,
+        "retained_hypothesis": false
+      },
+      "ol_continuity": {
+        "model": "ol_continuity",
+        "columns": [
+          "rating_diff",
+          "home_advantage",
+          "margin_diff",
+          "rest_diff",
+          "history_count_diff",
+          "ol_prior_two_game_retention_diff"
+        ],
+        "train_n": 124,
+        "calibration_n": 58,
+        "evaluation_n": 90,
+        "training_seconds": 0.0030877280078129843,
+        "inference_seconds_per_game": 1.5424527019432218e-05,
+        "raw": {
+          "n": 90,
+          "wins": 63,
+          "losses": 27,
+          "accuracy": 0.7,
+          "brier": 0.20274292138527994,
+          "log_loss": 0.5944827062465659,
+          "ece": 0.08398767796801167,
+          "calibration_slope": 1.1755623635721855,
+          "calibration_intercept": 0.12249874083638707,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 4,
+              "mean_p_home": 0.16850523456137217,
+              "home_win_rate": 0.5
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 18,
+              "mean_p_home": 0.3256000087736125,
+              "home_win_rate": 0.2222222222222222
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 32,
+              "mean_p_home": 0.48787465859428203,
+              "home_win_rate": 0.46875
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 30,
+              "mean_p_home": 0.6752438270489042,
+              "home_win_rate": 0.7666666666666667
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 6,
+              "mean_p_home": 0.8304270776847315,
+              "home_win_rate": 1.0
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 32,
+              "mean_confidence": 0.5468109684584408,
+              "accuracy": 0.5625
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 32,
+              "mean_confidence": 0.6415110077448125,
+              "accuracy": 0.75
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 16,
+              "mean_confidence": 0.7417601503567559,
+              "accuracy": 0.8125
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 10,
+              "mean_confidence": 0.83085415278629,
+              "accuracy": 0.8
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibrated": {
+          "n": 90,
+          "wins": 66,
+          "losses": 24,
+          "accuracy": 0.7333333333333333,
+          "brier": 0.2009692602134878,
+          "log_loss": 0.588896439899324,
+          "ece": 0.058867918227997355,
+          "calibration_slope": 0.9179758393479162,
+          "calibration_intercept": -0.07966213582396921,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 4,
+              "mean_p_home": 0.12737716881124958,
+              "home_win_rate": 0.5
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 18,
+              "mean_p_home": 0.31875682677843103,
+              "home_win_rate": 0.2222222222222222
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 24,
+              "mean_p_home": 0.5073488839699961,
+              "home_win_rate": 0.4583333333333333
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 27,
+              "mean_p_home": 0.6911837957216911,
+              "home_win_rate": 0.6666666666666666
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 17,
+              "mean_p_home": 0.8687257215301509,
+              "home_win_rate": 0.8823529411764706
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 24,
+              "mean_confidence": 0.5409413505288039,
+              "accuracy": 0.7083333333333334
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 23,
+              "mean_confidence": 0.6476241697828983,
+              "accuracy": 0.6956521739130435
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 22,
+              "mean_confidence": 0.7285901680666927,
+              "accuracy": 0.7272727272727273
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 15,
+              "mean_confidence": 0.8515872603010058,
+              "accuracy": 0.8
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 6,
+              "mean_confidence": 0.9141699477087464,
+              "accuracy": 0.8333333333333334
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibration_block_raw": {
+          "n": 58,
+          "wins": 37,
+          "losses": 21,
+          "accuracy": 0.6379310344827587,
+          "brier": 0.20094059611841833,
+          "log_loss": 0.5887710285681899,
+          "ece": 0.1021808501305948,
+          "calibration_slope": 1.3443628666226537,
+          "calibration_intercept": 0.21667058402871728,
+          "reliability_bins": [
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 21,
+              "mean_p_home": 0.3221161481529065,
+              "home_win_rate": 0.23809523809523808
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 21,
+              "mean_p_home": 0.49766280082875464,
+              "home_win_rate": 0.6190476190476191
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 14,
+              "mean_p_home": 0.6948310562821948,
+              "home_win_rate": 0.7857142857142857
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 2,
+              "mean_p_home": 0.8296980991409824,
+              "home_win_rate": 1.0
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 21,
+              "mean_confidence": 0.5304708626500387,
+              "accuracy": 0.38095238095238093
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 21,
+              "mean_confidence": 0.6524820482205109,
+              "accuracy": 0.7619047619047619
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 14,
+              "mean_confidence": 0.7329337617220688,
+              "accuracy": 0.7857142857142857
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 2,
+              "mean_confidence": 0.8296980991409824,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "paired_raw_vs_control": {
+          "accuracy": {
+            "delta": -0.044444444444444446,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.09195402298850575,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.0022968085755439792,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.007043334222394577,
+              0.008575064044766038
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0033263940743844347,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.018240168798774277,
+              0.01812670291160831
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "paired_calibrated_vs_calibrated_control": {
+          "accuracy": {
+            "delta": 0.011111111111111112,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.024390243902439025,
+              0.043010752688172046
+            ]
+          },
+          "brier": {
+            "delta": 0.010869865943319467,
+            "weekly_cluster_bootstrap_95ci": [
+              0.000322647146247377,
+              0.022624707889435672
+            ]
+          },
+          "log_loss": {
+            "delta": 0.017965873370001613,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.012985599505535355,
+              0.0468442444142904
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "evaluation_coverage": 1.0,
+        "advanced_all_missing_fallback_count": 0,
+        "feature_missingness": {
+          "ol_prior_two_game_retention_diff": 0.0
+        },
+        "evidence_level": "L2 constrained chronological development",
+        "time_blocks": {
+          "2024-11": {
+            "n": 1,
+            "wins": 1,
+            "losses": 0,
+            "accuracy": 1.0,
+            "brier": 0.024117505142031245,
+            "log_loss": 0.16877151505083945,
+            "ece": 0.15529811699448015,
+            "calibration_slope": null,
+            "calibration_intercept": null,
+            "reliability_bins": [
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 1,
+                "mean_p_home": 0.8447018830055198,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 1,
+                "mean_confidence": 0.8447018830055198,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2024-12": {
+            "n": 73,
+            "wins": 55,
+            "losses": 18,
+            "accuracy": 0.7534246575342466,
+            "brier": 0.1826870825160843,
+            "log_loss": 0.549459756852941,
+            "ece": 0.11081399608785886,
+            "calibration_slope": 1.741312687958349,
+            "calibration_intercept": 0.09868575468017353,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 3,
+                "mean_p_home": 0.17957123213438075,
+                "home_win_rate": 0.3333333333333333
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 15,
+                "mean_p_home": 0.3323613503311062,
+                "home_win_rate": 0.13333333333333333
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 27,
+                "mean_p_home": 0.48440628776527717,
+                "home_win_rate": 0.48148148148148145
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 24,
+                "mean_p_home": 0.6719988238620239,
+                "home_win_rate": 0.8333333333333334
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 4,
+                "mean_p_home": 0.8270707102809159,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 27,
+                "mean_confidence": 0.5497555139341379,
+                "accuracy": 0.5925925925925926
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 28,
+                "mean_confidence": 0.6404593062648269,
+                "accuracy": 0.7857142857142857
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 11,
+                "mean_confidence": 0.7463355402097114,
+                "accuracy": 1.0
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 7,
+                "mean_confidence": 0.8242241635315032,
+                "accuracy": 0.8571428571428571
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2025-01": {
+            "n": 16,
+            "wins": 7,
+            "losses": 9,
+            "accuracy": 0.4375,
+            "brier": 0.3054117747411881,
+            "log_loss": 0.8265068623047123,
+            "ece": 0.2388810910845689,
+            "calibration_slope": -0.1931964639952451,
+            "calibration_intercept": 0.2777325525130264,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 1,
+                "mean_p_home": 0.1353072418423464,
+                "home_win_rate": 1.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 3,
+                "mean_p_home": 0.2917933009861442,
+                "home_win_rate": 0.6666666666666666
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 5,
+                "mean_p_home": 0.5066038610709079,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 6,
+                "mean_p_home": 0.6882238397964245,
+                "home_win_rate": 0.5
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 1,
+                "mean_p_home": 0.8295777419792055,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 5,
+                "mean_confidence": 0.530910422889676,
+                "accuracy": 0.4
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 4,
+                "mean_confidence": 0.6488729181047107,
+                "accuracy": 0.5
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 5,
+                "mean_confidence": 0.7316942926802543,
+                "accuracy": 0.4
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 2,
+                "mean_confidence": 0.8471352500684295,
+                "accuracy": 0.5
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          }
+        },
+        "robustness": {
+          "all_advanced_missing": {
+            "n": 90,
+            "wins": 67,
+            "losses": 23,
+            "accuracy": 0.7444444444444445,
+            "brier": 0.20044611280973593,
+            "log_loss": 0.5911563121721813,
+            "ece": 0.11096386193975823,
+            "calibration_slope": 1.4312229703792905,
+            "calibration_intercept": 0.21251662315282643,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 1,
+                "mean_p_home": 0.148521521023551,
+                "home_win_rate": 1.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 26,
+                "mean_p_home": 0.330208265936849,
+                "home_win_rate": 0.2692307692307692
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 36,
+                "mean_p_home": 0.5090781327710032,
+                "home_win_rate": 0.4722222222222222
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 24,
+                "mean_p_home": 0.6785717626917219,
+                "home_win_rate": 0.9166666666666666
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 3,
+                "mean_p_home": 0.8304120979703574,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 36,
+                "mean_confidence": 0.5488885741334496,
+                "accuracy": 0.6388888888888888
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 37,
+                "mean_confidence": 0.6476957168369714,
+                "accuracy": 0.8378378378378378
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 13,
+                "mean_confidence": 0.7488896820981007,
+                "accuracy": 0.7692307692307693
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 4,
+                "mean_confidence": 0.8356786932218803,
+                "accuracy": 0.75
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "finite": true,
+          "invalid_identity": "blocked before feature construction",
+          "stale_advanced_after_35_days": "not observed in this single-season evaluation; policy blocks advanced family and falls back to control",
+          "unknown_target_starter": "all games; no target identities used"
+        },
+        "paired_calibrated_vs_raw_self": {
+          "accuracy": {
+            "delta": 0.03333333333333333,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.0353046218487395,
+              0.09473684210526316
+            ]
+          },
+          "brier": {
+            "delta": -0.0017736611717921106,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.0177424985012123,
+              0.014068661169912058
+            ]
+          },
+          "log_loss": {
+            "delta": -0.005586266347241739,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.046006492046802745,
+              0.036773386927297695
+            ]
+          },
+          "clusters": 6,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "gate_A_research": true,
+        "gate_B_shadow": false,
+        "gate_C_production": false,
+        "retained_hypothesis": false
+      }
+    },
+    "combined": {
+      "rule_satisfied": false,
+      "decision": "stopped: not all individual families improved calibration-block Brier"
+    },
+    "frozen_comparator": "No verified same-game/cutoff frozen V4/V1 prediction match established; these are research controls, not direct frozen model comparisons.",
+    "qualification": "Gate A limited research only; Gate B blocked by unverified historical source vintage and unimplemented live feature parity; no Gate C or independent holdout.",
+    "availability_blocked": "6215 archived rows lack historical publication and validated GSIS-PFR snap crosswalk; not used"
+  },
+  "cfb": {
+    "sport": "cfb",
+    "scope_games": 752,
+    "blocked_ties_or_missing_scores": [
+      {
+        "game_id": "401640992",
+        "day": "2024-09-28"
+      }
+    ],
+    "splits": {
+      "train": {
+        "n": 402,
+        "min_day": "2024-08-24",
+        "max_day": "2024-10-19"
+      },
+      "calibration": {
+        "n": 198,
+        "min_day": "2024-10-20",
+        "max_day": "2024-11-16"
+      },
+      "evaluation": {
+        "n": 152,
+        "min_day": "2024-11-17",
+        "max_day": "2024-12-14"
+      }
+    },
+    "experiments": {
+      "control": {
+        "model": "control",
+        "columns": [
+          "rating_diff",
+          "home_advantage",
+          "margin_diff",
+          "rest_diff",
+          "history_count_diff"
+        ],
+        "train_n": 402,
+        "calibration_n": 198,
+        "evaluation_n": 152,
+        "training_seconds": 0.004101884987903759,
+        "inference_seconds_per_game": 7.0629114634357395e-06,
+        "raw": {
+          "n": 152,
+          "wins": 103,
+          "losses": 49,
+          "accuracy": 0.6776315789473685,
+          "brier": 0.20444523030417394,
+          "log_loss": 0.5986571084959394,
+          "ece": 0.055946540894966194,
+          "calibration_slope": 0.8192502289227243,
+          "calibration_intercept": 0.08568234160322016,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 5,
+              "mean_p_home": 0.16203269480176957,
+              "home_win_rate": 0.4
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 32,
+              "mean_p_home": 0.3155238931054636,
+              "home_win_rate": 0.28125
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 35,
+              "mean_p_home": 0.49215946751899203,
+              "home_win_rate": 0.5142857142857142
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 46,
+              "mean_p_home": 0.6766903501433104,
+              "home_win_rate": 0.7391304347826086
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 34,
+              "mean_p_home": 0.869723840600761,
+              "home_win_rate": 0.7941176470588235
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 35,
+              "mean_confidence": 0.544522464792534,
+              "accuracy": 0.45714285714285713
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 54,
+              "mean_confidence": 0.648792909457115,
+              "accuracy": 0.6851851851851852
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 24,
+              "mean_confidence": 0.7498406006888847,
+              "accuracy": 0.8333333333333334
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 27,
+              "mean_confidence": 0.8418186979223974,
+              "accuracy": 0.7037037037037037
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 12,
+              "mean_confidence": 0.919278521876025,
+              "accuracy": 0.9166666666666666
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibrated": {
+          "n": 152,
+          "wins": 107,
+          "losses": 45,
+          "accuracy": 0.7039473684210527,
+          "brier": 0.20453205208204175,
+          "log_loss": 0.5968713211886629,
+          "ece": 0.024975665996835324,
+          "calibration_slope": 1.0047714196464674,
+          "calibration_intercept": 0.02564242220568777,
+          "reliability_bins": [
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 29,
+              "mean_p_home": 0.32421882716104083,
+              "home_win_rate": 0.3103448275862069
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 45,
+              "mean_p_home": 0.49710658536114594,
+              "home_win_rate": 0.4888888888888889
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 55,
+              "mean_p_home": 0.6849530732238467,
+              "home_win_rate": 0.7272727272727273
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 23,
+              "mean_p_home": 0.856372953474295,
+              "home_win_rate": 0.8260869565217391
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 45,
+              "mean_confidence": 0.5470797703493704,
+              "accuracy": 0.6222222222222222
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 53,
+              "mean_confidence": 0.6399243350545115,
+              "accuracy": 0.6792452830188679
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 31,
+              "mean_confidence": 0.7533575252178155,
+              "accuracy": 0.7741935483870968
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 22,
+              "mean_confidence": 0.8523425401425743,
+              "accuracy": 0.8181818181818182
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 1,
+              "mean_confidence": 0.9450420467721531,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibration_block_raw": {
+          "n": 198,
+          "wins": 133,
+          "losses": 65,
+          "accuracy": 0.6717171717171717,
+          "brier": 0.2110190944126472,
+          "log_loss": 0.604372261883071,
+          "ece": 0.05909701776450171,
+          "calibration_slope": 0.799773355666188,
+          "calibration_intercept": 0.06372693894972961,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 10,
+              "mean_p_home": 0.16332679021473165,
+              "home_win_rate": 0.2
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 37,
+              "mean_p_home": 0.2996684383282738,
+              "home_win_rate": 0.3783783783783784
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 59,
+              "mean_p_home": 0.5035264757065071,
+              "home_win_rate": 0.5423728813559322
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 54,
+              "mean_p_home": 0.6937793903081163,
+              "home_win_rate": 0.5925925925925926
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 38,
+              "mean_p_home": 0.8772056676918311,
+              "home_win_rate": 0.8947368421052632
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 59,
+              "mean_confidence": 0.5460149379119403,
+              "accuracy": 0.6101694915254238
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 51,
+              "mean_confidence": 0.6513740760492363,
+              "accuracy": 0.6078431372549019
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 40,
+              "mean_confidence": 0.7539069244995273,
+              "accuracy": 0.6
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 32,
+              "mean_confidence": 0.8363610773858196,
+              "accuracy": 0.84375
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 16,
+              "mean_confidence": 0.9335620621122527,
+              "accuracy": 0.9375
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "paired_raw_vs_control": {
+          "accuracy": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "paired_calibrated_vs_calibrated_control": {
+          "accuracy": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "evaluation_coverage": 1.0,
+        "advanced_all_missing_fallback_count": 0,
+        "feature_missingness": {},
+        "evidence_level": "L2 constrained chronological development",
+        "time_blocks": {
+          "2024-11": {
+            "n": 130,
+            "wins": 88,
+            "losses": 42,
+            "accuracy": 0.676923076923077,
+            "brier": 0.2047955336297181,
+            "log_loss": 0.601407610723158,
+            "ece": 0.05541039287354041,
+            "calibration_slope": 0.7945091097907081,
+            "calibration_intercept": 0.1270735292513126,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 5,
+                "mean_p_home": 0.16203269480176957,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 30,
+                "mean_p_home": 0.3143151244395777,
+                "home_win_rate": 0.3
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 28,
+                "mean_p_home": 0.49170044045740297,
+                "home_win_rate": 0.5
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 38,
+                "mean_p_home": 0.6783740416948365,
+                "home_win_rate": 0.7631578947368421
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 29,
+                "mean_p_home": 0.8665478183307875,
+                "home_win_rate": 0.7931034482758621
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 28,
+                "mean_confidence": 0.5443058222236187,
+                "accuracy": 0.42857142857142855
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 46,
+                "mean_confidence": 0.6491894940702375,
+                "accuracy": 0.6739130434782609
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 22,
+                "mean_confidence": 0.7493655965447967,
+                "accuracy": 0.8636363636363636
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 25,
+                "mean_confidence": 0.8434426436702133,
+                "accuracy": 0.72
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 9,
+                "mean_confidence": 0.9148507962031844,
+                "accuracy": 0.8888888888888888
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2024-12": {
+            "n": 22,
+            "wins": 15,
+            "losses": 7,
+            "accuracy": 0.6818181818181818,
+            "brier": 0.20237525610777632,
+            "log_loss": 0.5824041407896486,
+            "ece": 0.09089128122052709,
+            "calibration_slope": 0.8284036973248,
+            "calibration_intercept": -0.12493006721020264,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 2,
+                "mean_p_home": 0.3336554230937513,
+                "home_win_rate": 0.0
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 7,
+                "mean_p_home": 0.49399557576534775,
+                "home_win_rate": 0.5714285714285714
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 8,
+                "mean_p_home": 0.6686928152735614,
+                "home_win_rate": 0.625
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 5,
+                "mean_p_home": 0.8881447697666074,
+                "home_win_rate": 0.8
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 7,
+                "mean_confidence": 0.545389035068195,
+                "accuracy": 0.5714285714285714
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 8,
+                "mean_confidence": 0.6465125479316609,
+                "accuracy": 0.75
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 2,
+                "mean_confidence": 0.7550656462738513,
+                "accuracy": 0.5
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 2,
+                "mean_confidence": 0.8215193760746992,
+                "accuracy": 0.5
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 3,
+                "mean_confidence": 0.9325616988945464,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          }
+        },
+        "robustness": {
+          "all_advanced_missing": {
+            "n": 152,
+            "wins": 103,
+            "losses": 49,
+            "accuracy": 0.6776315789473685,
+            "brier": 0.20444523030417394,
+            "log_loss": 0.5986571084959394,
+            "ece": 0.055946540894966194,
+            "calibration_slope": 0.8192502289227243,
+            "calibration_intercept": 0.08568234160322016,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 5,
+                "mean_p_home": 0.16203269480176957,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 32,
+                "mean_p_home": 0.3155238931054636,
+                "home_win_rate": 0.28125
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 35,
+                "mean_p_home": 0.49215946751899203,
+                "home_win_rate": 0.5142857142857142
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 46,
+                "mean_p_home": 0.6766903501433104,
+                "home_win_rate": 0.7391304347826086
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 34,
+                "mean_p_home": 0.869723840600761,
+                "home_win_rate": 0.7941176470588235
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 35,
+                "mean_confidence": 0.544522464792534,
+                "accuracy": 0.45714285714285713
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 54,
+                "mean_confidence": 0.648792909457115,
+                "accuracy": 0.6851851851851852
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 24,
+                "mean_confidence": 0.7498406006888847,
+                "accuracy": 0.8333333333333334
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 27,
+                "mean_confidence": 0.8418186979223974,
+                "accuracy": 0.7037037037037037
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 12,
+                "mean_confidence": 0.919278521876025,
+                "accuracy": 0.9166666666666666
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "finite": true,
+          "invalid_identity": "blocked before feature construction",
+          "stale_advanced_after_35_days": "not observed in this single-season evaluation; policy blocks advanced family and falls back to control",
+          "unknown_target_starter": "all games; no target identities used"
+        },
+        "paired_calibrated_vs_raw_self": {
+          "accuracy": {
+            "delta": 0.02631578947368421,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.06060606060606061
+            ]
+          },
+          "brier": {
+            "delta": 8.68217778678099e-05,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.006020156685777208,
+              0.0009927814318333688
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0017857873072764658,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.02259961387089446,
+              0.0026601717766288964
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "gate_A_research": true,
+        "gate_B_shadow": false,
+        "gate_C_production": false,
+        "retained_hypothesis": true
+      },
+      "qb_counts": {
+        "model": "qb_counts",
+        "columns": [
+          "rating_diff",
+          "home_advantage",
+          "margin_diff",
+          "rest_diff",
+          "history_count_diff",
+          "prior_games_diff",
+          "prior3_completion_rate_diff",
+          "prior3_sack_rate_diff",
+          "prior3_Comp_diff",
+          "prior3_Att_diff",
+          "prior3_Sck_diff"
+        ],
+        "train_n": 402,
+        "calibration_n": 198,
+        "evaluation_n": 152,
+        "training_seconds": 0.003761152009246871,
+        "inference_seconds_per_game": 6.770965701434761e-06,
+        "raw": {
+          "n": 152,
+          "wins": 106,
+          "losses": 46,
+          "accuracy": 0.6973684210526315,
+          "brier": 0.2077895022097503,
+          "log_loss": 0.6066883871891886,
+          "ece": 0.03255289203293735,
+          "calibration_slope": 0.7749245167341008,
+          "calibration_intercept": 0.11019554586202006,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 5,
+              "mean_p_home": 0.14344091960251035,
+              "home_win_rate": 0.4
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 31,
+              "mean_p_home": 0.31016048382779754,
+              "home_win_rate": 0.3225806451612903
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 36,
+              "mean_p_home": 0.4873273324709002,
+              "home_win_rate": 0.5
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 52,
+              "mean_p_home": 0.6892134448101175,
+              "home_win_rate": 0.7115384615384616
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 28,
+              "mean_p_home": 0.8808250815985452,
+              "home_win_rate": 0.8214285714285714
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 36,
+              "mean_confidence": 0.5517173217308087,
+              "accuracy": 0.6111111111111112
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 50,
+              "mean_confidence": 0.6500829379913402,
+              "accuracy": 0.68
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 33,
+              "mean_confidence": 0.7490902191484052,
+              "accuracy": 0.7272727272727273
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 23,
+              "mean_confidence": 0.8559431105738075,
+              "accuracy": 0.7391304347826086
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 10,
+              "mean_confidence": 0.9259206143549141,
+              "accuracy": 0.9
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibrated": {
+          "n": 152,
+          "wins": 105,
+          "losses": 47,
+          "accuracy": 0.6907894736842105,
+          "brier": 0.2071995820468719,
+          "log_loss": 0.603480754615821,
+          "ece": 0.02956769181753169,
+          "calibration_slope": 0.8871882020122506,
+          "calibration_intercept": 0.07087544730476873,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 4,
+              "mean_p_home": 0.17356274564932644,
+              "home_win_rate": 0.25
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 25,
+              "mean_p_home": 0.3198465665307728,
+              "home_win_rate": 0.32
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 43,
+              "mean_p_home": 0.48605277861369045,
+              "home_win_rate": 0.4883720930232558
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 55,
+              "mean_p_home": 0.6824093297459612,
+              "home_win_rate": 0.7272727272727273
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 25,
+              "mean_p_home": 0.86469947674192,
+              "home_win_rate": 0.8
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 43,
+              "mean_confidence": 0.5512560907541201,
+              "accuracy": 0.5813953488372093
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 52,
+              "mean_confidence": 0.6489325568609706,
+              "accuracy": 0.6923076923076923
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 28,
+              "mean_confidence": 0.7425662862852885,
+              "accuracy": 0.75
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 25,
+              "mean_confidence": 0.8487620836237335,
+              "accuracy": 0.76
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 4,
+              "mean_confidence": 0.9260459613393381,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibration_block_raw": {
+          "n": 198,
+          "wins": 134,
+          "losses": 64,
+          "accuracy": 0.6767676767676768,
+          "brier": 0.2051879830039293,
+          "log_loss": 0.5912986417978967,
+          "ece": 0.04842597537567043,
+          "calibration_slope": 0.8635635210890897,
+          "calibration_intercept": 0.04692127530807859,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 11,
+              "mean_p_home": 0.15177179201196225,
+              "home_win_rate": 0.18181818181818182
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 37,
+              "mean_p_home": 0.31080708992604167,
+              "home_win_rate": 0.2972972972972973
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 59,
+              "mean_p_home": 0.507102764120811,
+              "home_win_rate": 0.576271186440678
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 53,
+              "mean_p_home": 0.6974869458678975,
+              "home_win_rate": 0.6226415094339622
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 38,
+              "mean_p_home": 0.876046698384735,
+              "home_win_rate": 0.8947368421052632
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 59,
+              "mean_confidence": 0.5500811241099833,
+              "accuracy": 0.5423728813559322
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 51,
+              "mean_confidence": 0.6490682280493734,
+              "accuracy": 0.7450980392156863
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 39,
+              "mean_confidence": 0.7529350300824869,
+              "accuracy": 0.5384615384615384
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 33,
+              "mean_confidence": 0.8388626987014964,
+              "accuracy": 0.8484848484848485
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 16,
+              "mean_confidence": 0.9336134855836855,
+              "accuracy": 0.9375
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "paired_raw_vs_control": {
+          "accuracy": {
+            "delta": 0.019736842105263157,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.015155380333951763,
+              0.05581395348837209
+            ]
+          },
+          "brier": {
+            "delta": 0.003344271905576362,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0007625958391874003,
+              0.006876147233984603
+            ]
+          },
+          "log_loss": {
+            "delta": 0.008031278693249199,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.0011455403427644735,
+              0.013963421596638055
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "paired_calibrated_vs_calibrated_control": {
+          "accuracy": {
+            "delta": -0.013157894736842105,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.06060606060606061,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.002667529964830147,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0007049472791207635,
+              0.006563528443649445
+            ]
+          },
+          "log_loss": {
+            "delta": 0.006609433427158,
+            "weekly_cluster_bootstrap_95ci": [
+              0.002591291306438196,
+              0.01306365137152702
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "evaluation_coverage": 1.0,
+        "advanced_all_missing_fallback_count": 0,
+        "feature_missingness": {
+          "prior_games_diff": 0.0,
+          "prior3_completion_rate_diff": 0.0,
+          "prior3_sack_rate_diff": 0.0,
+          "prior3_Comp_diff": 0.0,
+          "prior3_Att_diff": 0.0,
+          "prior3_Sck_diff": 0.0
+        },
+        "evidence_level": "L2 constrained chronological development",
+        "time_blocks": {
+          "2024-11": {
+            "n": 130,
+            "wins": 91,
+            "losses": 39,
+            "accuracy": 0.7,
+            "brier": 0.20747663130238836,
+            "log_loss": 0.6080778079297315,
+            "ece": 0.05014255485237696,
+            "calibration_slope": 0.7550462968791966,
+            "calibration_intercept": 0.1457813814021005,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 5,
+                "mean_p_home": 0.14344091960251035,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 30,
+                "mean_p_home": 0.31030179063184454,
+                "home_win_rate": 0.3333333333333333
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 27,
+                "mean_p_home": 0.48804825061571044,
+                "home_win_rate": 0.48148148148148145
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 43,
+                "mean_p_home": 0.6867389137156937,
+                "home_win_rate": 0.7441860465116279
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 25,
+                "mean_p_home": 0.8758904388371017,
+                "home_win_rate": 0.8
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 27,
+                "mean_confidence": 0.5490573782682154,
+                "accuracy": 0.5925925925925926
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 45,
+                "mean_confidence": 0.6506146295154794,
+                "accuracy": 0.6888888888888889
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 28,
+                "mean_confidence": 0.7479664729508185,
+                "accuracy": 0.75
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 22,
+                "mean_confidence": 0.8546559485477196,
+                "accuracy": 0.7272727272727273
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 8,
+                "mean_confidence": 0.9222031881081448,
+                "accuracy": 0.875
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2024-12": {
+            "n": 22,
+            "wins": 15,
+            "losses": 7,
+            "accuracy": 0.6818181818181818,
+            "brier": 0.20963828484416175,
+            "log_loss": 0.5984781737223437,
+            "ece": 0.11286020926807805,
+            "calibration_slope": 0.7587786647136882,
+            "calibration_intercept": -0.057695165362024105,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 1,
+                "mean_p_home": 0.30592127970638683,
+                "home_win_rate": 0.0
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 9,
+                "mean_p_home": 0.4851645780364694,
+                "home_win_rate": 0.5555555555555556
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 9,
+                "mean_p_home": 0.7010362044834753,
+                "home_win_rate": 0.5555555555555556
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 3,
+                "mean_p_home": 0.9219471046105742,
+                "home_win_rate": 1.0
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 9,
+                "mean_confidence": 0.559697152118589,
+                "accuracy": 0.6666666666666666
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 5,
+                "mean_confidence": 0.6452977142740873,
+                "accuracy": 0.6
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 5,
+                "mean_confidence": 0.7553831978548906,
+                "accuracy": 0.6
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 1,
+                "mean_confidence": 0.8842606751477391,
+                "accuracy": 1.0
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 2,
+                "mean_confidence": 0.9407903193419918,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          }
+        },
+        "robustness": {
+          "all_advanced_missing": {
+            "n": 152,
+            "wins": 103,
+            "losses": 49,
+            "accuracy": 0.6776315789473685,
+            "brier": 0.20444523030417394,
+            "log_loss": 0.5986571084959394,
+            "ece": 0.055946540894966194,
+            "calibration_slope": 0.8192502289227243,
+            "calibration_intercept": 0.08568234160322016,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 5,
+                "mean_p_home": 0.16203269480176957,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 32,
+                "mean_p_home": 0.3155238931054636,
+                "home_win_rate": 0.28125
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 35,
+                "mean_p_home": 0.49215946751899203,
+                "home_win_rate": 0.5142857142857142
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 46,
+                "mean_p_home": 0.6766903501433104,
+                "home_win_rate": 0.7391304347826086
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 34,
+                "mean_p_home": 0.869723840600761,
+                "home_win_rate": 0.7941176470588235
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 35,
+                "mean_confidence": 0.544522464792534,
+                "accuracy": 0.45714285714285713
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 54,
+                "mean_confidence": 0.648792909457115,
+                "accuracy": 0.6851851851851852
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 24,
+                "mean_confidence": 0.7498406006888847,
+                "accuracy": 0.8333333333333334
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 27,
+                "mean_confidence": 0.8418186979223974,
+                "accuracy": 0.7037037037037037
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 12,
+                "mean_confidence": 0.919278521876025,
+                "accuracy": 0.9166666666666666
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "finite": true,
+          "invalid_identity": "blocked before feature construction",
+          "stale_advanced_after_35_days": "not observed in this single-season evaluation; policy blocks advanced family and falls back to control",
+          "unknown_target_starter": "all games; no target identities used"
+        },
+        "paired_calibrated_vs_raw_self": {
+          "accuracy": {
+            "delta": -0.006578947368421052,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.013953488372093023,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": -0.0005899201628784051,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.005179503521607876,
+              0.000386140336778965
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0032076325733676665,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.015661165584864193,
+              0.00017425150672953295
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "gate_A_research": true,
+        "gate_B_shadow": false,
+        "gate_C_production": false,
+        "retained_hypothesis": false
+      },
+      "qb_epa_cpoe": {
+        "model": "qb_epa_cpoe",
+        "columns": [
+          "rating_diff",
+          "home_advantage",
+          "margin_diff",
+          "rest_diff",
+          "history_count_diff",
+          "prior3_epa_per_dropback_diff",
+          "prior3_cpoe_diff"
+        ],
+        "train_n": 402,
+        "calibration_n": 198,
+        "evaluation_n": 152,
+        "training_seconds": 0.003565723993233405,
+        "inference_seconds_per_game": 9.073362868678357e-06,
+        "raw": {
+          "n": 152,
+          "wins": 109,
+          "losses": 43,
+          "accuracy": 0.7171052631578947,
+          "brier": 0.20717012522193531,
+          "log_loss": 0.6080626218181003,
+          "ece": 0.039755153662701055,
+          "calibration_slope": 0.751156001378216,
+          "calibration_intercept": 0.11076185756424654,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 7,
+              "mean_p_home": 0.15600550543782177,
+              "home_win_rate": 0.2857142857142857
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 30,
+              "mean_p_home": 0.3093027828954619,
+              "home_win_rate": 0.3
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 33,
+              "mean_p_home": 0.48303725124459784,
+              "home_win_rate": 0.48484848484848486
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 50,
+              "mean_p_home": 0.6850291747959989,
+              "home_win_rate": 0.74
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 32,
+              "mean_p_home": 0.8764820762125978,
+              "home_win_rate": 0.8125
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 33,
+              "mean_confidence": 0.5462546949709988,
+              "accuracy": 0.6060606060606061
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 46,
+              "mean_confidence": 0.6500195958404305,
+              "accuracy": 0.717391304347826
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 34,
+              "mean_confidence": 0.7373962895375382,
+              "accuracy": 0.7352941176470589
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 29,
+              "mean_confidence": 0.8512399657118925,
+              "accuracy": 0.7586206896551724
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 10,
+              "mean_confidence": 0.9269428895093494,
+              "accuracy": 0.9
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibrated": {
+          "n": 152,
+          "wins": 108,
+          "losses": 44,
+          "accuracy": 0.7105263157894737,
+          "brier": 0.20656456105556273,
+          "log_loss": 0.6036755538022733,
+          "ece": 0.06453295133938465,
+          "calibration_slope": 0.8821587141001764,
+          "calibration_intercept": 0.06894714058383503,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 4,
+              "mean_p_home": 0.1821680306306104,
+              "home_win_rate": 0.25
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 28,
+              "mean_p_home": 0.32334252535919183,
+              "home_win_rate": 0.32142857142857145
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 38,
+              "mean_p_home": 0.4871833941517401,
+              "home_win_rate": 0.4473684210526316
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 58,
+              "mean_p_home": 0.6862020088092622,
+              "home_win_rate": 0.7758620689655172
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 24,
+              "mean_p_home": 0.8654515645509425,
+              "home_win_rate": 0.75
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 38,
+              "mean_confidence": 0.5428568746435629,
+              "accuracy": 0.6052631578947368
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 57,
+              "mean_confidence": 0.6489419847794552,
+              "accuracy": 0.7368421052631579
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 29,
+              "mean_confidence": 0.7502218161534787,
+              "accuracy": 0.7586206896551724
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 23,
+              "mean_confidence": 0.8467184151079775,
+              "accuracy": 0.6956521739130435
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 5,
+              "mean_confidence": 0.9135283758433392,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibration_block_raw": {
+          "n": 198,
+          "wins": 133,
+          "losses": 65,
+          "accuracy": 0.6717171717171717,
+          "brier": 0.20699967510279724,
+          "log_loss": 0.5954747381955064,
+          "ece": 0.05080340686704692,
+          "calibration_slope": 0.8405875037689271,
+          "calibration_intercept": 0.05037568480718862,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 13,
+              "mean_p_home": 0.16085290676621566,
+              "home_win_rate": 0.3076923076923077
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 33,
+              "mean_p_home": 0.3085300299374624,
+              "home_win_rate": 0.30303030303030304
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 60,
+              "mean_p_home": 0.5049722667613072,
+              "home_win_rate": 0.5333333333333333
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 54,
+              "mean_p_home": 0.6956840830104625,
+              "home_win_rate": 0.6111111111111112
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 38,
+              "mean_p_home": 0.87631402939965,
+              "home_win_rate": 0.9210526315789473
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 60,
+              "mean_confidence": 0.5450130242430228,
+              "accuracy": 0.55
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 50,
+              "mean_confidence": 0.6513538035808136,
+              "accuracy": 0.64
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 37,
+              "mean_confidence": 0.7518313328537308,
+              "accuracy": 0.6486486486486487
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 36,
+              "mean_confidence": 0.83740030175333,
+              "accuracy": 0.8055555555555556
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 15,
+              "mean_confidence": 0.9374956310737342,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "paired_raw_vs_control": {
+          "accuracy": {
+            "delta": 0.039473684210526314,
+            "weekly_cluster_bootstrap_95ci": [
+              0.012195121951219513,
+              0.06315789473684211
+            ]
+          },
+          "brier": {
+            "delta": 0.0027248949177613754,
+            "weekly_cluster_bootstrap_95ci": [
+              0.001346663835493294,
+              0.010562330778079877
+            ]
+          },
+          "log_loss": {
+            "delta": 0.009405513322160915,
+            "weekly_cluster_bootstrap_95ci": [
+              0.006926634209758956,
+              0.029762369063401257
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "paired_calibrated_vs_calibrated_control": {
+          "accuracy": {
+            "delta": 0.006578947368421052,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.06060606060606061,
+              0.015544041450777202
+            ]
+          },
+          "brier": {
+            "delta": 0.0020325089735209975,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0006810096807090502,
+              0.010068011013637065
+            ]
+          },
+          "log_loss": {
+            "delta": 0.006804232613610448,
+            "weekly_cluster_bootstrap_95ci": [
+              0.004384377924402218,
+              0.027036909012493584
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "evaluation_coverage": 1.0,
+        "advanced_all_missing_fallback_count": 0,
+        "feature_missingness": {
+          "prior3_epa_per_dropback_diff": 0.0,
+          "prior3_cpoe_diff": 0.0
+        },
+        "evidence_level": "L1 provider model-vintage exploratory",
+        "time_blocks": {
+          "2024-11": {
+            "n": 130,
+            "wins": 94,
+            "losses": 36,
+            "accuracy": 0.7230769230769231,
+            "brier": 0.2071976685392549,
+            "log_loss": 0.609536387073762,
+            "ece": 0.041755233215748866,
+            "calibration_slope": 0.7347029832048438,
+            "calibration_intercept": 0.14552441827083087,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 7,
+                "mean_p_home": 0.15600550543782177,
+                "home_win_rate": 0.2857142857142857
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 28,
+                "mean_p_home": 0.3098819589736069,
+                "home_win_rate": 0.32142857142857145
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 25,
+                "mean_p_home": 0.47791763807692894,
+                "home_win_rate": 0.48
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 43,
+                "mean_p_home": 0.685344273102847,
+                "home_win_rate": 0.7441860465116279
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 27,
+                "mean_p_home": 0.8746169778784718,
+                "home_win_rate": 0.8148148148148148
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 25,
+                "mean_confidence": 0.5452798281061584,
+                "accuracy": 0.64
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 41,
+                "mean_confidence": 0.6505268922052696,
+                "accuracy": 0.7073170731707317
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 30,
+                "mean_confidence": 0.7373835437248459,
+                "accuracy": 0.7333333333333333
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 26,
+                "mean_confidence": 0.8513769650130502,
+                "accuracy": 0.7692307692307693
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 8,
+                "mean_confidence": 0.9233523467893354,
+                "accuracy": 0.875
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2024-12": {
+            "n": 22,
+            "wins": 15,
+            "losses": 7,
+            "accuracy": 0.6818181818181818,
+            "brier": 0.2070073692559559,
+            "log_loss": 0.599354008943736,
+            "ece": 0.05732787891641909,
+            "calibration_slope": 0.7311238198197916,
+            "calibration_intercept": -0.05777700015382013,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 2,
+                "mean_p_home": 0.30119431780143263,
+                "home_win_rate": 0.0
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 8,
+                "mean_p_home": 0.4990360423935632,
+                "home_win_rate": 0.5
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 7,
+                "mean_p_home": 0.6830935709110754,
+                "home_win_rate": 0.7142857142857143
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 5,
+                "mean_p_home": 0.8865536072168776,
+                "home_win_rate": 0.8
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 8,
+                "mean_confidence": 0.5493011539236248,
+                "accuracy": 0.5
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 5,
+                "mean_confidence": 0.6458597656487493,
+                "accuracy": 0.8
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 4,
+                "mean_confidence": 0.7374918831327288,
+                "accuracy": 0.75
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 3,
+                "mean_confidence": 0.8500526384351926,
+                "accuracy": 0.6666666666666666
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 2,
+                "mean_confidence": 0.9413050603894051,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          }
+        },
+        "robustness": {
+          "all_advanced_missing": {
+            "n": 152,
+            "wins": 103,
+            "losses": 49,
+            "accuracy": 0.6776315789473685,
+            "brier": 0.20444523030417394,
+            "log_loss": 0.5986571084959394,
+            "ece": 0.055946540894966194,
+            "calibration_slope": 0.8192502289227243,
+            "calibration_intercept": 0.08568234160322016,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 5,
+                "mean_p_home": 0.16203269480176957,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 32,
+                "mean_p_home": 0.3155238931054636,
+                "home_win_rate": 0.28125
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 35,
+                "mean_p_home": 0.49215946751899203,
+                "home_win_rate": 0.5142857142857142
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 46,
+                "mean_p_home": 0.6766903501433104,
+                "home_win_rate": 0.7391304347826086
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 34,
+                "mean_p_home": 0.869723840600761,
+                "home_win_rate": 0.7941176470588235
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 35,
+                "mean_confidence": 0.544522464792534,
+                "accuracy": 0.45714285714285713
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 54,
+                "mean_confidence": 0.648792909457115,
+                "accuracy": 0.6851851851851852
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 24,
+                "mean_confidence": 0.7498406006888847,
+                "accuracy": 0.8333333333333334
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 27,
+                "mean_confidence": 0.8418186979223974,
+                "accuracy": 0.7037037037037037
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 12,
+                "mean_confidence": 0.919278521876025,
+                "accuracy": 0.9166666666666666
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "finite": true,
+          "invalid_identity": "blocked before feature construction",
+          "stale_advanced_after_35_days": "not observed in this single-season evaluation; policy blocks advanced family and falls back to control",
+          "unknown_target_starter": "all games; no target identities used"
+        },
+        "paired_calibrated_vs_raw_self": {
+          "accuracy": {
+            "delta": -0.006578947368421052,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.05405405405405406,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": -0.0006055641663725682,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.0065144764502200175,
+              0.0003636961736851518
+            ]
+          },
+          "log_loss": {
+            "delta": -0.004387068015826931,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.02456594350713075,
+              -0.00043192014433581107
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "gate_A_research": true,
+        "gate_B_shadow": false,
+        "gate_C_production": false,
+        "retained_hypothesis": false
+      },
+      "opponent_adjusted": {
+        "model": "opponent_adjusted",
+        "columns": [
+          "rating_diff",
+          "home_advantage",
+          "margin_diff",
+          "rest_diff",
+          "history_count_diff",
+          "opponent_adjusted_diff"
+        ],
+        "train_n": 402,
+        "calibration_n": 198,
+        "evaluation_n": 152,
+        "training_seconds": 0.004490278006414883,
+        "inference_seconds_per_game": 7.277999996274178e-06,
+        "raw": {
+          "n": 152,
+          "wins": 105,
+          "losses": 47,
+          "accuracy": 0.6907894736842105,
+          "brier": 0.20404157076917145,
+          "log_loss": 0.5974508044735455,
+          "ece": 0.05942592181038718,
+          "calibration_slope": 0.8340117329299083,
+          "calibration_intercept": 0.08237355356383366,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 5,
+              "mean_p_home": 0.1626844759154987,
+              "home_win_rate": 0.4
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 32,
+              "mean_p_home": 0.3197928958755243,
+              "home_win_rate": 0.28125
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 35,
+              "mean_p_home": 0.4915055774812438,
+              "home_win_rate": 0.5142857142857142
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 47,
+              "mean_p_home": 0.6781235093103157,
+              "home_win_rate": 0.7446808510638298
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 33,
+              "mean_p_home": 0.8693118174596346,
+              "home_win_rate": 0.7878787878787878
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 35,
+              "mean_confidence": 0.5437450186646234,
+              "accuracy": 0.5142857142857142
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 54,
+              "mean_confidence": 0.6462625657740447,
+              "accuracy": 0.6851851851851852
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 25,
+              "mean_confidence": 0.7496101487107855,
+              "accuracy": 0.84
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 28,
+              "mean_confidence": 0.8452787327549338,
+              "accuracy": 0.7142857142857143
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 10,
+              "mean_confidence": 0.9206063079452302,
+              "accuracy": 0.9
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibrated": {
+          "n": 152,
+          "wins": 106,
+          "losses": 46,
+          "accuracy": 0.6973684210526315,
+          "brier": 0.20424262019962053,
+          "log_loss": 0.5961692834896891,
+          "ece": 0.03377685134197031,
+          "calibration_slope": 1.0127053625599076,
+          "calibration_intercept": 0.025449384478546784,
+          "reliability_bins": [
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 29,
+              "mean_p_home": 0.3251150018509403,
+              "home_win_rate": 0.27586206896551724
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 44,
+              "mean_p_home": 0.49382332427920905,
+              "home_win_rate": 0.5
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 56,
+              "mean_p_home": 0.6829093349714194,
+              "home_win_rate": 0.7321428571428571
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 23,
+              "mean_p_home": 0.8555171903037785,
+              "home_win_rate": 0.8260869565217391
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 44,
+              "mean_confidence": 0.5454016166188236,
+              "accuracy": 0.5681818181818182
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 54,
+              "mean_confidence": 0.6380187912293734,
+              "accuracy": 0.7037037037037037
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 31,
+              "mean_confidence": 0.7535991283334214,
+              "accuracy": 0.7741935483870968
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 22,
+              "mean_confidence": 0.8514688844222964,
+              "accuracy": 0.8181818181818182
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 1,
+              "mean_confidence": 0.9445799196963829,
+              "accuracy": 1.0
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "calibration_block_raw": {
+          "n": 198,
+          "wins": 134,
+          "losses": 64,
+          "accuracy": 0.6767676767676768,
+          "brier": 0.21059195470111378,
+          "log_loss": 0.6031212135957428,
+          "ece": 0.06301208953335503,
+          "calibration_slope": 0.8082522764573602,
+          "calibration_intercept": 0.06016286075535399,
+          "reliability_bins": [
+            {
+              "low": 0.0,
+              "high": 0.2,
+              "n": 10,
+              "mean_p_home": 0.16401408054456296,
+              "home_win_rate": 0.2
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "n": 37,
+              "mean_p_home": 0.30103361218703056,
+              "home_win_rate": 0.3783783783783784
+            },
+            {
+              "low": 0.4,
+              "high": 0.6000000000000001,
+              "n": 59,
+              "mean_p_home": 0.5037355739151628,
+              "home_win_rate": 0.5423728813559322
+            },
+            {
+              "low": 0.6000000000000001,
+              "high": 0.8,
+              "n": 57,
+              "mean_p_home": 0.699817838332047,
+              "home_win_rate": 0.5964912280701754
+            },
+            {
+              "low": 0.8,
+              "high": 1.0,
+              "n": 35,
+              "mean_p_home": 0.8832697068560578,
+              "home_win_rate": 0.9142857142857143
+            }
+          ],
+          "confidence_buckets": [
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "n": 59,
+              "mean_confidence": 0.5454713019363302,
+              "accuracy": 0.6271186440677966
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "n": 51,
+              "mean_confidence": 0.6521672152511586,
+              "accuracy": 0.6078431372549019
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "n": 43,
+              "mean_confidence": 0.7556010501441269,
+              "accuracy": 0.6046511627906976
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "n": 29,
+              "mean_confidence": 0.8393879354156033,
+              "accuracy": 0.8620689655172413
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "n": 16,
+              "mean_confidence": 0.9332530504664932,
+              "accuracy": 0.9375
+            }
+          ],
+          "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+        },
+        "paired_raw_vs_control": {
+          "accuracy": {
+            "delta": 0.013157894736842105,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.027906976744186046
+            ]
+          },
+          "brier": {
+            "delta": -0.00040365953500245863,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.0016981029312647697,
+              0.00016803471298339792
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0012063040223938917,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.005803016590327226,
+              0.00018976685302433767
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "paired_calibrated_vs_calibrated_control": {
+          "accuracy": {
+            "delta": -0.006578947368421052,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.06060606060606061,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": -0.0002894318824212046,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.001184691789422234,
+              0.00016127196889359897
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0007020376989738886,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.003417189786344853,
+              0.00029287748866520095
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "evaluation_coverage": 1.0,
+        "advanced_all_missing_fallback_count": 0,
+        "feature_missingness": {
+          "opponent_adjusted_diff": 0.0
+        },
+        "evidence_level": "L2 constrained chronological development",
+        "time_blocks": {
+          "2024-11": {
+            "n": 130,
+            "wins": 90,
+            "losses": 40,
+            "accuracy": 0.6923076923076923,
+            "brier": 0.20419669475267627,
+            "log_loss": 0.5996732744948787,
+            "ece": 0.05945736727360629,
+            "calibration_slope": 0.8113822297891302,
+            "calibration_intercept": 0.1229049056973716,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 5,
+                "mean_p_home": 0.1626844759154987,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 30,
+                "mean_p_home": 0.31882575714413286,
+                "home_win_rate": 0.3
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 28,
+                "mean_p_home": 0.491981085150235,
+                "home_win_rate": 0.5
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 39,
+                "mean_p_home": 0.6796662615898276,
+                "home_win_rate": 0.7692307692307693
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 28,
+                "mean_p_home": 0.8664486427511492,
+                "home_win_rate": 0.7857142857142857
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 28,
+                "mean_confidence": 0.5432993942658094,
+                "accuracy": 0.5
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 46,
+                "mean_confidence": 0.6460124022820791,
+                "accuracy": 0.6739130434782609
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 23,
+                "mean_confidence": 0.748940912291463,
+                "accuracy": 0.8695652173913043
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 25,
+                "mean_confidence": 0.8453817799574235,
+                "accuracy": 0.72
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 8,
+                "mean_confidence": 0.9140743898148871,
+                "accuracy": 0.875
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "2024-12": {
+            "n": 22,
+            "wins": 15,
+            "losses": 7,
+            "accuracy": 0.6818181818181818,
+            "brier": 0.20312492904846138,
+            "log_loss": 0.5843180270747589,
+            "ece": 0.09240562912605281,
+            "calibration_slope": 0.8196722903383176,
+            "calibration_intercept": -0.11496385026567459,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 2,
+                "mean_p_home": 0.33429997684639556,
+                "home_win_rate": 0.0
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 7,
+                "mean_p_home": 0.4896035468052795,
+                "home_win_rate": 0.5714285714285714
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 8,
+                "mean_p_home": 0.6706025919476952,
+                "home_win_rate": 0.625
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 5,
+                "mean_p_home": 0.8853455958271532,
+                "home_win_rate": 0.8
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 7,
+                "mean_confidence": 0.5455275162598796,
+                "accuracy": 0.5714285714285714
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 8,
+                "mean_confidence": 0.6477010058528485,
+                "accuracy": 0.75
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 2,
+                "mean_confidence": 0.7573063675329917,
+                "accuracy": 0.5
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 3,
+                "mean_confidence": 0.8444200060675203,
+                "accuracy": 0.6666666666666666
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 2,
+                "mean_confidence": 0.9467339804666024,
+                "accuracy": 1.0
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          }
+        },
+        "robustness": {
+          "all_advanced_missing": {
+            "n": 152,
+            "wins": 103,
+            "losses": 49,
+            "accuracy": 0.6776315789473685,
+            "brier": 0.20444523030417394,
+            "log_loss": 0.5986571084959394,
+            "ece": 0.055946540894966194,
+            "calibration_slope": 0.8192502289227243,
+            "calibration_intercept": 0.08568234160322016,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 5,
+                "mean_p_home": 0.16203269480176957,
+                "home_win_rate": 0.4
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 32,
+                "mean_p_home": 0.3155238931054636,
+                "home_win_rate": 0.28125
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 35,
+                "mean_p_home": 0.49215946751899203,
+                "home_win_rate": 0.5142857142857142
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 46,
+                "mean_p_home": 0.6766903501433104,
+                "home_win_rate": 0.7391304347826086
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 34,
+                "mean_p_home": 0.869723840600761,
+                "home_win_rate": 0.7941176470588235
+              }
+            ],
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 35,
+                "mean_confidence": 0.544522464792534,
+                "accuracy": 0.45714285714285713
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 54,
+                "mean_confidence": 0.648792909457115,
+                "accuracy": 0.6851851851851852
+              },
+              {
+                "low": 0.7,
+                "high": 0.8,
+                "n": 24,
+                "mean_confidence": 0.7498406006888847,
+                "accuracy": 0.8333333333333334
+              },
+              {
+                "low": 0.8,
+                "high": 0.9,
+                "n": 27,
+                "mean_confidence": 0.8418186979223974,
+                "accuracy": 0.7037037037037037
+              },
+              {
+                "low": 0.9,
+                "high": 1,
+                "n": 12,
+                "mean_confidence": 0.919278521876025,
+                "accuracy": 0.9166666666666666
+              }
+            ],
+            "calibration_diagnostic_note": "evaluation slope/intercept descriptive only, never applied to predictions"
+          },
+          "finite": true,
+          "invalid_identity": "blocked before feature construction",
+          "stale_advanced_after_35_days": "not observed in this single-season evaluation; policy blocks advanced family and falls back to control",
+          "unknown_target_starter": "all games; no target identities used"
+        },
+        "paired_calibrated_vs_raw_self": {
+          "accuracy": {
+            "delta": 0.006578947368421052,
+            "weekly_cluster_bootstrap_95ci": [
+              0.0,
+              0.013953488372093023
+            ]
+          },
+          "brier": {
+            "delta": 0.0002010494304490641,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.0057231378614364115,
+              0.00104007037275145
+            ]
+          },
+          "log_loss": {
+            "delta": -0.001281520983856463,
+            "weekly_cluster_bootstrap_95ci": [
+              -0.020213787066912087,
+              0.002786924302306922
+            ]
+          },
+          "clusters": 5,
+          "note": "paired development uncertainty, repeated-team dependence may remain; not prospective significance"
+        },
+        "gate_A_research": true,
+        "gate_B_shadow": false,
+        "gate_C_production": false,
+        "retained_hypothesis": true
+      }
+    },
+    "combined": null,
+    "frozen_comparator": "No verified same-game/cutoff frozen V4/V1 prediction match established; these are research controls, not direct frozen model comparisons.",
+    "qualification": "Gate A limited research only; Gate B blocked by unverified historical source vintage and unimplemented live feature parity; no Gate C or independent holdout.",
+    "excluded_playoff_targets": [
+      {
+        "game_id": "401677176",
+        "day": "2024-12-21",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677178",
+        "day": "2024-12-21",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677179",
+        "day": "2024-12-21",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677177",
+        "day": "2024-12-22",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677181",
+        "day": "2025-01-01",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677182",
+        "day": "2025-01-01",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677183",
+        "day": "2025-01-01",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677184",
+        "day": "2025-01-02",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677189",
+        "day": "2025-01-10",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677191",
+        "day": "2025-01-11",
+        "game_type": "playoff"
+      },
+      {
+        "game_id": "401677192",
+        "day": "2025-01-21",
+        "game_type": "playoff"
+      }
+    ],
+    "quarantined_incident": "401869534 not present in 2024 cohort; remains quarantined, not cleared"
+  }
+}

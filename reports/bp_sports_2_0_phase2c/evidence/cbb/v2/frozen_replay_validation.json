@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "model": "elo",
+      "max_raw_error": 1.1102230246251565e-16,
+      "max_calibrated_error": 2.220446049250313e-16
+    },
+    {
+      "model": "efficiency",
+      "max_raw_error": 3.3306690738754696e-16,
+      "max_calibrated_error": 3.3306690738754696e-16
+    },
+    {
+      "model": "opponent_adjusted",
+      "max_raw_error": 2.220446049250313e-16,
+      "max_calibrated_error": 2.220446049250313e-16
+    },
+    {
+      "model": "no_shrink",
+      "max_raw_error": 1.6653345369377348e-16,
+      "max_calibrated_error": 3.3306690738754696e-16
+    },
+    {
+      "model": "four_factors",
+      "max_raw_error": 2.220446049250313e-16,
+      "max_calibrated_error": 2.220446049250313e-16
+    }
+  ],
+  "current_source_sha256": "004458c839cbb061c156807d80b1d807dd42ca1dc32f525f8897e9af90bbe3f8",
+  "post_fit_source_changes": [
+    "provenance refusal helper and tests added; no fit/feature logic change",
+    "stress matrix explicitfloat cast removes FutureWarning without numerical difference"
+  ],
+  "test_results": "10 passed in 1.46s",
+  "data_manifest_preserved": true
+}

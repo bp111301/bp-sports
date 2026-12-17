@@ -1,0 +1,199 @@
+{
+  "sport": "NBA",
+  "original_prospective_accuracy": 0.6479,
+  "original_not_matched": true,
+  "comparison": "2025 constrained development; all three families shown, no post-evaluation model selection",
+  "models": [
+    {
+      "model": "NBA-A",
+      "n": 1231,
+      "coverage": 1.0,
+      "raw": {
+        "accuracy": 0.6645004061738424,
+        "wins": 818,
+        "losses": 413,
+        "brier": 0.2124099213032052,
+        "log_loss": 0.6122969268155946,
+        "ece_5_confidence_bins": 0.012492821922029364,
+        "calibration_intercept_diagnostic": -0.13467805304238367,
+        "calibration_slope_diagnostic": 1.0013725461579839
+      },
+      "calibrated": {
+        "accuracy": 0.661251015434606,
+        "brier": 0.21338092564262942,
+        "log_loss": 0.6147635717979945,
+        "ece_5_confidence_bins": 0.019560085758633376
+      },
+      "paired_raw": {
+        "accuracy_delta": 0.0,
+        "accuracy_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "brier_delta": 0.0,
+        "brier_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "log_loss_delta": 0.0,
+        "log_loss_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "paired_calibrated": {
+        "accuracy_delta": 0.0,
+        "accuracy_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "brier_delta": 0.0,
+        "brier_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "log_loss_delta": 0.0,
+        "log_loss_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "training_seconds": 0.008676546989590861,
+      "inference_seconds": 0.0026793339930009097
+    },
+    {
+      "model": "NBA-B",
+      "n": 1231,
+      "coverage": 1.0,
+      "raw": {
+        "accuracy": 0.6653127538586515,
+        "wins": 819,
+        "losses": 412,
+        "brier": 0.21284245497470755,
+        "log_loss": 0.6134173902770441,
+        "ece_5_confidence_bins": 0.010363132566756141,
+        "calibration_intercept_diagnostic": -0.12815034091648028,
+        "calibration_slope_diagnostic": 0.9841628419079963
+      },
+      "calibrated": {
+        "accuracy": 0.6653127538586515,
+        "brier": 0.2139127114034633,
+        "log_loss": 0.6160492006323388,
+        "ece_5_confidence_bins": 0.02547043389641929
+      },
+      "paired_raw": {
+        "accuracy_delta": 0.0008123476848090894,
+        "accuracy_delta_ci95": [
+          -0.008425333489476305,
+          0.010630312036768102
+        ],
+        "brier_delta": 0.0004325336715023302,
+        "brier_delta_ci95": [
+          -0.0009070083105413269,
+          0.0016729309321760967
+        ],
+        "log_loss_delta": 0.0011204634614495612,
+        "log_loss_delta_ci95": [
+          -0.0018213401217658104,
+          0.0038469840760885967
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "paired_calibrated": {
+        "accuracy_delta": 0.004061738424045558,
+        "accuracy_delta_ci95": [
+          -0.007013032250683396,
+          0.0153147113904186
+        ],
+        "brier_delta": 0.0005317857608338395,
+        "brier_delta_ci95": [
+          -0.0005568691833519949,
+          0.0015535578079655342
+        ],
+        "log_loss_delta": 0.0012856288343443545,
+        "log_loss_delta_ci95": [
+          -0.001057012598074117,
+          0.003341537785591766
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "training_seconds": 0.010287208002409898,
+      "inference_seconds": 0.002985054990858771
+    },
+    {
+      "model": "NBA-D",
+      "n": 1231,
+      "coverage": 1.0,
+      "raw": {
+        "accuracy": 0.6645004061738424,
+        "wins": 818,
+        "losses": 413,
+        "brier": 0.21280862258612743,
+        "log_loss": 0.6134725936016151,
+        "ece_5_confidence_bins": 0.019323257064464937,
+        "calibration_intercept_diagnostic": -0.11513591807441925,
+        "calibration_slope_diagnostic": 0.9586989241563969
+      },
+      "calibrated": {
+        "accuracy": 0.669374492282697,
+        "brier": 0.21371450682181728,
+        "log_loss": 0.6156361313610568,
+        "ece_5_confidence_bins": 0.028870252287015872
+      },
+      "paired_raw": {
+        "accuracy_delta": 0.0,
+        "accuracy_delta_ci95": [
+          -0.01313117026392464,
+          0.012268629965922177
+        ],
+        "brier_delta": 0.0003987012829222008,
+        "brier_delta_ci95": [
+          -0.0015434868570337954,
+          0.0024093823144225135
+        ],
+        "log_loss_delta": 0.001175666786020546,
+        "log_loss_delta_ci95": [
+          -0.0034945168557453552,
+          0.005786807556237496
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "paired_calibrated": {
+        "accuracy_delta": 0.008123476848091005,
+        "accuracy_delta_ci95": [
+          -0.0032928227408797386,
+          0.02205158141340993
+        ],
+        "brier_delta": 0.0003335811791878606,
+        "brier_delta_ci95": [
+          -0.0012734935534678886,
+          0.001872137156127195
+        ],
+        "log_loss_delta": 0.000872559563062314,
+        "log_loss_delta_ci95": [
+          -0.002822095379283918,
+          0.004468464218812656
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "training_seconds": 0.01347606499621179,
+      "inference_seconds": 0.003912597996531986
+    }
+  ],
+  "research_gate": "Valid reproducible negative evidence; retain control, stop tested profile/rotation families without further tuning",
+  "shadow_eligible": false,
+  "production_eligible": false,
+  "independent_holdout": null,
+  "blockers": [
+    "historical publication/source vintage",
+    "unverified prior-observed roster proxy",
+    "injury canonical ID crosswalk",
+    "historical status transitions",
+    "data rights review"
+  ],
+  "source_failure": "Finite probabilities, but 6.5-7.6pp average sensitivity to absent profile sources; desirability not established",
+  "tests_passed": 10,
+  "total_seconds": 64.17361356699257
+}

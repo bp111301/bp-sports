@@ -1,0 +1,1 @@
+Authoritative qualification: candidate_qualification_v2.json. Initial v1 listed an exploratory NHL goalie lead too broadly; that family failed the validation retention rule. No model, probability, metric or experiment changed. Original qualification receipt remains preserved.

@@ -1,0 +1,231 @@
+{
+  "version": "phase2c-capture-proposal-v1",
+  "enabled": false,
+  "production_independent": true,
+  "installation_required": false,
+  "storage": "local content-addressed raw bytes and immutable SQLite; external approved durable backup needed before unattended operation",
+  "write_to_git": false,
+  "prediction_or_shadow_activation": false,
+  "commands": "python -m research.phase2c_20261217.capture.poll --manual --sport SPORT --kind events --root ISOLATED_LOCAL_ROOT",
+  "proposed_intervals_minutes": {
+    "event_schedule_and_source_revision": 30,
+    "current_roster_directory": 360,
+    "verified_pregame_announcement": 10
+  },
+  "resource_budget": {
+    "one_process": true,
+    "parallelism": 1,
+    "max_bytes_per_request": 1500000,
+    "timeout_seconds": 15,
+    "backoff": "401/403 stop;429 manual provider Retry-After; no retry loops",
+    "monthly_storage_estimate": "Provisional 0.1\u20132 GB depending on source size and change frequency; unchanged raw hashes/semantic values deduplicate. Measure before activation."
+  },
+  "activation_prerequisites": [
+    "owner approval",
+    "review source usage/licensing for ongoing capture",
+    "durable isolated storage/retention",
+    "permitted canonical source adapters and live mapping tests",
+    "operational alerts without notification churn",
+    "source-specific freshness and independent publication evidence where applicable"
+  ],
+  "family_readiness": [
+    {
+      "sport": "NHL",
+      "family": "goalie_projection",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NHL",
+      "family": "goalie_confirmation",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NHL",
+      "family": "advanced_team_statistics",
+      "collector": "raw_receipt_and_reviewed_structured_intake",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NHL",
+      "family": "event_availability",
+      "collector": "event_adapter",
+      "status": "live_sample_verified",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NHL",
+      "family": "source_revisions",
+      "collector": "event_adapter",
+      "status": "live_sample_verified",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NBA",
+      "family": "injury_report",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NBA",
+      "family": "injury_status_transition",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NBA",
+      "family": "pregame_roster",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NBA",
+      "family": "lineup_announcement",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NBA",
+      "family": "player_availability",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NFL",
+      "family": "injury_status_transition",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NFL",
+      "family": "quarterback_availability",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NFL",
+      "family": "offensive_line_availability",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NFL",
+      "family": "inactive_announcement",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "NFL",
+      "family": "pregame_weather_forecast",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "CFB",
+      "family": "quarterback_availability",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "CFB",
+      "family": "roster_update",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "CFB",
+      "family": "coaching_change",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "CFB",
+      "family": "postseason_availability",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "CBB",
+      "family": "roster_update",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "CBB",
+      "family": "venue_affiliation_evidence",
+      "collector": "raw_receipt_and_reviewed_structured_intake",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    },
+    {
+      "sport": "CBB",
+      "family": "player_availability",
+      "collector": "structured_announcement",
+      "status": "blocked_unverified_source_or_game_identity_evidence",
+      "ready_for_activation": false,
+      "required_evidence": "permitted source, canonical provider identity and game mapping, actual receipt clocks; source publication evidence only if independently available",
+      "notes": "Current provider roster does not establish announced game roster. Event revisions supported by semantic history; no real live correction occurred in smoke. Structured adapters are fixture-tested, not live announcement acquisition."
+    }
+  ]
+}

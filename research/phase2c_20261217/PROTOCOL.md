@@ -1,0 +1,15 @@
+# Phase 2C locked research protocol v1
+
+Declared before experiment fitting. Sport-specific protocols record exact finite variants, dates, seeds and stopping rules before execution. No broad search or reuse of the exposed 2025–26 Phase 2A diagnostic as an untouched test.
+
+Evidence: Level 1 exploratory retrospective inputs (not historically verified); Level 2 chronological reconstructed development, with assumptions and source-vintage limitations; Level 3 independent qualification unavailable. Grade B does not confer historical PIT status. Current acquisition clocks cannot prove past publication.
+
+Train, model-selection/validation where used, calibration and development evaluation are disjoint chronological windows. Whole-game/day grouping prevents interleaved shot/player leakage. Preprocessing and imputation fit on training only; missingness indicators remain explicit. Calibration uses a distinct later block and preserves raw predictions. Any prior-day feature whose source lacks original publication has a reconstruction assumption, not verified availability; stricter >=24-hour embargo is preferred. No target-game actual roster/starter, outcomes, minutes or future ratings may enter pregame features. Opponent updates occur after earlier completed days. No target participants define a roster; prior observed membership is merely a development proxy.
+
+Primary comparison is paired Brier difference versus the same-game research control; report accuracy, wins/losses, log loss, calibration intercept/slope/ECE, reliability buckets, temporal blocks, missingness, all exclusions and timing. Bootstrap dates/weeks for paired uncertainty where feasible; report remaining repeated-team dependence. Multiple exploratory comparisons do not establish confirmatory significance. Population percentages from the original prospective audit remain context only, never a mismatched comparison.
+
+Candidate retention: Gate A can retain reproducible scientifically valid constrained research, including negative findings. Gate B requires locked weights/specifications plus verified live inputs, defensible missingness/calibration, useful development evidence, declared scope and a future prospective protocol. A favorable backtest alone cannot waive source reliability. Gate C requires independent prospective evidence and owner approval; no promotion in this phase.
+
+Finite variants stop after the predeclared comparisons. No adding variants because development evaluation looks disappointing. Suspected genuine implementation errors may be corrected only with retained failure artifacts, versioned correction and explicit disclosure of exposed evaluation results. A corrected development evaluation remains exposed.
+
+No scheduled capture, shadow activation, production configuration/dependencies, weights, evaluations or forecasts change. New artifacts are append-only under new Phase 2C paths. CPU-only, one numerical thread per worker; no paid resources or unsupported local Apple Silicon claims (actual runtime is Linux x86_64).

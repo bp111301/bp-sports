@@ -1,0 +1,5336 @@
+{
+  "results": [
+    {
+      "experiment": "NBA-A",
+      "evaluation_season": 2024,
+      "train_n": 833,
+      "calibration_n": 397,
+      "evaluation_n": 1231,
+      "train_last_day": "2023-02-10T00:00:00+00:00",
+      "calibration_first_day": "2023-02-11T00:00:00+00:00",
+      "calibration_last_day": "2023-04-09T00:00:00+00:00",
+      "evaluation_first_day": "2023-10-24T00:00:00+00:00",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 799,
+        "losses": 432,
+        "accuracy": 0.6490658001624695,
+        "brier": 0.21742310864010853,
+        "log_loss": 0.6235341147758697,
+        "ece_5_confidence_bins": 0.005184484532023829,
+        "calibration_intercept_diagnostic": -0.3219174470777342,
+        "calibration_slope_diagnostic": 1.2823275426911112,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 472,
+            "accuracy": 0.5529661016949152,
+            "mean_confidence": 0.5474444897231544
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 405,
+            "accuracy": 0.6444444444444445,
+            "mean_confidence": 0.6453554800652458
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 254,
+            "accuracy": 0.7559055118110236,
+            "mean_confidence": 0.7473558819613988
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 97,
+            "accuracy": 0.845360824742268,
+            "mean_confidence": 0.8352626708787905
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 3,
+            "accuracy": 1.0,
+            "mean_confidence": 0.9147322415787764
+          }
+        ],
+        "min_probability": 0.17841431629558463,
+        "max_probability": 0.9263487768882507
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 808,
+        "losses": 423,
+        "accuracy": 0.6563769293257514,
+        "brier": 0.21444045175971957,
+        "log_loss": 0.6172670291036179,
+        "ece_5_confidence_bins": 0.026170567348382835,
+        "calibration_intercept_diagnostic": -0.05003115607870622,
+        "calibration_slope_diagnostic": 1.2214424651691569,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 528,
+            "accuracy": 0.5681818181818182,
+            "mean_confidence": 0.5496930296498069
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 402,
+            "accuracy": 0.6393034825870647,
+            "mean_confidence": 0.647702392446345
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 223,
+            "accuracy": 0.820627802690583,
+            "mean_confidence": 0.7479988302298303
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 76,
+            "accuracy": 0.868421052631579,
+            "mean_confidence": 0.8327729065907225
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 2,
+            "accuracy": 1.0,
+            "mean_confidence": 0.9139968301631601
+          }
+        ],
+        "min_probability": 0.13860837787347055,
+        "max_probability": 0.91957851550607
+      },
+      "training_seconds": 0.008631984994281083,
+      "inference_seconds": 0.0024635770096210763,
+      "monthly": [
+        {
+          "month": "2023-10",
+          "raw": {
+            "n": 52,
+            "wins": 30,
+            "losses": 22,
+            "accuracy": 0.5769230769230769,
+            "brier": 0.2468452451067791,
+            "log_loss": 0.6876050315457986,
+            "ece_5_confidence_bins": 0.04659066606162444,
+            "calibration_intercept_diagnostic": -0.2219236308363422,
+            "calibration_slope_diagnostic": 0.8567346802389635,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 31,
+                "accuracy": 0.5483870967741935,
+                "mean_confidence": 0.5443329282804491
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 15,
+                "accuracy": 0.5333333333333333,
+                "mean_confidence": 0.6519260107553807
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 6,
+                "accuracy": 0.8333333333333334,
+                "mean_confidence": 0.7469757915720527
+              }
+            ],
+            "min_probability": 0.4404833137907657,
+            "max_probability": 0.784859818258459
+          },
+          "calibrated": {
+            "n": 52,
+            "wins": 28,
+            "losses": 24,
+            "accuracy": 0.5384615384615384,
+            "brier": 0.24319750121239106,
+            "log_loss": 0.6796538832651025,
+            "ece_5_confidence_bins": 0.04624441117440161,
+            "calibration_intercept_diagnostic": -0.04015008567086705,
+            "calibration_slope_diagnostic": 0.8158372673612702,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 34,
+                "accuracy": 0.5,
+                "mean_confidence": 0.548052676480063
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 15,
+                "accuracy": 0.6,
+                "mean_confidence": 0.6362344035621164
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 3,
+                "accuracy": 0.6666666666666666,
+                "mean_confidence": 0.7424674424383325
+              }
+            ],
+            "min_probability": 0.38364997587947147,
+            "max_probability": 0.7570520277529538
+          }
+        },
+        {
+          "month": "2023-11",
+          "raw": {
+            "n": 212,
+            "wins": 145,
+            "losses": 67,
+            "accuracy": 0.6839622641509434,
+            "brier": 0.20980935872664247,
+            "log_loss": 0.607848806899381,
+            "ece_5_confidence_bins": 0.06005938327913679,
+            "calibration_intercept_diagnostic": -0.3442729675562011,
+            "calibration_slope_diagnostic": 1.8595271381901648,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 92,
+                "accuracy": 0.5978260869565217,
+                "mean_confidence": 0.5434808841880566
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 77,
+                "accuracy": 0.6883116883116883,
+                "mean_confidence": 0.6437415089967378
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 36,
+                "accuracy": 0.8611111111111112,
+                "mean_confidence": 0.7488219613878992
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 7,
+                "accuracy": 0.8571428571428571,
+                "mean_confidence": 0.8202117995440874
+              }
+            ],
+            "min_probability": 0.23456509495308564,
+            "max_probability": 0.8459644866303073
+          },
+          "calibrated": {
+            "n": 212,
+            "wins": 143,
+            "losses": 69,
+            "accuracy": 0.6745283018867925,
+            "brier": 0.2097546393945095,
+            "log_loss": 0.6083309600500659,
+            "ece_5_confidence_bins": 0.06470661606680173,
+            "calibration_intercept_diagnostic": 0.04988892159428353,
+            "calibration_slope_diagnostic": 1.7712465525817533,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 119,
+                "accuracy": 0.5630252100840336,
+                "mean_confidence": 0.5498527387466217
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 58,
+                "accuracy": 0.7758620689655172,
+                "mean_confidence": 0.6452150707649447
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 31,
+                "accuracy": 0.8709677419354839,
+                "mean_confidence": 0.7475543903599561
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 4,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8132653193661568
+              }
+            ],
+            "min_probability": 0.18768420508061714,
+            "max_probability": 0.8272516196815611
+          }
+        },
+        {
+          "month": "2023-12",
+          "raw": {
+            "n": 212,
+            "wins": 141,
+            "losses": 71,
+            "accuracy": 0.6650943396226415,
+            "brier": 0.20602655923439256,
+            "log_loss": 0.5974331206963012,
+            "ece_5_confidence_bins": 0.05073478347327413,
+            "calibration_intercept_diagnostic": -0.40170503932854834,
+            "calibration_slope_diagnostic": 1.7308980409191659,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 80,
+                "accuracy": 0.5125,
+                "mean_confidence": 0.5487775936501877
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 79,
+                "accuracy": 0.7088607594936709,
+                "mean_confidence": 0.6476063652556268
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 38,
+                "accuracy": 0.7894736842105263,
+                "mean_confidence": 0.7448213167207897
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 14,
+                "accuracy": 0.9285714285714286,
+                "mean_confidence": 0.840411289074437
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9165624580542698
+              }
+            ],
+            "min_probability": 0.20657055532808177,
+            "max_probability": 0.9165624580542698
+          },
+          "calibrated": {
+            "n": 212,
+            "wins": 148,
+            "losses": 64,
+            "accuracy": 0.6981132075471698,
+            "brier": 0.20394706337267252,
+            "log_loss": 0.5943473855140743,
+            "ece_5_confidence_bins": 0.06827909346965011,
+            "calibration_intercept_diagnostic": -0.034606766752236354,
+            "calibration_slope_diagnostic": 1.648093315077902,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 91,
+                "accuracy": 0.6263736263736264,
+                "mean_confidence": 0.5503280831689773
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 79,
+                "accuracy": 0.6835443037974683,
+                "mean_confidence": 0.6470921938687203
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 31,
+                "accuracy": 0.8387096774193549,
+                "mean_confidence": 0.7431577737605993
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 10,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8378387169029509
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9084151448202503
+              }
+            ],
+            "min_probability": 0.16296200221296148,
+            "max_probability": 0.9084151448202503
+          }
+        },
+        {
+          "month": "2024-01",
+          "raw": {
+            "n": 226,
+            "wins": 150,
+            "losses": 76,
+            "accuracy": 0.6637168141592921,
+            "brier": 0.2130417104462155,
+            "log_loss": 0.6139221257980113,
+            "ece_5_confidence_bins": 0.0239199873410393,
+            "calibration_intercept_diagnostic": -0.09793056397512491,
+            "calibration_slope_diagnostic": 1.2351633189303035,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 91,
+                "accuracy": 0.5714285714285714,
+                "mean_confidence": 0.5481875215224219
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 73,
+                "accuracy": 0.684931506849315,
+                "mean_confidence": 0.6506479347185671
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 47,
+                "accuracy": 0.7446808510638298,
+                "mean_confidence": 0.751032640824627
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 15,
+                "accuracy": 0.8666666666666667,
+                "mean_confidence": 0.8340168857791195
+              }
+            ],
+            "min_probability": 0.18554245735041772,
+            "max_probability": 0.8789949258753447
+          },
+          "calibrated": {
+            "n": 226,
+            "wins": 153,
+            "losses": 73,
+            "accuracy": 0.6769911504424779,
+            "brier": 0.2141961146770166,
+            "log_loss": 0.6167319130854083,
+            "ece_5_confidence_bins": 0.08609789129847283,
+            "calibration_intercept_diagnostic": 0.16400193524302106,
+            "calibration_slope_diagnostic": 1.177014700004262,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 96,
+                "accuracy": 0.6458333333333334,
+                "mean_confidence": 0.5500870678355736
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 73,
+                "accuracy": 0.5753424657534246,
+                "mean_confidence": 0.6432466045488706
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 43,
+                "accuracy": 0.8604651162790697,
+                "mean_confidence": 0.7472260678086934
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 14,
+                "accuracy": 0.8571428571428571,
+                "mean_confidence": 0.8256999479017013
+              }
+            ],
+            "min_probability": 0.14472410833029287,
+            "max_probability": 0.8652985869039387
+          }
+        },
+        {
+          "month": "2024-02",
+          "raw": {
+            "n": 176,
+            "wins": 110,
+            "losses": 66,
+            "accuracy": 0.625,
+            "brier": 0.22373604331210747,
+            "log_loss": 0.6370140922626985,
+            "ece_5_confidence_bins": 0.036416947437962095,
+            "calibration_intercept_diagnostic": -0.566125817765236,
+            "calibration_slope_diagnostic": 1.1736380234036676,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 64,
+                "accuracy": 0.53125,
+                "mean_confidence": 0.5481911697378968
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 41,
+                "accuracy": 0.5853658536585366,
+                "mean_confidence": 0.6355419534755556
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 48,
+                "accuracy": 0.7083333333333334,
+                "mean_confidence": 0.7488657129320725
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 22,
+                "accuracy": 0.7727272727272727,
+                "mean_confidence": 0.8294873795230419
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9263487768882507
+              }
+            ],
+            "min_probability": 0.19763009448220456,
+            "max_probability": 0.9263487768882507
+          },
+          "calibrated": {
+            "n": 176,
+            "wins": 113,
+            "losses": 63,
+            "accuracy": 0.6420454545454546,
+            "brier": 0.21597695935734296,
+            "log_loss": 0.6191425703815828,
+            "ece_5_confidence_bins": 0.05770867884595356,
+            "calibration_intercept_diagnostic": -0.31691457328064015,
+            "calibration_slope_diagnostic": 1.1166252274871167,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 61,
+                "accuracy": 0.5409836065573771,
+                "mean_confidence": 0.5514279735851791
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 55,
+                "accuracy": 0.5454545454545454,
+                "mean_confidence": 0.6521645599694825
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 44,
+                "accuracy": 0.8181818181818182,
+                "mean_confidence": 0.749103077309951
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 15,
+                "accuracy": 0.8666666666666667,
+                "mean_confidence": 0.831287719532382
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.91957851550607
+              }
+            ],
+            "min_probability": 0.15517237355799285,
+            "max_probability": 0.91957851550607
+          }
+        },
+        {
+          "month": "2024-03",
+          "raw": {
+            "n": 237,
+            "wins": 148,
+            "losses": 89,
+            "accuracy": 0.6244725738396625,
+            "brier": 0.2261666740341611,
+            "log_loss": 0.641967655463579,
+            "ece_5_confidence_bins": 0.042274426137281024,
+            "calibration_intercept_diagnostic": -0.46641429507008714,
+            "calibration_slope_diagnostic": 1.1299630788458463,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 77,
+                "accuracy": 0.5454545454545454,
+                "mean_confidence": 0.5486189960096797
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 86,
+                "accuracy": 0.5697674418604651,
+                "mean_confidence": 0.642665379642586
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 52,
+                "accuracy": 0.7115384615384616,
+                "mean_confidence": 0.7468753276489158
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 22,
+                "accuracy": 0.9090909090909091,
+                "mean_confidence": 0.8332437902370795
+              }
+            ],
+            "min_probability": 0.17841431629558463,
+            "max_probability": 0.8968468453986139
+          },
+          "calibrated": {
+            "n": 237,
+            "wins": 147,
+            "losses": 90,
+            "accuracy": 0.620253164556962,
+            "brier": 0.2193058510156892,
+            "log_loss": 0.6270881647608961,
+            "ece_5_confidence_bins": 0.06387295349333888,
+            "calibration_intercept_diagnostic": -0.2266704866123243,
+            "calibration_slope_diagnostic": 1.075521433619329,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 83,
+                "accuracy": 0.5060240963855421,
+                "mean_confidence": 0.5476805899003999
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 88,
+                "accuracy": 0.5681818181818182,
+                "mean_confidence": 0.6496344089594639
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 49,
+                "accuracy": 0.8367346938775511,
+                "mean_confidence": 0.7483121466346204
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 17,
+                "accuracy": 0.8235294117647058,
+                "mean_confidence": 0.8341098948736294
+              }
+            ],
+            "min_probability": 0.13860837787347055,
+            "max_probability": 0.8858255118643825
+          }
+        },
+        {
+          "month": "2024-04",
+          "raw": {
+            "n": 116,
+            "wins": 75,
+            "losses": 41,
+            "accuracy": 0.646551724137931,
+            "brier": 0.22007075390353306,
+            "log_loss": 0.6317935343532399,
+            "ece_5_confidence_bins": 0.025578904552580002,
+            "calibration_intercept_diagnostic": -0.23712611200585662,
+            "calibration_slope_diagnostic": 0.9719224893580498,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 37,
+                "accuracy": 0.5405405405405406,
+                "mean_confidence": 0.5514612843461509
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 34,
+                "accuracy": 0.6176470588235294,
+                "mean_confidence": 0.6481570070863238
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 27,
+                "accuracy": 0.7407407407407407,
+                "mean_confidence": 0.7408938239321485
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 17,
+                "accuracy": 0.7647058823529411,
+                "mean_confidence": 0.8484058476460284
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.901285489793809
+              }
+            ],
+            "min_probability": 0.2298268538996436,
+            "max_probability": 0.901285489793809
+          },
+          "calibrated": {
+            "n": 116,
+            "wins": 76,
+            "losses": 40,
+            "accuracy": 0.6551724137931034,
+            "brier": 0.2174949276888918,
+            "log_loss": 0.6256508779687702,
+            "ece_5_confidence_bins": 0.08576425295997248,
+            "calibration_intercept_diagnostic": -0.030945834301397645,
+            "calibration_slope_diagnostic": 0.9252760048752589,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 44,
+                "accuracy": 0.5,
+                "mean_confidence": 0.5497464389296997
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 34,
+                "accuracy": 0.7941176470588235,
+                "mean_confidence": 0.6557708050347453
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 22,
+                "accuracy": 0.6363636363636364,
+                "mean_confidence": 0.7548049192587203
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 16,
+                "accuracy": 0.8125,
+                "mean_confidence": 0.8406443236212199
+              }
+            ],
+            "min_probability": 0.1834650570959072,
+            "max_probability": 0.8909203337722191
+          }
+        }
+      ],
+      "raw_paired_vs_control": {
+        "accuracy_delta": 0.0,
+        "accuracy_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "brier_delta": 0.0,
+        "brier_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "log_loss_delta": 0.0,
+        "log_loss_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "calibrated_paired_vs_control": {
+        "accuracy_delta": 0.0,
+        "accuracy_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "brier_delta": 0.0,
+        "brier_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "log_loss_delta": 0.0,
+        "log_loss_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      }
+    },
+    {
+      "experiment": "NBA-B",
+      "evaluation_season": 2024,
+      "train_n": 833,
+      "calibration_n": 397,
+      "evaluation_n": 1231,
+      "train_last_day": "2023-02-10T00:00:00+00:00",
+      "calibration_first_day": "2023-02-11T00:00:00+00:00",
+      "calibration_last_day": "2023-04-09T00:00:00+00:00",
+      "evaluation_first_day": "2023-10-24T00:00:00+00:00",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 792,
+        "losses": 439,
+        "accuracy": 0.6433793663688059,
+        "brier": 0.2181044812866498,
+        "log_loss": 0.6244547836553677,
+        "ece_5_confidence_bins": 0.016021870419645128,
+        "calibration_intercept_diagnostic": -0.3144326266583691,
+        "calibration_slope_diagnostic": 1.2376529097860396,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 486,
+            "accuracy": 0.5432098765432098,
+            "mean_confidence": 0.5491073890428357
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 373,
+            "accuracy": 0.6407506702412868,
+            "mean_confidence": 0.6465653868069768
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 257,
+            "accuracy": 0.7198443579766537,
+            "mean_confidence": 0.7470245012835397
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 109,
+            "accuracy": 0.8990825688073395,
+            "mean_confidence": 0.8334402191358706
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 6,
+            "accuracy": 1.0,
+            "mean_confidence": 0.9087451352162009
+          }
+        ],
+        "min_probability": 0.1590567989259372,
+        "max_probability": 0.9159354814971583
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 808,
+        "losses": 423,
+        "accuracy": 0.6563769293257514,
+        "brier": 0.2160344667124445,
+        "log_loss": 0.6208122125866176,
+        "ece_5_confidence_bins": 0.03297380018468027,
+        "calibration_intercept_diagnostic": -0.0643024341125847,
+        "calibration_slope_diagnostic": 1.3512201267371315,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 585,
+            "accuracy": 0.5777777777777777,
+            "mean_confidence": 0.5491281275713509
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 384,
+            "accuracy": 0.6536458333333334,
+            "mean_confidence": 0.6452848559397442
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 223,
+            "accuracy": 0.8251121076233184,
+            "mean_confidence": 0.7439218364322203
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 39,
+            "accuracy": 0.8974358974358975,
+            "mean_confidence": 0.83295751636337
+          }
+        ],
+        "min_probability": 0.15297642755267568,
+        "max_probability": 0.8811440923481056
+      },
+      "training_seconds": 0.006759719995898195,
+      "inference_seconds": 0.0025717070093378425,
+      "monthly": [
+        {
+          "month": "2023-10",
+          "raw": {
+            "n": 52,
+            "wins": 29,
+            "losses": 23,
+            "accuracy": 0.5576923076923077,
+            "brier": 0.2517609794724177,
+            "log_loss": 0.6998531466088279,
+            "ece_5_confidence_bins": 0.04705910164950885,
+            "calibration_intercept_diagnostic": -0.13987380257754337,
+            "calibration_slope_diagnostic": 0.5645362412709649,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 30,
+                "accuracy": 0.5333333333333333,
+                "mean_confidence": 0.5425696003986196
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 14,
+                "accuracy": 0.5714285714285714,
+                "mean_confidence": 0.6458753763053174
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 6,
+                "accuracy": 0.6666666666666666,
+                "mean_confidence": 0.7521342983682189
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 2,
+                "accuracy": 0.5,
+                "mean_confidence": 0.8074621076660575
+              }
+            ],
+            "min_probability": 0.4006292058422392,
+            "max_probability": 0.8131942789037188
+          },
+          "calibrated": {
+            "n": 52,
+            "wins": 31,
+            "losses": 21,
+            "accuracy": 0.5961538461538461,
+            "brier": 0.2471186319653933,
+            "log_loss": 0.6883983431263301,
+            "ece_5_confidence_bins": 0.11717362025614017,
+            "calibration_intercept_diagnostic": -0.025665116031359264,
+            "calibration_slope_diagnostic": 0.6160492222954344,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 36,
+                "accuracy": 0.6388888888888888,
+                "mean_confidence": 0.5437686064924339
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 11,
+                "accuracy": 0.45454545454545453,
+                "mean_confidence": 0.63693724788837
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 5,
+                "accuracy": 0.6,
+                "mean_confidence": 0.7324776720549678
+              }
+            ],
+            "min_probability": 0.3648070481010872,
+            "max_probability": 0.7617949573551189
+          }
+        },
+        {
+          "month": "2023-11",
+          "raw": {
+            "n": 212,
+            "wins": 146,
+            "losses": 66,
+            "accuracy": 0.6886792452830188,
+            "brier": 0.21172677054670055,
+            "log_loss": 0.6114668522073143,
+            "ece_5_confidence_bins": 0.06154897570486903,
+            "calibration_intercept_diagnostic": -0.23748981385262818,
+            "calibration_slope_diagnostic": 1.633885245856045,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 96,
+                "accuracy": 0.6145833333333334,
+                "mean_confidence": 0.5490512633852872
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 71,
+                "accuracy": 0.676056338028169,
+                "mean_confidence": 0.6504422131678148
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 39,
+                "accuracy": 0.8461538461538461,
+                "mean_confidence": 0.7455880570975599
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 6,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8305607506434179
+              }
+            ],
+            "min_probability": 0.23829603517447026,
+            "max_probability": 0.8553080565215483
+          },
+          "calibrated": {
+            "n": 212,
+            "wins": 138,
+            "losses": 74,
+            "accuracy": 0.6509433962264151,
+            "brier": 0.21426244104146955,
+            "log_loss": 0.6183585983698765,
+            "ece_5_confidence_bins": 0.06642278713917699,
+            "calibration_intercept_diagnostic": 0.09294660737204798,
+            "calibration_slope_diagnostic": 1.7832214591908235,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 115,
+                "accuracy": 0.5304347826086957,
+                "mean_confidence": 0.5468748731242478
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 73,
+                "accuracy": 0.7671232876712328,
+                "mean_confidence": 0.6453650150828013
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 23,
+                "accuracy": 0.8695652173913043,
+                "mean_confidence": 0.7342794172235325
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8089068385972175
+              }
+            ],
+            "min_probability": 0.2226493124313988,
+            "max_probability": 0.8089068385972175
+          }
+        },
+        {
+          "month": "2023-12",
+          "raw": {
+            "n": 212,
+            "wins": 139,
+            "losses": 73,
+            "accuracy": 0.6556603773584906,
+            "brier": 0.2044927208494102,
+            "log_loss": 0.5938772485241961,
+            "ece_5_confidence_bins": 0.058748617288999876,
+            "calibration_intercept_diagnostic": -0.45905758441747224,
+            "calibration_slope_diagnostic": 1.7886613577308983,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 84,
+                "accuracy": 0.5119047619047619,
+                "mean_confidence": 0.5498441081498678
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 66,
+                "accuracy": 0.6212121212121212,
+                "mean_confidence": 0.6489417109404587
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 46,
+                "accuracy": 0.8695652173913043,
+                "mean_confidence": 0.7419217119792987
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 14,
+                "accuracy": 0.9285714285714286,
+                "mean_confidence": 0.8301796958508342
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 2,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9057183242158926
+              }
+            ],
+            "min_probability": 0.2013596875279248,
+            "max_probability": 0.9104678349776288
+          },
+          "calibrated": {
+            "n": 212,
+            "wins": 150,
+            "losses": 62,
+            "accuracy": 0.7075471698113207,
+            "brier": 0.2045732109591992,
+            "log_loss": 0.5967124209637119,
+            "ece_5_confidence_bins": 0.08996872732262846,
+            "calibration_intercept_diagnostic": -0.0974659540903273,
+            "calibration_slope_diagnostic": 1.9521618428329213,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 98,
+                "accuracy": 0.6428571428571429,
+                "mean_confidence": 0.5486528862468004
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 81,
+                "accuracy": 0.7160493827160493,
+                "mean_confidence": 0.6431762137948949
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 27,
+                "accuracy": 0.8518518518518519,
+                "mean_confidence": 0.741590935622832
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 6,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8397363960355636
+              }
+            ],
+            "min_probability": 0.1903050464872753,
+            "max_probability": 0.8743605794478443
+          }
+        },
+        {
+          "month": "2024-01",
+          "raw": {
+            "n": 226,
+            "wins": 142,
+            "losses": 84,
+            "accuracy": 0.6283185840707964,
+            "brier": 0.216440175867906,
+            "log_loss": 0.6209253010909779,
+            "ece_5_confidence_bins": 0.03856883327479273,
+            "calibration_intercept_diagnostic": -0.08932421544400057,
+            "calibration_slope_diagnostic": 1.1809124713958077,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 96,
+                "accuracy": 0.4895833333333333,
+                "mean_confidence": 0.5472448141482436
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 68,
+                "accuracy": 0.6617647058823529,
+                "mean_confidence": 0.6479991470837385
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 46,
+                "accuracy": 0.7608695652173914,
+                "mean_confidence": 0.7469437950498488
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 16,
+                "accuracy": 0.9375,
+                "mean_confidence": 0.8372243290088103
+              }
+            ],
+            "min_probability": 0.18948968042747263,
+            "max_probability": 0.887202563968386
+          },
+          "calibrated": {
+            "n": 226,
+            "wins": 153,
+            "losses": 73,
+            "accuracy": 0.6769911504424779,
+            "brier": 0.21839726969401557,
+            "log_loss": 0.6259952114729052,
+            "ece_5_confidence_bins": 0.08231477529106757,
+            "calibration_intercept_diagnostic": 0.14944395964683277,
+            "calibration_slope_diagnostic": 1.2884948262775537,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 117,
+                "accuracy": 0.6495726495726496,
+                "mean_confidence": 0.54676122057234
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 64,
+                "accuracy": 0.609375,
+                "mean_confidence": 0.6461287720149494
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 39,
+                "accuracy": 0.8461538461538461,
+                "mean_confidence": 0.7394614694500633
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 6,
+                "accuracy": 0.8333333333333334,
+                "mean_confidence": 0.8231736796098748
+              }
+            ],
+            "min_probability": 0.17987001661635982,
+            "max_probability": 0.846143720824499
+          }
+        },
+        {
+          "month": "2024-02",
+          "raw": {
+            "n": 176,
+            "wins": 109,
+            "losses": 67,
+            "accuracy": 0.6193181818181818,
+            "brier": 0.22055504701777326,
+            "log_loss": 0.6291617849381761,
+            "ece_5_confidence_bins": 0.04824358202178823,
+            "calibration_intercept_diagnostic": -0.6166281516475219,
+            "calibration_slope_diagnostic": 1.2472415032653554,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 62,
+                "accuracy": 0.46774193548387094,
+                "mean_confidence": 0.5503569620083989
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 50,
+                "accuracy": 0.58,
+                "mean_confidence": 0.6384605679803328
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 37,
+                "accuracy": 0.7567567567567568,
+                "mean_confidence": 0.7576643033737087
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 26,
+                "accuracy": 0.8461538461538461,
+                "mean_confidence": 0.8335358981166426
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9159354814971583
+              }
+            ],
+            "min_probability": 0.19110806636437053,
+            "max_probability": 0.9159354814971583
+          },
+          "calibrated": {
+            "n": 176,
+            "wins": 112,
+            "losses": 64,
+            "accuracy": 0.6363636363636364,
+            "brier": 0.21292806058014702,
+            "log_loss": 0.6128449399000462,
+            "ece_5_confidence_bins": 0.05604178504932081,
+            "calibration_intercept_diagnostic": -0.3640001122634812,
+            "calibration_slope_diagnostic": 1.3608840151470898,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 73,
+                "accuracy": 0.5342465753424658,
+                "mean_confidence": 0.5520570448476914
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 47,
+                "accuracy": 0.5531914893617021,
+                "mean_confidence": 0.6406230571036251
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 46,
+                "accuracy": 0.8260869565217391,
+                "mean_confidence": 0.7448589380322754
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 10,
+                "accuracy": 0.9,
+                "mean_confidence": 0.8282582639586714
+              }
+            ],
+            "min_probability": 0.18129427317399494,
+            "max_probability": 0.8811440923481056
+          }
+        },
+        {
+          "month": "2024-03",
+          "raw": {
+            "n": 237,
+            "wins": 151,
+            "losses": 86,
+            "accuracy": 0.6371308016877637,
+            "brier": 0.22934750562280665,
+            "log_loss": 0.6486742265577339,
+            "ece_5_confidence_bins": 0.09914821834718161,
+            "calibration_intercept_diagnostic": -0.4431073920326919,
+            "calibration_slope_diagnostic": 1.018343363269027,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 79,
+                "accuracy": 0.6075949367088608,
+                "mean_confidence": 0.5487875220499359
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 77,
+                "accuracy": 0.6623376623376623,
+                "mean_confidence": 0.647845840006082
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 54,
+                "accuracy": 0.48148148148148145,
+                "mean_confidence": 0.7461550255158409
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 26,
+                "accuracy": 0.9615384615384616,
+                "mean_confidence": 0.8325957979687798
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9084089599718438
+              }
+            ],
+            "min_probability": 0.1590567989259372,
+            "max_probability": 0.9084089599718438
+          },
+          "calibrated": {
+            "n": 237,
+            "wins": 148,
+            "losses": 89,
+            "accuracy": 0.6244725738396625,
+            "brier": 0.222421212569937,
+            "log_loss": 0.6336941364059417,
+            "ece_5_confidence_bins": 0.05904512921466929,
+            "calibration_intercept_diagnostic": -0.2371059537254701,
+            "calibration_slope_diagnostic": 1.1104177575011478,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 100,
+                "accuracy": 0.52,
+                "mean_confidence": 0.5520790380879156
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 73,
+                "accuracy": 0.5753424657534246,
+                "mean_confidence": 0.6483689196185316
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 55,
+                "accuracy": 0.8363636363636363,
+                "mean_confidence": 0.7455502726230643
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 9,
+                "accuracy": 0.8888888888888888,
+                "mean_confidence": 0.8377638136443564
+              }
+            ],
+            "min_probability": 0.15297642755267568,
+            "max_probability": 0.8718222131137814
+          }
+        },
+        {
+          "month": "2024-04",
+          "raw": {
+            "n": 116,
+            "wins": 76,
+            "losses": 40,
+            "accuracy": 0.6551724137931034,
+            "brier": 0.21610333190900624,
+            "log_loss": 0.6205270845789259,
+            "ece_5_confidence_bins": 0.029461140750600724,
+            "calibration_intercept_diagnostic": -0.2646315946634515,
+            "calibration_slope_diagnostic": 1.0330431463222782,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 39,
+                "accuracy": 0.5641025641025641,
+                "mean_confidence": 0.5559340679124636
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 27,
+                "accuracy": 0.6296296296296297,
+                "mean_confidence": 0.6386660693542096
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 29,
+                "accuracy": 0.6551724137931034,
+                "mean_confidence": 0.7441652719597297
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 19,
+                "accuracy": 0.8421052631578947,
+                "mean_confidence": 0.8373245295970335
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 2,
+                "accuracy": 1.0,
+                "mean_confidence": 0.908344860698209
+              }
+            ],
+            "min_probability": 0.21458919970670004,
+            "max_probability": 0.9120450391966277
+          },
+          "calibrated": {
+            "n": 116,
+            "wins": 76,
+            "losses": 40,
+            "accuracy": 0.6551724137931034,
+            "brier": 0.21334614176421068,
+            "log_loss": 0.6147148811150298,
+            "ece_5_confidence_bins": 0.035184209519425795,
+            "calibration_intercept_diagnostic": -0.05567776832732156,
+            "calibration_slope_diagnostic": 1.127257836128348,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 46,
+                "accuracy": 0.5217391304347826,
+                "mean_confidence": 0.55492523140002
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 35,
+                "accuracy": 0.7142857142857143,
+                "mean_confidence": 0.6509056945908216
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 28,
+                "accuracy": 0.75,
+                "mean_confidence": 0.7576080662088175
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 7,
+                "accuracy": 0.8571428571428571,
+                "mean_confidence": 0.8395026976165235
+              }
+            ],
+            "min_probability": 0.20190849195313346,
+            "max_probability": 0.8763109460295077
+          }
+        }
+      ],
+      "raw_paired_vs_control": {
+        "accuracy_delta": -0.0056864337936636256,
+        "accuracy_delta_ci95": [
+          -0.019512654764976625,
+          0.009714564607845692
+        ],
+        "brier_delta": 0.0006813726465413215,
+        "brier_delta_ci95": [
+          -0.001391605901729367,
+          0.002659873077144338
+        ],
+        "log_loss_delta": 0.0009206688794979323,
+        "log_loss_delta_ci95": [
+          -0.0037510860711319925,
+          0.005319763282934425
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "calibrated_paired_vs_control": {
+        "accuracy_delta": 0.0,
+        "accuracy_delta_ci95": [
+          -0.012979873006691442,
+          0.013321362810745162
+        ],
+        "brier_delta": 0.0015940149527248813,
+        "brier_delta_ci95": [
+          -0.0004340470481719925,
+          0.0033470120287344084
+        ],
+        "log_loss_delta": 0.003545183482999703,
+        "log_loss_delta_ci95": [
+          -0.0008979004295127768,
+          0.00746867463637973
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      }
+    },
+    {
+      "experiment": "NBA-D",
+      "evaluation_season": 2024,
+      "train_n": 833,
+      "calibration_n": 397,
+      "evaluation_n": 1231,
+      "train_last_day": "2023-02-10T00:00:00+00:00",
+      "calibration_first_day": "2023-02-11T00:00:00+00:00",
+      "calibration_last_day": "2023-04-09T00:00:00+00:00",
+      "evaluation_first_day": "2023-10-24T00:00:00+00:00",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 774,
+        "losses": 457,
+        "accuracy": 0.628757108042242,
+        "brier": 0.2202538141855955,
+        "log_loss": 0.6297924291113552,
+        "ece_5_confidence_bins": 0.022775178312697878,
+        "calibration_intercept_diagnostic": -0.24592783369386462,
+        "calibration_slope_diagnostic": 1.097044857050242,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 470,
+            "accuracy": 0.5085106382978724,
+            "mean_confidence": 0.548603435525541
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 372,
+            "accuracy": 0.6344086021505376,
+            "mean_confidence": 0.6463763321131316
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 264,
+            "accuracy": 0.7348484848484849,
+            "mean_confidence": 0.7459079144070088
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 115,
+            "accuracy": 0.8434782608695652,
+            "mean_confidence": 0.8373506755602844
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 10,
+            "accuracy": 0.8,
+            "mean_confidence": 0.911627254582424
+          }
+        ],
+        "min_probability": 0.15023917265316805,
+        "max_probability": 0.9254643122679281
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 804,
+        "losses": 427,
+        "accuracy": 0.6531275385865151,
+        "brier": 0.21881042992727168,
+        "log_loss": 0.627229371077251,
+        "ece_5_confidence_bins": 0.032438593032221394,
+        "calibration_intercept_diagnostic": -0.05258207030620445,
+        "calibration_slope_diagnostic": 1.2835592170231656,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 595,
+            "accuracy": 0.584873949579832,
+            "mean_confidence": 0.546820529577935
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 391,
+            "accuracy": 0.659846547314578,
+            "mean_confidence": 0.6464838418230395
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 203,
+            "accuracy": 0.7881773399014779,
+            "mean_confidence": 0.7444253657836463
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 42,
+            "accuracy": 0.9047619047619048,
+            "mean_confidence": 0.8289606064660836
+          }
+        ],
+        "min_probability": 0.16351572520635746,
+        "max_probability": 0.8811013966743777
+      },
+      "training_seconds": 0.006909251998877153,
+      "inference_seconds": 0.00289750900992658,
+      "monthly": [
+        {
+          "month": "2023-10",
+          "raw": {
+            "n": 52,
+            "wins": 29,
+            "losses": 23,
+            "accuracy": 0.5576923076923077,
+            "brier": 0.25990185257951154,
+            "log_loss": 0.7244520972048148,
+            "ece_5_confidence_bins": 0.090148471352076,
+            "calibration_intercept_diagnostic": -0.006592498718651099,
+            "calibration_slope_diagnostic": 0.21827763874328332,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 27,
+                "accuracy": 0.5555555555555556,
+                "mean_confidence": 0.54020004762588
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 14,
+                "accuracy": 0.5714285714285714,
+                "mean_confidence": 0.6414148970675064
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 8,
+                "accuracy": 0.5,
+                "mean_confidence": 0.7496593019619355
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 2,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8119797228300046
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 0.0,
+                "mean_confidence": 0.9199982672261469
+              }
+            ],
+            "min_probability": 0.2625722455081154,
+            "max_probability": 0.9199982672261469
+          },
+          "calibrated": {
+            "n": 52,
+            "wins": 29,
+            "losses": 23,
+            "accuracy": 0.5576923076923077,
+            "brier": 0.254061175171352,
+            "log_loss": 0.7077092288527544,
+            "ece_5_confidence_bins": 0.10567869723677556,
+            "calibration_intercept_diagnostic": 0.031917262905536835,
+            "calibration_slope_diagnostic": 0.2551464560484704,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 36,
+                "accuracy": 0.5833333333333334,
+                "mean_confidence": 0.5487393773917942
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 9,
+                "accuracy": 0.3333333333333333,
+                "mean_confidence": 0.642262275160377
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 6,
+                "accuracy": 0.8333333333333334,
+                "mean_confidence": 0.7340848409269465
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 1,
+                "accuracy": 0.0,
+                "mean_confidence": 0.8740584115352054
+              }
+            ],
+            "min_probability": 0.2623610276087622,
+            "max_probability": 0.8740584115352054
+          }
+        },
+        {
+          "month": "2023-11",
+          "raw": {
+            "n": 212,
+            "wins": 139,
+            "losses": 73,
+            "accuracy": 0.6556603773584906,
+            "brier": 0.214173411659533,
+            "log_loss": 0.6166117704938713,
+            "ece_5_confidence_bins": 0.028169773850176726,
+            "calibration_intercept_diagnostic": -0.1542861891994962,
+            "calibration_slope_diagnostic": 1.356621018577312,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 91,
+                "accuracy": 0.5494505494505495,
+                "mean_confidence": 0.547272963540895
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 60,
+                "accuracy": 0.6333333333333333,
+                "mean_confidence": 0.646035063305542
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 53,
+                "accuracy": 0.8301886792452831,
+                "mean_confidence": 0.7414687430270278
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 8,
+                "accuracy": 0.875,
+                "mean_confidence": 0.8363035849301419
+              }
+            ],
+            "min_probability": 0.1967544445740902,
+            "max_probability": 0.8622644663941644
+          },
+          "calibrated": {
+            "n": 212,
+            "wins": 135,
+            "losses": 77,
+            "accuracy": 0.6367924528301887,
+            "brier": 0.216826508680953,
+            "log_loss": 0.6238131820023736,
+            "ece_5_confidence_bins": 0.06044433564218623,
+            "calibration_intercept_diagnostic": 0.08483066653958057,
+            "calibration_slope_diagnostic": 1.5853962195767126,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 112,
+                "accuracy": 0.5178571428571429,
+                "mean_confidence": 0.5441382446124449
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 73,
+                "accuracy": 0.7671232876712328,
+                "mean_confidence": 0.6445052456400651
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 24,
+                "accuracy": 0.75,
+                "mean_confidence": 0.736176140192501
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 3,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8040579813685209
+              }
+            ],
+            "min_probability": 0.20529018678326696,
+            "max_probability": 0.8049323785223863
+          }
+        },
+        {
+          "month": "2023-12",
+          "raw": {
+            "n": 212,
+            "wins": 139,
+            "losses": 73,
+            "accuracy": 0.6556603773584906,
+            "brier": 0.2072999715134788,
+            "log_loss": 0.5991243397597453,
+            "ece_5_confidence_bins": 0.04201729705859515,
+            "calibration_intercept_diagnostic": -0.33810269868184617,
+            "calibration_slope_diagnostic": 1.570177527426164,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 76,
+                "accuracy": 0.5,
+                "mean_confidence": 0.5442055613702526
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 76,
+                "accuracy": 0.6710526315789473,
+                "mean_confidence": 0.645162776277278
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 42,
+                "accuracy": 0.7857142857142857,
+                "mean_confidence": 0.7417289895208343
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 16,
+                "accuracy": 0.9375,
+                "mean_confidence": 0.8393128971028507
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 2,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9189803885616177
+              }
+            ],
+            "min_probability": 0.19175320793049125,
+            "max_probability": 0.9254643122679281
+          },
+          "calibrated": {
+            "n": 212,
+            "wins": 150,
+            "losses": 62,
+            "accuracy": 0.7075471698113207,
+            "brier": 0.20859685019775204,
+            "log_loss": 0.6048781380629231,
+            "ece_5_confidence_bins": 0.09453247225413432,
+            "calibration_intercept_diagnostic": -0.06125900925511755,
+            "calibration_slope_diagnostic": 1.8367252921874868,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 111,
+                "accuracy": 0.6846846846846847,
+                "mean_confidence": 0.548727102244283
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 73,
+                "accuracy": 0.6575342465753424,
+                "mean_confidence": 0.6508233263942409
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 21,
+                "accuracy": 0.9047619047619048,
+                "mean_confidence": 0.7477570195670515
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 7,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8339153279029207
+              }
+            ],
+            "min_probability": 0.20086880937268353,
+            "max_probability": 0.8811013966743777
+          }
+        },
+        {
+          "month": "2024-01",
+          "raw": {
+            "n": 226,
+            "wins": 146,
+            "losses": 80,
+            "accuracy": 0.6460176991150443,
+            "brier": 0.2177726420308786,
+            "log_loss": 0.6241550374600985,
+            "ece_5_confidence_bins": 0.01791424206686896,
+            "calibration_intercept_diagnostic": -0.022335597154175595,
+            "calibration_slope_diagnostic": 1.0372477377373546,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 93,
+                "accuracy": 0.5698924731182796,
+                "mean_confidence": 0.5474845095353303
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 64,
+                "accuracy": 0.625,
+                "mean_confidence": 0.6465611051878378
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 45,
+                "accuracy": 0.7333333333333333,
+                "mean_confidence": 0.7403194174927024
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 23,
+                "accuracy": 0.8260869565217391,
+                "mean_confidence": 0.8335540103647311
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9013486636839423
+              }
+            ],
+            "min_probability": 0.1734712255257067,
+            "max_probability": 0.9013486636839423
+          },
+          "calibrated": {
+            "n": 226,
+            "wins": 150,
+            "losses": 76,
+            "accuracy": 0.6637168141592921,
+            "brier": 0.2200092043661168,
+            "log_loss": 0.6294359695518839,
+            "ece_5_confidence_bins": 0.04682501019881268,
+            "calibration_intercept_diagnostic": 0.16039757897799295,
+            "calibration_slope_diagnostic": 1.2138273813750917,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 114,
+                "accuracy": 0.6140350877192983,
+                "mean_confidence": 0.5463427917161462
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 69,
+                "accuracy": 0.6521739130434783,
+                "mean_confidence": 0.6459785111682564
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 36,
+                "accuracy": 0.7777777777777778,
+                "mean_confidence": 0.7457925922716053
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 7,
+                "accuracy": 1.0,
+                "mean_confidence": 0.816202692434312
+              }
+            ],
+            "min_probability": 0.1845733129370584,
+            "max_probability": 0.8507710609548684
+          }
+        },
+        {
+          "month": "2024-02",
+          "raw": {
+            "n": 176,
+            "wins": 104,
+            "losses": 72,
+            "accuracy": 0.5909090909090909,
+            "brier": 0.22216244478179759,
+            "log_loss": 0.6337965220663648,
+            "ece_5_confidence_bins": 0.07864469818130033,
+            "calibration_intercept_diagnostic": -0.5545516012544416,
+            "calibration_slope_diagnostic": 1.13901206553544,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 66,
+                "accuracy": 0.42424242424242425,
+                "mean_confidence": 0.548236828235209
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 46,
+                "accuracy": 0.6086956521739131,
+                "mean_confidence": 0.644237075900595
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 34,
+                "accuracy": 0.6764705882352942,
+                "mean_confidence": 0.7535300312195685
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 28,
+                "accuracy": 0.8571428571428571,
+                "mean_confidence": 0.8364741013143032
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 2,
+                "accuracy": 0.5,
+                "mean_confidence": 0.9120922501464308
+              }
+            ],
+            "min_probability": 0.1926399119255167,
+            "max_probability": 0.9232975679772483
+          },
+          "calibrated": {
+            "n": 176,
+            "wins": 115,
+            "losses": 61,
+            "accuracy": 0.6534090909090909,
+            "brier": 0.21564128219728237,
+            "log_loss": 0.6197071315461025,
+            "ece_5_confidence_bins": 0.056977145463951315,
+            "calibration_intercept_diagnostic": -0.35339345832648883,
+            "calibration_slope_diagnostic": 1.3319206488313926,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 76,
+                "accuracy": 0.5789473684210527,
+                "mean_confidence": 0.5434736874240472
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 53,
+                "accuracy": 0.5849056603773585,
+                "mean_confidence": 0.6486713958560977
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 38,
+                "accuracy": 0.8421052631578947,
+                "mean_confidence": 0.7525662040938418
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 9,
+                "accuracy": 0.8888888888888888,
+                "mean_confidence": 0.8277878198804633
+              }
+            ],
+            "min_probability": 0.20165378064976267,
+            "max_probability": 0.8782966083026514
+          }
+        },
+        {
+          "month": "2024-03",
+          "raw": {
+            "n": 237,
+            "wins": 143,
+            "losses": 94,
+            "accuracy": 0.6033755274261603,
+            "brier": 0.2307310089310075,
+            "log_loss": 0.6518705310611366,
+            "ece_5_confidence_bins": 0.0693708150436938,
+            "calibration_intercept_diagnostic": -0.3860647845846905,
+            "calibration_slope_diagnostic": 0.9507772293317417,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 81,
+                "accuracy": 0.49382716049382713,
+                "mean_confidence": 0.5527833059494405
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 80,
+                "accuracy": 0.6,
+                "mean_confidence": 0.6488327917829775
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 52,
+                "accuracy": 0.6346153846153846,
+                "mean_confidence": 0.7496062102644068
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 22,
+                "accuracy": 0.9090909090909091,
+                "mean_confidence": 0.8369422688241808
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 2,
+                "accuracy": 1.0,
+                "mean_confidence": 0.903990489402313
+              }
+            ],
+            "min_probability": 0.15023917265316805,
+            "max_probability": 0.9057858552273188
+          },
+          "calibrated": {
+            "n": 237,
+            "wins": 147,
+            "losses": 90,
+            "accuracy": 0.620253164556962,
+            "brier": 0.22476803488248462,
+            "log_loss": 0.6390348870106268,
+            "ece_5_confidence_bins": 0.022812175666845208,
+            "calibration_intercept_diagnostic": -0.21818961629400105,
+            "calibration_slope_diagnostic": 1.1111406979109921,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 104,
+                "accuracy": 0.5480769230769231,
+                "mean_confidence": 0.5494108871031422
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 74,
+                "accuracy": 0.5945945945945946,
+                "mean_confidence": 0.6436920522371405
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 51,
+                "accuracy": 0.7647058823529411,
+                "mean_confidence": 0.7394078726612088
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 8,
+                "accuracy": 0.875,
+                "mean_confidence": 0.8319571231889026
+              }
+            ],
+            "min_probability": 0.16351572520635746,
+            "max_probability": 0.8562156898612985
+          }
+        },
+        {
+          "month": "2024-04",
+          "raw": {
+            "n": 116,
+            "wins": 74,
+            "losses": 42,
+            "accuracy": 0.6379310344827587,
+            "brier": 0.21779944136578683,
+            "log_loss": 0.6272963241078399,
+            "ece_5_confidence_bins": 0.10886802762494469,
+            "calibration_intercept_diagnostic": -0.2278181830396126,
+            "calibration_slope_diagnostic": 0.951673914358827,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 36,
+                "accuracy": 0.4166666666666667,
+                "mean_confidence": 0.5617114786814065
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 32,
+                "accuracy": 0.71875,
+                "mean_confidence": 0.6486335195514704
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 30,
+                "accuracy": 0.8,
+                "mean_confidence": 0.7519345421687081
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 16,
+                "accuracy": 0.625,
+                "mean_confidence": 0.8466366388352922
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 2,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9123996793467137
+              }
+            ],
+            "min_probability": 0.21847546283687197,
+            "max_probability": 0.9158382092985748
+          },
+          "calibrated": {
+            "n": 116,
+            "wins": 78,
+            "losses": 38,
+            "accuracy": 0.6724137931034483,
+            "brier": 0.21560117179881652,
+            "log_loss": 0.6212384788754448,
+            "ece_5_confidence_bins": 0.06455515041309774,
+            "calibration_intercept_diagnostic": -0.059933367185320274,
+            "calibration_slope_diagnostic": 1.1130185793840301,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 42,
+                "accuracy": 0.5238095238095238,
+                "mean_confidence": 0.548228452582441
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 40,
+                "accuracy": 0.775,
+                "mean_confidence": 0.6462630700332359
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 27,
+                "accuracy": 0.7037037037037037,
+                "mean_confidence": 0.7476616611083325
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 7,
+                "accuracy": 0.8571428571428571,
+                "mean_confidence": 0.839077087019818
+              }
+            ],
+            "min_probability": 0.2243347580973703,
+            "max_probability": 0.8687683366209143
+          }
+        }
+      ],
+      "raw_paired_vs_control": {
+        "accuracy_delta": -0.020308692120227456,
+        "accuracy_delta_ci95": [
+          -0.036292803219886594,
+          -0.004057549539197795
+        ],
+        "brier_delta": 0.0028307055454869987,
+        "brier_delta_ci95": [
+          0.0002741536205550727,
+          0.0052027629963757845
+        ],
+        "log_loss_delta": 0.006258314335485515,
+        "log_loss_delta_ci95": [
+          0.0008881776580529745,
+          0.011566922807154998
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "calibrated_paired_vs_control": {
+        "accuracy_delta": -0.0032493907392363575,
+        "accuracy_delta_ci95": [
+          -0.018795158588973033,
+          0.013460063067952853
+        ],
+        "brier_delta": 0.004369978167552094,
+        "brier_delta_ci95": [
+          0.0019674115429092463,
+          0.0065459798207370586
+        ],
+        "log_loss_delta": 0.009962341973633104,
+        "log_loss_delta_ci95": [
+          0.0045338572175187995,
+          0.014751683289751936
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      }
+    },
+    {
+      "experiment": "NBA-A",
+      "evaluation_season": 2025,
+      "train_n": 2073,
+      "calibration_n": 388,
+      "evaluation_n": 1231,
+      "train_last_day": "2024-02-24T00:00:00+00:00",
+      "calibration_first_day": "2024-02-25T00:00:00+00:00",
+      "calibration_last_day": "2024-04-14T00:00:00+00:00",
+      "evaluation_first_day": "2024-10-22T00:00:00+00:00",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 818,
+        "losses": 413,
+        "accuracy": 0.6645004061738424,
+        "brier": 0.2124099213032052,
+        "log_loss": 0.6122969268155946,
+        "ece_5_confidence_bins": 0.012492821922029364,
+        "calibration_intercept_diagnostic": -0.13467805304238367,
+        "calibration_slope_diagnostic": 1.0013725461579839,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 404,
+            "accuracy": 0.5594059405940595,
+            "mean_confidence": 0.5521152498434085
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 369,
+            "accuracy": 0.6341463414634146,
+            "mean_confidence": 0.6504554818314652
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 267,
+            "accuracy": 0.7340823970037453,
+            "mean_confidence": 0.7477718046425751
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 164,
+            "accuracy": 0.8292682926829268,
+            "mean_confidence": 0.8393889360695371
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 27,
+            "accuracy": 0.9629629629629629,
+            "mean_confidence": 0.9222113121491523
+          }
+        ],
+        "min_probability": 0.0738960472337367,
+        "max_probability": 0.9511247579742311
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 814,
+        "losses": 417,
+        "accuracy": 0.661251015434606,
+        "brier": 0.21338092564262942,
+        "log_loss": 0.6147635717979945,
+        "ece_5_confidence_bins": 0.019560085758633376,
+        "calibration_intercept_diagnostic": 0.16995217565754178,
+        "calibration_slope_diagnostic": 1.162829316762548,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 493,
+            "accuracy": 0.565922920892495,
+            "mean_confidence": 0.5471044770151993
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 381,
+            "accuracy": 0.6719160104986877,
+            "mean_confidence": 0.6481110545070106
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 274,
+            "accuracy": 0.7445255474452555,
+            "mean_confidence": 0.7424782381375742
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 77,
+            "accuracy": 0.8961038961038961,
+            "mean_confidence": 0.8359564327041639
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 6,
+            "accuracy": 1.0,
+            "mean_confidence": 0.9101721545903513
+          }
+        ],
+        "min_probability": 0.0802440705610567,
+        "max_probability": 0.9083902225256374
+      },
+      "training_seconds": 0.008676546989590861,
+      "inference_seconds": 0.0026793339930009097,
+      "monthly": [
+        {
+          "month": "2024-10",
+          "raw": {
+            "n": 67,
+            "wins": 46,
+            "losses": 21,
+            "accuracy": 0.6865671641791045,
+            "brier": 0.21896124691289043,
+            "log_loss": 0.6280051076903794,
+            "ece_5_confidence_bins": 0.07926047357140095,
+            "calibration_intercept_diagnostic": -0.15809820624665216,
+            "calibration_slope_diagnostic": 1.0242576931802878,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 27,
+                "accuracy": 0.6666666666666666,
+                "mean_confidence": 0.5487420842952991
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 20,
+                "accuracy": 0.6,
+                "mean_confidence": 0.6429515224964297
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 11,
+                "accuracy": 0.8181818181818182,
+                "mean_confidence": 0.7446525200098667
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 9,
+                "accuracy": 0.7777777777777778,
+                "mean_confidence": 0.8287372528263199
+              }
+            ],
+            "min_probability": 0.1584568658284917,
+            "max_probability": 0.8421253883786358
+          },
+          "calibrated": {
+            "n": 67,
+            "wins": 42,
+            "losses": 25,
+            "accuracy": 0.6268656716417911,
+            "brier": 0.21998145498675142,
+            "log_loss": 0.6288760047690838,
+            "ece_5_confidence_bins": 0.023715141341917483,
+            "calibration_intercept_diagnostic": 0.1533541504618128,
+            "calibration_slope_diagnostic": 1.1888629195951532,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 35,
+                "accuracy": 0.5428571428571428,
+                "mean_confidence": 0.5481099102605054
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 16,
+                "accuracy": 0.625,
+                "mean_confidence": 0.6607270739930361
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 14,
+                "accuracy": 0.7857142857142857,
+                "mean_confidence": 0.7491304427859538
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 2,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8393696870472214
+              }
+            ],
+            "min_probability": 0.1545012094062145,
+            "max_probability": 0.7648883507173434
+          }
+        },
+        {
+          "month": "2024-11",
+          "raw": {
+            "n": 222,
+            "wins": 147,
+            "losses": 75,
+            "accuracy": 0.6621621621621622,
+            "brier": 0.21423493599651655,
+            "log_loss": 0.6162545308892283,
+            "ece_5_confidence_bins": 0.02662308096406511,
+            "calibration_intercept_diagnostic": 0.0734339400750966,
+            "calibration_slope_diagnostic": 0.9311314052711659,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 64,
+                "accuracy": 0.5625,
+                "mean_confidence": 0.552028856748433
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 73,
+                "accuracy": 0.6027397260273972,
+                "mean_confidence": 0.6556624062554138
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 59,
+                "accuracy": 0.7457627118644068,
+                "mean_confidence": 0.7437636094703695
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 25,
+                "accuracy": 0.88,
+                "mean_confidence": 0.8333840676171447
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.906530201542629
+              }
+            ],
+            "min_probability": 0.12203076882811233,
+            "max_probability": 0.906530201542629
+          },
+          "calibrated": {
+            "n": 222,
+            "wins": 146,
+            "losses": 76,
+            "accuracy": 0.6576576576576577,
+            "brier": 0.21991637060061361,
+            "log_loss": 0.629950789079503,
+            "ece_5_confidence_bins": 0.04321329551428556,
+            "calibration_intercept_diagnostic": 0.35660786040334924,
+            "calibration_slope_diagnostic": 1.0815423039140377,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 82,
+                "accuracy": 0.5853658536585366,
+                "mean_confidence": 0.552919272330249
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 80,
+                "accuracy": 0.6875,
+                "mean_confidence": 0.6403774350862343
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 56,
+                "accuracy": 0.6964285714285714,
+                "mean_confidence": 0.7412189277316247
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 4,
+                "accuracy": 1.0,
+                "mean_confidence": 0.836333302705106
+              }
+            ],
+            "min_probability": 0.12334389471862385,
+            "max_probability": 0.8448125336517636
+          }
+        },
+        {
+          "month": "2024-12",
+          "raw": {
+            "n": 192,
+            "wins": 128,
+            "losses": 64,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.21245971460681057,
+            "log_loss": 0.6118654016813417,
+            "ece_5_confidence_bins": 0.026396639790632684,
+            "calibration_intercept_diagnostic": -0.2804142472693343,
+            "calibration_slope_diagnostic": 1.0708153533540414,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 65,
+                "accuracy": 0.5692307692307692,
+                "mean_confidence": 0.557702948722926
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 56,
+                "accuracy": 0.625,
+                "mean_confidence": 0.6427774574113334
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 44,
+                "accuracy": 0.7727272727272727,
+                "mean_confidence": 0.747063472873747
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 21,
+                "accuracy": 0.7619047619047619,
+                "mean_confidence": 0.841784695987799
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 6,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9138961529236526
+              }
+            ],
+            "min_probability": 0.08447639421474913,
+            "max_probability": 0.9316268958079394
+          },
+          "calibrated": {
+            "n": 192,
+            "wins": 123,
+            "losses": 69,
+            "accuracy": 0.640625,
+            "brier": 0.21026742303987292,
+            "log_loss": 0.6072878366437848,
+            "ece_5_confidence_bins": 0.049255026878222724,
+            "calibration_intercept_diagnostic": 0.04530694331043777,
+            "calibration_slope_diagnostic": 1.2435479459510663,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 79,
+                "accuracy": 0.4810126582278481,
+                "mean_confidence": 0.5375462721972759
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 55,
+                "accuracy": 0.7090909090909091,
+                "mean_confidence": 0.6461060602695228
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 42,
+                "accuracy": 0.7619047619047619,
+                "mean_confidence": 0.739297833276134
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 15,
+                "accuracy": 0.8666666666666667,
+                "mean_confidence": 0.8341883345453873
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9100230123638434
+              }
+            ],
+            "min_probability": 0.08997698763615657,
+            "max_probability": 0.8794491453099651
+          }
+        },
+        {
+          "month": "2025-01",
+          "raw": {
+            "n": 224,
+            "wins": 143,
+            "losses": 81,
+            "accuracy": 0.6383928571428571,
+            "brier": 0.22653261663110255,
+            "log_loss": 0.641962441450845,
+            "ece_5_confidence_bins": 0.051284500374868355,
+            "calibration_intercept_diagnostic": -0.09761949891525264,
+            "calibration_slope_diagnostic": 0.8123964471041323,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 80,
+                "accuracy": 0.575,
+                "mean_confidence": 0.551964527785471
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 64,
+                "accuracy": 0.65625,
+                "mean_confidence": 0.6485098743139106
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 47,
+                "accuracy": 0.574468085106383,
+                "mean_confidence": 0.7505849266296648
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 28,
+                "accuracy": 0.8214285714285714,
+                "mean_confidence": 0.837995331247144
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 5,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9183677127231604
+              }
+            ],
+            "min_probability": 0.10472272685510255,
+            "max_probability": 0.931465746024697
+          },
+          "calibrated": {
+            "n": 224,
+            "wins": 142,
+            "losses": 82,
+            "accuracy": 0.6339285714285714,
+            "brier": 0.2253234153850924,
+            "log_loss": 0.6396965849966373,
+            "ece_5_confidence_bins": 0.057625345443328584,
+            "calibration_intercept_diagnostic": 0.1499020446472136,
+            "calibration_slope_diagnostic": 0.9442570306232513,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 98,
+                "accuracy": 0.5918367346938775,
+                "mean_confidence": 0.5470190788615713
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 63,
+                "accuracy": 0.6031746031746031,
+                "mean_confidence": 0.6504170253434974
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 46,
+                "accuracy": 0.6521739130434783,
+                "mean_confidence": 0.7331148270705015
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 17,
+                "accuracy": 0.9411764705882353,
+                "mean_confidence": 0.8343298549496362
+              }
+            ],
+            "min_probability": 0.10816156602591125,
+            "max_probability": 0.8792182482703226
+          }
+        },
+        {
+          "month": "2025-02",
+          "raw": {
+            "n": 173,
+            "wins": 112,
+            "losses": 61,
+            "accuracy": 0.6473988439306358,
+            "brier": 0.20755086141409612,
+            "log_loss": 0.6045314859129973,
+            "ece_5_confidence_bins": 0.05419105889540113,
+            "calibration_intercept_diagnostic": -0.07494520497025416,
+            "calibration_slope_diagnostic": 1.0378654755991723,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 62,
+                "accuracy": 0.4838709677419355,
+                "mean_confidence": 0.5550475198342887
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 45,
+                "accuracy": 0.6222222222222222,
+                "mean_confidence": 0.6507909161577328
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 41,
+                "accuracy": 0.8048780487804879,
+                "mean_confidence": 0.7502592404761331
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 23,
+                "accuracy": 0.8695652173913043,
+                "mean_confidence": 0.844163017056177
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 2,
+                "accuracy": 0.5,
+                "mean_confidence": 0.9264469919470261
+              }
+            ],
+            "min_probability": 0.12688976031233973,
+            "max_probability": 0.9278986967226804
+          },
+          "calibrated": {
+            "n": 173,
+            "wins": 112,
+            "losses": 61,
+            "accuracy": 0.6473988439306358,
+            "brier": 0.2111585593893537,
+            "log_loss": 0.6117309855967874,
+            "ece_5_confidence_bins": 0.053100011512436596,
+            "calibration_intercept_diagnostic": 0.24076075488060475,
+            "calibration_slope_diagnostic": 1.2052342235207385,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 63,
+                "accuracy": 0.49206349206349204,
+                "mean_confidence": 0.5427719364235726
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 63,
+                "accuracy": 0.6507936507936508,
+                "mean_confidence": 0.6498105195602387
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 35,
+                "accuracy": 0.8857142857142857,
+                "mean_confidence": 0.7459784052558943
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 12,
+                "accuracy": 0.75,
+                "mean_confidence": 0.8365814094348165
+              }
+            ],
+            "min_probability": 0.12755657303330745,
+            "max_probability": 0.8741381484166336
+          }
+        },
+        {
+          "month": "2025-03",
+          "raw": {
+            "n": 245,
+            "wins": 165,
+            "losses": 80,
+            "accuracy": 0.673469387755102,
+            "brier": 0.20554173430708936,
+            "log_loss": 0.597419140229961,
+            "ece_5_confidence_bins": 0.01839053874123351,
+            "calibration_intercept_diagnostic": -0.13910085758951501,
+            "calibration_slope_diagnostic": 1.0770150795353801,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 71,
+                "accuracy": 0.5352112676056338,
+                "mean_confidence": 0.5487894336946013
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 85,
+                "accuracy": 0.6352941176470588,
+                "mean_confidence": 0.6536140940542368
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 44,
+                "accuracy": 0.7727272727272727,
+                "mean_confidence": 0.7473303136669492
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 39,
+                "accuracy": 0.8461538461538461,
+                "mean_confidence": 0.8362632997825872
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 6,
+                "accuracy": 1.0,
+                "mean_confidence": 0.919793883742991
+              }
+            ],
+            "min_probability": 0.08046562749086533,
+            "max_probability": 0.9442040675374628
+          },
+          "calibrated": {
+            "n": 245,
+            "wins": 172,
+            "losses": 73,
+            "accuracy": 0.7020408163265306,
+            "brier": 0.20754675078302426,
+            "log_loss": 0.6023823032932281,
+            "ece_5_confidence_bins": 0.05515944415103863,
+            "calibration_intercept_diagnostic": 0.18851375627939124,
+            "calibration_slope_diagnostic": 1.2502081506471283,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 94,
+                "accuracy": 0.6382978723404256,
+                "mean_confidence": 0.5503444810800517
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 79,
+                "accuracy": 0.6582278481012658,
+                "mean_confidence": 0.6499281002631924
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 53,
+                "accuracy": 0.8113207547169812,
+                "mean_confidence": 0.7440790252853057
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 18,
+                "accuracy": 0.8888888888888888,
+                "mean_confidence": 0.8366308425703355
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9136915342912386
+              }
+            ],
+            "min_probability": 0.08630846570876137,
+            "max_probability": 0.8978731365966349
+          }
+        },
+        {
+          "month": "2025-04",
+          "raw": {
+            "n": 108,
+            "wins": 77,
+            "losses": 31,
+            "accuracy": 0.7129629629629629,
+            "brier": 0.19857831972319587,
+            "log_loss": 0.5798452630577495,
+            "ece_5_confidence_bins": 0.05891405967120664,
+            "calibration_intercept_diagnostic": -0.45636555160626446,
+            "calibration_slope_diagnostic": 1.145987550721735,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 35,
+                "accuracy": 0.6,
+                "mean_confidence": 0.5463950833426795
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 26,
+                "accuracy": 0.7307692307692307,
+                "mean_confidence": 0.6520279960155315
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 21,
+                "accuracy": 0.7142857142857143,
+                "mean_confidence": 0.7519235305619468
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 19,
+                "accuracy": 0.7894736842105263,
+                "mean_confidence": 0.8523780302664109
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 7,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9351860655678242
+              }
+            ],
+            "min_probability": 0.0738960472337367,
+            "max_probability": 0.9511247579742311
+          },
+          "calibrated": {
+            "n": 108,
+            "wins": 77,
+            "losses": 31,
+            "accuracy": 0.7129629629629629,
+            "brier": 0.19341252520845215,
+            "log_loss": 0.569312637946429,
+            "ece_5_confidence_bins": 0.10559596580110801,
+            "calibration_intercept_diagnostic": -0.10735528100422376,
+            "calibration_slope_diagnostic": 1.330618515000681,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 42,
+                "accuracy": 0.5952380952380952,
+                "mean_confidence": 0.5523390840492006
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 25,
+                "accuracy": 0.84,
+                "mean_confidence": 0.6533598084732958
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 28,
+                "accuracy": 0.6428571428571429,
+                "mean_confidence": 0.7544188403858145
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 9,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8388675668330325
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 4,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9093295952217564
+              }
+            ],
+            "min_probability": 0.0802440705610567,
+            "max_probability": 0.9083902225256374
+          }
+        }
+      ],
+      "raw_paired_vs_control": {
+        "accuracy_delta": 0.0,
+        "accuracy_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "brier_delta": 0.0,
+        "brier_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "log_loss_delta": 0.0,
+        "log_loss_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "calibrated_paired_vs_control": {
+        "accuracy_delta": 0.0,
+        "accuracy_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "brier_delta": 0.0,
+        "brier_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "log_loss_delta": 0.0,
+        "log_loss_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      }
+    },
+    {
+      "experiment": "NBA-B",
+      "evaluation_season": 2025,
+      "train_n": 2073,
+      "calibration_n": 388,
+      "evaluation_n": 1231,
+      "train_last_day": "2024-02-24T00:00:00+00:00",
+      "calibration_first_day": "2024-02-25T00:00:00+00:00",
+      "calibration_last_day": "2024-04-14T00:00:00+00:00",
+      "evaluation_first_day": "2024-10-22T00:00:00+00:00",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 819,
+        "losses": 412,
+        "accuracy": 0.6653127538586515,
+        "brier": 0.21284245497470755,
+        "log_loss": 0.6134173902770441,
+        "ece_5_confidence_bins": 0.010363132566756141,
+        "calibration_intercept_diagnostic": -0.12815034091648028,
+        "calibration_slope_diagnostic": 0.9841628419079963,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 383,
+            "accuracy": 0.5509138381201044,
+            "mean_confidence": 0.5500531418413735
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 384,
+            "accuracy": 0.6510416666666666,
+            "mean_confidence": 0.6477633776886038
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 276,
+            "accuracy": 0.7246376811594203,
+            "mean_confidence": 0.7467440870796163
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 160,
+            "accuracy": 0.81875,
+            "mean_confidence": 0.843041871147666
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 28,
+            "accuracy": 0.9642857142857143,
+            "mean_confidence": 0.922127173937639
+          }
+        ],
+        "min_probability": 0.06616119680796892,
+        "max_probability": 0.9441204005224756
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 819,
+        "losses": 412,
+        "accuracy": 0.6653127538586515,
+        "brier": 0.2139127114034633,
+        "log_loss": 0.6160492006323388,
+        "ece_5_confidence_bins": 0.02547043389641929,
+        "calibration_intercept_diagnostic": 0.1722453175930159,
+        "calibration_slope_diagnostic": 1.1676937756680168,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 507,
+            "accuracy": 0.5739644970414202,
+            "mean_confidence": 0.5477866035934074
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 385,
+            "accuracy": 0.6753246753246753,
+            "mean_confidence": 0.6489811400201198
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 254,
+            "accuracy": 0.7559055118110236,
+            "mean_confidence": 0.7432918750588359
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 83,
+            "accuracy": 0.891566265060241,
+            "mean_confidence": 0.8365325627748986
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 2,
+            "accuracy": 1.0,
+            "mean_confidence": 0.9160049843216704
+          }
+        ],
+        "min_probability": 0.07669310431490318,
+        "max_probability": 0.893341576302054
+      },
+      "training_seconds": 0.010287208002409898,
+      "inference_seconds": 0.002985054990858771,
+      "monthly": [
+        {
+          "month": "2024-10",
+          "raw": {
+            "n": 67,
+            "wins": 44,
+            "losses": 23,
+            "accuracy": 0.6567164179104478,
+            "brier": 0.2247691272761889,
+            "log_loss": 0.6419072633302173,
+            "ece_5_confidence_bins": 0.07449906641757248,
+            "calibration_intercept_diagnostic": -0.1450793885095602,
+            "calibration_slope_diagnostic": 0.9099766347388438,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 25,
+                "accuracy": 0.6,
+                "mean_confidence": 0.5402526169332661
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 22,
+                "accuracy": 0.5909090909090909,
+                "mean_confidence": 0.6385182728458473
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 9,
+                "accuracy": 0.8888888888888888,
+                "mean_confidence": 0.7317527445807648
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 11,
+                "accuracy": 0.7272727272727273,
+                "mean_confidence": 0.8214659610842957
+              }
+            ],
+            "min_probability": 0.19267688121696905,
+            "max_probability": 0.8444009171697061
+          },
+          "calibrated": {
+            "n": 67,
+            "wins": 43,
+            "losses": 24,
+            "accuracy": 0.6417910447761194,
+            "brier": 0.2252110792824048,
+            "log_loss": 0.6405943940428539,
+            "ece_5_confidence_bins": 0.018805083026228204,
+            "calibration_intercept_diagnostic": 0.13241513678956904,
+            "calibration_slope_diagnostic": 1.0794905318442127,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 36,
+                "accuracy": 0.5555555555555556,
+                "mean_confidence": 0.54935893843751
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 13,
+                "accuracy": 0.6923076923076923,
+                "mean_confidence": 0.6499476668633168
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 16,
+                "accuracy": 0.75,
+                "mean_confidence": 0.7432254023736081
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 2,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8111057731457502
+              }
+            ],
+            "min_probability": 0.18776198003006295,
+            "max_probability": 0.7628208789825769
+          }
+        },
+        {
+          "month": "2024-11",
+          "raw": {
+            "n": 222,
+            "wins": 147,
+            "losses": 75,
+            "accuracy": 0.6621621621621622,
+            "brier": 0.21711755362196558,
+            "log_loss": 0.6220124161194915,
+            "ece_5_confidence_bins": 0.04042224529585908,
+            "calibration_intercept_diagnostic": 0.09704928591115682,
+            "calibration_slope_diagnostic": 0.8675839254149305,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 57,
+                "accuracy": 0.5789473684210527,
+                "mean_confidence": 0.5453820037695154
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 77,
+                "accuracy": 0.6493506493506493,
+                "mean_confidence": 0.649359129654173
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 65,
+                "accuracy": 0.6615384615384615,
+                "mean_confidence": 0.7469657826687401
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 22,
+                "accuracy": 0.9090909090909091,
+                "mean_confidence": 0.8443530877905187
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9171482549049275
+              }
+            ],
+            "min_probability": 0.11427145623709631,
+            "max_probability": 0.9171482549049275
+          },
+          "calibrated": {
+            "n": 222,
+            "wins": 144,
+            "losses": 78,
+            "accuracy": 0.6486486486486487,
+            "brier": 0.22225978453282333,
+            "log_loss": 0.6349909670692968,
+            "ece_5_confidence_bins": 0.028528797627690602,
+            "calibration_intercept_diagnostic": 0.36178591198717175,
+            "calibration_slope_diagnostic": 1.029634728853936,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 84,
+                "accuracy": 0.5595238095238095,
+                "mean_confidence": 0.5523349650624366
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 87,
+                "accuracy": 0.6781609195402298,
+                "mean_confidence": 0.6474120876755303
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 44,
+                "accuracy": 0.7045454545454546,
+                "mean_confidence": 0.745923466023907
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 7,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8237501055269687
+              }
+            ],
+            "min_probability": 0.12099725837001395,
+            "max_probability": 0.854331634475243
+          }
+        },
+        {
+          "month": "2024-12",
+          "raw": {
+            "n": 192,
+            "wins": 130,
+            "losses": 62,
+            "accuracy": 0.6770833333333334,
+            "brier": 0.21139262181303078,
+            "log_loss": 0.6092452158160645,
+            "ece_5_confidence_bins": 0.015919135179926658,
+            "calibration_intercept_diagnostic": -0.2658657367688082,
+            "calibration_slope_diagnostic": 1.0816825373279482,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 66,
+                "accuracy": 0.5757575757575758,
+                "mean_confidence": 0.5562039252572825
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 52,
+                "accuracy": 0.6538461538461539,
+                "mean_confidence": 0.6410863539118908
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 49,
+                "accuracy": 0.7346938775510204,
+                "mean_confidence": 0.7455902219742494
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 19,
+                "accuracy": 0.8421052631578947,
+                "mean_confidence": 0.8448990758828712
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 6,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9140966489279818
+              }
+            ],
+            "min_probability": 0.09191220005773479,
+            "max_probability": 0.9296868020954198
+          },
+          "calibrated": {
+            "n": 192,
+            "wins": 122,
+            "losses": 70,
+            "accuracy": 0.6354166666666666,
+            "brier": 0.20971606310727475,
+            "log_loss": 0.6064292502319947,
+            "ece_5_confidence_bins": 0.04841620413836164,
+            "calibration_intercept_diagnostic": 0.06428054844916936,
+            "calibration_slope_diagnostic": 1.2836609790225233,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 81,
+                "accuracy": 0.48148148148148145,
+                "mean_confidence": 0.5401105367908254
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 61,
+                "accuracy": 0.6721311475409836,
+                "mean_confidence": 0.6526542774645466
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 35,
+                "accuracy": 0.8285714285714286,
+                "mean_confidence": 0.7451415030199228
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 15,
+                "accuracy": 0.8666666666666667,
+                "mean_confidence": 0.8374119169637858
+              }
+            ],
+            "min_probability": 0.1008753958244208,
+            "max_probability": 0.8719958026284002
+          }
+        },
+        {
+          "month": "2025-01",
+          "raw": {
+            "n": 224,
+            "wins": 141,
+            "losses": 83,
+            "accuracy": 0.6294642857142857,
+            "brier": 0.2271959575273394,
+            "log_loss": 0.6430046306799522,
+            "ece_5_confidence_bins": 0.04134309227349121,
+            "calibration_intercept_diagnostic": -0.09169470456238982,
+            "calibration_slope_diagnostic": 0.7947314393109473,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 78,
+                "accuracy": 0.5512820512820513,
+                "mean_confidence": 0.5534456439742835
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 63,
+                "accuracy": 0.6031746031746031,
+                "mean_confidence": 0.6477511796283266
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 49,
+                "accuracy": 0.6326530612244898,
+                "mean_confidence": 0.7433880571589735
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 29,
+                "accuracy": 0.8275862068965517,
+                "mean_confidence": 0.8432434535803964
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 5,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9192613663875715
+              }
+            ],
+            "min_probability": 0.10267676551177672,
+            "max_probability": 0.9399422200118239
+          },
+          "calibrated": {
+            "n": 224,
+            "wins": 142,
+            "losses": 82,
+            "accuracy": 0.6339285714285714,
+            "brier": 0.22582747846918202,
+            "log_loss": 0.6402930640436155,
+            "ece_5_confidence_bins": 0.04407664359259961,
+            "calibration_intercept_diagnostic": 0.15124934568508447,
+            "calibration_slope_diagnostic": 0.9438497902515394,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 96,
+                "accuracy": 0.5729166666666666,
+                "mean_confidence": 0.5474569601089919
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 66,
+                "accuracy": 0.6515151515151515,
+                "mean_confidence": 0.6443399380333124
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 45,
+                "accuracy": 0.6222222222222222,
+                "mean_confidence": 0.735770375135041
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 17,
+                "accuracy": 0.9411764705882353,
+                "mean_confidence": 0.8325996844513345
+              }
+            ],
+            "min_probability": 0.11064708838191716,
+            "max_probability": 0.8870373874080452
+          }
+        },
+        {
+          "month": "2025-02",
+          "raw": {
+            "n": 173,
+            "wins": 110,
+            "losses": 63,
+            "accuracy": 0.6358381502890174,
+            "brier": 0.20878082740027895,
+            "log_loss": 0.6081922882405525,
+            "ece_5_confidence_bins": 0.07175031456561078,
+            "calibration_intercept_diagnostic": -0.08226670351213546,
+            "calibration_slope_diagnostic": 1.00621971793542,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 57,
+                "accuracy": 0.42105263157894735,
+                "mean_confidence": 0.5498184814441462
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 51,
+                "accuracy": 0.6274509803921569,
+                "mean_confidence": 0.6474173635341579
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 42,
+                "accuracy": 0.8333333333333334,
+                "mean_confidence": 0.7555357080212447
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 20,
+                "accuracy": 0.85,
+                "mean_confidence": 0.8487736895828318
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 3,
+                "accuracy": 0.6666666666666666,
+                "mean_confidence": 0.9209463219470622
+              }
+            ],
+            "min_probability": 0.13306160621269367,
+            "max_probability": 0.9403463263993203
+          },
+          "calibrated": {
+            "n": 173,
+            "wins": 111,
+            "losses": 62,
+            "accuracy": 0.6416184971098265,
+            "brier": 0.21212837337196894,
+            "log_loss": 0.6144103779419676,
+            "ece_5_confidence_bins": 0.06252182751953986,
+            "calibration_intercept_diagnostic": 0.22485198747036805,
+            "calibration_slope_diagnostic": 1.1938516947507205,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 72,
+                "accuracy": 0.5,
+                "mean_confidence": 0.546042258712395
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 53,
+                "accuracy": 0.6415094339622641,
+                "mean_confidence": 0.6552727018576069
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 37,
+                "accuracy": 0.8918918918918919,
+                "mean_confidence": 0.7420285429330606
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 11,
+                "accuracy": 0.7272727272727273,
+                "mean_confidence": 0.8388033112416394
+              }
+            ],
+            "min_probability": 0.13744781304859713,
+            "max_probability": 0.8876423937179907
+          }
+        },
+        {
+          "month": "2025-03",
+          "raw": {
+            "n": 245,
+            "wins": 168,
+            "losses": 77,
+            "accuracy": 0.6857142857142857,
+            "brier": 0.20409827026328173,
+            "log_loss": 0.5953660854887449,
+            "ece_5_confidence_bins": 0.024334261191637,
+            "calibration_intercept_diagnostic": -0.14107395374630782,
+            "calibration_slope_diagnostic": 1.0880668557362823,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 69,
+                "accuracy": 0.5362318840579711,
+                "mean_confidence": 0.5464605843669984
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 87,
+                "accuracy": 0.6896551724137931,
+                "mean_confidence": 0.65151927637648
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 45,
+                "accuracy": 0.7555555555555555,
+                "mean_confidence": 0.7449336246632217
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 38,
+                "accuracy": 0.8157894736842105,
+                "mean_confidence": 0.8421361533947459
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 6,
+                "accuracy": 1.0,
+                "mean_confidence": 0.923478333962239
+              }
+            ],
+            "min_probability": 0.06616119680796892,
+            "max_probability": 0.9441204005224756
+          },
+          "calibrated": {
+            "n": 245,
+            "wins": 175,
+            "losses": 70,
+            "accuracy": 0.7142857142857143,
+            "brier": 0.20686741825270322,
+            "log_loss": 0.6012053892676544,
+            "ece_5_confidence_bins": 0.0706327667773701,
+            "calibration_intercept_diagnostic": 0.1910313534667145,
+            "calibration_slope_diagnostic": 1.2904537508235285,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 97,
+                "accuracy": 0.6701030927835051,
+                "mean_confidence": 0.5500562084788297
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 82,
+                "accuracy": 0.6585365853658537,
+                "mean_confidence": 0.6484982200283274
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 44,
+                "accuracy": 0.8409090909090909,
+                "mean_confidence": 0.7437577777140988
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 21,
+                "accuracy": 0.8571428571428571,
+                "mean_confidence": 0.8340007980795024
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9233068956850968
+              }
+            ],
+            "min_probability": 0.07669310431490318,
+            "max_probability": 0.893341576302054
+          }
+        },
+        {
+          "month": "2025-04",
+          "raw": {
+            "n": 108,
+            "wins": 79,
+            "losses": 29,
+            "accuracy": 0.7314814814814815,
+            "brier": 0.1958055223454236,
+            "log_loss": 0.5734461934262757,
+            "ece_5_confidence_bins": 0.08817976334184326,
+            "calibration_intercept_diagnostic": -0.46690945347547363,
+            "calibration_slope_diagnostic": 1.1866706984087858,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 31,
+                "accuracy": 0.6774193548387096,
+                "mean_confidence": 0.5533422782721956
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 32,
+                "accuracy": 0.71875,
+                "mean_confidence": 0.6514938981701616
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 17,
+                "accuracy": 0.7647058823529411,
+                "mean_confidence": 0.7499040550008204
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 21,
+                "accuracy": 0.7142857142857143,
+                "mean_confidence": 0.8471912220973737
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 7,
+                "accuracy": 1.0,
+                "mean_confidence": 0.931116702889799
+              }
+            ],
+            "min_probability": 0.08155047342327656,
+            "max_probability": 0.9434293577740264
+          },
+          "calibrated": {
+            "n": 108,
+            "wins": 82,
+            "losses": 26,
+            "accuracy": 0.7592592592592593,
+            "brier": 0.19133488796758272,
+            "log_loss": 0.5650034142898651,
+            "ece_5_confidence_bins": 0.14628996662329766,
+            "calibration_intercept_diagnostic": -0.10459763528119055,
+            "calibration_slope_diagnostic": 1.4073803978337276,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 41,
+                "accuracy": 0.7073170731707317,
+                "mean_confidence": 0.550717870063499
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 23,
+                "accuracy": 0.8695652173913043,
+                "mean_confidence": 0.6451701536712984
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 33,
+                "accuracy": 0.6666666666666666,
+                "mean_confidence": 0.74890544021809
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 10,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8587513851879258
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9087030729582439
+              }
+            ],
+            "min_probability": 0.09129692704175604,
+            "max_probability": 0.8922913035044532
+          }
+        }
+      ],
+      "raw_paired_vs_control": {
+        "accuracy_delta": 0.0008123476848090894,
+        "accuracy_delta_ci95": [
+          -0.008425333489476305,
+          0.010630312036768102
+        ],
+        "brier_delta": 0.0004325336715023302,
+        "brier_delta_ci95": [
+          -0.0009070083105413269,
+          0.0016729309321760967
+        ],
+        "log_loss_delta": 0.0011204634614495612,
+        "log_loss_delta_ci95": [
+          -0.0018213401217658104,
+          0.0038469840760885967
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "calibrated_paired_vs_control": {
+        "accuracy_delta": 0.004061738424045558,
+        "accuracy_delta_ci95": [
+          -0.007013032250683396,
+          0.0153147113904186
+        ],
+        "brier_delta": 0.0005317857608338395,
+        "brier_delta_ci95": [
+          -0.0005568691833519949,
+          0.0015535578079655342
+        ],
+        "log_loss_delta": 0.0012856288343443545,
+        "log_loss_delta_ci95": [
+          -0.001057012598074117,
+          0.003341537785591766
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      }
+    },
+    {
+      "experiment": "NBA-D",
+      "evaluation_season": 2025,
+      "train_n": 2073,
+      "calibration_n": 388,
+      "evaluation_n": 1231,
+      "train_last_day": "2024-02-24T00:00:00+00:00",
+      "calibration_first_day": "2024-02-25T00:00:00+00:00",
+      "calibration_last_day": "2024-04-14T00:00:00+00:00",
+      "evaluation_first_day": "2024-10-22T00:00:00+00:00",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 818,
+        "losses": 413,
+        "accuracy": 0.6645004061738424,
+        "brier": 0.21280862258612743,
+        "log_loss": 0.6134725936016151,
+        "ece_5_confidence_bins": 0.019323257064464937,
+        "calibration_intercept_diagnostic": -0.11513591807441925,
+        "calibration_slope_diagnostic": 0.9586989241563969,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 396,
+            "accuracy": 0.5555555555555556,
+            "mean_confidence": 0.5499275993969804
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 349,
+            "accuracy": 0.6590257879656161,
+            "mean_confidence": 0.6471883899433276
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 282,
+            "accuracy": 0.6914893617021277,
+            "mean_confidence": 0.7445211379524369
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 172,
+            "accuracy": 0.8313953488372093,
+            "mean_confidence": 0.8432637663490952
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 32,
+            "accuracy": 0.9375,
+            "mean_confidence": 0.9240413067765514
+          }
+        ],
+        "min_probability": 0.05764662784515634,
+        "max_probability": 0.9507585227802735
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 824,
+        "losses": 407,
+        "accuracy": 0.669374492282697,
+        "brier": 0.21371450682181728,
+        "log_loss": 0.6156361313610568,
+        "ece_5_confidence_bins": 0.028870252287015872,
+        "calibration_intercept_diagnostic": 0.16782877472141916,
+        "calibration_slope_diagnostic": 1.1373556894334342,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 508,
+            "accuracy": 0.5984251968503937,
+            "mean_confidence": 0.547438243430638
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 373,
+            "accuracy": 0.6568364611260054,
+            "mean_confidence": 0.6500879511907443
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 253,
+            "accuracy": 0.7430830039525692,
+            "mean_confidence": 0.7455694661493047
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 91,
+            "accuracy": 0.9010989010989011,
+            "mean_confidence": 0.8349888753443538
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 6,
+            "accuracy": 0.8333333333333334,
+            "mean_confidence": 0.9126044571317183
+          }
+        ],
+        "min_probability": 0.06889734434562392,
+        "max_probability": 0.9043560985794362
+      },
+      "training_seconds": 0.01347606499621179,
+      "inference_seconds": 0.003912597996531986,
+      "monthly": [
+        {
+          "month": "2024-10",
+          "raw": {
+            "n": 67,
+            "wins": 49,
+            "losses": 18,
+            "accuracy": 0.7313432835820896,
+            "brier": 0.222185242370135,
+            "log_loss": 0.6377251331542115,
+            "ece_5_confidence_bins": 0.12060827553935786,
+            "calibration_intercept_diagnostic": -0.13357752837507905,
+            "calibration_slope_diagnostic": 0.9276799609054998,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 29,
+                "accuracy": 0.7586206896551724,
+                "mean_confidence": 0.5449132517201882
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 17,
+                "accuracy": 0.6470588235294118,
+                "mean_confidence": 0.6494916429219754
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 10,
+                "accuracy": 0.8,
+                "mean_confidence": 0.7239971860043073
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 11,
+                "accuracy": 0.7272727272727273,
+                "mean_confidence": 0.8256229719447208
+              }
+            ],
+            "min_probability": 0.18753639881256326,
+            "max_probability": 0.8433931642563343
+          },
+          "calibrated": {
+            "n": 67,
+            "wins": 42,
+            "losses": 25,
+            "accuracy": 0.6268656716417911,
+            "brier": 0.22313832243965895,
+            "log_loss": 0.6374065792119872,
+            "ece_5_confidence_bins": 0.019305108941268745,
+            "calibration_intercept_diagnostic": 0.13979597671016863,
+            "calibration_slope_diagnostic": 1.099350484546007,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 36,
+                "accuracy": 0.5555555555555556,
+                "mean_confidence": 0.548373714296538
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 9,
+                "accuracy": 0.6666666666666666,
+                "mean_confidence": 0.6356027806383073
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 21,
+                "accuracy": 0.7142857142857143,
+                "mean_confidence": 0.7414555782852015
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8152461045040902
+              }
+            ],
+            "min_probability": 0.18475389549590987,
+            "max_probability": 0.7632161066814017
+          }
+        },
+        {
+          "month": "2024-11",
+          "raw": {
+            "n": 222,
+            "wins": 145,
+            "losses": 77,
+            "accuracy": 0.6531531531531531,
+            "brier": 0.21823692541608353,
+            "log_loss": 0.6242250881795649,
+            "ece_5_confidence_bins": 0.031558025113073276,
+            "calibration_intercept_diagnostic": 0.11316689860321917,
+            "calibration_slope_diagnostic": 0.8290952804637545,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 60,
+                "accuracy": 0.55,
+                "mean_confidence": 0.5507782021401136
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 67,
+                "accuracy": 0.6567164179104478,
+                "mean_confidence": 0.6489060431185363
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 71,
+                "accuracy": 0.6619718309859155,
+                "mean_confidence": 0.7453364281408539
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 23,
+                "accuracy": 0.8695652173913043,
+                "mean_confidence": 0.8509700954808
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9106798663048412
+              }
+            ],
+            "min_probability": 0.10335809095620146,
+            "max_probability": 0.9106798663048412
+          },
+          "calibrated": {
+            "n": 222,
+            "wins": 144,
+            "losses": 78,
+            "accuracy": 0.6486486486486487,
+            "brier": 0.22279831266533942,
+            "log_loss": 0.6358820921889434,
+            "ece_5_confidence_bins": 0.03620740992836044,
+            "calibration_intercept_diagnostic": 0.3574820489881199,
+            "calibration_slope_diagnostic": 0.982942551615306,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 82,
+                "accuracy": 0.5853658536585366,
+                "mean_confidence": 0.5500002775478254
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 88,
+                "accuracy": 0.6590909090909091,
+                "mean_confidence": 0.6514001491561334
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 44,
+                "accuracy": 0.6818181818181818,
+                "mean_confidence": 0.7513482813885876
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 8,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8247554365425507
+              }
+            ],
+            "min_probability": 0.11207509577672739,
+            "max_probability": 0.846624778895135
+          }
+        },
+        {
+          "month": "2024-12",
+          "raw": {
+            "n": 192,
+            "wins": 127,
+            "losses": 65,
+            "accuracy": 0.6614583333333334,
+            "brier": 0.21050846482432514,
+            "log_loss": 0.6075855115102876,
+            "ece_5_confidence_bins": 0.017476870404405268,
+            "calibration_intercept_diagnostic": -0.27236292507618143,
+            "calibration_slope_diagnostic": 1.0753703543339481,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 66,
+                "accuracy": 0.5606060606060606,
+                "mean_confidence": 0.5541727873419824
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 56,
+                "accuracy": 0.6071428571428571,
+                "mean_confidence": 0.6470449927883549
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 44,
+                "accuracy": 0.75,
+                "mean_confidence": 0.7539506300487681
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 21,
+                "accuracy": 0.8571428571428571,
+                "mean_confidence": 0.8510543250897816
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 5,
+                "accuracy": 1.0,
+                "mean_confidence": 0.921048681838321
+              }
+            ],
+            "min_probability": 0.07824328234986024,
+            "max_probability": 0.9352165907990746
+          },
+          "calibrated": {
+            "n": 192,
+            "wins": 128,
+            "losses": 64,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.20873129428131657,
+            "log_loss": 0.6042032011103392,
+            "ece_5_confidence_bins": 0.028521033467627945,
+            "calibration_intercept_diagnostic": 0.04499443965485649,
+            "calibration_slope_diagnostic": 1.2759484244935382,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 82,
+                "accuracy": 0.5487804878048781,
+                "mean_confidence": 0.5437091082846978
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 55,
+                "accuracy": 0.7272727272727273,
+                "mean_confidence": 0.6499687461319646
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 38,
+                "accuracy": 0.7368421052631579,
+                "mean_confidence": 0.7391168235679081
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 16,
+                "accuracy": 0.875,
+                "mean_confidence": 0.8354270483893109
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9111401789637015
+              }
+            ],
+            "min_probability": 0.08885982103629853,
+            "max_probability": 0.88095336504022
+          }
+        },
+        {
+          "month": "2025-01",
+          "raw": {
+            "n": 224,
+            "wins": 142,
+            "losses": 82,
+            "accuracy": 0.6339285714285714,
+            "brier": 0.22539888488146137,
+            "log_loss": 0.6384410136608084,
+            "ece_5_confidence_bins": 0.04719158340572131,
+            "calibration_intercept_diagnostic": -0.09951113301742767,
+            "calibration_slope_diagnostic": 0.8180352949063093,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 80,
+                "accuracy": 0.5625,
+                "mean_confidence": 0.549592016815384
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 56,
+                "accuracy": 0.6428571428571429,
+                "mean_confidence": 0.6426139514441677
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 52,
+                "accuracy": 0.5769230769230769,
+                "mean_confidence": 0.7417216005718672
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 29,
+                "accuracy": 0.8275862068965517,
+                "mean_confidence": 0.8407269124991044
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 7,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9179923404607769
+              }
+            ],
+            "min_probability": 0.11325877813711897,
+            "max_probability": 0.9502755942075869
+          },
+          "calibrated": {
+            "n": 224,
+            "wins": 141,
+            "losses": 83,
+            "accuracy": 0.6294642857142857,
+            "brier": 0.22384742012428616,
+            "log_loss": 0.6359058503471076,
+            "ece_5_confidence_bins": 0.05061359715340374,
+            "calibration_intercept_diagnostic": 0.14187286428590262,
+            "calibration_slope_diagnostic": 0.9706208540774889,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 97,
+                "accuracy": 0.5773195876288659,
+                "mean_confidence": 0.5468841296026274
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 72,
+                "accuracy": 0.5694444444444444,
+                "mean_confidence": 0.6499791419361606
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 37,
+                "accuracy": 0.7297297297297297,
+                "mean_confidence": 0.7472066215426598
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 17,
+                "accuracy": 0.9411764705882353,
+                "mean_confidence": 0.8327254099185355
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9036049140495697
+              }
+            ],
+            "min_probability": 0.1209720216547385,
+            "max_probability": 0.9036049140495697
+          }
+        },
+        {
+          "month": "2025-02",
+          "raw": {
+            "n": 173,
+            "wins": 111,
+            "losses": 62,
+            "accuracy": 0.6416184971098265,
+            "brier": 0.21115070256373722,
+            "log_loss": 0.6140952153830794,
+            "ece_5_confidence_bins": 0.0685971450303612,
+            "calibration_intercept_diagnostic": -0.05436392803247598,
+            "calibration_slope_diagnostic": 0.9428709486782907,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 61,
+                "accuracy": 0.47540983606557374,
+                "mean_confidence": 0.5503495631391992
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 43,
+                "accuracy": 0.6744186046511628,
+                "mean_confidence": 0.645530965894974
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 39,
+                "accuracy": 0.6666666666666666,
+                "mean_confidence": 0.7440177048931919
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 27,
+                "accuracy": 0.9259259259259259,
+                "mean_confidence": 0.8415830787820916
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 3,
+                "accuracy": 0.6666666666666666,
+                "mean_confidence": 0.9199556361757363
+              }
+            ],
+            "min_probability": 0.14088766743681205,
+            "max_probability": 0.9488619998444466
+          },
+          "calibrated": {
+            "n": 173,
+            "wins": 116,
+            "losses": 57,
+            "accuracy": 0.6705202312138728,
+            "brier": 0.21419763114280987,
+            "log_loss": 0.6193057476139694,
+            "ece_5_confidence_bins": 0.05744540060318628,
+            "calibration_intercept_diagnostic": 0.22390210895992413,
+            "calibration_slope_diagnostic": 1.1185798737844237,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 69,
+                "accuracy": 0.5942028985507246,
+                "mean_confidence": 0.5451375281331861
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 52,
+                "accuracy": 0.6153846153846154,
+                "mean_confidence": 0.646602386749406
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 38,
+                "accuracy": 0.8421052631578947,
+                "mean_confidence": 0.7425418639928129
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 13,
+                "accuracy": 0.8461538461538461,
+                "mean_confidence": 0.8273542520315853
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 0.0,
+                "mean_confidence": 0.9014157427094568
+              }
+            ],
+            "min_probability": 0.14522051610494927,
+            "max_probability": 0.9014157427094568
+          }
+        },
+        {
+          "month": "2025-03",
+          "raw": {
+            "n": 245,
+            "wins": 165,
+            "losses": 80,
+            "accuracy": 0.673469387755102,
+            "brier": 0.2048204391793287,
+            "log_loss": 0.5975464897631236,
+            "ece_5_confidence_bins": 0.03332561501179111,
+            "calibration_intercept_diagnostic": -0.12224606692962123,
+            "calibration_slope_diagnostic": 1.0472716063064929,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 73,
+                "accuracy": 0.5068493150684932,
+                "mean_confidence": 0.5478819650370513
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 80,
+                "accuracy": 0.6875,
+                "mean_confidence": 0.6525465282779693
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 46,
+                "accuracy": 0.7608695652173914,
+                "mean_confidence": 0.7401554662751917
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 37,
+                "accuracy": 0.8108108108108109,
+                "mean_confidence": 0.8410280049967132
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 9,
+                "accuracy": 0.8888888888888888,
+                "mean_confidence": 0.9224699729113391
+              }
+            ],
+            "min_probability": 0.05764662784515634,
+            "max_probability": 0.9400044799407261
+          },
+          "calibrated": {
+            "n": 245,
+            "wins": 175,
+            "losses": 70,
+            "accuracy": 0.7142857142857143,
+            "brier": 0.20737592017977047,
+            "log_loss": 0.6026501172328119,
+            "ece_5_confidence_bins": 0.07249162822888454,
+            "calibration_intercept_diagnostic": 0.18682684404675035,
+            "calibration_slope_diagnostic": 1.2419291770712821,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 102,
+                "accuracy": 0.6862745098039216,
+                "mean_confidence": 0.5492563381876195
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 77,
+                "accuracy": 0.6753246753246753,
+                "mean_confidence": 0.653916938568598
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 42,
+                "accuracy": 0.7857142857142857,
+                "mean_confidence": 0.7442381154568167
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 23,
+                "accuracy": 0.8260869565217391,
+                "mean_confidence": 0.8402305732972448
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 1,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9311026556543761
+              }
+            ],
+            "min_probability": 0.06889734434562392,
+            "max_probability": 0.8880035496577823
+          }
+        },
+        {
+          "month": "2025-04",
+          "raw": {
+            "n": 108,
+            "wins": 79,
+            "losses": 29,
+            "accuracy": 0.7314814814814815,
+            "brier": 0.19458658444605026,
+            "log_loss": 0.5701355713255397,
+            "ece_5_confidence_bins": 0.07183357086940965,
+            "calibration_intercept_diagnostic": -0.4147206233734241,
+            "calibration_slope_diagnostic": 1.117448442872067,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 27,
+                "accuracy": 0.6296296296296297,
+                "mean_confidence": 0.5486178082931304
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 30,
+                "accuracy": 0.7,
+                "mean_confidence": 0.6389410199621052
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 20,
+                "accuracy": 0.8,
+                "mean_confidence": 0.7494454876583663
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 24,
+                "accuracy": 0.75,
+                "mean_confidence": 0.8455500968016558
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 7,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9379079276283564
+              }
+            ],
+            "min_probability": 0.06484712672916756,
+            "max_probability": 0.9507585227802735
+          },
+          "calibrated": {
+            "n": 108,
+            "wins": 78,
+            "losses": 30,
+            "accuracy": 0.7222222222222222,
+            "brier": 0.1906439226008503,
+            "log_loss": 0.5623788359455503,
+            "ece_5_confidence_bins": 0.08418936596306544,
+            "calibration_intercept_diagnostic": -0.08500439297295989,
+            "calibration_slope_diagnostic": 1.3256849625795306,
+            "confidence_buckets": [
+              {
+                "low": 0.5,
+                "high": 0.6,
+                "n": 40,
+                "accuracy": 0.6,
+                "mean_confidence": 0.5496651950509982
+              },
+              {
+                "low": 0.6,
+                "high": 0.7,
+                "n": 20,
+                "accuracy": 0.8,
+                "mean_confidence": 0.6458730002625164
+              },
+              {
+                "low": 0.7,
+                "high": 0.7999999999999999,
+                "n": 33,
+                "accuracy": 0.696969696969697,
+                "mean_confidence": 0.751257801124694
+              },
+              {
+                "low": 0.7999999999999999,
+                "high": 0.8999999999999999,
+                "n": 13,
+                "accuracy": 1.0,
+                "mean_confidence": 0.8435865272615669
+              },
+              {
+                "low": 0.8999999999999999,
+                "high": 0.9999999999999999,
+                "n": 2,
+                "accuracy": 1.0,
+                "mean_confidence": 0.9141816257066032
+              }
+            ],
+            "min_probability": 0.07599284716622977,
+            "max_probability": 0.9043560985794362
+          }
+        }
+      ],
+      "raw_paired_vs_control": {
+        "accuracy_delta": 0.0,
+        "accuracy_delta_ci95": [
+          -0.01313117026392464,
+          0.012268629965922177
+        ],
+        "brier_delta": 0.0003987012829222008,
+        "brier_delta_ci95": [
+          -0.0015434868570337954,
+          0.0024093823144225135
+        ],
+        "log_loss_delta": 0.001175666786020546,
+        "log_loss_delta_ci95": [
+          -0.0034945168557453552,
+          0.005786807556237496
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      },
+      "calibrated_paired_vs_control": {
+        "accuracy_delta": 0.008123476848091005,
+        "accuracy_delta_ci95": [
+          -0.0032928227408797386,
+          0.02205158141340993
+        ],
+        "brier_delta": 0.0003335811791878606,
+        "brier_delta_ci95": [
+          -0.0012734935534678886,
+          0.001872137156127195
+        ],
+        "log_loss_delta": 0.000872559563062314,
+        "log_loss_delta_ci95": [
+          -0.002822095379283918,
+          0.004468464218812656
+        ],
+        "method": "500 paired UTC-week cluster bootstrap; repeated teams across weeks remain a limitation"
+      }
+    }
+  ],
+  "robustness": [
+    {
+      "experiment": "NBA-B",
+      "season": 2024,
+      "scenario": "all player/rotation inputs unavailable or stale; train-median plus missing indicators",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 802,
+        "losses": 429,
+        "accuracy": 0.6515028432168968,
+        "brier": 0.21780097069988824,
+        "log_loss": 0.6253623548751986,
+        "ece_5_confidence_bins": 0.037813319197611855,
+        "calibration_intercept_diagnostic": 0.0007202041577403009,
+        "calibration_slope_diagnostic": 1.4180906861299942,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 629,
+            "accuracy": 0.5675675675675675,
+            "mean_confidence": 0.5486092558992317
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 406,
+            "accuracy": 0.6921182266009852,
+            "mean_confidence": 0.647003346618033
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 167,
+            "accuracy": 0.8263473053892215,
+            "mean_confidence": 0.7412655414910763
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 29,
+            "accuracy": 0.896551724137931,
+            "mean_confidence": 0.8242026879721339
+          }
+        ],
+        "min_probability": 0.1565200884093619,
+        "max_probability": 0.888297697935677
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 783,
+        "losses": 448,
+        "accuracy": 0.636068237205524,
+        "brier": 0.22186670411793155,
+        "log_loss": 0.6343705905950783,
+        "ece_5_confidence_bins": 0.03311751859289693,
+        "calibration_intercept_diagnostic": 0.28767715936400456,
+        "calibration_slope_diagnostic": 1.5469322250874404,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 665,
+            "accuracy": 0.5518796992481203,
+            "mean_confidence": 0.5467552931787539
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 416,
+            "accuracy": 0.6971153846153846,
+            "mean_confidence": 0.6428030346975608
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 138,
+            "accuracy": 0.8333333333333334,
+            "mean_confidence": 0.7348596298893862
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 12,
+            "accuracy": 0.9166666666666666,
+            "mean_confidence": 0.8186144407793249
+          }
+        ],
+        "min_probability": 0.1507234876973932,
+        "max_probability": 0.8474502666855757
+      },
+      "probability_finite": true,
+      "mean_abs_raw_probability_change": 0.06480943498134621
+    },
+    {
+      "experiment": "NBA-D",
+      "season": 2024,
+      "scenario": "all player/rotation inputs unavailable or stale; train-median plus missing indicators",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 804,
+        "losses": 427,
+        "accuracy": 0.6531275385865151,
+        "brier": 0.21734241631663928,
+        "log_loss": 0.6245488149837932,
+        "ece_5_confidence_bins": 0.04230339960426492,
+        "calibration_intercept_diagnostic": 0.051267055094752774,
+        "calibration_slope_diagnostic": 1.4733410633252817,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 643,
+            "accuracy": 0.5614307931570762,
+            "mean_confidence": 0.5484071628528691
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 403,
+            "accuracy": 0.7096774193548387,
+            "mean_confidence": 0.6465031188238316
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 160,
+            "accuracy": 0.8375,
+            "mean_confidence": 0.7386827776082077
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 25,
+            "accuracy": 0.92,
+            "mean_confidence": 0.82274832277751
+          }
+        ],
+        "min_probability": 0.16313056650484786,
+        "max_probability": 0.8879916664402109
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 784,
+        "losses": 447,
+        "accuracy": 0.6368805848903331,
+        "brier": 0.2224141588107211,
+        "log_loss": 0.6357922112177379,
+        "ece_5_confidence_bins": 0.04139433603936195,
+        "calibration_intercept_diagnostic": 0.3115812783434119,
+        "calibration_slope_diagnostic": 1.7231457023323469,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 719,
+            "accuracy": 0.5591098748261474,
+            "mean_confidence": 0.5471867463666877
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 408,
+            "accuracy": 0.7181372549019608,
+            "mean_confidence": 0.6434968900316924
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 98,
+            "accuracy": 0.8469387755102041,
+            "mean_confidence": 0.7364745285787265
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 6,
+            "accuracy": 1.0,
+            "mean_confidence": 0.8158444607085368
+          }
+        ],
+        "min_probability": 0.17525335400078518,
+        "max_probability": 0.8347025209142248
+      },
+      "probability_finite": true,
+      "mean_abs_raw_probability_change": 0.07576539461188496
+    },
+    {
+      "experiment": "NBA-B",
+      "season": 2025,
+      "scenario": "all player/rotation inputs unavailable or stale; train-median plus missing indicators",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 814,
+        "losses": 417,
+        "accuracy": 0.661251015434606,
+        "brier": 0.21487828918960278,
+        "log_loss": 0.6177295495186088,
+        "ece_5_confidence_bins": 0.023725136064932633,
+        "calibration_intercept_diagnostic": 0.1927627533384621,
+        "calibration_slope_diagnostic": 1.0467204463102247,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 469,
+            "accuracy": 0.5714285714285714,
+            "mean_confidence": 0.5474719987044335
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 346,
+            "accuracy": 0.661849710982659,
+            "mean_confidence": 0.6476722916021777
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 303,
+            "accuracy": 0.7161716171617162,
+            "mean_confidence": 0.7439679898715269
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 105,
+            "accuracy": 0.8761904761904762,
+            "mean_confidence": 0.838055321858317
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 8,
+            "accuracy": 1.0,
+            "mean_confidence": 0.9202336691605624
+          }
+        ],
+        "min_probability": 0.0649957588143331,
+        "max_probability": 0.9215846737893137
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 772,
+        "losses": 459,
+        "accuracy": 0.6271324126726239,
+        "brier": 0.2239763259774479,
+        "log_loss": 0.6380652303015643,
+        "ece_5_confidence_bins": 0.014688777881946615,
+        "calibration_intercept_diagnostic": 0.5125991424142005,
+        "calibration_slope_diagnostic": 1.2431118982751157,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 508,
+            "accuracy": 0.5236220472440944,
+            "mean_confidence": 0.5488457800276805
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 395,
+            "accuracy": 0.6481012658227848,
+            "mean_confidence": 0.647407409510727
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 260,
+            "accuracy": 0.7346153846153847,
+            "mean_confidence": 0.7459346740031356
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 64,
+            "accuracy": 0.859375,
+            "mean_confidence": 0.8326811209529694
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 4,
+            "accuracy": 1.0,
+            "mean_confidence": 0.9143168561183714
+          }
+        ],
+        "min_probability": 0.07556576231006254,
+        "max_probability": 0.860498145193302
+      },
+      "probability_finite": true,
+      "mean_abs_raw_probability_change": 0.06922460788692657
+    },
+    {
+      "experiment": "NBA-D",
+      "season": 2025,
+      "scenario": "all player/rotation inputs unavailable or stale; train-median plus missing indicators",
+      "coverage": 1.0,
+      "raw": {
+        "n": 1231,
+        "wins": 810,
+        "losses": 421,
+        "accuracy": 0.6580016246953696,
+        "brier": 0.21599990396023866,
+        "log_loss": 0.6204287746538305,
+        "ece_5_confidence_bins": 0.024408728155061506,
+        "calibration_intercept_diagnostic": 0.22580239718320907,
+        "calibration_slope_diagnostic": 1.0544266251896455,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 472,
+            "accuracy": 0.576271186440678,
+            "mean_confidence": 0.5471932043097087
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 357,
+            "accuracy": 0.6470588235294118,
+            "mean_confidence": 0.6482348409368629
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 296,
+            "accuracy": 0.7128378378378378,
+            "mean_confidence": 0.7439527353578574
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 98,
+            "accuracy": 0.8979591836734694,
+            "mean_confidence": 0.8366540709036578
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 8,
+            "accuracy": 1.0,
+            "mean_confidence": 0.9144265173455179
+          }
+        ],
+        "min_probability": 0.06612224984138733,
+        "max_probability": 0.9124397822758383
+      },
+      "calibrated": {
+        "n": 1231,
+        "wins": 764,
+        "losses": 467,
+        "accuracy": 0.620633631194151,
+        "brier": 0.22542212654036103,
+        "log_loss": 0.6413098084736737,
+        "ece_5_confidence_bins": 0.02750377360326452,
+        "calibration_intercept_diagnostic": 0.5373218484429659,
+        "calibration_slope_diagnostic": 1.2519622329442117,
+        "confidence_buckets": [
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "n": 519,
+            "accuracy": 0.5163776493256262,
+            "mean_confidence": 0.5499478918969608
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "n": 391,
+            "accuracy": 0.6547314578005116,
+            "mean_confidence": 0.6485699130882897
+          },
+          {
+            "low": 0.7,
+            "high": 0.7999999999999999,
+            "n": 258,
+            "accuracy": 0.7093023255813954,
+            "mean_confidence": 0.7473456268601548
+          },
+          {
+            "low": 0.7999999999999999,
+            "high": 0.8999999999999999,
+            "n": 60,
+            "accuracy": 0.9,
+            "mean_confidence": 0.8342227523710776
+          },
+          {
+            "low": 0.8999999999999999,
+            "high": 0.9999999999999999,
+            "n": 3,
+            "accuracy": 1.0,
+            "mean_confidence": 0.9122603863460129
+          }
+        ],
+        "min_probability": 0.07723530365772842,
+        "max_probability": 0.848998897883567
+      },
+      "probability_finite": true,
+      "mean_abs_raw_probability_change": 0.07566955342750338
+    }
+  ],
+  "total_seconds": 64.17361356699257,
+  "interpretation": "Constrained chronological historical development, never independent qualification. Prior-observed membership is not verified roster; no absence or causal player-impact claim. No shadow candidate qualifies pending input rights/timing/roster evidence.",
+  "blocked_experiments": {
+    "NBA-C": "No independent pregame roster archive; actual target participants forbidden",
+    "NBA-E": "Injury names lack validated canonical crosswalk and publication/transition evidence",
+    "NBA-D-availability": "No known absences or fitted impact/minute-allocation labels; only prior observed role summaries tested"
+  },
+  "independent_holdout": null,
+  "production_changes": false,
+  "new_schedules": false
+}
