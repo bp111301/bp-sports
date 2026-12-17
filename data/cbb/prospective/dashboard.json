@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3051,
-    "settled_games": 1924,
-    "pending_games": 1127,
-    "wins": 1385,
-    "losses": 539,
-    "accuracy": 0.7198544698544699,
-    "brier": 0.18364313305147056,
-    "log_loss": 0.5423451532339969
+    "settled_games": 1926,
+    "pending_games": 1125,
+    "wins": 1386,
+    "losses": 540,
+    "accuracy": 0.719626168224299,
+    "brier": 0.18386158197829086,
+    "log_loss": 0.5428940817770844
   },
   "predictions": [
     {
@@ -83344,7 +83344,7 @@
       "created_at_utc": "2026-11-17T08:00:21.378829+00:00",
       "home_win_prob": 0.8259573485587544,
       "predicted_winner": "Louisiana Ragin' Cajuns",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8e069ad798885fe943954723fa4067af525e86481be84b5fca8577db54455785",
       "forecast_stage": "early_research_prior",
@@ -83360,7 +83360,18 @@
         "pace_diff": -8.479740675990683,
         "rest_diff": 0.0,
         "experience_diff": -0.6931471805599454
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 56,
+      "away_score": 58,
+      "actual_winner": "UL Monroe Warhawks",
+      "correct": 0,
+      "brier": 0.6822055416382077,
+      "log_loss": 1.7484548865798477,
+      "verified_start_time_utc": "2026-12-17T01:00:00+00:00",
+      "settled_at_utc": "2026-12-17T03:19:00.477394+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&limit=1000&groups=50",
+      "result_source_event_sha256": "aa22b800b3a77a53a718099bb67daacccd14ba49c07db3e21bd8520a5997b8aa"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401919044",
@@ -83513,7 +83524,7 @@
       "created_at_utc": "2026-11-17T08:00:21.378829+00:00",
       "home_win_prob": 0.674710348273068,
       "predicted_winner": "North Texas Mean Green",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8e069ad798885fe943954723fa4067af525e86481be84b5fca8577db54455785",
       "forecast_stage": "early_research_prior",
@@ -83529,7 +83540,18 @@
         "pace_diff": -6.965032380254172,
         "rest_diff": 0.0,
         "experience_diff": -0.2231435513142097
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 74,
+      "away_score": 67,
+      "actual_winner": "North Texas Mean Green",
+      "correct": 1,
+      "brier": 0.10581335752062873,
+      "log_loss": 0.3934717938747541,
+      "verified_start_time_utc": "2026-12-17T01:00:00+00:00",
+      "settled_at_utc": "2026-12-17T03:19:00.477394+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&limit=1000&groups=50",
+      "result_source_event_sha256": "42b762a5c29f9ec20ca9c49ba9dd18fa00b89a7788dcc69734d66f7977b6dd63"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911950",
@@ -124772,5 +124794,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-17T03:19:00.477394+00:00"
 }
