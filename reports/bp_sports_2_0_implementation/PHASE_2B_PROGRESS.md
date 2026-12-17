@@ -45,3 +45,11 @@
 - Closingfreshproductionpreservation2026-12-17T00:03:15.399931UTC:325protectedentries/25ledgerpaths preserved. All3308originaltrackedfilesincluding195Phase2Aartifacts/tests unchanged. Legitimateexistingproductionappends remainallowed.
 - All22requestedreports/compactmachineevidence prepared; canonicalrootaggregateconsolidated_v3. Sourcehashvalidation passes. Remainingadministrativework: finalartifactcatalog/ZIPreadback, source/reportcommit andstackedresearchreviewPR(noautoCIexpectedunderexistingmain-onlytrigger). No mainmerge/producer/captureworkflow activation authorized.
 - Exactresume: readEXECUTIVE_SUMMARY/REPRODUCE/FEATURE_READINESS_MATRIX; canonicalNHLprefix_2024_v1 pluspilotv2/goaliev3,NBAfeatures_v4,NFLfeatures_v4/CFBadvanced_v2,CBBfullseason_v2,core_integration_v3. UseexistingcachedSHAreceipts, neverredownloadorrecomputecompletedversionsblindly. Ownerlicense/key/sourcevintage/arena-roster evidence remainsneeded; requestexplicitPhase2C/scheduledcaptureapproval beforestartingthose actions.
+
+## Checkpoint 7 — review package validated
+
+- Research source commit: `6ede2fcbec285ef586a82286c0cfc6343f0c851f`; Phase 2A parent: `7b852356ad21043e5723dc4c62149c835c7aa8fa`.
+- All 22 reports, compact evidence, reproducibility code and tests are packaged in `reports/bp_sports_2_0_phase2b/B.P._Sports_2.0_Phase_2B_Data_Review.zip`.
+- Archive: 520,091 bytes, 213 entries; SHA-256 `359aaca108094cf1869aa70ccdcd0ccfa8e270c44ce06d9afcd8a953ff6012ee`. Independent readback passed CRC, every internal SHA-256, and every catalog entry against the working tree. JSON parsing passed. No large raw payloads, model binaries or detected credential patterns are included.
+- Canonical counts and limitations are in Checkpoint 6 and the executive summary. Earlier checkpoint counts describe intermediate versions, not the final datasets.
+- Remaining: push the isolated branch, open the stacked draft PR against `research/bp-sports-2-phase2`, and record actual PR/check status. Main-only CI triggers are not expected to run for this stacked research PR. No checks will be bypassed or represented as passing without execution.
