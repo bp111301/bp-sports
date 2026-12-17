@@ -63,3 +63,10 @@
 3. Use scientific `/tmp/bp-audit-venv/bin/python` with numerical threads one. Verify manifest hashes before reusing local raw/features/stores; do not rerun completed acquisition or overwrite outputs.
 4. No candidate or collector is automatically approved. Resolve durable private storage/restore/rights/scope/freshness/coverage before activation. Collection approval does not authorize shadow, promotion or Phase 3.
 5. No new training, production edit/merge/deployment, scheduled collection, shadow activation or Phase 3 began. Do not count operational tests or fixtures in public or independent accuracy.
+
+## Review package validated
+
+- Implementation/source commit: `ad16bbf33f488debe591833e587347ea551c1eb2`.
+- ZIP: `reports/bp_sports_2_0_phase2d/B.P._Sports_2.0_Phase_2D_Readiness_Review.zip`; 446,381 bytes, 142 entries, all 19 required reports.
+- SHA-256: `20d52619faeea72d4de79396e7ed64e2a878e7f91f5c44558771f7dc71daad94`. Independent CRC/internal-hash/catalog readback passed. Compact prior NHL research JSON weights copied read-only; raw provider bodies/databases/binaries/secrets excluded.
+- Remaining: push the isolated branch, open a stacked draft PR against `research/bp-sports-2-phase2c`, and record actual PR/head/check status. Local passes are not automatic GitHub CI. No merge, dispatch or activation.
