@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3051,
-    "settled_games": 1930,
-    "pending_games": 1121,
-    "wins": 1389,
+    "settled_games": 1931,
+    "pending_games": 1120,
+    "wins": 1390,
     "losses": 541,
-    "accuracy": 0.7196891191709844,
-    "brier": 0.1838082766521799,
-    "log_loss": 0.5426952763000817
+    "accuracy": 0.7198342827550492,
+    "brier": 0.18373856308366684,
+    "log_loss": 0.5425440931039903
   },
   "predictions": [
     {
@@ -83727,7 +83727,7 @@
       "created_at_utc": "2026-11-17T08:00:21.378829+00:00",
       "home_win_prob": 0.7782087110514998,
       "predicted_winner": "Utah Utes",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8e069ad798885fe943954723fa4067af525e86481be84b5fca8577db54455785",
       "forecast_stage": "early_research_prior",
@@ -83743,7 +83743,18 @@
         "pace_diff": -4.5605113636363654,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 75,
+      "away_score": 68,
+      "actual_winner": "Utah Utes",
+      "correct": 1,
+      "brier": 0.04919137585343711,
+      "log_loss": 0.25076052464763726,
+      "verified_start_time_utc": "2026-12-17T02:00:00+00:00",
+      "settled_at_utc": "2026-12-17T04:20:22.639789+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&limit=1000&groups=50",
+      "result_source_event_sha256": "573b065a0c0c3a9fe9e639baea60f1e752aef63ff57677fde48b6d680b00e3de"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401918953",
@@ -124839,5 +124850,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-17T04:14:40.271976+00:00"
+  "results_checked_at_utc": "2026-12-17T04:20:22.639789+00:00"
 }
