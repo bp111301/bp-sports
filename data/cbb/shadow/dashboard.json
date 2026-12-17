@@ -1,18 +1,18 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-17T19:17:59.249775+00:00",
+  "updated_at_utc": "2026-12-17T22:12:10.071809+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 1161,
-  "within_capture_window": 16,
+  "eligible_future_games": 1205,
+  "within_capture_window": 18,
   "summary": {
-    "saved_pairs": 1954,
+    "saved_pairs": 1956,
     "settled_pairs": 1935,
-    "pending_pairs": 19,
+    "pending_pairs": 21,
     "control": {
       "wins": 1438,
       "losses": 497,
@@ -36,7 +36,7 @@
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1319
+    "source_games_in_horizon": 1363
   },
   "excluded": {
     "tipoff_time_unconfirmed": 31,
@@ -44,8 +44,8 @@
   },
   "coverage_by_day": {
     "2027-01-16": {
-      "source_games": 51,
-      "eligible": 51,
+      "source_games": 95,
+      "eligible": 95,
       "unconfirmed_tipoff": 0
     },
     "Unconfirmed source date/time": {
@@ -191,7 +191,7 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "cff21cb346676125249e872dd85a127e1a851ec25072aaccc1312e798c42c39d",
+    "sha256": "8bb60bc4234e6c5f5605cef7141838fdcd1ffb04c256de846f48f48f23528ccf",
     "bytes": 788753,
     "archive_sha256": "67f9814c5953edabb521ea80ab4864c60439d7a7c493b119fd63aff09033eba0",
     "live_schedule_sources": [
@@ -227,7 +227,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261217&groups=50&limit=1000",
-        "sha256": "92b78440744abdebb9dd06f8810e1ea9c7dd9ba5f12124acade909bee919a03e",
+        "sha256": "7f7ad12dfbbe8577d1810d932aa76b6240a687e35546bf2d6af75c1b46a4410c",
         "games": 18
       },
       {
@@ -205390,6 +205390,180 @@
           "returning_share_diff": -0.09244444444444444,
           "transfer_share_diff": 0.3578333333333334,
           "prior_minutes_experience_diff": 1.0933320992981717,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401911463",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-17T22:12:10.071809+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401911463",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401911463",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2440",
+        "away_team_id": "36",
+        "home_team": "Nevada Wolf Pack",
+        "away_team": "Colorado State Rams",
+        "neutral_site": true,
+        "start_time_utc": "2026-12-18T21:30:00+00:00",
+        "created_at_utc": "2026-12-17T22:12:10.071809+00:00",
+        "home_win_prob": 0.6859694660634532,
+        "predicted_winner": "Nevada Wolf Pack",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "8bb60bc4234e6c5f5605cef7141838fdcd1ffb04c256de846f48f48f23528ccf",
+        "features": {
+          "elo_diff": 17.752415072150598,
+          "home_advantage": 0.0,
+          "off_eff_diff": -1.2876204826944502,
+          "def_eff_diff": -8.950166393601904,
+          "efg_diff": -0.05815973917094042,
+          "tov_rate_diff": -0.031683702958714643,
+          "orb_rate_diff": 0.08137297952546457,
+          "ft_rate_diff": -0.007422760144707774,
+          "pace_diff": 1.3181791258169966,
+          "rest_diff": -1.0,
+          "experience_diff": -0.16705408466316607
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911463",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401911463",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2440",
+        "away_team_id": "36",
+        "home_team": "Nevada Wolf Pack",
+        "away_team": "Colorado State Rams",
+        "neutral_site": true,
+        "start_time_utc": "2026-12-18T21:30:00+00:00",
+        "created_at_utc": "2026-12-17T22:12:10.071809+00:00",
+        "home_win_prob": 0.7119245550927984,
+        "predicted_winner": "Nevada Wolf Pack",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "8bb60bc4234e6c5f5605cef7141838fdcd1ffb04c256de846f48f48f23528ccf",
+        "features": {
+          "elo_diff": 17.752415072150598,
+          "home_advantage": 0.0,
+          "off_eff_diff": -1.2876204826944502,
+          "def_eff_diff": -8.950166393601904,
+          "efg_diff": -0.05815973917094042,
+          "tov_rate_diff": -0.031683702958714643,
+          "orb_rate_diff": 0.08137297952546457,
+          "ft_rate_diff": -0.007422760144707774,
+          "pace_diff": 1.3181791258169966,
+          "rest_diff": -1.0,
+          "experience_diff": -0.16705408466316607,
+          "adjusted_off_diff": -0.855397087331383,
+          "adjusted_def_diff": -9.565021953313419,
+          "returning_share_diff": -0.31366056303944506,
+          "transfer_share_diff": 0.3363938856174881,
+          "prior_minutes_experience_diff": 0.13167890734579046,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401921828",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-17T22:12:10.071809+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401921828",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401921828",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "238",
+        "away_team_id": "88",
+        "home_team": "Vanderbilt Commodores",
+        "away_team": "Southern Indiana Screaming Eagles",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-18T22:00:00+00:00",
+        "created_at_utc": "2026-12-17T22:12:10.071809+00:00",
+        "home_win_prob": 0.9921630935349344,
+        "predicted_winner": "Vanderbilt Commodores",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "8bb60bc4234e6c5f5605cef7141838fdcd1ffb04c256de846f48f48f23528ccf",
+        "features": {
+          "elo_diff": 385.3913980146476,
+          "home_advantage": 1.0,
+          "off_eff_diff": 30.691640283340263,
+          "def_eff_diff": -12.666035803323481,
+          "efg_diff": 0.1479917946407585,
+          "tov_rate_diff": -0.03774770869684546,
+          "orb_rate_diff": 0.04171486655634199,
+          "ft_rate_diff": -0.014591108516508744,
+          "pace_diff": 0.6783226448474267,
+          "rest_diff": -6.0,
+          "experience_diff": 0.18232155679395445
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921828",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401921828",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "238",
+        "away_team_id": "88",
+        "home_team": "Vanderbilt Commodores",
+        "away_team": "Southern Indiana Screaming Eagles",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-18T22:00:00+00:00",
+        "created_at_utc": "2026-12-17T22:12:10.071809+00:00",
+        "home_win_prob": 0.9975218585979495,
+        "predicted_winner": "Vanderbilt Commodores",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "8bb60bc4234e6c5f5605cef7141838fdcd1ffb04c256de846f48f48f23528ccf",
+        "features": {
+          "elo_diff": 385.3913980146476,
+          "home_advantage": 1.0,
+          "off_eff_diff": 30.691640283340263,
+          "def_eff_diff": -12.666035803323481,
+          "efg_diff": 0.1479917946407585,
+          "tov_rate_diff": -0.03774770869684546,
+          "orb_rate_diff": 0.04171486655634199,
+          "ft_rate_diff": -0.014591108516508744,
+          "pace_diff": 0.6783226448474267,
+          "rest_diff": -6.0,
+          "experience_diff": 0.18232155679395445,
+          "adjusted_off_diff": 37.366205075849194,
+          "adjusted_def_diff": -23.150170625400307,
+          "returning_share_diff": 0.07851270957274203,
+          "transfer_share_diff": 0.04682826097644921,
+          "prior_minutes_experience_diff": 1.4005988286597981,
           "rotation_known_diff": 0.0
         }
       }
