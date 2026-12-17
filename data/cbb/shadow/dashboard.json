@@ -1,18 +1,18 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-17T13:15:29.509628+00:00",
+  "updated_at_utc": "2026-12-17T19:17:59.249775+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 1110,
-  "within_capture_window": 14,
+  "eligible_future_games": 1161,
+  "within_capture_window": 16,
   "summary": {
-    "saved_pairs": 1952,
+    "saved_pairs": 1954,
     "settled_pairs": 1935,
-    "pending_pairs": 17,
+    "pending_pairs": 19,
     "control": {
       "wins": 1438,
       "losses": 497,
@@ -36,13 +36,18 @@
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1269
+    "source_games_in_horizon": 1319
   },
   "excluded": {
     "tipoff_time_unconfirmed": 31,
-    "division_or_conference_unknown": 128
+    "division_or_conference_unknown": 127
   },
   "coverage_by_day": {
+    "2027-01-16": {
+      "source_games": 51,
+      "eligible": 51,
+      "unconfirmed_tipoff": 0
+    },
     "Unconfirmed source date/time": {
       "source_games": 31,
       "eligible": 0,
@@ -179,14 +184,14 @@
       "unconfirmed_tipoff": 0
     },
     "2026-12-17": {
-      "source_games": 18,
+      "source_games": 17,
       "eligible": 14,
       "unconfirmed_tipoff": 0
     }
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "faa59f2730931f74f64e036ea67524b61b35b5a0a71ff6e35b791226fc1a2cf9",
+    "sha256": "cff21cb346676125249e872dd85a127e1a851ec25072aaccc1312e798c42c39d",
     "bytes": 788753,
     "archive_sha256": "67f9814c5953edabb521ea80ab4864c60439d7a7c493b119fd63aff09033eba0",
     "live_schedule_sources": [
@@ -222,7 +227,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261217&groups=50&limit=1000",
-        "sha256": "9479c6af06b9295018cff295f4e86e947969e82f927a2a0ca27bd3692f219ddb",
+        "sha256": "92b78440744abdebb9dd06f8810e1ea9c7dd9ba5f12124acade909bee919a03e",
         "games": 18
       },
       {
@@ -205211,6 +205216,180 @@
           "returning_share_diff": 0.14350515463917526,
           "transfer_share_diff": 0.10018307856381092,
           "prior_minutes_experience_diff": 2.025253729115461,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401925825",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-17T19:17:59.249775+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401925825",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401925825",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "82",
+        "away_team_id": "2429",
+        "home_team": "UIC Flames",
+        "away_team": "Charlotte 49ers",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-18T17:00:00+00:00",
+        "created_at_utc": "2026-12-17T19:17:59.249775+00:00",
+        "home_win_prob": 0.6579106656652718,
+        "predicted_winner": "UIC Flames",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "cff21cb346676125249e872dd85a127e1a851ec25072aaccc1312e798c42c39d",
+        "features": {
+          "elo_diff": -3.5781530931556063,
+          "home_advantage": 1.0,
+          "off_eff_diff": -3.2375490374176508,
+          "def_eff_diff": -4.317771569024117,
+          "efg_diff": -0.03559816370502733,
+          "tov_rate_diff": -0.006649897138816863,
+          "orb_rate_diff": 0.0029928150038744383,
+          "ft_rate_diff": 0.0012462187283712178,
+          "pace_diff": 0.33440822700690376,
+          "rest_diff": 0.0,
+          "experience_diff": -0.08701137698962969
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401925825",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401925825",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "82",
+        "away_team_id": "2429",
+        "home_team": "UIC Flames",
+        "away_team": "Charlotte 49ers",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-18T17:00:00+00:00",
+        "created_at_utc": "2026-12-17T19:17:59.249775+00:00",
+        "home_win_prob": 0.6135300047421707,
+        "predicted_winner": "UIC Flames",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "cff21cb346676125249e872dd85a127e1a851ec25072aaccc1312e798c42c39d",
+        "features": {
+          "elo_diff": -3.5781530931556063,
+          "home_advantage": 1.0,
+          "off_eff_diff": -3.2375490374176508,
+          "def_eff_diff": -4.317771569024117,
+          "efg_diff": -0.03559816370502733,
+          "tov_rate_diff": -0.006649897138816863,
+          "orb_rate_diff": 0.0029928150038744383,
+          "ft_rate_diff": 0.0012462187283712178,
+          "pace_diff": 0.33440822700690376,
+          "rest_diff": 0.0,
+          "experience_diff": -0.08701137698962969,
+          "adjusted_off_diff": -5.288057163032306,
+          "adjusted_def_diff": -4.4676135253464935,
+          "returning_share_diff": 0.4294160982264666,
+          "transfer_share_diff": -0.40916916780354706,
+          "prior_minutes_experience_diff": 0.3215119279825682,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401911235",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-17T19:17:59.249775+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401911235",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401911235",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2350",
+        "away_team_id": "2226",
+        "home_team": "Loyola Chicago Ramblers",
+        "away_team": "Florida Atlantic Owls",
+        "neutral_site": true,
+        "start_time_utc": "2026-12-18T19:00:00+00:00",
+        "created_at_utc": "2026-12-17T19:17:59.249775+00:00",
+        "home_win_prob": 0.4252706621136779,
+        "predicted_winner": "Florida Atlantic Owls",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "cff21cb346676125249e872dd85a127e1a851ec25072aaccc1312e798c42c39d",
+        "features": {
+          "elo_diff": -44.18754620288178,
+          "home_advantage": 0.0,
+          "off_eff_diff": -8.399445869825755,
+          "def_eff_diff": -5.3832091595061655,
+          "efg_diff": -0.006227229483129926,
+          "tov_rate_diff": 0.023064025388380704,
+          "orb_rate_diff": -0.023995700409767118,
+          "ft_rate_diff": -0.016400165549546486,
+          "pace_diff": -2.9663809984730563,
+          "rest_diff": -1.0,
+          "experience_diff": 0.09531017980432477
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911235",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401911235",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2350",
+        "away_team_id": "2226",
+        "home_team": "Loyola Chicago Ramblers",
+        "away_team": "Florida Atlantic Owls",
+        "neutral_site": true,
+        "start_time_utc": "2026-12-18T19:00:00+00:00",
+        "created_at_utc": "2026-12-17T19:17:59.249775+00:00",
+        "home_win_prob": 0.34475035824069655,
+        "predicted_winner": "Florida Atlantic Owls",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "cff21cb346676125249e872dd85a127e1a851ec25072aaccc1312e798c42c39d",
+        "features": {
+          "elo_diff": -44.18754620288178,
+          "home_advantage": 0.0,
+          "off_eff_diff": -8.399445869825755,
+          "def_eff_diff": -5.3832091595061655,
+          "efg_diff": -0.006227229483129926,
+          "tov_rate_diff": 0.023064025388380704,
+          "orb_rate_diff": -0.023995700409767118,
+          "ft_rate_diff": -0.016400165549546486,
+          "pace_diff": -2.9663809984730563,
+          "rest_diff": -1.0,
+          "experience_diff": 0.09531017980432477,
+          "adjusted_off_diff": -9.909825162416013,
+          "adjusted_def_diff": -2.4513613528734766,
+          "returning_share_diff": -0.09244444444444444,
+          "transfer_share_diff": 0.3578333333333334,
+          "prior_minutes_experience_diff": 1.0933320992981717,
           "rotation_known_diff": 0.0
         }
       }
