@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3044,
-    "settled_games": 1890,
-    "pending_games": 1154,
-    "wins": 1356,
+    "settled_games": 1892,
+    "pending_games": 1152,
+    "wins": 1358,
     "losses": 534,
-    "accuracy": 0.7174603174603175,
-    "brier": 0.1846855420068898,
-    "log_loss": 0.5450518060587819
+    "accuracy": 0.7177589852008457,
+    "brier": 0.18449814552866922,
+    "log_loss": 0.5445615568653303
   },
   "predictions": [
     {
@@ -81949,7 +81949,7 @@
       "created_at_utc": "2026-11-17T08:00:21.378829+00:00",
       "home_win_prob": 0.9606107621201087,
       "predicted_winner": "Georgia Bulldogs",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8e069ad798885fe943954723fa4067af525e86481be84b5fca8577db54455785",
       "forecast_stage": "early_research_prior",
@@ -81965,7 +81965,18 @@
         "pace_diff": 0.9846527777777823,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 90,
+      "away_score": 71,
+      "actual_winner": "Georgia Bulldogs",
+      "correct": 1,
+      "brier": 0.0015515120607586675,
+      "log_loss": 0.04018598627460462,
+      "verified_start_time_utc": "2026-12-16T23:00:00+00:00",
+      "settled_at_utc": "2026-12-17T01:09:00.713861+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&limit=1000&groups=50",
+      "result_source_event_sha256": "40dff30f400b69a520cdf7324d35b7fc2d6df04c5dad3aaaa7cabdf7aa505a18"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401924708",
@@ -81983,7 +81994,7 @@
       "created_at_utc": "2026-11-17T08:00:21.378829+00:00",
       "home_win_prob": 0.8848243291329939,
       "predicted_winner": "Columbia Lions",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8e069ad798885fe943954723fa4067af525e86481be84b5fca8577db54455785",
       "forecast_stage": "early_research_prior",
@@ -81999,7 +82010,18 @@
         "pace_diff": -0.852247752247763,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 89,
+      "away_score": 77,
+      "actual_winner": "Columbia Lions",
+      "correct": 1,
+      "brier": 0.013265435159664914,
+      "log_loss": 0.12236615183238284,
+      "verified_start_time_utc": "2026-12-16T23:00:00+00:00",
+      "settled_at_utc": "2026-12-17T01:09:00.713861+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&limit=1000&groups=50",
+      "result_source_event_sha256": "97e0538a2ff8e32f7a6ea068c61da942e90d50080f6ddf33bfdcf4579829e9b8"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401909521",
@@ -124165,5 +124187,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-17T01:09:00.713861+00:00"
 }
