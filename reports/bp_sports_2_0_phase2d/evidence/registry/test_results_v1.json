@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-17T18:35:02.090255+00:00",
+  "tests_passed": 17,
+  "test_log": "reports/bp_sports_2_0_phase2d/evidence/registry/tests_final_v1.txt",
+  "test_log_sha256": "579a0e1c6090de63fc28dee67e1f3a71285ed873ebea7e646816db219cb1e605",
+  "source_hashes": {
+    "research/phase2d_20261217/registry.py": "fa33ead69b49610e69cf7b0d5f1023c8e170fb2c04d197b3a42cd3b67d3f3ea1",
+    "research/phase2d_20261217/registry_smoke.py": "820765abe5044f394d0bed4eeb0fcb8e5c8e63b61fc9fc89b3039668f94705c0",
+    "tests/test_phase2d_registry.py": "829679358666d1abc988699c044b4c0d0d5dcbbd90716d652f32f7a4650bd432"
+  },
+  "verification_level": "deterministic fixtures, real SQLite concurrent processes and archived synthetic fixture replay; no live predictions or qualification",
+  "activation_enabled": false,
+  "clock_injection": "fixture mode only",
+  "source_authentication_limitation": "reference/schema checks do not independently resolve or authenticate immutable source observations; verified adapter required before any future activation",
+  "review_corrections": [
+    "Latest-state semantic schedule/block dedup retains A-to-B-to-A transitions",
+    "Latest-score grading dedup avoids correction churn",
+    "Writer-lock acquisition precedes actual prediction creation clock and cutoff validation",
+    "Initialization file lock, singleton metadata and read-only foreign-db probe"
+  ]
+}

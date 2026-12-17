@@ -1,0 +1,42 @@
+# REVIEW DOCUMENT ONLY: outside .github/workflows; GitHub cannot discover/run it.
+# This is deliberately not a runnable GitHub Actions workflow and has no `on` key.
+version: phase2d-disabled-collection-v1
+enabled: false
+shadow_prediction_enabled: false
+production_mutations_allowed: false
+entrypoint: null
+owner_approval_reference: null
+approved_source_rights_reference: null
+approved_private_storage_reference: null
+candidate_activation_reference: null
+requirements:
+  - Separate owner approval for research data collection
+  - Approved durable private storage and retention before unattended capture
+  - Per-source usage rights and exact canonical mappings reviewed
+  - Candidate approval is separate from source collection
+execution_proposal:
+  github_permissions:
+    contents: read
+  trusted_code:
+    pinned_commit_required: true
+    pull_request_execution: false
+    pull_request_target_execution: false
+    secrets_from_untrusted_code: false
+  concurrency:
+    group: bp-sports-research-capture-v1
+    cancel_in_progress: false
+    per_source_archive_lock: true
+    overlapping_restore_upload_jobs_allowed: false
+  source_failure_policy:
+    timeout_seconds: 15
+    max_payload_bytes: 1500000
+    authentication_401_or_access_403: stop_and_report_block
+    rate_limit_429: honor_retry_after_next_bounded_window
+    transient_5xx: one_jittered_retry_then_record_failure
+    retry_budget_per_run: 1
+  output_policy:
+    git_commits: false
+    public_prediction_writes: false
+    raw_provider_bodies_in_public_repo_or_artifacts: false
+    immutable_private_observation_history: true
+    allowed_public_outputs: rights_reviewed_compact_derived_summaries_only

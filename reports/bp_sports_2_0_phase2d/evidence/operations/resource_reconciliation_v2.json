@@ -1,0 +1,33 @@
+{
+  "version": "phase2d-budget-reconciliation-v2",
+  "enabled": false,
+  "basis": "Extend operations v1 selected-team scenario with the actual newly implemented ESPN NBA injury endpoint; keep official index/PDF lines separate. Avoid treating their smaller assumed payload as the global injury body. Not measured sustained usage.",
+  "baseline_requests_day": 107.14285714285714,
+  "baseline_network_mb_30days": 505.2857142857143,
+  "additional_source": {
+    "id": "nba-injuries",
+    "window_hours": 6,
+    "interval_minutes": 20,
+    "requests_active_day": 18,
+    "measured_single_body_bytes": 1259198,
+    "assumed_active_days_month": 30,
+    "publication_time_known": false
+  },
+  "expanded_requests_day": 125.14285714285714,
+  "expanded_requests_30days": 3754.285714285714,
+  "expanded_network_mb_30days": 1185.2526342857143,
+  "unique_raw_mb_if10_to100pct_new": [
+    118.52526342857144,
+    1185.2526342857143
+  ],
+  "additional_poll_receipts_and_sqlite_mb_unmeasured": true,
+  "workflow_wall_minutes_sensitivity": {
+    "24batches_perday_45seconds_each": 540,
+    "24batches_perday_75seconds_each": 900,
+    "24batches_perday_135seconds_each": 1620,
+    "note": "Baseline v1 uses30/60/120seconds. These assume an additional15seconds perbatch for the richer endpoint, not an actual measured runner duration."
+  },
+  "billing_note": "Wall time is not billed usage. Runner minimum rounding/OS/account quota and storage terms unverified; no paid resource or overage authorized.",
+  "scope_note": "Selected teams/venues only; provider readiness remains separately gated. Source registry68active-day requests is another overlapping one-team scenario, not additive. No full-league inferred coverage.",
+  "storage_gate": "Approved durable private storage/restore/retention required before unattended collection; transient Actions artifacts/cache not permanent archive."
+}

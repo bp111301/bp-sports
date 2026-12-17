@@ -1,0 +1,151 @@
+{
+  "observed_at": "2026-12-17T18:26:34.082371+00:00",
+  "sources": [
+    {
+      "source_id": "nba_official_index",
+      "sport": "NBA",
+      "url": "https://official.nba.com/nba-injury-report-2025-26-season/",
+      "access_basis": "bounded public route; inherited endpoint family where applicable; no blanket license or commercial permission inferred",
+      "status": "blocked",
+      "error": "AccessBlocked",
+      "reason": "redirect host requires explicit source-policy approval"
+    },
+    {
+      "source_id": "nba_provider_injuries",
+      "sport": "NBA",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+      "access_basis": "bounded public route; inherited endpoint family where applicable; no blanket license or commercial permission inferred",
+      "status": "acquired",
+      "receipt": {
+        "path": "/workspace/bp-phase2d-data/sources/v1/http/raw/61/61ecaea7e41dd47af995848470438b8688d851e6c9298e0eaee63f8ad77f927d",
+        "sha256": "61ecaea7e41dd47af995848470438b8688d851e6c9298e0eaee63f8ad77f927d",
+        "bytes": 1259198,
+        "source_id": "nba_provider_injuries",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+        "first_observed_time": "2026-12-17T18:26:30.612079+00:00",
+        "acquisition_time": "2026-12-17T18:26:30.612079+00:00",
+        "publication_time": null,
+        "http_last_modified": null,
+        "etag": null,
+        "http_status": 200,
+        "cache_hit": false,
+        "publication_note": "HTTP metadata/acquisition is not a historical publication clock"
+      },
+      "top_keys": [
+        "timestamp",
+        "status",
+        "season",
+        "injuries"
+      ],
+      "counts": {
+        "injuries": 29
+      }
+    },
+    {
+      "source_id": "nfl_provider_injuries",
+      "sport": "NFL",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+      "access_basis": "bounded public route; inherited endpoint family where applicable; no blanket license or commercial permission inferred",
+      "status": "blocked",
+      "error": "FetchError",
+      "reason": "stream exceeds declared byte budget"
+    },
+    {
+      "source_id": "nfl_official_injuries",
+      "sport": "NFL",
+      "url": "https://www.nfl.com/injuries/",
+      "access_basis": "bounded public route; inherited endpoint family where applicable; no blanket license or commercial permission inferred",
+      "status": "acquired",
+      "receipt": {
+        "path": "/workspace/bp-phase2d-data/sources/v1/http/raw/a0/a0c97131b170878d62eedec9eea284877d0959c6a2b7213be741503e77ac13d7",
+        "sha256": "a0c97131b170878d62eedec9eea284877d0959c6a2b7213be741503e77ac13d7",
+        "bytes": 399948,
+        "source_id": "nfl_official_injuries",
+        "source_url": "https://www.nfl.com/injuries/",
+        "first_observed_time": "2026-12-17T18:26:31.753309+00:00",
+        "acquisition_time": "2026-12-17T18:26:31.753309+00:00",
+        "publication_time": null,
+        "http_last_modified": null,
+        "etag": null,
+        "http_status": 200,
+        "cache_hit": false,
+        "publication_note": "HTTP metadata/acquisition is not a historical publication clock"
+      }
+    },
+    {
+      "source_id": "cfb_events",
+      "sport": "CFB",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261217&limit=10",
+      "access_basis": "bounded public route; inherited endpoint family where applicable; no blanket license or commercial permission inferred",
+      "status": "acquired",
+      "receipt": {
+        "path": "/workspace/bp-phase2d-data/sources/v1/http/raw/e4/e4f7528415f7f6dfcedba88adf0806a422c5d5be4849c9c27f2571dea85f9470",
+        "sha256": "e4f7528415f7f6dfcedba88adf0806a422c5d5be4849c9c27f2571dea85f9470",
+        "bytes": 3871,
+        "source_id": "cfb_events",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261217&limit=10",
+        "first_observed_time": "2026-12-17T18:26:32.610668+00:00",
+        "acquisition_time": "2026-12-17T18:26:32.610668+00:00",
+        "publication_time": null,
+        "http_last_modified": null,
+        "etag": null,
+        "http_status": 200,
+        "cache_hit": false,
+        "publication_note": "HTTP metadata/acquisition is not a historical publication clock"
+      },
+      "top_keys": [
+        "leagues",
+        "events",
+        "provider",
+        "explainer"
+      ],
+      "counts": {
+        "leagues": 1,
+        "events": 0
+      }
+    },
+    {
+      "source_id": "cbb_events",
+      "sport": "CBB",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261217&limit=10&groups=50",
+      "access_basis": "bounded public route; inherited endpoint family where applicable; no blanket license or commercial permission inferred",
+      "status": "acquired",
+      "receipt": {
+        "path": "/workspace/bp-phase2d-data/sources/v1/http/raw/27/2766e8be682362fa325f20d15158681e1d0900af22b2e9b6efee70bf797035ce",
+        "sha256": "2766e8be682362fa325f20d15158681e1d0900af22b2e9b6efee70bf797035ce",
+        "bytes": 182760,
+        "source_id": "cbb_events",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261217&limit=10&groups=50",
+        "first_observed_time": "2026-12-17T18:26:33.642856+00:00",
+        "acquisition_time": "2026-12-17T18:26:33.642856+00:00",
+        "publication_time": null,
+        "http_last_modified": null,
+        "etag": null,
+        "http_status": 200,
+        "cache_hit": false,
+        "publication_note": "HTTP metadata/acquisition is not a historical publication clock"
+      },
+      "top_keys": [
+        "leagues",
+        "groups",
+        "events",
+        "provider",
+        "eventsDate"
+      ],
+      "counts": {
+        "leagues": 1,
+        "groups": 1,
+        "events": 10
+      }
+    },
+    {
+      "source_id": "nws_points",
+      "sport": "NFL",
+      "url": "https://api.weather.gov/points/42.340,-83.046",
+      "access_basis": "bounded public route; inherited endpoint family where applicable; no blanket license or commercial permission inferred",
+      "status": "blocked",
+      "error": "AccessBlocked",
+      "reason": "HTTP403; stop without authentication/bypass"
+    }
+  ]
+}

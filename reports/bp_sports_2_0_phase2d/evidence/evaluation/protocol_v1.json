@@ -1,0 +1,97 @@
+{
+  "schema": "phase2d-nhl-protocol-v1",
+  "enabled": false,
+  "owner_approval": null,
+  "evaluation_start_at": null,
+  "cohort_id": "nhl-shot-quality-independent-v1-UNSTARTED",
+  "candidate": {
+    "id": "nhl-phase2c-v4-shot_quality",
+    "path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/shot_quality_bundle.json",
+    "sha256": "e8fd0f2917e8c962179c22f393fcac928968f35d7660c8206f246232024b453d"
+  },
+  "artifacts": [
+    {
+      "path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/shot_quality_bundle.json",
+      "sha256": "e8fd0f2917e8c962179c22f393fcac928968f35d7660c8206f246232024b453d"
+    },
+    {
+      "path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/rating_control_bundle.json",
+      "sha256": "991de3d99caaf5b6c6937cd0c4573e06afeffff1ba648287d638001f47070a49"
+    },
+    {
+      "path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/shot_logistic_weights.json",
+      "sha256": "86d9c2d0c660dec974cc41370f808cd4069f53fb35c9edd6f91d5c9f406f4a7e"
+    },
+    {
+      "path": "research/phase2c_20261217/nhl_research.py",
+      "sha256": "ab337db0da0509d2606f9cad67c845a6ba7661d08dec7f2dadfad8c42a536f7a"
+    },
+    {
+      "path": "research/phase2c_20261217/nhl_protocol_v3.json",
+      "sha256": "ddf2b5bc27f0be762447ec683dd6ff558565768432b214a186752b371616ee30"
+    }
+  ],
+  "calibration_policy": "raw_only",
+  "primary_metric": "paired_brier_difference",
+  "primary_control": {
+    "id": "nhl-phase2c-v4-rating_control",
+    "same_cutoff_required": true,
+    "maximum_creation_difference_seconds": 300,
+    "missing_control_policy": "exclude from conditional paired metric, retain in eligible coverage and missing-control count"
+  },
+  "additional_comparators": [
+    "predeclared training-only constant home probability",
+    "existing frozen NHL reference only when actual ordered IDs and comparable cutoff available"
+  ],
+  "eligible_scope": "official NHL regular-season games with exact canonical ordered team IDs after approved start; all scheduled scope games count in coverage",
+  "feature_contract": "frozen Phase2C calendar/previous-UTC-day embargo, ordering, units, raw shot estimator, normalization; actual source knowledge must precede forecast creation/cutoff",
+  "initial_policy": "first eligible immutable original between 24 hours and 60 minutes before earliest independently known start",
+  "closing_policy": "last valid append-only pregame revision no later than start minus60minutes; primary endpoint uses closing; initial reported separately",
+  "revision_policy": "changes append parent hash; stop at earliest actual/known start; opponent changes block until new validated identity; post-start schedule changes never reopen cutoff",
+  "missingness_policy": "only explicitly validated fallback; critical unknown/stale/invalid or incomplete history records blocked reason; no arbitrary values or confidence caps",
+  "minimum_eligible_coverage": 0.95,
+  "minimum_capture_success": 0.99,
+  "sample_plan": {
+    "basis": "exposed 174-game development variance for planning only; not prospective outcomes",
+    "source_path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/team_predictions.csv",
+    "source_sha256": "c4ef5921e40313cc6ea9495a69d32c0fee32115433aa8c432832931e1bc42078",
+    "development_n": 174,
+    "paired_brier_delta_sd": 0.030404250535226773,
+    "winner_discordance": 0.06321839080459771,
+    "assumed_true_brier_improvement": 0.002,
+    "alpha": 0.05,
+    "power": 0.8,
+    "design_effect_sensitivity": 2,
+    "proper_score_n_at_2x_design": 3628,
+    "accuracy_2pp_n_at_2x_design": 2466,
+    "minimum_matched_games": 3628,
+    "reassessment": "An approved nonselection operational pilot may estimate dependence; freeze any revised N and protocol version before opening independent evaluation, never resize from efficacy peeks",
+    "calendar_guarantee": null
+  },
+  "secondary_metrics": [
+    "log_loss",
+    "winner_accuracy",
+    "calibration_error",
+    "confidence_buckets",
+    "initial_vs_closing",
+    "coverage",
+    "missingness",
+    "source_failure"
+  ],
+  "uncertainty": "paired UTC-week block bootstrap with season stratification; team/date dependence sensitivity; report few-cluster limitation",
+  "interim_reporting": "daily/weekly operational and clearly preliminary descriptive summaries; no efficacy stopping or retuning",
+  "final_stopping_rule": "one fixed final analysis after minimum matched N and every included game is final; no positive-efficacy early stop",
+  "success_criteria": {
+    "primary": "paired Brier difference estimate <= -0.002 and 95% upper bound <0",
+    "accuracy_noninferiority": "paired accuracy lower95%bound >= -0.02",
+    "probability_safety": "no unacceptable log-loss/calibration deterioration under predeclared review",
+    "coverage": ">=95% of eligible scope, blocks visible; investigate time/venue/source strata"
+  },
+  "failure_criteria": [
+    "identity/leakage/post-start edit: immediate quarantine",
+    "critical source outage: block predictions, retain failures; no efficacy inference",
+    "final proper-score or coverage criteria fail: no promotion"
+  ],
+  "production_promotion": "never automatic; requires independent evidence, preservation, owner approval and safe rollback; not authorized inPhase2D",
+  "independent_results": null
+}

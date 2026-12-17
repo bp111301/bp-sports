@@ -1,0 +1,93 @@
+{
+  "validated_at": "2026-12-17T18:35:40.158825+00:00",
+  "canonical_capture_evidence": "statistics_recovery_v2.json",
+  "observation_count": 406,
+  "sport_counts": {
+    "NBA": 114,
+    "NFL": 278,
+    "CBB": 12,
+    "CFB": 2
+  },
+  "feature_counts": {
+    "provider_injury_status": 112,
+    "official_practice_game_status": 278,
+    "event_schedule_state": 10,
+    "current_provider_affiliation": 2,
+    "current_provider_team_statistics": 2,
+    "official_injury_document": 2
+  },
+  "publication_clock_known": 0,
+  "actual_live_status_transitions_observed": 0,
+  "nba_normalized_status_counts": {
+    "Out": 77,
+    "Unknown": 35
+  },
+  "nfl_game_status_counts": {
+    "Questionable": 7,
+    "Unknown": 268,
+    "Out": 3
+  },
+  "provider_id_crosswalk_policy": "exact source player IDs/paths only; no name join, cross-provider or game-availability inference",
+  "immutable_archive_path": "/workspace/bp-phase2d-data/sources/v1/store",
+  "archive_sqlite_sha256": "b2cb2da293943bcb8d8f4bd4ab3eb5e5c54cacab96163f82424c61cb70cc45eb",
+  "archive_poll_receipts": 20,
+  "unchanged_replay_changes": 0,
+  "stored_raw_hashes_verified": true,
+  "independent_adapter_replay": [
+    {
+      "source_id": "nba_provider_injuries",
+      "replayed": 112,
+      "passed": true
+    },
+    {
+      "source_id": "nfl_official_injuries",
+      "replayed": 278,
+      "passed": true
+    },
+    {
+      "source_id": "cfb_team",
+      "replayed": 1,
+      "passed": true
+    },
+    {
+      "source_id": "cbb_team",
+      "replayed": 1,
+      "passed": true
+    },
+    {
+      "source_id": "cbb_statistics",
+      "replayed": 1,
+      "passed": true
+    },
+    {
+      "source_id": "nba_official_document_12_00AM",
+      "replayed": 1,
+      "passed": true
+    },
+    {
+      "source_id": "nba_official_document_12_30AM",
+      "replayed": 1,
+      "passed": true
+    }
+  ],
+  "tests_passed": 8,
+  "test_log_path": "/workspace/bp-phase2d-data/sources/v1/tests_final_v3.log",
+  "test_log_sha256": "fe0bc1dbd26fba55350e40a62414d48cf9b29e10dca5dc6faca90ea283e3ddcc",
+  "tested_source_hashes": {
+    "research/phase2d_20261217/sources/adapters.py": "b43530be6920539e7d59cd2505d862ecd365c0cde53892b4890e652b2c53f0b7",
+    "research/phase2d_20261217/sources/adapters_v1.py": "ca395356f2cfcf7a563cd1005cf4f2a36195efcff124c581f49f1445214b6811",
+    "research/phase2d_20261217/sources/extend.py": "26df9472591e45211897b1f3e0a445e2b7243b27394b85d09b9b2bc008903fd9",
+    "research/phase2d_20261217/sources/nba_documents.py": "5944bfa2502e3ad3df8f6bd0e23a26cc64e2d9871b6f40f174d51723d01c56c0",
+    "research/phase2d_20261217/sources/normalize.py": "e94c71ff055266244fb3d814a51a4c1ab1c0e38f95cfbff42d824d6346f3dea6",
+    "research/phase2d_20261217/sources/poll.py": "eeb3c92194af0e50cee7f45dbf7b5c56804eb79a307c3c0e2a565178be473d2e",
+    "research/phase2d_20261217/sources/probe.py": "e8ee534c4aa75448d6e26827a20247571c0f6e5d072077ccb148e954321ec32d",
+    "research/phase2d_20261217/sources/recover_statistics.py": "791236baa7230ddd8d51d80e574020c50f981554700aa279ef318d398dcd4d78"
+  },
+  "beautifulsoup4_version": "4.14.3",
+  "pdftotext_executable": "/usr/bin/pdftotext",
+  "provider_raw_content_in_git": false,
+  "scheduled_activation": false,
+  "shadow_activation": false,
+  "storage_bytes": 7463541,
+  "version_note": "Final focused suite rerun after college-statistic transformation-version metadata guard; earlier validation receipt preserved. Same406 observations, no reacquisition."
+}

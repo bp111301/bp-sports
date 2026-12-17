@@ -1,0 +1,217 @@
+{
+  "candidate_id": "nhl-phase2d-provider-compat-v1-shot_quality",
+  "frozen_parent_candidate_id": "nhl-phase2c-v4-shot_quality",
+  "adapter_version": "nhl-phase2d-provider-compat-v1",
+  "adapter_source_sha256": "8dac051eb4ba16b4b43633ee2019776f51852461a1da1587c6d23071aaff1dda",
+  "current_identity_manifest_sha256": "86a0d42a21f4146aeb57ce99ec9a724b480302380408d77f4a72e746b6d2ee04",
+  "candidate_bundle_path": "reports/bp_sports_2_0_phase2c/evidence/nhl/v4/shot_quality_bundle.json",
+  "candidate_bundle_sha256": "e8fd0f2917e8c962179c22f393fcac928968f35d7660c8206f246232024b453d",
+  "shot_estimator_sha256": "86d9c2d0c660dec974cc41370f808cd4069f53fb35c9edd6f91d5c9f406f4a7e",
+  "control_bundle_sha256": "991de3d99caaf5b6c6937cd0c4573e06afeffff1ba648287d638001f47070a49",
+  "cohort_id": "phase2d-operational-smoke-not-qualification",
+  "qualification_prediction": false,
+  "scheduled_game_id": 2026020551,
+  "target_start": "2026-12-18T00:00:00Z",
+  "target_selection": "earliest future official current-week regular game, fixed before predictions",
+  "frozen_model_weights_modified": false,
+  "scheduling_enabled": false,
+  "status": "generated_operational_test_only",
+  "prediction_cutoff": "2026-12-17T23:00:00+00:00",
+  "home_team_id": 6,
+  "away_team_id": 19,
+  "raw_home_probability": 0.6552517457501151,
+  "raw_away_probability": 0.34474825424988487,
+  "predicted_winner_team_id": 6,
+  "calibrated_probability": null,
+  "calibration_reason": "Phase2C Platt failed and is not applied",
+  "research_control_home_probability": 0.6252465304258162,
+  "constant_baseline_home_probability": 0.5,
+  "matched_production_reference_probability": null,
+  "production_reference_reason": "No same-cutoff production forecast captured in this operational study",
+  "model_inputs": {
+    "elo_diff": 0.2053911994641703,
+    "rest_diff": 0.0,
+    "b2b_diff": 0.0,
+    "goal_diff5": 0.625,
+    "win_rate5": 0.125,
+    "history_count_diff": -2.0,
+    "neutral": 0.0,
+    "sq_diff": 0.28505173824774266
+  },
+  "training_range_comparison": {
+    "elo_diff": {
+      "live": 0.2053911994641703,
+      "training_min": -0.09138933689924443,
+      "training_max": 0.4112345383695123,
+      "outside_training_range": false
+    },
+    "rest_diff": {
+      "live": 0.0,
+      "training_min": -4.0,
+      "training_max": 5.0,
+      "outside_training_range": false
+    },
+    "b2b_diff": {
+      "live": 0.0,
+      "training_min": -1.0,
+      "training_max": 1.0,
+      "outside_training_range": false
+    },
+    "goal_diff5": {
+      "live": 0.625,
+      "training_min": -2.75,
+      "training_max": 2.625,
+      "outside_training_range": false
+    },
+    "win_rate5": {
+      "live": 0.125,
+      "training_min": -0.5,
+      "training_max": 0.5,
+      "outside_training_range": false
+    },
+    "history_count_diff": {
+      "live": -2.0,
+      "training_min": -4.0,
+      "training_max": 5.0,
+      "outside_training_range": false
+    },
+    "neutral": {
+      "live": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0,
+      "outside_training_range": false
+    },
+    "sq_diff": {
+      "live": 0.28505173824774266,
+      "training_min": -3.3299879091974267,
+      "training_max": 3.6812655395651763,
+      "outside_training_range": false
+    }
+  },
+  "input_validation_status": "valid current source identities/full prior calendar/required PBP; publication unknown but observed before creation",
+  "missingness_status": "all frozen required game inputs finite, no imputation invoked",
+  "probability_quality": "finite raw probabilities; no prospective reliability or superiority established",
+  "version": "nhl-phase2d-operational-smoke-v3",
+  "source_guard_version": "nhl-phase2d-source-guard-v1",
+  "guard_source_sha256": "c9ded4eb6ec451acc54c7f6a91e008842b9e71677596937f709fedcd2310344c",
+  "actual_created_at": "2026-12-17T18:47:03.223158+00:00",
+  "feature_asof": "2026-12-17T18:47:02.603957+00:00",
+  "context": {
+    "cutoff": "2026-12-17T23:00:00+00:00",
+    "created_at": "2026-12-17T18:47:02.603957+00:00",
+    "history_game_ids": {
+      "6": [
+        2026020488,
+        2026020502,
+        2026020514,
+        2026020527,
+        2026020536
+      ],
+      "19": [
+        2026020491,
+        2026020507,
+        2026020523,
+        2026020530,
+        2026020542
+      ]
+    },
+    "shot_game_audits": {
+      "2026020488": {
+        "candidate_attempts": 90,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 0,
+        "unknown_event_context": 0
+      },
+      "2026020491": {
+        "candidate_attempts": 94,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 3,
+        "unknown_event_context": 0
+      },
+      "2026020502": {
+        "candidate_attempts": 77,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 6,
+        "unknown_event_context": 0
+      },
+      "2026020507": {
+        "candidate_attempts": 85,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 6,
+        "unknown_event_context": 0
+      },
+      "2026020514": {
+        "candidate_attempts": 75,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 3,
+        "unknown_event_context": 0
+      },
+      "2026020523": {
+        "candidate_attempts": 82,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 0,
+        "unknown_event_context": 0
+      },
+      "2026020527": {
+        "candidate_attempts": 82,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 0,
+        "unknown_event_context": 0
+      },
+      "2026020530": {
+        "candidate_attempts": 80,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 0,
+        "unknown_event_context": 0
+      },
+      "2026020536": {
+        "candidate_attempts": 90,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 0,
+        "unknown_event_context": 0
+      },
+      "2026020542": {
+        "candidate_attempts": 98,
+        "unknown_geometry_or_orientation": 0,
+        "unknown_manpower": 0,
+        "known_out_of_scope_empty_net_or_strength": 4,
+        "unknown_event_context": 0
+      }
+    },
+    "required_inputs_present": true,
+    "unknown_target_goalie": "not required by this frozen candidate; no postgame starter proxy",
+    "calendar_policy": "target UTC day and entire previous UTC day excluded from statistical updates; prior schedule dates define rest/B2B",
+    "model_input_order": [
+      "elo_diff",
+      "rest_diff",
+      "b2b_diff",
+      "goal_diff5",
+      "win_rate5",
+      "history_count_diff",
+      "neutral",
+      "sq_diff"
+    ],
+    "source_guard_version": "nhl-phase2d-source-guard-v1",
+    "raw_binding": {
+      "raw_schedule_catalogues": 13,
+      "raw_bound_required_pbp_games": 10,
+      "source_payload_binding_passed": true
+    }
+  },
+  "input_manifest_path": "/workspace/bp-phase2d-data/nhl/operational_v3_input_manifest.json",
+  "input_manifest_sha256": "c424e9db9b850f04835ac587f79f2dc9b5c0a0af10da70418278e7218d858fb9",
+  "semantic_source_observations_asof_passed": 41,
+  "inference_seconds": 0.0012292739993426949,
+  "total_feature_and_inference_seconds": 0.6208192159829196,
+  "peak_process_rss_kib": 206596,
+  "relation_to_v2": "Independent same-input operational repeat after additional raw-payload binding guard; older18:39record preserved, both excluded qualification. No tuning or new source acquisition."
+}

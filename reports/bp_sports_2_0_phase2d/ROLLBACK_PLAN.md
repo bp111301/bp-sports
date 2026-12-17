@@ -1,0 +1,13 @@
+# Rollback readiness
+
+Nothing was activated or deployed in Phase 2D, so the present rollback is to leave the draft research branch unmerged and keep all collection/shadow flags disabled. Existing frozen production models, saved forecasts, grades and Streamlit behavior remain untouched.
+
+For a future separately approved collection rollout, freeze the approved collector commit, source policies, schema/transform versions and storage manifest first. Validate that a private durable checkpoint can be restored and hashes verified before enabling unattended capture. Use a new versioned archive for incompatible schema/semantic-policy changes; never rewrite inherited observation streams or silently migrate first-seen clocks.
+
+On identity, time-integrity, source-policy, stale-input, corrupt-payload or unsafe-probability regression: stop the experimental collector/predictor, prevent new experimental writes, retain the failing receipt and append a blocked/incident record. Disable only the new workflow or isolated candidate, using its feature flag/approval configuration. Production remains on its existing frozen behavior. Preserve every legitimate production append and research observation/prediction/grade created since activation.
+
+Do **not** restore an old SQLite database or Git snapshot over a newer ledger. If active files are corrupt, quarantine the current directory and restore a verified checkpoint into a **new** path, then replay intact later immutable receipts with their original evidence clocks through an explicitly reviewed recovery process. Preserve both histories and an audit of gaps/duplicates. A new receipt cannot invent a lost historical first-seen time. Do not combine competing snapshots by overwriting one with another.
+
+For future shadow rollback, retain the frozen original model, research control and all original/revised forecasts. Stop predictions without erasing losses. Final score corrections append provenance and corrected settlements, never mutate the original forecast. Performance reports label the interrupted cohort and coverage gap. Any reactivation requires the reviewed fix, regression/parity checks, preservation verification and corresponding owner decision.
+
+Locally tested rollback-relevant behavior: interrupted per-record batch replay adds only missing states; duplicate state capture is idempotent; first-seen history survives unchanged polling; update/delete triggers reject mutation; lock contention fails safely; receipt tampering is detected. A hosted GitHub/private-storage restore or deployed candidate rollback was **not** exercised because no durable backend or activation was approved. These are explicit remaining operational prerequisites.

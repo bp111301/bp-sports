@@ -1,0 +1,15 @@
+# Workflow activation plan — inactive
+
+The review configuration is `research/phase2d_20261217/operations/collection.disabled.yml`, outside `.github/workflows`. It has `enabled: false`, a null entrypoint, no `on`, `schedule` or `jobs` key, and no installed workflow. Committing it cannot activate GitHub Actions. Its JSON event-aware schedule is a budget proposal, not a source-readiness assertion. A deterministic test verifies these safeguards. No scheduled job, daemon, shadow predictor or automatic Git writer was started.
+
+Before any research collection activation, separately approve exact source/team scope, permitted ongoing usage, private durable storage/retention, reviewed current mappings, freshness requirements and operational alerts. The code is prepared for bounded manual operation; unattended operation is not ready merely because an endpoint answered HTTP 200. Starting-goalie/lineup/availability and verified venue sources retain their independent blockers.
+
+A future approved workflow must use trusted pinned code, `contents: read`, no production credentials, no `pull_request_target` execution, no untrusted PR checkout with secrets, and no automatic Git pushes. Keep collector secrets scoped to approved sources and avoid URLs containing credentials. Source receipt/body retention belongs in approved private storage; restricted provider content must not enter a public branch or artifact.
+
+Use a noncanceling `bp-sports-research-capture-v1` concurrency group around the **whole** restore/collect/persist round trip, plus per-store local locks. Multiple independent runner copies cannot upload competing SQLite snapshots. If prior durable state cannot be restored and verified, block collection rather than initialize a replacement and lose first-seen history. A graceful retry must replay persisted raw receipts without rewriting old observations.
+
+Proposed client limits are HTTPS, 15-second timeout, 1.5 MB per-request budget, reviewed redirect hosts and one jittered retry for transient 5xx within a bounded run. Stop on 401/403; preserve the block instead of bypassing. Respect 429 Retry-After and defer to a later allowed window. Do not retry storms or regenerate success/failure notifications each unchanged poll. Emit alerts on meaningful state transitions, repeated failures and recovery, with a bounded digest and no notification sending activated here.
+
+GitHub artifact retention is finite and account-specific. Actions caches are opportunistic; neither can be the only permanent audit archive. Deployment architecture stays unchanged: Streamlit continues reading production paths, while a separately approved research collector can later publish rights-reviewed compact read-only summaries. No raw capture or shadow result joins public accuracy totals.
+
+Activation approvals remain separate: research data collection; NHL shadow prediction only after Gate B; future model promotion only after Gate C; Phase 3 development. This file grants none of them. No workflow dispatch was performed.
