@@ -53,3 +53,11 @@
 - Archive: 520,091 bytes, 213 entries; SHA-256 `359aaca108094cf1869aa70ccdcd0ccfa8e270c44ce06d9afcd8a953ff6012ee`. Independent readback passed CRC, every internal SHA-256, and every catalog entry against the working tree. JSON parsing passed. No large raw payloads, model binaries or detected credential patterns are included.
 - Canonical counts and limitations are in Checkpoint 6 and the executive summary. Earlier checkpoint counts describe intermediate versions, not the final datasets.
 - Remaining: push the isolated branch, open the stacked draft PR against `research/bp-sports-2-phase2`, and record actual PR/check status. Main-only CI triggers are not expected to run for this stacked research PR. No checks will be bypassed or represented as passing without execution.
+
+## Checkpoint 8 — research review published
+
+- Draft PR: https://github.com/bp111301/bp-sports/pull/45. Base `research/bp-sports-2-phase2`; head `research/bp-sports-2-phase2b`. Neither research PR was merged.
+- Published packaging head `97e627d2c14494c9a63985f7dc3233229692505c`; GitHub independently reported `MERGEABLE` / `CLEAN` and an empty status-check rollup. No automated CI pass is claimed. Local results remain 477 main and 46 legacy passes.
+- Final diff against Phase 2A contains only added Phase 2B paths, with zero original modifications/deletions. Review archive remains immutable at the Checkpoint 7 SHA; publication metadata is recorded separately in `evidence/publication_status.json`.
+- All six checkpoints and review publication are complete. No production rollout or Phase 2C work was performed.
+- Resume by reviewing PR #45 and the executive summary/readiness matrix. Large raw/validated/feature data remains in `/workspace/bp-phase2b-data`; verify manifests before reuse. Formal PIT claims, licensed xG, historical announcements/rosters, disputed identities and venue affiliations remain unresolved as documented. Do not activate capture, fit challengers, merge or deploy without the corresponding approval.
