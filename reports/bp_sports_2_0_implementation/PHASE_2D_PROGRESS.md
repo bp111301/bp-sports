@@ -70,3 +70,10 @@
 - ZIP: `reports/bp_sports_2_0_phase2d/B.P._Sports_2.0_Phase_2D_Readiness_Review.zip`; 446,381 bytes, 142 entries, all 19 required reports.
 - SHA-256: `20d52619faeea72d4de79396e7ed64e2a878e7f91f5c44558771f7dc71daad94`. Independent CRC/internal-hash/catalog readback passed. Compact prior NHL research JSON weights copied read-only; raw provider bodies/databases/binaries/secrets excluded.
 - Remaining: push the isolated branch, open a stacked draft PR against `research/bp-sports-2-phase2c`, and record actual PR/head/check status. Local passes are not automatic GitHub CI. No merge, dispatch or activation.
+
+## Draft review published — implementation assignment complete
+
+- Draft PR: https://github.com/bp111301/bp-sports/pull/47, base `research/bp-sports-2-phase2c`; GitHub verified `MERGEABLE` / `CLEAN`, no automated status checks. No CI pass claimed. Local results remain 619 main + 46 legacy passes.
+- Source implementation: `ad16bbf33f488debe591833e587347ea551c1eb2`. Packaged review head: `3926585b2fe198655d5ce980f5f2303affa81505`. Final publication metadata commit changes no source or experiment output.
+- Final source diff contains only new Phase 2D paths; zero inherited modifications/deletions. ZIP remains at the recorded SHA. Nothing merged/deployed/activated; no Phase 3 begun.
+- All six requested checkpoints, 19 reports, machine evidence, ZIP and draft PR completed. Remaining work is explicitly gated operational rollout: private durable retention/restore and rights/scope review, full-scope NHL coverage/freshness/recovery, separate activation decisions and future untouched evaluation. No future game's outcome is needed to conclude this implementation assignment.
