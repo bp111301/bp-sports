@@ -1,0 +1,13 @@
+# Research methodology
+
+The protocol was committed before consolidation at `0fb667b0a`; individual sport protocols declare finite hypotheses and chronological boundaries before their fitting runs. Source inputs were verified against 964 references across 702 files. No Phase 2B download was repeated merely to refresh metadata.
+
+Three evidence levels remain separate. Level 1 explores retrospective records whose source vintages are unknown. Level 2 evaluates chronological reconstructions under explicit availability assumptions; it cannot prove historical publication. Level 3 requires locked specifications, verified inputs and genuinely unopened outcomes. No new historical cohort in this phase is represented as Level 3. The December 14 prospective percentages are context only and are not matched controls for these datasets.
+
+Each sport establishes a transparent rating/efficiency control and tests a finite set of new families. Preprocessing fits on training data; labels from calibration/evaluation cannot fit feature scaling or base coefficients. Calibration uses a distinct chronological block. Dynamic ratings update only after earlier games; shots are grouped by whole games/time. NBA membership proxies use prior observed players, never actual target participants. Goalie identity is unknown unless independently witnessed before cutoff; team goalie history is separate from a starter forecast.
+
+Results retain unfavorable variants, raw probabilities, calibrated probabilities and explicit exclusions. The primary diagnostic is paired Brier change on identical games, supported by accuracy, log loss, calibration and temporal/coverage checks. Date/week-block uncertainty reduces false precision from same-slate dependence, while residual repeated-team and single-season dependence remains. Intervals across multiple exploratory experiments are descriptive, not multiplicity-adjusted proof of superiority.
+
+Target-game weather, roster, participants, shot outcomes and actual starters cannot become pregame features. Prior provider EPA/CPOE retains unverified upstream model-vintage risk. Whole-day reconstructions do not imply a verified publication clock or automatically satisfy a stricter 24-hour source-event contract; per-sport implementations document the actual lag used.
+
+Experiments use CPU-only Linux x86_64, with numerical threads limited to one per worker. Research dependencies are pinned separately; production dependencies and deployment architecture are unchanged. All substantive output versions are retained. Genuine implementation corrections must preserve earlier receipts and remain exposed development results.

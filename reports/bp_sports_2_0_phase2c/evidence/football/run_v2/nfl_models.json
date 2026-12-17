@@ -1,0 +1,313 @@
+{
+  "control": {
+    "model": {
+      "columns": [
+        "rating_diff",
+        "home_advantage",
+        "margin_diff",
+        "rest_diff",
+        "history_count_diff"
+      ],
+      "imputation_statistics": [
+        -0.015712600004804747,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "missing_indicator_columns": [],
+      "scaler_mean": [
+        0.0022514822847815,
+        0.967741935483871,
+        0.015255376344086014,
+        -0.08064516129032258,
+        0.04838709677419355
+      ],
+      "scaler_scale": [
+        0.1349488777788994,
+        0.17668469596940858,
+        5.436366241809685,
+        2.1686801924938814,
+        0.3559367175921597
+      ],
+      "coef": [
+        0.38947964179098465,
+        -0.40509956971166194,
+        0.04422429629183329,
+        0.003478421527559397,
+        -0.049866026996092466
+      ],
+      "intercept": 0.09371306352055166,
+      "C": 0.25,
+      "version": "football-phase2c-v2"
+    },
+    "calibrator": {
+      "intercept": 0.16143416124992035,
+      "slope": 1.7174243912473541,
+      "calibration_samples": 58
+    },
+    "train_max_day": "2024-10-31",
+    "calibration_min_day": "2024-11-03",
+    "calibration_max_day": "2024-11-28",
+    "evaluation_min_day": "2024-11-29",
+    "frozen_after_development": true,
+    "data_class": "L2 constrained chronological development",
+    "required_inputs": [
+      "rating_diff",
+      "home_advantage",
+      "margin_diff",
+      "rest_diff",
+      "history_count_diff"
+    ],
+    "target_starters": "never used",
+    "runtime": "research only; not production-compatible frozen V4/V1"
+  },
+  "qb_counts": {
+    "model": {
+      "columns": [
+        "rating_diff",
+        "home_advantage",
+        "margin_diff",
+        "rest_diff",
+        "history_count_diff",
+        "qb_history_games_diff",
+        "qb_prior3_completion_diff",
+        "qb_prior3_sack_rate_diff"
+      ],
+      "imputation_statistics": [
+        -0.015712600004804747,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.008632199254178019,
+        -0.003319224916280221
+      ],
+      "missing_indicator_columns": [
+        6,
+        7
+      ],
+      "scaler_mean": [
+        0.0022514822847815017,
+        0.967741935483871,
+        0.015255376344086071,
+        -0.08064516129032258,
+        0.04838709677419355,
+        0.0,
+        -0.00366275779211815,
+        0.0006359961212708999,
+        0.12903225806451613,
+        0.12903225806451613
+      ],
+      "scaler_scale": [
+        0.1349488777788994,
+        0.17668469596940847,
+        5.436366241809685,
+        2.168680192493881,
+        0.35593671759215983,
+        1.0,
+        0.08993333660088602,
+        0.039524089234708536,
+        0.33523564017462154,
+        0.33523564017462154
+      ],
+      "coef": [
+        0.3522802252146143,
+        -0.39519356314090687,
+        -0.06094245922309008,
+        0.011981305804908433,
+        -0.09234426705578791,
+        0.0,
+        0.34351205950654307,
+        -0.3679601390054509,
+        0.09946488767575937,
+        0.09946488767575937
+      ],
+      "intercept": 0.09198944845593461,
+      "C": 0.25,
+      "version": "football-phase2c-v2"
+    },
+    "calibrator": {
+      "intercept": 0.27947513983732936,
+      "slope": 1.2886429218428639,
+      "calibration_samples": 58
+    },
+    "train_max_day": "2024-10-31",
+    "calibration_min_day": "2024-11-03",
+    "calibration_max_day": "2024-11-28",
+    "evaluation_min_day": "2024-11-29",
+    "frozen_after_development": true,
+    "data_class": "L2 constrained chronological development",
+    "required_inputs": [
+      "rating_diff",
+      "home_advantage",
+      "margin_diff",
+      "rest_diff",
+      "history_count_diff",
+      "qb_history_games_diff",
+      "qb_prior3_completion_diff",
+      "qb_prior3_sack_rate_diff"
+    ],
+    "target_starters": "never used",
+    "runtime": "research only; not production-compatible frozen V4/V1"
+  },
+  "qb_epa": {
+    "model": {
+      "columns": [
+        "rating_diff",
+        "home_advantage",
+        "margin_diff",
+        "rest_diff",
+        "history_count_diff",
+        "qb_prior3_epa_per_dropback_diff",
+        "qb_prior3_rush_epa_per_carry_diff"
+      ],
+      "imputation_statistics": [
+        -0.015712600004804747,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.017061534768859653,
+        0.10071254177695667
+      ],
+      "missing_indicator_columns": [
+        5,
+        6
+      ],
+      "scaler_mean": [
+        0.0022514822847815017,
+        0.967741935483871,
+        0.015255376344086071,
+        -0.08064516129032258,
+        0.04838709677419355,
+        0.02070357685458415,
+        0.15010959214775657,
+        0.3629032258064516,
+        0.6290322580645161
+      ],
+      "scaler_scale": [
+        0.1349488777788994,
+        0.17668469596940847,
+        5.436366241809685,
+        2.168680192493881,
+        0.35593671759215983,
+        0.25681868227699095,
+        0.6360635853645453,
+        0.4808372640568982,
+        0.4830638429636108
+      ],
+      "coef": [
+        0.32630292613611084,
+        -0.367785526011831,
+        -0.004130980323347466,
+        0.013798604743718919,
+        -0.053674738335229906,
+        0.3318595227433268,
+        -0.13608914335516678,
+        0.12311060177130656,
+        0.1661155971938145
+      ],
+      "intercept": 0.09458588526039982,
+      "C": 0.25,
+      "version": "football-phase2c-v2"
+    },
+    "calibrator": {
+      "intercept": 0.3789660524668995,
+      "slope": 1.987061508629482,
+      "calibration_samples": 58
+    },
+    "train_max_day": "2024-10-31",
+    "calibration_min_day": "2024-11-03",
+    "calibration_max_day": "2024-11-28",
+    "evaluation_min_day": "2024-11-29",
+    "frozen_after_development": true,
+    "data_class": "L1 provider model-vintage exploratory",
+    "required_inputs": [
+      "rating_diff",
+      "home_advantage",
+      "margin_diff",
+      "rest_diff",
+      "history_count_diff",
+      "qb_prior3_epa_per_dropback_diff",
+      "qb_prior3_rush_epa_per_carry_diff"
+    ],
+    "target_starters": "never used",
+    "runtime": "research only; not production-compatible frozen V4/V1"
+  },
+  "ol_continuity": {
+    "model": {
+      "columns": [
+        "rating_diff",
+        "home_advantage",
+        "margin_diff",
+        "rest_diff",
+        "history_count_diff",
+        "ol_prior_two_game_retention_diff"
+      ],
+      "imputation_statistics": [
+        -0.015712600004804747,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "missing_indicator_columns": [
+        5
+      ],
+      "scaler_mean": [
+        0.0022514822847815017,
+        0.967741935483871,
+        0.015255376344086071,
+        -0.08064516129032258,
+        0.04838709677419355,
+        -0.0008864567332309272,
+        0.25806451612903225
+      ],
+      "scaler_scale": [
+        0.1349488777788994,
+        0.17668469596940847,
+        5.436366241809685,
+        2.168680192493881,
+        0.35593671759215983,
+        0.16095361012987355,
+        0.4375696763306623
+      ],
+      "coef": [
+        0.3894663699516153,
+        -0.3915761008590829,
+        0.009933432525693136,
+        -0.012283002278848671,
+        -0.08341190289435053,
+        0.2686197868062601,
+        0.0017773537817939462
+      ],
+      "intercept": 0.09385363663815034,
+      "C": 0.25,
+      "version": "football-phase2c-v2"
+    },
+    "calibrator": {
+      "intercept": 0.21667058402871728,
+      "slope": 1.3443628666226537,
+      "calibration_samples": 58
+    },
+    "train_max_day": "2024-10-31",
+    "calibration_min_day": "2024-11-03",
+    "calibration_max_day": "2024-11-28",
+    "evaluation_min_day": "2024-11-29",
+    "frozen_after_development": true,
+    "data_class": "L2 constrained chronological development",
+    "required_inputs": [
+      "rating_diff",
+      "home_advantage",
+      "margin_diff",
+      "rest_diff",
+      "history_count_diff",
+      "ol_prior_two_game_retention_diff"
+    ],
+    "target_starters": "never used",
+    "runtime": "research only; not production-compatible frozen V4/V1"
+  }
+}

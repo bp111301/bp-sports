@@ -1,0 +1,100 @@
+{
+  "version": "football-audit-v1",
+  "run": "run_v2",
+  "source_clock_note": "NFL game day is date-only, not exact kickoff; minimum date separation>=2 proves at least24h only under the declared date reconstruction. CFB aware source event clocks are not publication clocks.",
+  "guard_scope": "bounded synthetic missing/stale/invalid tests on real feature rows; not live verification",
+  "sports": {
+    "nfl": {
+      "advanced_history_minimum_hours": 96.0,
+      "rating_history_minimum_calendar_days_evaluation": 4,
+      "models": {
+        "control": {
+          "predictions_replayed": 90,
+          "raw_calibrated_replay_pass": true
+        },
+        "qb_counts": {
+          "predictions_replayed": 90,
+          "raw_calibrated_replay_pass": true,
+          "guard_reasons": [
+            "missing_control",
+            "stale_control",
+            "invalid_identity",
+            "advanced"
+          ],
+          "finite_for_valid_inputs": true,
+          "invalid_identity_blocked": true
+        },
+        "qb_epa": {
+          "predictions_replayed": 90,
+          "raw_calibrated_replay_pass": true,
+          "guard_reasons": [
+            "missing_control",
+            "stale_control",
+            "invalid_identity",
+            "advanced"
+          ],
+          "finite_for_valid_inputs": true,
+          "invalid_identity_blocked": true
+        },
+        "ol_continuity": {
+          "predictions_replayed": 90,
+          "raw_calibrated_replay_pass": true,
+          "guard_reasons": [
+            "missing_control",
+            "stale_control",
+            "invalid_identity",
+            "advanced"
+          ],
+          "finite_for_valid_inputs": true,
+          "invalid_identity_blocked": true
+        }
+      }
+    },
+    "cfb": {
+      "advanced_history_minimum_hours": 117.0,
+      "rating_history_minimum_calendar_days_evaluation": 5,
+      "models": {
+        "control": {
+          "predictions_replayed": 152,
+          "raw_calibrated_replay_pass": true
+        },
+        "qb_counts": {
+          "predictions_replayed": 152,
+          "raw_calibrated_replay_pass": true,
+          "guard_reasons": [
+            "missing_control",
+            "stale_control",
+            "invalid_identity",
+            "advanced"
+          ],
+          "finite_for_valid_inputs": true,
+          "invalid_identity_blocked": true
+        },
+        "qb_epa_cpoe": {
+          "predictions_replayed": 152,
+          "raw_calibrated_replay_pass": true,
+          "guard_reasons": [
+            "missing_control",
+            "stale_control",
+            "invalid_identity",
+            "advanced"
+          ],
+          "finite_for_valid_inputs": true,
+          "invalid_identity_blocked": true
+        },
+        "opponent_adjusted": {
+          "predictions_replayed": 152,
+          "raw_calibrated_replay_pass": true,
+          "guard_reasons": [
+            "missing_control",
+            "stale_control",
+            "invalid_identity",
+            "advanced"
+          ],
+          "finite_for_valid_inputs": true,
+          "invalid_identity_blocked": true
+        }
+      }
+    }
+  }
+}

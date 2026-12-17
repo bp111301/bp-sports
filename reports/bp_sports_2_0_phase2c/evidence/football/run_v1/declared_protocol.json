@@ -1,0 +1,13 @@
+{
+  "version": "football-phase2c-v1",
+  "evidence": "L2 constrained chronological development for counts/participation; L1 exploratory for unverified provider EPA/CPOE vintage. No untouched holdout or formal qualification.",
+  "cutoff": "strictly previous UTC calendar days; postgame completion clocks unknown, so full-day embargo is conservative reconstruction, not verified arrival",
+  "nfl": {"train_before":"2024-11-01","calibrate_before":"2024-11-29","evaluation_end_exclusive":"2025-02-01","scope":"2024 REG; warm ratings from 2023 REG","experiments":["control","qb_counts","qb_epa","ol_continuity"],"conditional_combined_rule":"fit combined only if each family has negative calibration-block paired Brier delta versus control; otherwise record blocked"},
+  "cfb": {"train_before":"2024-10-20","calibrate_before":"2024-11-17","evaluation_end_exclusive":"2024-12-15","scope":"2024 provider-labeled FBS regular targets only; 11 playoff targets excluded; bowls unsupported; disputed 401869534 stays quarantined","experiments":["control","qb_counts","qb_epa_cpoe","opponent_adjusted"]},
+  "models": "one fixed regularized logistic model C=0.25 per family, train-median imputation plus missingness indicators and standardization; fixed Elo K NFL20/CFB32, HFA NFL50/CFB65; one separate C=1 Platt calibrator per model; no hyperparameter search",
+  "selection": "retain as research hypothesis only if evaluation Brier improves with no log-loss degradation; post-hoc retention is not independent qualification. Stop after declared families; never retune evaluation outcomes.",
+  "uncertainty": "1000 seeded paired UTC-week cluster bootstrap repetitions; repeated teams can still cause dependence; no independent superiority claim",
+  "operational": "all advanced-family missing or stale history beyond 35 days falls back to matched control; invalid/same IDs block; no actual target starter/participant features",
+  "frozen_comparator": "direct frozen comparison only if actual forecast identity, season and cutoff match; otherwise label research control",
+  "limits": {"threads":1,"paid_resources":false,"production_changes":false,"scheduled_capture":false,"shadow_activation":false}
+}

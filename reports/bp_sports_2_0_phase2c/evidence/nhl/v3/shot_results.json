@@ -1,0 +1,441 @@
+{
+  "models": {
+    "shot_logistic": {
+      "train_n": 6915,
+      "calibration_n": 6478,
+      "evaluation": {
+        "n": 34629,
+        "wins": 32345,
+        "losses": 2284,
+        "accuracy": 0.9340437205810159,
+        "brier": 0.05843872711485341,
+        "log_loss": 0.21726184642007862,
+        "ece": 0.006347653363813857,
+        "slope": 1.1249324128279201,
+        "intercept": 0.2458109476589159,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "n": 26823,
+            "mean_p": 0.04393539494308548,
+            "home_win_rate": 0.03966744957685568
+          },
+          {
+            "lower": 0.1,
+            "n": 6682,
+            "mean_p": 0.13634563596860186,
+            "home_win_rate": 0.14681233163723437
+          },
+          {
+            "lower": 0.2,
+            "n": 1014,
+            "mean_p": 0.23409420463922792,
+            "home_win_rate": 0.21203155818540434
+          },
+          {
+            "lower": 0.3,
+            "n": 106,
+            "mean_p": 0.33309324112687866,
+            "home_win_rate": 0.22641509433962265
+          },
+          {
+            "lower": 0.4,
+            "n": 4,
+            "mean_p": 0.4289805639248642,
+            "home_win_rate": 0.0
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "range": [
+              0.5,
+              0.6
+            ],
+            "n": 4,
+            "accuracy": 1.0,
+            "mean_confidence": 0.5710194360751357
+          },
+          {
+            "range": [
+              0.6,
+              0.7
+            ],
+            "n": 106,
+            "accuracy": 0.7735849056603774,
+            "mean_confidence": 0.6669067588731213
+          },
+          {
+            "range": [
+              0.7,
+              0.8
+            ],
+            "n": 1014,
+            "accuracy": 0.7879684418145957,
+            "mean_confidence": 0.7659057953607722
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "n": 33505,
+            "accuracy": 0.9389643336815401,
+            "mean_confidence": 0.9376349608088171
+          }
+        ],
+        "p_min": 1.440483014381886e-05,
+        "p_max": 0.46126879424994927
+      },
+      "evaluation_calibrated": {
+        "n": 34629,
+        "wins": 32345,
+        "losses": 2284,
+        "accuracy": 0.9340437205810159,
+        "brier": 0.05844276168666356,
+        "log_loss": 0.217222528930699,
+        "ece": 0.006019121011055936,
+        "slope": 1.110400175251917,
+        "intercept": 0.20832884532545953,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "n": 26761,
+            "mean_p": 0.04366956081466274,
+            "home_win_rate": 0.03960988004932551
+          },
+          {
+            "lower": 0.1,
+            "n": 6698,
+            "mean_p": 0.13671444549021775,
+            "home_win_rate": 0.14571513884741713
+          },
+          {
+            "lower": 0.2,
+            "n": 1049,
+            "mean_p": 0.23505568218138106,
+            "home_win_rate": 0.21067683508102955
+          },
+          {
+            "lower": 0.3,
+            "n": 116,
+            "mean_p": 0.3343747846951435,
+            "home_win_rate": 0.23275862068965517
+          },
+          {
+            "lower": 0.4,
+            "n": 5,
+            "mean_p": 0.42949895824788537,
+            "home_win_rate": 0.0
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "range": [
+              0.5,
+              0.6
+            ],
+            "n": 5,
+            "accuracy": 1.0,
+            "mean_confidence": 0.5705010417521146
+          },
+          {
+            "range": [
+              0.6,
+              0.7
+            ],
+            "n": 116,
+            "accuracy": 0.7672413793103449,
+            "mean_confidence": 0.6656252153048566
+          },
+          {
+            "range": [
+              0.7,
+              0.8
+            ],
+            "n": 1049,
+            "accuracy": 0.7893231649189705,
+            "mean_confidence": 0.764944317818619
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "n": 33459,
+            "accuracy": 0.939149406736603,
+            "mean_confidence": 0.937704220901561
+          }
+        ],
+        "p_min": 1.2946536553192316e-05,
+        "p_max": 0.4689113529542892
+      },
+      "train_seconds": 0.007235920988023281,
+      "evaluation_games": 427,
+      "training_last_date": "2024-10-19",
+      "first_scored_date": "2024-10-21",
+      "calibration": {
+        "coef": [
+          [
+            1.0125044231973133
+          ]
+        ],
+        "intercept": [
+          0.032661736144366474
+        ]
+      }
+    },
+    "shot_nonlinear": {
+      "train_n": 6915,
+      "calibration_n": 6478,
+      "evaluation": {
+        "n": 34629,
+        "wins": 32345,
+        "losses": 2284,
+        "accuracy": 0.9340437205810159,
+        "brier": 0.05733327094166359,
+        "log_loss": 0.21309018897712556,
+        "ece": 0.006160938732992608,
+        "slope": 1.1995151615095963,
+        "intercept": 0.3975805786867339,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "n": 25853,
+            "mean_p": 0.040498816588333666,
+            "home_win_rate": 0.035315050477700845
+          },
+          {
+            "lower": 0.1,
+            "n": 7715,
+            "mean_p": 0.14039281937007664,
+            "home_win_rate": 0.1376539209332469
+          },
+          {
+            "lower": 0.2,
+            "n": 963,
+            "mean_p": 0.22556365137506354,
+            "home_win_rate": 0.26375908618899274
+          },
+          {
+            "lower": 0.3,
+            "n": 80,
+            "mean_p": 0.33947794714758306,
+            "home_win_rate": 0.6
+          },
+          {
+            "lower": 0.4,
+            "n": 18,
+            "mean_p": 0.42092626291456514,
+            "home_win_rate": 0.3888888888888889
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "range": [
+              0.5,
+              0.6
+            ],
+            "n": 18,
+            "accuracy": 0.6111111111111112,
+            "mean_confidence": 0.579073737085435
+          },
+          {
+            "range": [
+              0.6,
+              0.7
+            ],
+            "n": 80,
+            "accuracy": 0.4,
+            "mean_confidence": 0.6605220528524169
+          },
+          {
+            "range": [
+              0.7,
+              0.8
+            ],
+            "n": 963,
+            "accuracy": 0.7362409138110073,
+            "mean_confidence": 0.7744363486249365
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "n": 33568,
+            "accuracy": 0.9411642040038132,
+            "mean_confidence": 0.9365423466784338
+          }
+        ],
+        "p_min": 0.009052958773748307,
+        "p_max": 0.4536648547199985
+      },
+      "evaluation_calibrated": {
+        "n": 34629,
+        "wins": 32346,
+        "losses": 2283,
+        "accuracy": 0.9340725981114095,
+        "brier": 0.05725277502743782,
+        "log_loss": 0.21258161585537452,
+        "ece": 0.00468786012946753,
+        "slope": 1.093747688589923,
+        "intercept": 0.16109930415488355,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "n": 25828,
+            "mean_p": 0.037916222550042324,
+            "home_win_rate": 0.03519436270713954
+          },
+          {
+            "lower": 0.1,
+            "n": 7327,
+            "mean_p": 0.1420089272828842,
+            "home_win_rate": 0.1341613211409854
+          },
+          {
+            "lower": 0.2,
+            "n": 1333,
+            "mean_p": 0.22936090903051343,
+            "home_win_rate": 0.23780945236309078
+          },
+          {
+            "lower": 0.3,
+            "n": 102,
+            "mean_p": 0.33864965397008034,
+            "home_win_rate": 0.5294117647058824
+          },
+          {
+            "lower": 0.4,
+            "n": 36,
+            "mean_p": 0.4354804206573241,
+            "home_win_rate": 0.5277777777777778
+          },
+          {
+            "lower": 0.5,
+            "n": 3,
+            "mean_p": 0.5020154048560911,
+            "home_win_rate": 0.6666666666666666
+          }
+        ],
+        "confidence_buckets": [
+          {
+            "range": [
+              0.5,
+              0.6
+            ],
+            "n": 39,
+            "accuracy": 0.48717948717948717,
+            "mean_confidence": 0.5597115659206308
+          },
+          {
+            "range": [
+              0.6,
+              0.7
+            ],
+            "n": 102,
+            "accuracy": 0.47058823529411764,
+            "mean_confidence": 0.6613503460299196
+          },
+          {
+            "range": [
+              0.7,
+              0.8
+            ],
+            "n": 1333,
+            "accuracy": 0.7621905476369092,
+            "mean_confidence": 0.7706390909694865
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "n": 33155,
+            "accuracy": 0.9429347006484693,
+            "mean_confidence": 0.9390800902963599
+          }
+        ],
+        "p_min": 0.007158345032749758,
+        "p_max": 0.5028757510722683
+      },
+      "train_seconds": 0.07723837399680633,
+      "evaluation_games": 427,
+      "training_last_date": "2024-10-19",
+      "first_scored_date": "2024-10-21",
+      "calibration": {
+        "coef": [
+          [
+            1.0962592563887403
+          ]
+        ],
+        "intercept": [
+          0.2152690999004582
+        ]
+      }
+    }
+  },
+  "evaluation_constant_train_goal_rate": {
+    "n": 34629,
+    "wins": 32345,
+    "losses": 2284,
+    "accuracy": 0.9340437205810159,
+    "brier": 0.06162476044520064,
+    "log_loss": 0.24319719100602935,
+    "ece": 0.004325716242621097,
+    "slope": 0.8925972746367253,
+    "intercept": -0.3456510670864632,
+    "reliability": [
+      {
+        "lower": 0.0,
+        "n": 34629,
+        "mean_p": 0.07028199566160519,
+        "home_win_rate": 0.06595627941898409
+      }
+    ],
+    "confidence_buckets": [
+      {
+        "range": [
+          0.5,
+          0.6
+        ],
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "range": [
+          0.6,
+          0.7
+        ],
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "range": [
+          0.7,
+          0.8
+        ],
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "range": [
+          0.8,
+          1
+        ],
+        "n": 34629,
+        "accuracy": 0.9340437205810159,
+        "mean_confidence": 0.9297180043383948
+      }
+    ],
+    "p_min": 0.0702819956616052,
+    "p_max": 0.0702819956616052
+  },
+  "target": "goal among goal/shot-on-goal/missed-shot non-shootout attempts with valid coordinates, orientation and both goalies present; not all attempts",
+  "independent_commercial_xg_claim": false,
+  "research_only": true,
+  "shot_total_seconds": 2.548170157999266
+}

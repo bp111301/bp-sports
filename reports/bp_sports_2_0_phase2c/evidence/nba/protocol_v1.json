@@ -1,0 +1,23 @@
+{
+  "experiment_version": "nba_profiles_20261217_v1",
+  "declared_before_fit": true,
+  "evidence_level": "L2 constrained chronological development; no original publication clocks; L3 unavailable",
+  "scope": "All 30 exact ESPN teams and provider season_type 2, labels 2023-2025; cup-final ambiguity retained; no outcome-based exclusions",
+  "cutoff": "Start of target UTC date; prior same-day events embargoed; historical completion reconstructed assuming prior-date finalized boxes",
+  "folds": [
+    {"train": "first 70% distinct UTC game dates of season 2023", "calibration": "remaining season 2023 UTC dates", "evaluation": "all season 2024"},
+    {"train": "all season 2023 plus first 70% dates of season 2024", "calibration": "remaining season 2024 dates", "evaluation": "all season 2025"}
+  ],
+  "experiments": [
+    {"id": "NBA-A", "hypothesis": "Frozen-C regularized logistic model of pregame Elo, prior score/margin history, rest and history counts establishes a transparent control"},
+    {"id": "NBA-B", "hypothesis": "Add weighted player-profile skill summaries from prior observed team affiliation, never actual target participants"},
+    {"id": "NBA-D", "hypothesis": "Add prior-observed role stability, recent observed rotation continuity, concentration and prior minute missingness; no injury absences or causal impact estimates"}
+  ],
+  "constraints": "Prior observed team association <=14 UTC days, season reset, athlete last observed on another team removed. This is NOT a verified pregame roster and may retain departed/inactive players or miss acquisitions. Verified known-roster NBA-C and availability-adjusted NBA-E blocked.",
+  "models": "One logistic regression C=0.1 per declared family/fold; train-only median imputation with missing indicators, standard scaling; no hyperparameter search; separate Platt C=1 on calibration block; no isotonic because not needed for finite first pass",
+  "selection": "Do not tune after seeing development evaluation. A research lead requires paired Brier/log-loss improvement stable across folds without material coverage/missingness harm. Gate B additionally needs reliable roster/input timing and operational proof, absent here.",
+  "stopping": "Exactly three fitted feature families times two folds, one fixed calibration per fit; no additional algorithm/hyperparameter tournament. If player features fail, retain failures and stop.",
+  "uncertainty": "95% paired bootstrap intervals resample UTC calendar-week groups, 500 draws seed 20261217; diagnostic calibration regressions never used to alter evaluation probabilities",
+  "robustness": "Evaluate player-family source unavailable as all-null, roster stale as null, and invalid team identity as rejected; no arbitrary probability caps",
+  "prospective": "No untouched independent results; no shadow activation; original 64.79% prospective audit not comparable to these historical cohorts"
+}

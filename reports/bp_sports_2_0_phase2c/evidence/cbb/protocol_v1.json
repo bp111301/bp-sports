@@ -1,0 +1,26 @@
+{
+  "version": "cbb-2c-20261217-v1",
+  "declared_before_fit": true,
+  "source": "Phase2B fullseason_v2 team_boxes_validated.parquet, provider season2024",
+  "evidence_level": "L2 constrained chronological development, current retrospective source, historical publication unknown",
+  "scope": "All valid paired games; 717 provider IDs, D1 membership unknown; no division exclusion inferred from future participation",
+  "train": "UTC day <2024-01-01",
+  "calibration": "2024-01-01<=UTC day<2024-02-01",
+  "development_evaluation": "UTC day>=2024-02-01",
+  "evaluation_independence": "All historical labels considered exposed development, not untouched qualification",
+  "cutoff": "Start of UTC target day. Only observations on UTC dates at least two calendar days earlier enter history, ensuring >=24h age at day-start cutoff. Full target and previous UTC days embargoed; release updates in whole-day batches. Completed prior games available assumption, not publication proof.",
+  "models": [
+    "elo: prior Elo difference only; K20 and home50 fixed, model C1 logistic",
+    "efficiency: prior aggregate offense/defense with500possession fixed prior100",
+    "opponent_adjusted: chronological opponent-residual offense/defense with500possession prior",
+    "no_shrink: opponent-adjusted prior strength zero as uncertainty ablation",
+    "four_factors: efficiency plus prior eFG, turnover, offensive rebounding and free-throw rates"
+  ],
+  "fitting": "StandardScaler and SimpleImputer median+indicator on training only, regularized logistic C1. Platt sigmoid C1 separately fit only January calibration. No hyperparameter search.",
+  "selection": "Select one model by January calibration Brier(raw), compare evaluation once to elo and efficiency; retain all results regardless sign. Calibrated versions reported separately, no evaluation-based model selection.",
+  "stopping": "Exactly five feature models and one calibration per model; no further fitting after evaluation. No tree search or retraining to improve exposed evaluation.",
+  "uncertainty": "1000 paired UTC-week-block bootstrap draws; weekly temporal clustering partially handles repeated teams; no independent prospective claim or multiplicity-adjusted significance",
+  "missingness": "No history becomes population prior with explicit counts. Unknown source statistics retain NaN and are imputed from training only. Stress all non-Elo features unavailable, no nominal home intercept, all prior features stale/no-history, and invalid identity fail-closed.",
+  "venue": "Archive lacks neutral field. Nominal home/away order is source side label only; not true-home verification. Zero nominal-home effect is sensitivity only.500 reviewed source venue samples are different cohorts; no guessed join.",
+  "gates": "A research retention possible if reproducible. B blocked until permitted live full boxes/identity/venue freshness operationally verified and probability robustness acceptable. C no production qualification."
+}

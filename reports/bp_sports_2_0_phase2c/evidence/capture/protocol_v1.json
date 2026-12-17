@@ -1,0 +1,27 @@
+{
+  "version": "phase2c-capture-v1",
+  "declared_before_acquisition": true,
+  "sources": [
+    "NHL official API",
+    "ESPN event/team roster APIs previously sampled in Phase2B"
+  ],
+  "limits": {
+    "requests_max": 15,
+    "per_request_bytes": 1500000,
+    "timeout_seconds": 15,
+    "minimum_interval_seconds": 1
+  },
+  "hypotheses": [
+    "unchanged source state does not create semantic observations",
+    "source revision appends previous/new value chain",
+    "source IDs remain provider namespace; no fuzzy mapping",
+    "no publication clock inferred from current observation"
+  ],
+  "prohibited": [
+    "active scheduler",
+    "prediction writes",
+    "postgame actual starter as pregame announcement",
+    "unknown injury probability imputation"
+  ],
+  "schedule_enabled": false
+}

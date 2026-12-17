@@ -1,0 +1,7 @@
+# Feature ablations
+
+All finite raw/calibrated comparisons are in evidence/consolidated_v1/model_comparisons.csv. Feature definitions and declared stopping rules are retained with each sport protocol. No broad hyperparameter search was performed.
+
+NHL compares rating control, geometry/manpower, frozen early shot-quality aggregates and team-level goalie history. Only shot quality passed the validation improvement rule; a multi-family combination was not justified. NBA compares team control, prior-observed profiles, and rotation summaries in two chronological folds; unavailable roster/availability variants remain blocked. NFL separates count-based QB history, EPA and prior OL participation; failed-family combination stops are explicit. CFB compares control/counts/retrospective EPA-CPOE/opponent proxy, each raw and separately calibrated. CBB tests Elo, shrunk efficiency, opponent adjustment, no-shrinkage and four factors.
+
+Feature improvements must be judged on paired proper scores as well as winner accuracy. NFL additions fail this pass. CFB counts/EPA exhibit accuracy-only gains and proper-score harm. CBB selected adjustment fails; its unselected four-factor result remains exploratory. NBA weak season-specific changes do not establish player-impact value. NHL shot-quality research remains promising but limited to a short prefix and unstable calibration. No commercial xG, causal player impact, verified starter model or true-neutral classifier is claimed.
