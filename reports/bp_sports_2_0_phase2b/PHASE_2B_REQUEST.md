@@ -51,7 +51,7 @@ Create a new isolated research branch for Phase 2B.
 - Do not bypass Phase 1 data integrity safeguards.
 - Do not modify production prediction behavior.
 - Do not activate experimental production workflows.
-- Do not purchase APIs, subscriptions, or cloud resources without approval.
+- Do not purchase API s, subscriptions, or cloud resources without approval.
 - Respect provider terms of service, licensing, access restrictions, and rate limits.
 - Do not bypass authentication, access controls, or provider restrictions.
 - Do not merge into production without approval.
@@ -106,7 +106,7 @@ Potential sources to investigate include:
 ### NHL
 
 - Official NHL statistics and play-by-play feeds
-- MoneyPuck
+- Money Puck
 - Natural Stat Trick
 - Hockey Reference
 - Open-source hockey analytics datasets
@@ -116,7 +116,7 @@ Potential sources to investigate include:
 ### NFL
 
 - nflverse
-- nflfastR
+- nflfast R
 - Official NFL data sources
 - Pro Football Reference
 - Public player participation datasets
@@ -126,8 +126,8 @@ Potential sources to investigate include:
 
 ### CFB
 
-- CollegeFootballData
-- cfbfastR
+- College Football Data
+- cfbfast R
 - Official NCAA and conference sources
 - Public college football play-by-play datasets
 - Quarterback statistics and participation records
@@ -192,7 +192,7 @@ Classify each provider as:
 
 Prioritize reliable sources that can support both historical research and future live predictions.
 
-## 5. P0 — NHL advanced data acquisition
+## 5. P 0 — NHL advanced data acquisition
 
 NHL remains the highest priority.
 
@@ -427,13 +427,13 @@ Investigate historical:
 
 Determine whether verified pregame roster information is sufficient to justify a separate postseason research dataset.
 
-Do not expand the scope of frozen CFB V1.
+Do not expand the scope of frozen CFB V 1.
 
 If reliable historical postseason information cannot be acquired, keep bowl predictions unsupported.
 
 ## 8. NFL advanced feature data
 
-The existing NFL V4 model remains our strongest relative performer against its home-team baseline.
+The existing NFL V 4 model remains our strongest relative performer against its home-team baseline.
 
 Do not replace a successful foundation with unnecessary complexity.
 
@@ -627,7 +627,7 @@ Frozen training datasets, evaluation cohorts, manifests, and experiment artifact
 Consider appropriate storage technologies such as:
 
 - Parquet
-- DuckDB
+- Duck DB
 - SQLite
 - Compressed CSV
 - JSON manifests
@@ -636,7 +636,7 @@ Select the simplest reliable approach compatible with existing architecture and 
 
 Do not unnecessarily introduce databases or infrastructure requiring paid hosting.
 
-Do not commit large raw datasets directly into the existing GitHub repository.
+Do not commit large raw datasets directly into the existing Git Hub repository.
 
 Respect source redistribution restrictions.
 

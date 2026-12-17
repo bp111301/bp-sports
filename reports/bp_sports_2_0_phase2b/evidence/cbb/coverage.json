@@ -1,0 +1,41 @@
+{
+  "new_historical_games": 500,
+  "seasons": [
+    2025,
+    2026
+  ],
+  "teams": 397,
+  "duplicate_rows": 0,
+  "invalid_identity_rows": 0,
+  "timestamp_complete": 1.0,
+  "publication_timestamp_complete": 0.0,
+  "venue_id_missingness": 0.0,
+  "independently_validated_venue_class_missingness": 1.0,
+  "prior_game_feature_rows": 123,
+  "source_coverage_note": "Eight sampled November dates; not full-season schedule coverage",
+  "model_prediction_coverage": "not measured; no predictions generated",
+  "eligibility": "B limited retrospective research; C publication/roster/starter transitions require future capture",
+  "raw_bytes": 8446956,
+  "readiness": [
+    {
+      "family": "prior-game team scoring/rest",
+      "grade": "B",
+      "constraint": "sampled earlier-date reconstruction; incomplete schedules make rest a lower-information proxy, not exact official rest"
+    },
+    {
+      "family": "venue consistency and neutral flag",
+      "grade": "B",
+      "constraint": "provider IDs/flags retained; independent historical affiliation absent; strictclassunknown"
+    },
+    {
+      "family": "player continuity",
+      "grade": "C",
+      "constraint": "two incident box samples insufficient prior-player history or pregame roster evidence"
+    },
+    {
+      "family": "opponent-adjusted efficiency",
+      "grade": "C",
+      "constraint": "complete earlier opponent histories not acquired; do not call points mean adjusted efficiency"
+    }
+  ]
+}

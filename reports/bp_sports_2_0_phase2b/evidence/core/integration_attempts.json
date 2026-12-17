@@ -1,0 +1,17 @@
+[
+  {
+    "version": "core_integration_v1",
+    "status": "failed before observation persistence",
+    "reason": "CFBstart_date date-only; conversion to aware actualkickoff intentionally failed ratherthan inventing midnight. Local rawstage retained; no historicaloriginalchanged."
+  },
+  {
+    "version": "core_integration_v2",
+    "status": "canonical",
+    "correction": "CFBevent_time=null; default precise asof rejects; current observation clocks preserved, no publication inferred"
+  },
+  {
+    "version": "core_integration_v3",
+    "status": "canonical52facts",
+    "correction": "Newsemanticpolicy addsproviderID tostream anddeduplicatesclock/URL-only changes; oldv2database42facts preserved. Canonicalv3summary path corrected and verifiedagainstactualSQLcount/hash; flatname is latestalias, nothistorical data."
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "enabled": false,
+  "prediction_shadow_activation": false,
+  "production_workflows_modified": false,
+  "source_capture_only": true,
+  "isolated_root": "/workspace/bp-phase2b-data/prospective/<source>/<version>",
+  "activation_requirements": [
+    "owner approves source rights/credentials/cadence",
+    "verified identity and time contract",
+    "documented provider limits and bounded disk/request budgets",
+    "manual replay passes duplicate/correction/failure tests"
+  ],
+  "sources": [
+    {
+      "sport": "NBA",
+      "source": "official injury report index and newly referenced PDFs",
+      "proposed_interval_minutes": 30,
+      "allowed_endpoint_evidence": "evidence/nba/access_results.json",
+      "enabled": false,
+      "blocked_on": "verified report-to-player mapping and allowed automation/rights"
+    },
+    {
+      "sport": "NHL",
+      "source": "qualified projected/confirmed goalie announcements",
+      "source_url": null,
+      "proposed_interval_minutes": 15,
+      "enabled": false,
+      "blocked_on": "no qualified announcement provider or actual historical starter receipts"
+    },
+    {
+      "sport": "NFL",
+      "source": "injury/line availability release capture",
+      "source_url": null,
+      "proposed_interval_minutes": 60,
+      "enabled": false,
+      "blocked_on": "qualified current report source and GSIS/PFR mapping; archive is not transition feed"
+    },
+    {
+      "sport": "CFB",
+      "source": "QB/roster/opt-out announcements",
+      "source_url": null,
+      "proposed_interval_minutes": 60,
+      "enabled": false,
+      "blocked_on": "qualified timestamped source and ownership, no inferred starter labels"
+    },
+    {
+      "sport": "CBB",
+      "source": "venue/roster changes",
+      "proposed_interval_minutes": 1440,
+      "enabled": false,
+      "blocked_on": "authoritative dated affiliation and roster provider"
+    },
+    {
+      "sport": "all",
+      "source": "completed-game advanced statistics",
+      "proposed_interval_minutes": 1440,
+      "enabled": false,
+      "blocked_on": "per-provider policy, freshness and exact first-seen storage"
+    }
+  ],
+  "resource_plan": {
+    "workers_per_provider": 1,
+    "max_requests_per_job_proposal": 60,
+    "unknown_published_rate_limits": "do not treat proposed cap as provider permission",
+    "raw_retention_days_proposal": 30,
+    "unchanged_state_events": 0,
+    "retry_after_handling": "defer to provider; never auth/robots bypass",
+    "heartbeat": "bounded local operational logs, no per-poll Git commit"
+  },
+  "licensing_or_paid_access": "No purchase made; explicit approval required for any new expense or restricted source use"
+}

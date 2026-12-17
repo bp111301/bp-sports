@@ -1,0 +1,50 @@
+[
+  {
+    "sport": "NHL",
+    "feature": "near_net_share_5",
+    "source": "officialNHL PBP; raw hashes/dates in dataset_manifest",
+    "definition": "mean earlier5game shot/miss/goal coordinate share within25feet ofverified attacking net; geometricproxy, nothighdanger/xG",
+    "missingness": 0.1951219512195122,
+    "publication_time": null,
+    "classification": "research_only_retrospective",
+    "readiness": "B",
+    "live_path": "publicAPI completed-game PBP plusfutureobservedreceipts; notactive",
+    "limitation": "slicedopponenthistory; publicationvintageunknown; noxG"
+  },
+  {
+    "sport": "NHL",
+    "feature": "shot_distance_5",
+    "source": "officialNHL PBP; raw hashes/dates in dataset_manifest",
+    "definition": "mean earlier5game mean shot distance; excludes targetgameandentiretargetdate",
+    "missingness": 0.1951219512195122,
+    "publication_time": null,
+    "classification": "research_only_retrospective",
+    "readiness": "B",
+    "live_path": "publicAPI completed-game PBP plusfutureobservedreceipts; notactive",
+    "limitation": "slicedopponenthistory; publicationvintageunknown; noxG"
+  },
+  {
+    "sport": "NHL",
+    "feature": "rest_days",
+    "source": "officialNHL PBP; raw hashes/dates in dataset_manifest",
+    "definition": "calendar days between prior supplied game andtarget minus1; only complete independently checked SEA season; opponent rest null",
+    "missingness": 0.5060975609756098,
+    "publication_time": null,
+    "classification": "research_only_retrospective",
+    "readiness": "B",
+    "live_path": "publicAPI completed-game PBP plusfutureobservedreceipts; notactive",
+    "limitation": "slicedopponenthistory; publicationvintageunknown; noxG"
+  },
+  {
+    "sport": "NHL",
+    "feature": "goalie_save_percentage",
+    "source": "officialNHL PBP; raw hashes/dates in dataset_manifest",
+    "definition": "postgameID-validated goals/shots against; mustonlybuild pastprofile, neveractualstarter-as-pregame",
+    "missingness": null,
+    "publication_time": null,
+    "classification": "research_only_retrospective",
+    "readiness": "B",
+    "live_path": "publicAPI completed-game PBP plusfutureobservedreceipts; notactive",
+    "limitation": "slicedopponenthistory; publicationvintageunknown; noxG"
+  }
+]

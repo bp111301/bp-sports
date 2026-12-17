@@ -1,0 +1,91 @@
+{
+  "metadata_url": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/injuries",
+  "acquired_at": "2026-12-16T23:58:16.024389+00:00",
+  "first_observed_at": "2026-12-16T23:58:16.024389+00:00",
+  "publication_time": null,
+  "http_status": 200,
+  "assets": [
+    {
+      "name": "injuries_2024.csv",
+      "size": 816989,
+      "browser_download_url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2024.csv",
+      "created_at": "2025-02-13T07:16:35Z",
+      "updated_at": "2025-02-13T07:16:36Z"
+    },
+    {
+      "name": "injuries_2024.parquet",
+      "size": 139253,
+      "browser_download_url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2024.parquet",
+      "created_at": "2025-02-13T07:16:35Z",
+      "updated_at": "2025-02-13T07:16:35Z"
+    }
+  ],
+  "model_training": false,
+  "classification": "research-only retrospective; source clock not historical publication proof",
+  "sample_http_status": 200,
+  "rows": 6215,
+  "columns": [
+    "season",
+    "game_type",
+    "team",
+    "week",
+    "gsis_id",
+    "position",
+    "full_name",
+    "first_name",
+    "last_name",
+    "report_primary_injury",
+    "report_secondary_injury",
+    "report_status",
+    "practice_primary_injury",
+    "practice_secondary_injury",
+    "practice_status",
+    "date_modified"
+  ],
+  "bytes": 816989,
+  "sha256": "498bce8e13cb64b2ab9bb0ad6cb81d0a63c2ddb24016c9fc90c2de2126fae449",
+  "local_path": "/workspace/bp-phase2b-data/football/498bce8e13cb64b2ab9bb0ad6cb81d0a63c2ddb24016c9fc90c2de2126fae449.csv",
+  "null_fraction": {
+    "season": 0.0,
+    "game_type": 0.0,
+    "team": 0.0,
+    "week": 0.0,
+    "gsis_id": 0.0,
+    "position": 0.0,
+    "full_name": 0.0,
+    "first_name": 0.0,
+    "last_name": 0.0,
+    "report_primary_injury": 0.545776347546259,
+    "report_secondary_injury": 0.9697506033789219,
+    "report_status": 0.5448109412711183,
+    "practice_primary_injury": 0.006918744971842317,
+    "practice_secondary_injury": 0.9285599356395816,
+    "practice_status": 0.0,
+    "date_modified": 0.0
+  },
+  "gsis_id_coverage": 1.0,
+  "sample_date_fields": {
+    "date_modified": [
+      "2024-09-06T19:05:30Z",
+      "2024-09-06T19:05:21Z",
+      "2024-09-06T19:05:21Z"
+    ]
+  },
+  "status_counts": {
+    "report_status": {
+      "nan": 3386,
+      "Questionable": 1513,
+      "Out": 1116,
+      "Doubtful": 194,
+      "Note": 6
+    },
+    "practice_status": {
+      "Full Participation in Practice": 3145,
+      "Did Not Participate In Practice": 1537,
+      "Limited Participation in Practice": 1496,
+      "\n    ": 36,
+      "Note": 1
+    }
+  },
+  "decision": "Sample acquired; injury report/status and stable IDs support limited historical data research only. Provider date_modified/releasecreated/updated are NOT independentlyverified publication clocks. No pregameavailabilityprobabilities fitted."
+}

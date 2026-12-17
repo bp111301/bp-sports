@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase2B observation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "canonical_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "feature_id": {
+      "type": "string"
+    },
+    "feature_value": {
+      "description": "JSON feature value; null requires explicit missingness reason; NaN/Inf rejected"
+    },
+    "event_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Actual event timestamp when known; date-only source stays null, not invented midnight"
+    },
+    "effective_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "publication_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Provider publication only if independently evidenced; never event/acquisition/effective/HTTP Last-Modified substitution"
+    },
+    "first_observed_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Collector first observation; may follow raw acquisition during normalization; immutable on no-op polls"
+    },
+    "acquisition_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revision_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "data_quality_status": {
+      "type": "string",
+      "enum": [
+        "valid",
+        "limited",
+        "missing",
+        "stale",
+        "invalid"
+      ]
+    },
+    "identity_validation_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "unverified",
+        "ambiguous",
+        "quarantined"
+      ]
+    },
+    "missingness_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "raw_payload_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "transformation_version": {
+      "type": "string"
+    },
+    "evidence_class": {
+      "type": "string",
+      "enum": [
+        "conservatively_reconstructed",
+        "invalid_quarantined",
+        "research_retrospective",
+        "unverified",
+        "verified_point_in_time"
+      ]
+    },
+    "event_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publication_evidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reconstruction_basis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_kind": {
+      "type": "string",
+      "enum": [
+        "past_result",
+        "schedule",
+        "announcement",
+        "forecast",
+        "retrospective_estimate"
+      ]
+    },
+    "sport": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "source_id",
+    "source_url",
+    "canonical_entity_id",
+    "provider_entity_id",
+    "feature_id",
+    "feature_value",
+    "event_time",
+    "effective_time",
+    "publication_time",
+    "first_observed_time",
+    "acquisition_time",
+    "revision_time",
+    "source_version",
+    "data_quality_status",
+    "identity_validation_status",
+    "missingness_reason",
+    "raw_payload_hash",
+    "transformation_version",
+    "evidence_class"
+  ],
+  "x-validation": "Aware clocks/canonical identity/knowledge+effective gates/missingness constraints additionally enforced by contracts.py"
+}

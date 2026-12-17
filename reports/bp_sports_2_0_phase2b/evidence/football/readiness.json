@@ -1,0 +1,78 @@
+[
+  {
+    "sport": "NFL",
+    "feature_family": "prior-game QB EPA/completion/sack/rush history",
+    "readiness": "B",
+    "games": 272,
+    "rows": 544,
+    "seasons": [
+      2024
+    ],
+    "reason": "Earlier completed games and team QB aggregate, not known futurestarter; retrospective EPA model/vintage unknown"
+  },
+  {
+    "sport": "NFL",
+    "feature_family": "prior-two-game OL roster retention",
+    "readiness": "B",
+    "games": 272,
+    "reason": "PFR IDs linked within source only; trailing snapshots, not targetgame availability; underlying licensing rights unresolved"
+  },
+  {
+    "sport": "NFL",
+    "feature_family": "line injuries / confirmed QB / forecast weather",
+    "readiness": "C",
+    "reason": "Timestamped pregame history absent; actualweather/actualstarter fields excluded"
+  },
+  {
+    "sport": "CFB",
+    "feature_family": "schedule/classification/venue + prior observed-game gap/scoring history (known rest withheld)",
+    "readiness": "B",
+    "games": 764,
+    "rows": 1528,
+    "seasons": [
+      2024
+    ],
+    "reason": "Strict earlier-date construction; current retrospective schedule classification vintage incomplete; event dates only, exact kickoff completeness0%; source-calendar reconstruction only; precise asof blocked"
+  },
+  {
+    "sport": "CFB",
+    "feature_family": "season aggregate EPA/roster/QB starters/weather in archive",
+    "readiness": "E",
+    "reason": "No historical asof vintages; possible final-season/realized labels; excluded from feature builder"
+  },
+  {
+    "sport": "CFB",
+    "feature_family": "postseason optouts/portal/confirmed availability",
+    "readiness": "C",
+    "reason": "No trustworthy pregame roster histories; bowls remain unsupported"
+  },
+  {
+    "sport": "CFB",
+    "feature_family": "CFBDauthenticated advanced acquisition",
+    "readiness": "D",
+    "reason": "401authrequired; no key/paidauthorization"
+  },
+  {
+    "sport": "CFB",
+    "feature_family": "aware-schedule joined team QB prior3 completion/dropback/sack counts",
+    "readiness": "B",
+    "reason": "Exact team IDs joined, earlierUTCday only; publicationvintage absent; no stableindividualplayerID/confirmedstarter",
+    "games": 764,
+    "rows": 1528,
+    "missingness_fraction": 0.0490837696335078
+  },
+  {
+    "sport": "CFB",
+    "feature_family": "prior-game providerEPA/CPOE",
+    "readiness": "B",
+    "reason": "Retrospective developmentdiagnostic only; provider expectationmodeltrainingseason/version unknown, cannotclaimPIT estimate or formal independenttest",
+    "games": 764
+  },
+  {
+    "sport": "NFL",
+    "feature_family": "2024archivedQB/OLinjuryreport/practice statuses withGSISIDs",
+    "readiness": "B",
+    "reason": "6215rows,201QB/1119OL; date_modifiednotverifiedpublication; missingstatusunknown; noliveavailabilityprobabilitycalibration",
+    "future_capture_requirement": "C for firstseen publication/status transitions at predictioncutoffs"
+  }
+]

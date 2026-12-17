@@ -1,0 +1,110 @@
+[
+  {
+    "sport": "NHL",
+    "original_families": "Elo/goals/rest/special-team rates; compromised reference probabilities",
+    "new_families": "attacking-net shot geometry/near-net proxies; PP/PK exposure counts; prior goalie profiles; no xG/GSAx",
+    "validated_games": 591,
+    "feature_rows": 1182,
+    "seasons": "2024\u201325 bounded UTCprefix",
+    "teams": 32,
+    "historical_point_in_time": "B reconstructed only; publication unavailable",
+    "missingness": {
+      "near_net_share_5": 0.02707275803722504,
+      "shot_distance_5": 0.02707275803722504,
+      "pp_attempts_5": 0.02707275803722504,
+      "pk_attempts_5": 0.02707275803722504,
+      "rest_days": 0.02707275803722504
+    },
+    "live": "Official event API sampled; announcement receipts absent; no scheduler",
+    "readiness": "B event-history development; C starter/freshness capture; D xG licensing/vintage",
+    "scope_note": "Prefix from startUTC2024-10-04 to<2025-01-01; old82SEA pilot retained; not net-new matchups vs old9781archive"
+  },
+  {
+    "sport": "NBA",
+    "original_families": "Team efficiency/Elo/rest plus limited injury adjustment",
+    "new_families": "prior player minutes/points/usage histories and mechanical replacement-minute hypothesis; two injury-report payloads",
+    "validated_games": 3692,
+    "feature_rows": 96689,
+    "seasons": "provider labels2023,2024,2025",
+    "teams": 30,
+    "historical_point_in_time": "B reconstructed; no historical publication/roster proof",
+    "missingness": {
+      "prior_minutes_by_season": {
+        "2023": 0.056131342905137716,
+        "2024": 0.056289965568125926,
+        "2025": 0.06062557497700092
+      }
+    },
+    "live": "ESPN boxes/catalog and official injury PDFs sampled; player/status crosswalk unresolved",
+    "readiness": "B past player profiles; C injury/lineup/impact calibration",
+    "scope_note": "Provider type2 includes1231games in2024/2025; cup/regular-season scope claims not inferred; actual target participants cannot index pregame roster"
+  },
+  {
+    "sport": "NFL",
+    "original_families": "Frozen V4 EPA/team/QB features; only45observed-feature research games",
+    "new_families": "2024 prior QB passing/rushing EPA/counts, prior OL participant continuity and6215archivedinjuryreport rows",
+    "validated_games": 272,
+    "feature_rows": 544,
+    "seasons": "2024REG",
+    "teams": 32,
+    "historical_point_in_time": "B reconstructed; EPA version/publication unknown",
+    "missingness": {
+      "game_id": 0.0,
+      "team": 0.0,
+      "event_date": 0.0,
+      "season": 0.0,
+      "game_type": 0.0,
+      "month": 0.0,
+      "venue_class": 0.0,
+      "source_history_max_date": 0.058823529411764705,
+      "qb_history_games": 0.0,
+      "qb_prior3_epa_per_dropback": 0.1948529411764706,
+      "qb_prior3_completion": 0.058823529411764705,
+      "qb_prior3_sack_rate": 0.058823529411764705,
+      "qb_prior3_rush_epa_per_carry": 0.36580882352941174,
+      "ol_prior_two_game_retention": 0.11764705882352941,
+      "participant_semantics": 0.0,
+      "starter_status": 0.0,
+      "publication_time": 1.0,
+      "eligibility": 0.0
+    },
+    "live": "nflverse stats and injury archive sampled; no verified historical publication/forecast evidence",
+    "readiness": "B prior participant/count diagnostics; C confirmedQB/line injuries/weather forecasts",
+    "scope_note": "272historical feature games vs45currentreceipt games is not growth in genuine prospective outcomes"
+  },
+  {
+    "sport": "CFB",
+    "original_families": "V1 team efficiency/Elo/talent + earlier QB count research",
+    "new_families": "aware joined team-QB passing/dropback/completion/sack history; EPA/CPOE only retrospective; guarded source-calendar schedule tables",
+    "validated_games": 764,
+    "feature_rows": 1528,
+    "seasons": "2024",
+    "teams": 134,
+    "historical_point_in_time": "B count reconstruction; 0%publication; EPA/CPOE modelvintage unknown",
+    "missingness": {
+      "prior3_counts": 0.0490837696335078,
+      "prior3_epa": 0.0490837696335078,
+      "prior3_cpoe": 0.0490837696335078
+    },
+    "live": "Open archives sampled; CFBD401; no verified starter/opt-out feed",
+    "readiness": "B team counts/aware schedule; constrained retrospective EPA/CPOE only; C postseason/ownership",
+    "scope_note": "2951passerrows allvalid after retaining legitimate sack-only appearances; no guessed playerIDs"
+  },
+  {
+    "sport": "CBB",
+    "original_families": "Elo/team efficiency/paired roster challenger; neutral-site weakness",
+    "new_families": "full prior-day possessions/offensive-defensive efficiency; conservative venue checks; no new longitudinal roster dataset",
+    "validated_games": 6240,
+    "feature_rows": 12480,
+    "seasons": "2024label (2023\u201324)",
+    "teams": 717,
+    "historical_point_in_time": "B reconstructed; no original publication or historical venue affiliation",
+    "missingness": {
+      "prior_efficiency": 0.05753205128205128,
+      "strict_venue_class_for_500sample": 1.0
+    },
+    "live": "ESPN event API sampled; full archive cadence not independently guaranteed",
+    "readiness": "B unadjusted efficiency; C authoritative venue/roster/opponent adjustment",
+    "scope_note": "717provider IDs not717D1teams; 500sample games separate/overlap unknown; no target accuracy evaluated"
+  }
+]

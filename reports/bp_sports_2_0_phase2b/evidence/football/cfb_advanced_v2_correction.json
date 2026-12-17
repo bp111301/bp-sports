@@ -1,0 +1,31 @@
+{
+  "canonical_version": "cfb_advanced_v2",
+  "previous_v1_parquet_unchanged": true,
+  "rejected_v1_rows_inspected": 13,
+  "finding": "All13werelegitimate Comp0/Att0/positiveSck appearances withnegativeEPA; v1 exclusion biased passinghistory",
+  "raw_rows": 2951,
+  "accepted_v2_rows": 2951,
+  "invalid_v2_rows": 0,
+  "feature_rows": 1528,
+  "metric_changes": {
+    "prior3_completion_rate": {
+      "changed_rows": 0,
+      "max_absolute_change": 0.0
+    },
+    "prior3_sack_rate": {
+      "changed_rows": 23,
+      "max_absolute_change": 0.019806763285024148
+    },
+    "prior3_epa_per_dropback": {
+      "changed_rows": 23,
+      "max_absolute_change": 0.08366183574879227
+    },
+    "prior3_cpoe": {
+      "changed_rows": 0,
+      "max_absolute_change": 0.0
+    }
+  },
+  "guards": "Sack-only rows included; zero-attempt CPOE onlyignored aszero weight; unknown EPA remainsunknown; invalidpartialteamgame replaced byunknown quality sentinel; exact duplicates fail; aware clocks required",
+  "tests_passed": 22,
+  "accuracy_or_model_evaluation": false
+}

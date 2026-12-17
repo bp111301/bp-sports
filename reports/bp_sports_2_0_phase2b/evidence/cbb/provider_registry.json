@@ -1,0 +1,140 @@
+[
+  {
+    "provider": "ESPN public event API",
+    "official_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
+    "sports": [
+      "CBB"
+    ],
+    "available_features": "schedule/event IDs/venue IDs/neutral flag/conference flag/final scores/player box IDs",
+    "historical_coverage": "2024-11 and2025-11 sampled dates",
+    "format": "JSON",
+    "access_requirements": "No authentication for tested endpoints",
+    "free_paid": "public samples/no fee; paid rights not investigated",
+    "licensing_url": "https://disneytermsofuse.com/",
+    "licensing_redistribution": "API200 is not a redistribution license. Compact derived counts/manifests only committed; full content local. Historical provider revisions/publication unknown.",
+    "rate_limits": "Not published in sampled response; manual requests paced1second, stop403/429; no schedule activated",
+    "update_frequency": "event-driven/seasonal source; no independent SLA established",
+    "publication_timestamps": "unavailable; acquisition clock explicitly distinct",
+    "revision_behavior": "current retrospective payload; historical revision frequency unknown",
+    "identity_mapping": "ESPN numeric event/team/player IDs only; no guessed cross-provider name mapping",
+    "reliability": "API200 is not a redistribution license. Compact derived counts/manifests only committed; full content local. Historical provider revisions/publication unknown.",
+    "integration_complexity": "low parser complexity; high historical-vintage/venue rights validation burden",
+    "live_suitability": "same endpoint manual fetch possible; future first-observed capture needed",
+    "classification": "Research only"
+  },
+  {
+    "provider": "NCAA scoreboard via HenryGD open-source mirror",
+    "official_url": "https://ncaa-api.henrygd.me/",
+    "sports": [
+      "CBB"
+    ],
+    "available_features": "official-NCAA-derived scoreboard sample",
+    "historical_coverage": "2024-11-25 sample",
+    "format": "JSON",
+    "access_requirements": "No authentication tested",
+    "free_paid": "public samples/no fee; paid rights not investigated",
+    "licensing_url": "https://github.com/henrygd/ncaa-api",
+    "licensing_redistribution": "Unofficial mirror; service code license does not grant NCAA data rights; no independent historical venue ownership proof.",
+    "rate_limits": "Not published in sampled response; manual requests paced1second, stop403/429; no schedule activated",
+    "update_frequency": "event-driven/seasonal source; no independent SLA established",
+    "publication_timestamps": "unavailable; acquisition clock explicitly distinct",
+    "revision_behavior": "current retrospective payload; historical revision frequency unknown",
+    "identity_mapping": "ESPN numeric event/team/player IDs only; no guessed cross-provider name mapping",
+    "reliability": "Unofficial mirror; service code license does not grant NCAA data rights; no independent historical venue ownership proof.",
+    "integration_complexity": "low parser complexity; high historical-vintage/venue rights validation burden",
+    "live_suitability": "not established",
+    "classification": "Research only"
+  },
+  {
+    "provider": "Bart Torvik",
+    "official_url": "https://barttorvik.com/",
+    "sports": [
+      "CBB"
+    ],
+    "available_features": "opponent-adjusted efficiencies/time-machine/roster potential",
+    "historical_coverage": "not established",
+    "format": "HTML/robots",
+    "access_requirements": "robots retrieved200; data endpoints not pursued",
+    "free_paid": "public samples/no fee; paid rights not investigated",
+    "licensing_url": "https://barttorvik.com/robots.txt",
+    "licensing_redistribution": "robots explicitly disallows JSON/results/time-machine and GPTBot; no restricted endpoint bypass",
+    "rate_limits": "Not published in sampled response; manual requests paced1second, stop403/429; no schedule activated",
+    "update_frequency": "event-driven/seasonal source; no independent SLA established",
+    "publication_timestamps": "unavailable; acquisition clock explicitly distinct",
+    "revision_behavior": "current retrospective payload; historical revision frequency unknown",
+    "identity_mapping": "ESPN numeric event/team/player IDs only; no guessed cross-provider name mapping",
+    "reliability": "robots explicitly disallows JSON/results/time-machine and GPTBot; no restricted endpoint bypass",
+    "integration_complexity": "low parser complexity; high historical-vintage/venue rights validation burden",
+    "live_suitability": "not established",
+    "classification": "Rejected"
+  },
+  {
+    "provider": "Sports Reference CBB",
+    "official_url": "https://www.sports-reference.com/cbb/",
+    "sports": [
+      "CBB"
+    ],
+    "available_features": "historical schedules/boxes/player histories potential",
+    "historical_coverage": "not established",
+    "format": "HTML/robots",
+    "access_requirements": "robots request403; stopped",
+    "free_paid": "public samples/no fee; paid rights not investigated",
+    "licensing_url": "https://www.sports-reference.com/termsofuse.html",
+    "licensing_redistribution": "No bypass; historical data or license not acquired",
+    "rate_limits": "Not published in sampled response; manual requests paced1second, stop403/429; no schedule activated",
+    "update_frequency": "event-driven/seasonal source; no independent SLA established",
+    "publication_timestamps": "unavailable; acquisition clock explicitly distinct",
+    "revision_behavior": "current retrospective payload; historical revision frequency unknown",
+    "identity_mapping": "ESPN numeric event/team/player IDs only; no guessed cross-provider name mapping",
+    "reliability": "No bypass; historical data or license not acquired",
+    "integration_complexity": "low parser complexity; high historical-vintage/venue rights validation burden",
+    "live_suitability": "not established",
+    "classification": "Unavailable"
+  },
+  {
+    "provider": "Official NCAA direct",
+    "official_url": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+    "sports": [
+      "CBB"
+    ],
+    "available_features": "official schedules/boxes potential",
+    "historical_coverage": "not established",
+    "format": "HTML/robots",
+    "access_requirements": "Only NCAA-derived public mirror sample tested; direct scrape not integrated",
+    "free_paid": "public samples/no fee; paid rights not investigated",
+    "licensing_url": "https://www.ncaa.com/terms-of-service",
+    "licensing_redistribution": "Not independently integrated; mirror must not be described as direct NCAA API validation",
+    "rate_limits": "Not published in sampled response; manual requests paced1second, stop403/429; no schedule activated",
+    "update_frequency": "event-driven/seasonal source; no independent SLA established",
+    "publication_timestamps": "unavailable; acquisition clock explicitly distinct",
+    "revision_behavior": "current retrospective payload; historical revision frequency unknown",
+    "identity_mapping": "ESPN numeric event/team/player IDs only; no guessed cross-provider name mapping",
+    "reliability": "Not independently integrated; mirror must not be described as direct NCAA API validation",
+    "integration_complexity": "low parser complexity; high historical-vintage/venue rights validation burden",
+    "live_suitability": "not established",
+    "classification": "Research only"
+  },
+  {
+    "provider": "SportsDataverse ESPN CBB team-box archives",
+    "official_url": "https://github.com/sportsdataverse/sportsdataverse-data",
+    "sports": [
+      "CBB"
+    ],
+    "available_features": "Full2024season archived team-game scores/FGA/FTA/OREB/TOV/opponentIDs, inferred possessions and earlier-day efficiency",
+    "historical_coverage": "2023-11-06 through2024-04-09,6240games/12480teamrows,717providerteamIDs",
+    "format": "Parquet",
+    "access_requirements": "Public release asset confirmed from existing acquisition source and GitHub release metadata; no key",
+    "free_paid": "public samples/no fee; paid rights not investigated",
+    "licensing_url": "https://api.github.com/repos/sportsdataverse/sportsdataverse-data/license",
+    "licensing_redistribution": "Repository reportsCC-BY4.0; inherited ESPN rights/publication vintage not independently proven; rawlocalonly",
+    "rate_limits": "Not published in sampled response; manual requests paced1second, stop403/429; no schedule activated",
+    "update_frequency": "event-driven/seasonal source; no independent SLA established",
+    "publication_timestamps": "unavailable; acquisition clock explicitly distinct",
+    "revision_behavior": "current retrospective payload; historical revision frequency unknown",
+    "identity_mapping": "ESPN numeric event/team/player IDs only; no guessed cross-provider name mapping",
+    "reliability": "API200 is not a redistribution license. Compact derived counts/manifests only committed; full content local. Historical provider revisions/publication unknown.",
+    "integration_complexity": "low parser complexity; high historical-vintage/venue rights validation burden",
+    "live_suitability": "same endpoint manual fetch possible; future first-observed capture needed",
+    "classification": "Accepted with limitations"
+  }
+]
