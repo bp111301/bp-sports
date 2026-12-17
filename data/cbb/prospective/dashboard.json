@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3051,
-    "settled_games": 1933,
-    "pending_games": 1118,
-    "wins": 1391,
+    "settled_games": 1934,
+    "pending_games": 1117,
+    "wins": 1392,
     "losses": 542,
-    "accuracy": 0.71960682876358,
-    "brier": 0.18381684853946667,
-    "log_loss": 0.5426801441053754
+    "accuracy": 0.7197518097207859,
+    "brier": 0.1837246355529575,
+    "log_loss": 0.542439300105946
   },
   "predictions": [
     {
@@ -83884,7 +83884,7 @@
       "created_at_utc": "2026-11-17T08:00:21.378829+00:00",
       "home_win_prob": 0.9259936987089356,
       "predicted_winner": "Oregon Ducks",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8e069ad798885fe943954723fa4067af525e86481be84b5fca8577db54455785",
       "forecast_stage": "early_research_prior",
@@ -83900,7 +83900,18 @@
         "pace_diff": -5.054938811188819,
         "rest_diff": 0.0,
         "experience_diff": -0.4054651081081644
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 100,
+      "away_score": 85,
+      "actual_winner": "Oregon Ducks",
+      "correct": 1,
+      "brier": 0.0054769326307838075,
+      "log_loss": 0.07688784920907236,
+      "verified_start_time_utc": "2026-12-17T03:30:00+00:00",
+      "settled_at_utc": "2026-12-17T05:46:03.245212+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&limit=1000&groups=50",
+      "result_source_event_sha256": "71ed90cb2664c209b04a4e8f96298c671656ed3c1ebcc3a1b2d1fb59e1a0824c"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401922513",
@@ -124872,5 +124883,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-17T04:45:04.203570+00:00"
+  "results_checked_at_utc": "2026-12-17T05:46:03.245212+00:00"
 }
