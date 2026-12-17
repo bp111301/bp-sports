@@ -41,3 +41,11 @@
 - Archive `reports/bp_sports_2_0_phase2c/B.P._Sports_2.0_Phase_2C_Research_Review.zip`: 1,610,432 bytes,197 entries, all22 required reports. SHA-256 `3d88910c99a60a32f76cb82005aab85a5ea0faf6dee9facb791fac1028cce6c0`.
 - Independent readback verified CRC, all internal hashes and every catalog entry against current files. Scientific generated PNG/PDF figures are included; raw provider PDFs/bodies/bulk tables/databases/binary models/secrets remain excluded.
 - Next: push isolated research branch and open stacked draft PR against `research/bp-sports-2-phase2b`; record actual PR/head/check status. No production merge or activation.
+
+## Checkpoint 9 — draft review published; Phase 2C complete
+
+- Draft PR https://github.com/bp111301/bp-sports/pull/46 against `research/bp-sports-2-phase2b`. GitHub verified `MERGEABLE`/`CLEAN`, open draft, no automatic check rollup. No CI pass claimed; local535+46 results remain documented.
+- Source/results SHA `03622d7ef2a76c946adee7a8d2a1cda96fa44ee5`; packaged review head `f31a5389a43a9a171e008c5afa1e45c86aa9a593`. Publication receipt records exact status; this final metadata commit changes no source or experiment output.
+- Final diff contains only new Phase2C paths; zero inherited modifications/deletions. Archive remains immutable at Checkpoint8 hash and independently read back. Nothing merged or deployed.
+- All requested checkpoints,22 reports,compact evidence,shareable ZIP and stacked draft PR completed. No new shadow candidate recommended, capture schedules disabled, no Phase2D/3 or production promotion begun.
+- Resume at PR#46 plus EXECUTIVE_SUMMARY/CHALLENGER_QUALIFICATION/REPRODUCE. Use canonicalqualification_v2 and canonical sport versions, not failed/superseded artifacts. Do not rerun finished experiments or overwrite outputs. Unavailable independent future outcomes, actual live model-source parity, announcement/roster/venue evidence, source rights/freshness and operational activation remain the documented blockers.
