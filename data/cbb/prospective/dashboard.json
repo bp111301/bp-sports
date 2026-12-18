@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3189,
-    "settled_games": 1947,
-    "pending_games": 1242,
-    "wins": 1403,
+    "settled_games": 1948,
+    "pending_games": 1241,
+    "wins": 1404,
     "losses": 544,
-    "accuracy": 0.7205957883923986,
-    "brier": 0.18319797955097092,
-    "log_loss": 0.5409558133735063
+    "accuracy": 0.7207392197125256,
+    "brier": 0.18310490774867721,
+    "log_loss": 0.5407009576277529
   },
   "predictions": [
     {
@@ -84514,7 +84514,7 @@
       "created_at_utc": "2026-11-18T07:36:16.318807+00:00",
       "home_win_prob": 0.9564786410730911,
       "predicted_winner": "Oregon State Beavers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "c2ddec824ff9edf8b3fb51c563fa5bebea017f3f3d69b44c8a81ed8a35f61c59",
       "forecast_stage": "early_research_prior",
@@ -84530,7 +84530,18 @@
         "pace_diff": -0.2794662975913127,
         "rest_diff": 0.0,
         "experience_diff": 0.18232155679395468
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 107,
+      "away_score": 76,
+      "actual_winner": "Oregon State Beavers",
+      "correct": 1,
+      "brier": 0.0018941086828448324,
+      "log_loss": 0.04449682064588386,
+      "verified_start_time_utc": "2026-12-18T02:30:00+00:00",
+      "settled_at_utc": "2026-12-18T04:36:27.359313+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261217&limit=1000&groups=50",
+      "result_source_event_sha256": "f90d4dbb70c11aaf101076717844f64eeb0482d0bfdf39072956b0a4143d0cfe"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920514",
@@ -129722,5 +129733,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-18T04:36:27.359313+00:00"
 }
