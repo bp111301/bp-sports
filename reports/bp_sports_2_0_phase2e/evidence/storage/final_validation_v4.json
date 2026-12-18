@@ -1,0 +1,24 @@
+{
+  "tests_passed": 14,
+  "test_log": "reports/bp_sports_2_0_phase2e/evidence/storage/tests_v4.txt",
+  "test_log_sha256": "029eb1704925b65f1fdfc5dca600ddd45949eebb6cd06736ff6cd451d7a137e4",
+  "canonical_remote_evidence": "private_remote_restore_v1.json",
+  "canonical_api_evidence": "reusable_private_api_v2.json",
+  "source_hashes": {
+    "research/phase2e_20261217/storage.py": "1f32b6aeab74ebe581489541b15b41a9b98e0be418a73a95d932b86831ae5b78",
+    "research/phase2e_20261217/storage_git.py": "cfe55b88b5ef8c141415500110a9138afa339eb53df45e27265daabcc651d118",
+    "research/phase2e_20261217/storage_pilot.py": "9156d06206c4c32f4806c64cf82e7cc023882d6d4d637e11a071c1c4581d8d47",
+    "tests/test_phase2e_storage.py": "454f0ad79c19a5541c60a8eade15aa1c1f76032b629ec665089edcb6f4a12b7d"
+  },
+  "research_dependency": "cryptography==46.0.3",
+  "production_dependency_changes": false,
+  "source_or_model_data_uploaded": false,
+  "non_sensitive_synthetic_private_fixture_payload_bytes": 17831,
+  "private_manual_restore_verified": true,
+  "unattended_access_verified": false,
+  "durable_encryption_key_custody_verified": false,
+  "native_private_metadata_workflow_option": "May avoidcrossrepo credentials/clientAESkey; requires separately actual runner andresourceverification.",
+  "runtime_state_restored": false,
+  "version_note": "Adds encrypted-tree staging under the snapshot store lock plus bounded transport-worktree locking. Later local checkpoint advancement cannot alter the staged upload; temporary/plaintext uncommitted store files block transport. Prior timeout-tested private API source retained as storage_git_v2_pre_staging.py. Root actual metadata pilot will exercise this current version; no redundant network rerun performed here.",
+  "stable_publication_stage_tested": true
+}

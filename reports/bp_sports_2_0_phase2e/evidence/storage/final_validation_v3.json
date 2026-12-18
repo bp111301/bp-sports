@@ -1,0 +1,23 @@
+{
+  "tests_passed": 12,
+  "test_log": "reports/bp_sports_2_0_phase2e/evidence/storage/tests_v3.txt",
+  "test_log_sha256": "f7ffb14763b8aedeb310e1f3b397d195656f6d09f825197e8efb5aa698bc959b",
+  "canonical_remote_evidence": "private_remote_restore_v1.json",
+  "canonical_api_evidence": "reusable_private_api_v2.json",
+  "source_hashes": {
+    "research/phase2e_20261217/storage.py": "1f32b6aeab74ebe581489541b15b41a9b98e0be418a73a95d932b86831ae5b78",
+    "research/phase2e_20261217/storage_git.py": "d594c70dda55d72dcbc6df24a6a874e5790bafe95de32b9665deb4ff0deda3f5",
+    "research/phase2e_20261217/storage_pilot.py": "9156d06206c4c32f4806c64cf82e7cc023882d6d4d637e11a071c1c4581d8d47",
+    "tests/test_phase2e_storage.py": "c40bc9dfc669f13527e7363b3d8d95aa827c016e08e8465b2aaba130d07c86ce"
+  },
+  "research_dependency": "cryptography==46.0.3",
+  "production_dependency_changes": false,
+  "source_or_model_data_uploaded": false,
+  "non_sensitive_synthetic_private_fixture_payload_bytes": 17831,
+  "private_manual_restore_verified": true,
+  "unattended_access_verified": false,
+  "durable_encryption_key_custody_verified": false,
+  "native_private_metadata_workflow_option": "May avoidcrossrepo credentials/clientAESkey; requires separately actual runner andresourceverification.",
+  "runtime_state_restored": false,
+  "version_note": "Adds current-runtime restore marker to automated readiness gate only; exact prior source snapshot retained as storage_v2_pre_runtime_marker.py. Encryption, snapshot, transport and restore methods unchanged from actual remote API proof."
+}

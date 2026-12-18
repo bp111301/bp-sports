@@ -1,0 +1,320 @@
+{
+  "schema": "phase2e-source-approval-v1",
+  "reviewed_at": "2026-12-17T23:34:49.935284+00:00",
+  "sources": [
+    {
+      "allowed_modes": [],
+      "allowed_hosts": [],
+      "allowed_path_patterns": [],
+      "allowed_query_parameters": [],
+      "allowed_scope": "none for new scripted acquisition",
+      "allowed_retained_fields": [],
+      "private_storage_required": true,
+      "max_retention_days": 0,
+      "max_requests_day": 0,
+      "min_interval_seconds": null,
+      "automation_permission_verified": false,
+      "retain_raw_allowed": false,
+      "permission_basis": null,
+      "publication_timestamp_note": "Policy review time is not source-data publication time.",
+      "source_id": "nhl_official",
+      "provider": "NHL",
+      "sports": [
+        "NHL"
+      ],
+      "status": "requires_licensing_or_owner_approval",
+      "blocked_reason": "Express provider authorization for automated compilation/retention has not been verified; NHL terms restrict unauthorized automated compilation. Owner permission alone cannot override provider restrictions.",
+      "evidence_ids": [
+        "nhl_automated_restriction",
+        "nhl_personal_scope"
+      ],
+      "investigated_endpoints": [
+        "https://api-web.nhle.com/v1/schedule/*",
+        "https://api-web.nhle.com/v1/gamecenter/*/play-by-play"
+      ]
+    },
+    {
+      "allowed_modes": [],
+      "allowed_hosts": [],
+      "allowed_path_patterns": [],
+      "allowed_query_parameters": [],
+      "allowed_scope": "none for new scripted acquisition",
+      "allowed_retained_fields": [],
+      "private_storage_required": true,
+      "max_retention_days": 0,
+      "max_requests_day": 0,
+      "min_interval_seconds": null,
+      "automation_permission_verified": false,
+      "retain_raw_allowed": false,
+      "permission_basis": null,
+      "publication_timestamp_note": "Policy review time is not source-data publication time.",
+      "source_id": "nba_injuries",
+      "provider": "ESPN / Disney",
+      "sports": [
+        "NBA"
+      ],
+      "status": "not_permitted",
+      "blocked_reason": "Disney terms prohibit script/automated extraction and dataset compilation; no express exception/permission for this project verified.",
+      "evidence_ids": [
+        "disney_script_restriction"
+      ],
+      "investigated_endpoints": [
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+      ]
+    },
+    {
+      "allowed_modes": [],
+      "allowed_hosts": [],
+      "allowed_path_patterns": [],
+      "allowed_query_parameters": [],
+      "allowed_scope": "none for new scripted acquisition",
+      "allowed_retained_fields": [],
+      "private_storage_required": true,
+      "max_retention_days": 0,
+      "max_requests_day": 0,
+      "min_interval_seconds": null,
+      "automation_permission_verified": false,
+      "retain_raw_allowed": false,
+      "permission_basis": null,
+      "publication_timestamp_note": "Policy review time is not source-data publication time.",
+      "source_id": "nfl_provider_injuries",
+      "provider": "ESPN / Disney",
+      "sports": [
+        "NFL"
+      ],
+      "status": "not_permitted",
+      "blocked_reason": "Disney terms prohibit script/automated extraction and dataset compilation; no express exception/permission for this project verified.",
+      "evidence_ids": [
+        "disney_script_restriction"
+      ],
+      "investigated_endpoints": [
+        "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"
+      ]
+    },
+    {
+      "allowed_modes": [],
+      "allowed_hosts": [],
+      "allowed_path_patterns": [],
+      "allowed_query_parameters": [],
+      "allowed_scope": "none for new scripted acquisition",
+      "allowed_retained_fields": [],
+      "private_storage_required": true,
+      "max_retention_days": 0,
+      "max_requests_day": 0,
+      "min_interval_seconds": null,
+      "automation_permission_verified": false,
+      "retain_raw_allowed": false,
+      "permission_basis": null,
+      "publication_timestamp_note": "Policy review time is not source-data publication time.",
+      "source_id": "cfb_provider",
+      "provider": "ESPN / Disney",
+      "sports": [
+        "CFB"
+      ],
+      "status": "not_permitted",
+      "blocked_reason": "Disney terms prohibit script/automated extraction and dataset compilation; no express exception/permission for this project verified.",
+      "evidence_ids": [
+        "disney_script_restriction"
+      ],
+      "investigated_endpoints": [
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/*"
+      ]
+    },
+    {
+      "allowed_modes": [],
+      "allowed_hosts": [],
+      "allowed_path_patterns": [],
+      "allowed_query_parameters": [],
+      "allowed_scope": "none for new scripted acquisition",
+      "allowed_retained_fields": [],
+      "private_storage_required": true,
+      "max_retention_days": 0,
+      "max_requests_day": 0,
+      "min_interval_seconds": null,
+      "automation_permission_verified": false,
+      "retain_raw_allowed": false,
+      "permission_basis": null,
+      "publication_timestamp_note": "Policy review time is not source-data publication time.",
+      "source_id": "cbb_provider",
+      "provider": "ESPN / Disney",
+      "sports": [
+        "CBB"
+      ],
+      "status": "not_permitted",
+      "blocked_reason": "Disney terms prohibit script/automated extraction and dataset compilation; no express exception/permission for this project verified.",
+      "evidence_ids": [
+        "disney_script_restriction"
+      ],
+      "investigated_endpoints": [
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/*"
+      ]
+    },
+    {
+      "allowed_modes": [],
+      "allowed_hosts": [],
+      "allowed_path_patterns": [],
+      "allowed_query_parameters": [],
+      "allowed_scope": "none for new scripted acquisition",
+      "allowed_retained_fields": [],
+      "private_storage_required": true,
+      "max_retention_days": 0,
+      "max_requests_day": 0,
+      "min_interval_seconds": null,
+      "automation_permission_verified": false,
+      "retain_raw_allowed": false,
+      "permission_basis": null,
+      "publication_timestamp_note": "Policy review time is not source-data publication time.",
+      "source_id": "nfl_official_injuries",
+      "provider": "NFL",
+      "sports": [
+        "NFL"
+      ],
+      "status": "requires_licensing_or_owner_approval",
+      "blocked_reason": "NFL systematic retrieval/database compilation requires express prior written consent; none supplied.",
+      "evidence_ids": [
+        "nfl_systematic_retrieval"
+      ],
+      "investigated_endpoints": [
+        "https://www.nfl.com/injuries/"
+      ]
+    },
+    {
+      "allowed_modes": [],
+      "allowed_hosts": [],
+      "allowed_path_patterns": [],
+      "allowed_query_parameters": [],
+      "allowed_scope": "none for new scripted acquisition",
+      "allowed_retained_fields": [],
+      "private_storage_required": true,
+      "max_retention_days": 0,
+      "max_requests_day": 0,
+      "min_interval_seconds": null,
+      "automation_permission_verified": false,
+      "retain_raw_allowed": false,
+      "permission_basis": null,
+      "publication_timestamp_note": "Policy review time is not source-data publication time.",
+      "source_id": "nba_official_documents",
+      "provider": "NBA",
+      "sports": [
+        "NBA"
+      ],
+      "status": "manual_collection_only",
+      "blocked_reason": "Personal document review is not approval for new scripted collection/text extraction; automated/retention use needs clarification.",
+      "evidence_ids": [
+        "nba_personal_download",
+        "nba_database_restriction"
+      ],
+      "investigated_endpoints": [
+        "https://ak-static.cms.nba.com/referee/injury/*.pdf"
+      ]
+    },
+    {
+      "allowed_modes": [],
+      "allowed_hosts": [],
+      "allowed_path_patterns": [],
+      "allowed_query_parameters": [],
+      "allowed_scope": "none for new scripted acquisition",
+      "allowed_retained_fields": [],
+      "private_storage_required": true,
+      "max_retention_days": 0,
+      "max_requests_day": 0,
+      "min_interval_seconds": null,
+      "automation_permission_verified": false,
+      "retain_raw_allowed": false,
+      "permission_basis": null,
+      "publication_timestamp_note": "Policy review time is not source-data publication time.",
+      "source_id": "nws_forecast",
+      "provider": "NWS / NOAA",
+      "sports": [
+        "NFL"
+      ],
+      "status": "unverified",
+      "blocked_reason": "Policy/API documentation returned403; prior data access403 remains blocked. No further alternate-route bypass attempted.",
+      "evidence_ids": [],
+      "investigated_endpoints": [
+        "https://api.weather.gov/points/*"
+      ]
+    },
+    {
+      "allowed_modes": [],
+      "allowed_hosts": [],
+      "allowed_path_patterns": [],
+      "allowed_query_parameters": [],
+      "allowed_scope": "none for new scripted acquisition",
+      "allowed_retained_fields": [],
+      "private_storage_required": true,
+      "max_retention_days": 0,
+      "max_requests_day": 0,
+      "min_interval_seconds": null,
+      "automation_permission_verified": false,
+      "retain_raw_allowed": false,
+      "permission_basis": null,
+      "publication_timestamp_note": "Policy review time is not source-data publication time.",
+      "source_id": "nflverse_sports_tables",
+      "provider": "nflverse",
+      "sports": [
+        "NFL"
+      ],
+      "status": "unverified",
+      "blocked_reason": "CC-BY4.0 is present on dataset repository, but blanket upstream NFL/PFR/FTN rights and field-specific restrictions were not independently resolved. No new table collection scheduled.",
+      "evidence_ids": [
+        "nflverse_public_data_license"
+      ],
+      "investigated_endpoints": [
+        "https://github.com/nflverse/nflverse-data/releases/download/*"
+      ]
+    },
+    {
+      "source_id": "nflverse_release_metadata",
+      "provider": "nflverse / GitHub public REST API",
+      "sports": [
+        "NFL"
+      ],
+      "status": "approved_with_restrictions",
+      "permission_basis": "explicit_public_data_license",
+      "automation_permission_verified": true,
+      "evidence_ids": [
+        "nflverse_intended_programmatic_use",
+        "nflverse_public_data_license",
+        "github_api_conditional_usage"
+      ],
+      "allowed_modes": [
+        "automated",
+        "bounded_manual"
+      ],
+      "allowed_hosts": [
+        "api.github.com"
+      ],
+      "allowed_path_patterns": [
+        "/repos/nflverse/nflverse-data/releases/tags/player_stats"
+      ],
+      "allowed_query_parameters": [],
+      "allowed_scope": "Release/asset availability metadata only; no sports tables, injuries or asset/profile downloads. Whole exact-endpoint JSON may be cached privately for provenance/conditional GET; incidental author fields are not normalized, indexed, published or followed.",
+      "allowed_retained_fields": [
+        "release_id",
+        "tag_name",
+        "published_at",
+        "release_updated_at",
+        "asset_name",
+        "asset_size",
+        "asset_updated_at",
+        "asset_digest",
+        "asset_count",
+        "attribution"
+      ],
+      "private_storage_required": true,
+      "retain_raw_allowed": true,
+      "raw_scope": "Exact approved release metadata JSON only, private audit/cache; no additional profile or asset URL retrieval",
+      "max_retention_days": null,
+      "max_requests_day": 2,
+      "min_interval_seconds": 43200,
+      "attribution": "nflverse-data contributors; https://github.com/nflverse/nflverse-data; CC-BY-4.0; metadata-only, no endorsement",
+      "redistribution": "No public raw API bodies. Retain notices and attribution. Only reviewed compact metadata may be published after separate review.",
+      "rate_limit": "Public GitHub REST quotas apply; use conditional requests, honor429/Retry-After; stricter local2/day bound.",
+      "retention": "CC-BY does not impose a maximum period on licensed metadata; storage/resource policy sets an explicit finite retention.",
+      "license_acceptance_note": "Relies on existing published open permission for narrowly scoped publisher metadata; no negotiated/signed/click-through license accepted; no blanket third-party data grant."
+    }
+  ],
+  "owner_permission_not_provider_permission": true,
+  "deployment_or_storage_approval_granted": false
+}

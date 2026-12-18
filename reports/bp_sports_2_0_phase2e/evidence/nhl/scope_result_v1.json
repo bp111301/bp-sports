@@ -1,0 +1,62 @@
+{
+  "version": "phase2e-nhl-cached-scope-v1",
+  "declaration_at": "2026-12-17T23:29:57.167880+00:00",
+  "audit_as_of": "2026-12-17T23:33:09.604985+00:00",
+  "audit_finished_at": "2026-12-17T23:33:09.631084+00:00",
+  "observation_duration_seconds": 192.463209,
+  "source_snapshot_acquisition_time": "2026-12-17T18:39:00.028591+00:00",
+  "source_snapshot_age_seconds": 17649.576394,
+  "primary_scope_definition": "all official current-season regular games in cached approved Phase2D full-season calendar with scheduled start strictly after declaration+60min and no later than declaration+24h; all statuses retained, invalid states explicitly blocked",
+  "eligible_games": 4,
+  "inference_feasible_games": 0,
+  "inference_feasibility_fraction": 0.0,
+  "conditional_coverage_wilson95": [
+    0.0,
+    0.4898908364545973
+  ],
+  "interval_note": "Descriptive binomial interval only; single pinned snapshot, repeated teams and lack of repeated operational days prevent a sustained95%availability claim.",
+  "excluded_from_declared_primary": 0,
+  "blocked_games": 4,
+  "blocked_reason_counts": {
+    "invalid_target_or_cutoff": 1,
+    "required_pbp_missing": 4
+  },
+  "home_teams": [
+    1,
+    9,
+    22,
+    68
+  ],
+  "away_teams": [
+    10,
+    12,
+    16,
+    25
+  ],
+  "utah68_in_declared_scope": true,
+  "all32_provider_ids_audited": 32,
+  "complete_prior_five_team_caches": 2,
+  "all32_union_required_game_count": 85,
+  "all32_union_available_cached_game_count": 10,
+  "all32_missing_game_count": 75,
+  "primary_union_required_game_count": 35,
+  "primary_union_available_cached_game_count": 4,
+  "new_current_source_requests": 0,
+  "new_current_source_observations": 0,
+  "old_phase2d_semantic_observations_preserved": 41,
+  "source_policy_status": "New scripted NHL data acquisition blocked pending express permission per Phase2E source-policy review; cached audit only.",
+  "source_rights_reference": "Phase2E policy agent review; authoritative source registry maintained separately.",
+  "new_operational_predictions": 0,
+  "qualification_predictions": 0,
+  "automated_collectors_active": false,
+  "shadow_active": false,
+  "gate_B": false,
+  "gate_B_blockers": [
+    "No approved automated NHL source usage/retention permission",
+    "Private durable storage/resource/monitoring activation gates independently require verification",
+    "No95%predeclared-scope input support in approved existing cache",
+    "No multiple-day continuous freshness, recovery or availability observations",
+    "Separate owner approval remains mandatory for NHL shadow activation"
+  ],
+  "probability_note": "No new forecast forced when required source data or cutoffs fail; prior Phase2D forecast preserved as operational only."
+}

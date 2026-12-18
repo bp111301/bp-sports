@@ -1,0 +1,145 @@
+{
+  "schema": "phase2e-storage-private-pilot-v1",
+  "executed_at": "2026-12-17T23:36:27.894393+00:00",
+  "verification_class": "real private Git transport/readback + actual restore of non-sensitive synthetic fixtures; no collector/provider content",
+  "private_repository_alias": "existing-owner-private-storage-repository",
+  "private_repository_name_sha256": "a20fc309e5dbc79a2720eb57dfb08b181f49341f9aa8b5087f83c2cec2a4c3c4",
+  "repository_private_before_and_after": true,
+  "permissions_metadata": {
+    "push": true,
+    "admin": true
+  },
+  "default_branch_written": false,
+  "default_branch_commit_before": "dfde462acf2a4f728d90879a675394aeea4cb501",
+  "default_branch_commit_after": "dfde462acf2a4f728d90879a675394aeea4cb501",
+  "default_branch_unchanged_during_pilot": true,
+  "dedicated_remote_branch": "research/phase2e-storage-pilot-20261217",
+  "fixture_checkpoints": [
+    {
+      "fixture_version": 1,
+      "snapshot_id": "10ab215ce9825b5c2b0f7c86aa9dbbb926467fe7e8262698734f865a60bfdd55",
+      "new_objects": 3,
+      "unchanged_snapshot_new_objects": 0,
+      "transport_bytes": 8957,
+      "remote_commit": "220b583a0613330573ca5e98f5b01ef51614b6ac"
+    },
+    {
+      "fixture_version": 2,
+      "snapshot_id": "5c9c33b5876dbadd293b00a055ce00e52741c682e689cdb15d63c6e68f0235d4",
+      "new_objects": 3,
+      "unchanged_snapshot_new_objects": 0,
+      "transport_bytes": 17831,
+      "remote_commit": "a5d1081999746960bf5cfc2bcec273307d40966d"
+    }
+  ],
+  "ciphertext_checks": [
+    {
+      "relative_path": "latest.json",
+      "sha256": "ea5bc0ae32e931e67623416b5bf60ef16667298331d8be6b20de39211ae4e3e1",
+      "bytes": 83
+    },
+    {
+      "relative_path": "checkpoints/5c9c33b5876dbadd293b00a055ce00e52741c682e689cdb15d63c6e68f0235d4.json",
+      "sha256": "cb5a88518c408f8a311aae96d2ba643e6aeede00c35cc8728f42a2ad9de67df3",
+      "bytes": 233
+    },
+    {
+      "relative_path": "checkpoints/10ab215ce9825b5c2b0f7c86aa9dbbb926467fe7e8262698734f865a60bfdd55.json",
+      "sha256": "5f9c41e871d13c38a7d3abb68ceaf9a1032d6b4ef7268e93a558094a1fd6b4f5",
+      "bytes": 233
+    },
+    {
+      "relative_path": "objects/81/8161ffa4505b7ef8c01918737a9cf5e71c0a725efd9991ed035c5f167f5729d5.bin",
+      "sha256": "ae20ac2064958041cf40d72b955c673f21f1aff2df861a5c437420736a47c542",
+      "bytes": 8228
+    },
+    {
+      "relative_path": "objects/79/79258325116de70ccacfd7e9884726988a6185825235b33304684e436b4705e8.bin",
+      "sha256": "cb717a742607cfc82fda99b3d0c67db5c5dacc7647a3186ad37a3cccc0476f76",
+      "bytes": 65
+    },
+    {
+      "relative_path": "objects/10/10ab215ce9825b5c2b0f7c86aa9dbbb926467fe7e8262698734f865a60bfdd55.bin",
+      "sha256": "84e5aff85d965f247b11e9a35e457289a825cf335b39e0b34b5b539147275a36",
+      "bytes": 348
+    },
+    {
+      "relative_path": "objects/4d/4d2ef15f42e9234e62a644e8c18b7db7b348d26aa931dd48ecf98e77c5990dd9.bin",
+      "sha256": "307c60a86c1938327b39e3d25639426e3843c72ea70973f5c27752f263e0e8d9",
+      "bytes": 8228
+    },
+    {
+      "relative_path": "objects/5c/5c9c33b5876dbadd293b00a055ce00e52741c682e689cdb15d63c6e68f0235d4.bin",
+      "sha256": "15cf32e8742229bea3ff8d752ce95622d7e0b3c4838c65f0307a28b24d51464a",
+      "bytes": 348
+    },
+    {
+      "relative_path": "objects/e2/e212f76ada268e447728e315eea08d4a0cd132b795ae7b472fcd1de3285426ea.bin",
+      "sha256": "30057f2498af2c9b8daf1b42c51369ed261052bc315b8b370d81e8f72382a190",
+      "bytes": 65
+    }
+  ],
+  "restore_checks": [
+    {
+      "snapshot_id": "10ab215ce9825b5c2b0f7c86aa9dbbb926467fe7e8262698734f865a60bfdd55",
+      "files": [
+        {
+          "path": "observations.sqlite",
+          "sha256": "8161ffa4505b7ef8c01918737a9cf5e71c0a725efd9991ed035c5f167f5729d5",
+          "bytes": 8192
+        },
+        {
+          "path": "synthetic.json",
+          "sha256": "79258325116de70ccacfd7e9884726988a6185825235b33304684e436b4705e8",
+          "bytes": 29
+        }
+      ],
+      "sqlite_rows": 1,
+      "verified": true,
+      "overwrote_existing_history": false
+    },
+    {
+      "snapshot_id": "5c9c33b5876dbadd293b00a055ce00e52741c682e689cdb15d63c6e68f0235d4",
+      "files": [
+        {
+          "path": "observations.sqlite",
+          "sha256": "4d2ef15f42e9234e62a644e8c18b7db7b348d26aa931dd48ecf98e77c5990dd9",
+          "bytes": 8192
+        },
+        {
+          "path": "synthetic.json",
+          "sha256": "e212f76ada268e447728e315eea08d4a0cd132b795ae7b472fcd1de3285426ea",
+          "bytes": 29
+        }
+      ],
+      "sqlite_rows": 2,
+      "verified": true,
+      "overwrote_existing_history": false
+    }
+  ],
+  "key_in_remote_transport": false,
+  "local_key_mode_octal": "0o600",
+  "encryption": "AES256-GCM with independent randomnonce; plaintextSHA content keys and authenticated associateddata; key localonly",
+  "remote_payload_bytes": 17831,
+  "remote_payload_cap_bytes": 1048576,
+  "new_repository_created": false,
+  "paid_resources_or_lfs_used": false,
+  "new_workflows_or_secrets_created": false,
+  "unattended_collector_running": false,
+  "activation_gate": {
+    "ready": false,
+    "private": true,
+    "durable": true,
+    "restore_verified": true,
+    "free_or_cost_capped": true,
+    "unattended_access_verified": false,
+    "durable_key_custody_verified": false,
+    "reason": "Activation blocked until remote private restore, unattended credential access, durable encryption-key custody and resource limits are independently verified; local restore alone is insufficient."
+  },
+  "limitations": [
+    "Remote private manualbackup/restore works; no unattended runner credential/restore test",
+    "Durable encryption-key custody is not configured; key remains local owner-only",
+    "Account billing API403, no account-wide Actions/freequota claim",
+    "Existing regular Git storage used for <=1MiB non-sensitive pilot only; not a2.37GB/month retention design"
+  ]
+}

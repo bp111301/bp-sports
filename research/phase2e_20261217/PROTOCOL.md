@@ -1,0 +1,13 @@
+# Phase 2E controlled implementation contract
+
+Parent is Phase 2D `3bca589259854922d6bf570a9f0d39e2161ac3ca`. Preserve every inherited production/research file and every legitimate production append. No destructive Git operations, frozen model/spec changes, model training, historical overwrite, NHL shadow activation, model promotion or Phase 3 development.
+
+Current user authorization permits source/storage verification, implementation, bounded pilots, and activation of individually eligible collectors after all gates pass. It permits narrowly scoped collector/monitoring integration merges after required CI/preservation checks. It does not permit purchases, accepting binding agreements, public restricted content, owner-secret extraction or bypassing branch protections. A research branch stacked on Phase 2D must NEVER be merged into main wholesale: it carries historical experiments. Any actual production collector rollout needs a separate minimal integration branch from fresh main.
+
+For activation, independently prove source automated-access/retention rights (not robots/HTTP200 alone), suitable private durable state/restore/access controls, verified current schema/identity/time handling, dedup/recovery/caps, monitoring and production isolation. Unresolved gates disable that collector. Unknown account limits require a controlled manual pilot or a reliably enforced zero-surprise resource ceiling, never a free-hosting assumption.
+
+Evidence classes: deterministic fixture tests; cached archived replay; actual current-source acquisition; actual private remote backup/restore; local operational inference; actual runner activation; sustained reliability. These are distinct. A private local directory is not proof of unattended durability. A successful manual backup is not proof that Actions credentials work. Failed polls never update last success. Operational smoke forecasts never enter qualification.
+
+NHL scope must be declared before inference outcomes, retain all eligible games and block reasons, and explicitly measure observation duration. Do not invent multiple-day evidence or force missing-history predictions. Hold new data requests if policy review finds access restrictions. Use frozen compatibility weights/features unchanged and keep its version distinct from the original identity validator.
+
+No external notifications are sent. Owner-visible local/PR/step summaries are authorized reports. All raw private data stays outside public Git. New bulk/local state: `/workspace/bp-phase2e-data`. Use existing scientific runtime with one numerical thread per worker. Continue independent work when any source/storage gate blocks activation.
