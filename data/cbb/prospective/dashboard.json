@@ -2,9 +2,9 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-12-18T04:13:43.045811+00:00",
+  "updated_at_utc": "2026-12-18T05:31:18.620422+00:00",
   "coverage": {
-    "source_games_in_horizon": 1389
+    "source_games_in_horizon": 1390
   },
   "excluded": {
     "tipoff_time_unconfirmed": 31,
@@ -22,9 +22,9 @@
   ],
   "capture_blocked_reason": null,
   "summary": {
-    "saved_games": 3189,
+    "saved_games": 3190,
     "settled_games": 1948,
-    "pending_games": 1241,
+    "pending_games": 1242,
     "wins": 1404,
     "losses": 544,
     "accuracy": 0.7207392197125256,
@@ -129447,11 +129447,45 @@
         "rest_diff": 0.0,
         "experience_diff": -0.08701137698962969
       }
+    },
+    {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401911426",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401911426",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "62",
+      "away_team_id": "2751",
+      "home_team": "Hawai'i Rainbow Warriors",
+      "away_team": "Wyoming Cowboys",
+      "neutral_site": false,
+      "start_time_utc": "2027-01-17T04:59:00+00:00",
+      "created_at_utc": "2026-12-18T05:31:18.620422+00:00",
+      "home_win_prob": 0.49449433547469446,
+      "predicted_winner": "Wyoming Cowboys",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "9a8155dce248a89b9228a79547aeb08193ce809c3216635a4834be1147bb1f09",
+      "forecast_stage": "early_research_prior",
+      "features": {
+        "elo_diff": -3.0208361325601345,
+        "home_advantage": 1.0,
+        "off_eff_diff": -11.758900392376802,
+        "def_eff_diff": -6.740297015995225,
+        "efg_diff": -0.03991626642334667,
+        "tov_rate_diff": -0.009719658612572901,
+        "orb_rate_diff": -0.09525222617595386,
+        "ft_rate_diff": 0.08740606530352546,
+        "pace_diff": 3.895649317345786,
+        "rest_diff": 0.0,
+        "experience_diff": -0.2876820724517808
+      }
     }
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "e18b76af197443dd795c8b248a37b0d7ec773bf59d91938d3cb273a9dab8d125",
+    "sha256": "9a8155dce248a89b9228a79547aeb08193ce809c3216635a4834be1147bb1f09",
     "bytes": 788753,
     "archive_sha256": "67f9814c5953edabb521ea80ab4864c60439d7a7c493b119fd63aff09033eba0",
     "live_schedule_sources": [
@@ -129492,7 +129526,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261217&groups=50&limit=1000",
-        "sha256": "f09fe457aeb34ed69748ff778fc7bb3c4195f49b4761ed0dee4170e6facdcaed",
+        "sha256": "35fa43ceb5157cd8f9d7663925b53694d9caaed44b81e9cd9cc14c4e89a5ae75",
         "games": 18
       },
       {
@@ -129639,6 +129673,11 @@
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270116&groups=50&limit=1000",
         "sha256": "7ce6ccf40e478a68b0eb1fd35b322dd752b50007d73a9e70e440d242c5bbf05b",
         "games": 145
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270117&groups=50&limit=1000",
+        "sha256": "d515a365726d9a9b2ba584b0e79b2cf6aec8b03ffd86901b78a2887bda33f07f",
+        "games": 16
       }
     ],
     "identity_conflicts": []
@@ -129733,6 +129772,5 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ],
-  "results_checked_at_utc": "2026-12-18T04:36:27.359313+00:00"
+  ]
 }
