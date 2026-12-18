@@ -1,42 +1,42 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-18T04:15:12.251075+00:00",
+  "updated_at_utc": "2026-12-18T05:32:32.626192+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 1234,
+  "eligible_future_games": 1235,
   "within_capture_window": 32,
   "summary": {
     "saved_pairs": 1984,
-    "settled_pairs": 1948,
-    "pending_pairs": 36,
+    "settled_pairs": 1949,
+    "pending_pairs": 35,
     "control": {
-      "wins": 1450,
+      "wins": 1451,
       "losses": 498,
-      "accuracy": 0.74435318275154,
-      "brier": 0.16812327520383952,
-      "log_loss": 0.498827514799626
+      "accuracy": 0.7444843509492047,
+      "brier": 0.1680376582374517,
+      "log_loss": 0.49859008689114664
     },
     "challenger": {
-      "wins": 1458,
+      "wins": 1459,
       "losses": 490,
-      "accuracy": 0.7484599589322382,
-      "brier": 0.16108192042841393,
-      "log_loss": 0.472750668999734
+      "accuracy": 0.7485890200102616,
+      "brier": 0.16099961401145774,
+      "log_loss": 0.4725215306421379
     },
     "challenger_minus_control": {
-      "accuracy": 0.004106776180698102,
-      "brier": -0.0070413547754255845,
-      "log_loss": -0.026076845799892
+      "accuracy": 0.004104669061056887,
+      "brier": -0.007038044225993967,
+      "log_loss": -0.026068556249008723
     },
     "pick_disagreements": 162,
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1389
+    "source_games_in_horizon": 1390
   },
   "excluded": {
     "tipoff_time_unconfirmed": 31,
@@ -44,8 +44,8 @@
   },
   "coverage_by_day": {
     "2027-01-16": {
-      "source_games": 138,
-      "eligible": 138,
+      "source_games": 139,
+      "eligible": 139,
       "unconfirmed_tipoff": 0
     },
     "Unconfirmed source date/time": {
@@ -186,7 +186,7 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "c69ddae6912e729f3e48a1a6f67448d6d30e5ee04baee3fcd7f3fc459b2bb8a1",
+    "sha256": "b9b20cd617cd7ffdedd4258ecea407201f7f48e5d71b041f7fcf893ea0379546",
     "bytes": 788753,
     "archive_sha256": "67f9814c5953edabb521ea80ab4864c60439d7a7c493b119fd63aff09033eba0",
     "live_schedule_sources": [
@@ -216,13 +216,8 @@
         "games": 41
       },
       {
-        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&groups=50&limit=1000",
-        "sha256": "f5617de0fe3dedb2a112dd6a8b122190d10f156d212588ff06c2c957d1e07aff",
-        "games": 53
-      },
-      {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261217&groups=50&limit=1000",
-        "sha256": "654d1fe5e8a0e17abff4a0fe0b1476e107261a175ae357afe021382c3a4cfcfc",
+        "sha256": "35fa43ceb5157cd8f9d7663925b53694d9caaed44b81e9cd9cc14c4e89a5ae75",
         "games": 18
       },
       {
@@ -205397,7 +205392,7 @@
         "created_at_utc": "2026-12-17T03:13:37.414473+00:00",
         "home_win_prob": 0.96456262264186,
         "predicted_winner": "Oregon State Beavers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "9a228082c3fdc20e9844a4231845f8f98b74c6ea150b54437956777428233588",
         "features": {
@@ -205412,7 +205407,16 @@
           "pace_diff": 1.0623816287878753,
           "rest_diff": -10.0,
           "experience_diff": 0.3677247801253172
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 107,
+        "away_score": 76,
+        "actual_winner": "Oregon State Beavers",
+        "correct": 1,
+        "brier": 0.0012558077140232143,
+        "log_loss": 0.03608052117343987,
+        "verified_start_time_utc": "2026-12-18T02:30:00+00:00",
+        "settled_at_utc": "2026-12-18T05:32:32.626192+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921172",
@@ -205430,7 +205434,7 @@
         "created_at_utc": "2026-12-17T03:13:37.414473+00:00",
         "home_win_prob": 0.974179198679694,
         "predicted_winner": "Oregon State Beavers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "9a228082c3fdc20e9844a4231845f8f98b74c6ea150b54437956777428233588",
         "features": {
@@ -205451,7 +205455,16 @@
           "transfer_share_diff": 0.10018307856381092,
           "prior_minutes_experience_diff": 2.025253729115461,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 107,
+        "away_score": 76,
+        "actual_winner": "Oregon State Beavers",
+        "correct": 1,
+        "brier": 0.0006667137808227137,
+        "log_loss": 0.02616001004490947,
+        "verified_start_time_utc": "2026-12-18T02:30:00+00:00",
+        "settled_at_utc": "2026-12-18T05:32:32.626192+00:00"
       }
     },
     {
