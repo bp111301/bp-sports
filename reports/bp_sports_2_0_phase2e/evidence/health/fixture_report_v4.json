@@ -1,0 +1,121 @@
+{
+  "schema": "phase2e-collection-health-v2",
+  "as_of": "2030-01-01T00:02:31+00:00",
+  "collectors": [
+    {
+      "collector_id": "NHL-fixture",
+      "sport": "NHL",
+      "state": "stale",
+      "reason": "successful_collection_stale",
+      "enabled": true,
+      "automatically_running": false,
+      "activation_reference": null,
+      "review_status": "approved",
+      "last_attempt_at": "2030-01-01T00:00:30+00:00",
+      "last_success_at": "2030-01-01T00:00:30+00:00",
+      "seconds_since_success": 121.0,
+      "source_availability": "available",
+      "last_http_status": 200,
+      "last_attempt_reason": "",
+      "consecutive_failures": 0,
+      "consecutive_unsuccessful_attempts": 0,
+      "attempts": 4,
+      "schema_change_attempts": 0,
+      "identity_conflict_attempts": 0,
+      "missing_data_count": 0,
+      "normalized_records": 20,
+      "new_semantic_observations": 10,
+      "duplicate_observation_rate": 0.5,
+      "coverage_expected": null,
+      "coverage_observed": null,
+      "coverage": null,
+      "resource_consumption": {
+        "requests": 1.0,
+        "response_body_bytes": 100.0,
+        "elapsed_seconds": 0.2
+      },
+      "resource_reporting_attempts": {
+        "requests": 1,
+        "response_body_bytes": 1,
+        "elapsed_seconds": 1
+      },
+      "resource_note": "Totals cover only attempts with reported metrics; absent metrics remain null, not zero.",
+      "storage": {},
+      "freshness_note": "Last successful actual attempt, not latest failed poll or semantic first-seen clock.",
+      "classification": "fixture"
+    }
+  ],
+  "activated_collectors": 0,
+  "notification_sending_enabled": false,
+  "prospective_performance_claimed": false,
+  "transitions": [
+    {
+      "at": "2030-01-01T00:00:00+00:00",
+      "collector_id": "NHL-fixture",
+      "external_notification_sent": false,
+      "kind": "incident_opened",
+      "previous_state": null,
+      "semantic": {
+        "http_status": null,
+        "reason": "no_successful_collection_yet",
+        "state": "delayed"
+      },
+      "transition_id": "a5b3b49d-ba33-460c-a816-576affa6c97e"
+    },
+    {
+      "at": "2030-01-01T00:00:00+00:00",
+      "collector_id": "NHL-fixture",
+      "external_notification_sent": false,
+      "kind": "recovered",
+      "previous_state": "delayed",
+      "semantic": {
+        "http_status": null,
+        "reason": "successful_collection_fresh",
+        "state": "healthy"
+      },
+      "transition_id": "459f511e-3a58-4e4a-b401-75da3cbf8474"
+    },
+    {
+      "at": "2030-01-01T00:00:10+00:00",
+      "collector_id": "NHL-fixture",
+      "external_notification_sent": false,
+      "kind": "incident_opened",
+      "previous_state": "healthy",
+      "semantic": {
+        "http_status": 503,
+        "reason": "provider_unavailable",
+        "state": "temporarily_unavailable"
+      },
+      "transition_id": "43710b5f-36cd-4f2c-ad96-44a5c3c6c16f"
+    },
+    {
+      "at": "2030-01-01T00:00:30+00:00",
+      "collector_id": "NHL-fixture",
+      "external_notification_sent": false,
+      "kind": "recovered",
+      "previous_state": "temporarily_unavailable",
+      "semantic": {
+        "http_status": null,
+        "reason": "successful_collection_fresh",
+        "state": "healthy"
+      },
+      "transition_id": "ec8b2726-83df-453b-8597-65c483370de3"
+    },
+    {
+      "at": "2030-01-01T00:02:31+00:00",
+      "collector_id": "NHL-fixture",
+      "external_notification_sent": false,
+      "kind": "incident_opened",
+      "previous_state": "healthy",
+      "semantic": {
+        "http_status": 200,
+        "reason": "successful_collection_stale",
+        "state": "stale"
+      },
+      "transition_id": "67d7d22e-ef73-4deb-9a5c-b6344019a037"
+    }
+  ],
+  "mode": "fixture",
+  "writes": false,
+  "automatic_monitor_installed": false
+}

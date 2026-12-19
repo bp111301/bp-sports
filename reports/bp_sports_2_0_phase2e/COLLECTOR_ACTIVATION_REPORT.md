@@ -1,0 +1,13 @@
+# Collector activation report
+
+Automatically running collectors: **zero**. Schedules installed or enabled: **zero**. No public production merge or workflow dispatch occurred. Disabled configuration examples are outside `.github/workflows`; an enabled flag in the bounded manual runtime is not schedule activation.
+
+The canonical rights registry is `evidence/policy/source_approval_registry_v2.json`. Only two exact nflverse GitHub endpoints are approved with field, frequency, attribution and private-retention restrictions: release metadata and repository metadata. Neither approval covers NFL/PFR tables, assets, profiles, NFL injuries, or model inputs. ESPN, NHL, NFL and NBA restrictions are independent of owner authorization. NWS and nflverse sports tables remain unverified; NBA official documents are manual-only.
+
+Actual acquisition evidence is in `evidence/manual_pilot/metadata_manual_v1.json` and `repository_manual_v2.json`. Release metadata: one attempted request, zero body bytes consumed, zero observations, blocked on declared size. Repository metadata: one request, 6,498 body bytes, one observation, no assets followed. The latter used the actual privately restored earlier ledger and retained its failed reservation/cooldown. Both final states were remotely checkpointed; restart deduplication made zero extra source requests.
+
+Manual health reports reflect real attempts and explicitly report `automatically_running: false`. Fixture smoke observations remain separate from actual-source observations. No research candidate inference, official prediction or new qualification record was generated.
+
+Unattended rollout gates still fail: verified recurring no-cost execution/account limits, runner-native unattended access, durable encryption-key custody and restore in the actual future runner. The account owner's belief that Actions is free is not a verified included-minutes balance or enforced $0 stop. No schedule was enabled on that basis. Native-private `GITHUB_TOKEN` could avoid a cross-repository credential, but that operational integration has not been deployed or verified. Public publisher metadata might permit a separately reviewed keyless native-private design; that is not the implemented encrypted path.
+
+Once gates pass, create a minimal operational integration branch from fresh main (or a dedicated native-private deployment branch), verify its latest SHA checks and preservation, then activate repository metadata only. Never merge the whole Phase 2 research stack into main. Reassess the release route's body-size suitability without weakening caps or erasing its quota history. Sports feeds require express provider permission or an independently reviewed lawful source first. NHL shadow remains separately gated.

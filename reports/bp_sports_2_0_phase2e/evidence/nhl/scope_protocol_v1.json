@@ -1,0 +1,25 @@
+{
+  "version": "phase2e-nhl-scope-protocol-v1",
+  "declared_at": "2026-12-17T23:29:57.167880+00:00",
+  "primary_scope": {
+    "definition": "all official current-season regular games in cached approved Phase2D full-season calendar with scheduled start strictly after declaration+60min and no later than declaration+24h; all statuses retained, invalid states explicitly blocked",
+    "start_exclusive": "2026-12-18T00:29:57.167880+00:00",
+    "end_inclusive": "2026-12-18T23:29:57.167880+00:00",
+    "game_ids": [
+      2026020553,
+      2026020557,
+      2026020558,
+      2026020560
+    ],
+    "count": 4,
+    "calendar_source": "/workspace/bp-phase2d-data/nhl/acquisition_v2.json",
+    "source_note": "Pinned existing current-season snapshot; new current query requires source-policy clearance; scope is not selected on model outcomes."
+  },
+  "secondary_scope": "all32 current-provider teams prior-five-event availability at same frozen statistical date, plus all future acquired-schedule games by UTCdate for schema/early-history feasibility; not multiple-day observations or qualification",
+  "unchanged_model": "Phase2D compatibility/source-guard weights/features/order/normalization remain immutable",
+  "network_policy": "No new NHL data request before Phase2E source-policy review; cached replay and deterministic fixtures allowed. If allowed, max150requests/max30MB/one-second pacing with cache reuse, no source-restriction bypass.",
+  "no_shadow_activation": true,
+  "no_training": true,
+  "no_qualification_results": true,
+  "stop_rules": "Do not exclude difficult/unsupported current IDs to improve coverage. Record every declared game and its actual blocker. Do not force future completion/history."
+}

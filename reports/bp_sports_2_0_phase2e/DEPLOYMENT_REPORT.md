@@ -1,0 +1,15 @@
+# Phase 2E deployment report
+
+Status: implementation and bounded manual private pilot verified; unattended rollout **blocked**. No production deployment, model promotion, public UI change, main-branch merge, or automatic collector activation occurred. No Phase 2 research stack merge is authorized by this report.
+
+The research deliverable is prepared on a clean review branch based on Phase 2D `3bca589259854922d6bf570a9f0d39e2161ac3ca`. The source commit and final published branch/PR references are recorded in `evidence/code_reference.json` and publication evidence after creation. The review PR targets the Phase 2D research branch and remains draft/unmerged; any later eligible operational deployment needs an isolated minimal diff and real current CI.
+
+Private deployment consists only of immutable encrypted fixture and approved non-sensitive publisher metadata checkpoints on a dedicated nondefault data branch in an existing private owner repository. Default branch was untouched. Fresh independent clones/decryptions passed. Private coordinates and keys are deliberately excluded from the public package and retained outside Git. The latest metadata checkpoint tree was 387,024 bytes; this is not a full measurement of Git history or transport billing.
+
+A separate private nondefault branch proves workflow-file push permission. Its dispatch-only workflow has all jobs set false, no schedule, no default-branch merge and no dispatch. It did not execute Actions jobs. Access to billing, Actions settings and secrets APIs was denied by the integration. No durable key was provisioned to an unattended runner and no connector token was extracted into secrets.
+
+Existing production observations: NFL V4 run 50070913287, CFB run 50096624968, NBA run 50179448239 and CBB run 50169425373 contain relevant successful steps. A later successful NFL updater with generation skipped is not generation evidence. NHL public reliability state reported ok at its saved timestamp; confidence shadow run 50160224850 failed with persisted NHL HTTP 400, while NHL experimental-ledger run 50110914549 failed at build_ledger. Its exact exception was unavailable because log retrieval returned 403. These are existing research failures, not a new successful five-sport smoke test. No unsupported repair or schedule changes were made.
+
+Hosted Streamlit revision, desktop/mobile live layouts, current scores, future grading/correction runs and notification volume were not independently verified. This phase's production assurance is source isolation, regression checks, reviewed existing operations and fresh preservation. Source rights prevented new NHL requests; future workflow smoke dispatches would also need verified cost limits.
+
+Rollback readiness: tested fresh backup restore, duplicate restart, disabled-source behavior and semantic no-op persistence. No active collector needs disabling. Preserve newly acquired evidence and legitimate concurrent forecasts/grades; never reset main or restore an old complete production tree. See ROLLBACK_PLAN.md.

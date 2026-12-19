@@ -1,0 +1,203 @@
+{
+  "verification_class": "actual one-request permitted metadata acquisition + private encrypted persistence/fresh restore; NOT scheduled collection",
+  "started_at": "2026-12-17T23:51:57.282846+00:00",
+  "finished_at": "2026-12-17T23:52:07.009097+00:00",
+  "source_id": "nflverse_release_metadata",
+  "source_endpoint": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/player_stats",
+  "source_scope": "publisher release/asset availability metadata only; no asset bodies or sports stats",
+  "result": {
+    "status": "blocked",
+    "reason": "source exceeds declared byte budget",
+    "http_status": 200,
+    "failure_stage": "fetch",
+    "run_id": "nflverse-metadata-manual-20261217-v1",
+    "collector_id": "nflverse_release_metadata",
+    "mode": "bounded_manual",
+    "activation_claimed": false,
+    "storage": {
+      "ready": false,
+      "private": true,
+      "durable": true,
+      "restore_verified": true,
+      "free_or_cost_capped": true,
+      "unattended_access_verified": false,
+      "reason": "Bounded manual existing-runtime/public-API/ordinary-private-Git pilot; no Actions, LFS or paid resource. Unattended credentials/key custody/Actions budget not verified.",
+      "runtime_state_restored": false
+    },
+    "resource": {
+      "requests": 1,
+      "charged_response_body_bytes": 1048576,
+      "received_response_body_bytes": 0,
+      "elapsed_seconds": 3.663838789012516
+    },
+    "final_run_checkpoint_verified": true
+  },
+  "new_semantic_observations": 0,
+  "restored_observations": 0,
+  "restored_logical_duplicate": {
+    "status": "duplicate_run_skipped",
+    "network_requests": 0,
+    "activation_claimed": false
+  },
+  "remote_restore_verified": true,
+  "private_storage_verified": true,
+  "manual_local_key_only": true,
+  "unattended_storage_ready": false,
+  "key_or_credentials_in_repo": false,
+  "source_api_requests": 1,
+  "source_assets_downloaded": 0,
+  "private_git_checkpoints": [
+    {
+      "snapshot_id": "49072de8efb49b3b1759ab04490076f99ff320cc3526352495d7a4addabf17a7",
+      "plaintext_bytes": 73728,
+      "physical_store_bytes": 74461,
+      "transport_bytes": 74461,
+      "remote_commit": "74a1f8ffd5a119a2701fe628c564ecd2f928d7ec",
+      "private_verified": true,
+      "git_commit_created": true
+    },
+    {
+      "snapshot_id": "bdc6c28632f59c67adb393934d03fecc42bae9e00d1113f7b0c9199ea78c9cfb",
+      "plaintext_bytes": 73904,
+      "physical_store_bytes": 124648,
+      "transport_bytes": 124648,
+      "remote_commit": "cb9bbba842091daa74747c2d141e8a15be0f7605",
+      "private_verified": true,
+      "git_commit_created": true
+    },
+    {
+      "snapshot_id": "2170ff5b3a3156e64d2de440fb723078efcdb3c36e0ff49ea966ffb14de45c24",
+      "plaintext_bytes": 73904,
+      "physical_store_bytes": 150047,
+      "transport_bytes": 150047,
+      "remote_commit": "3678563b26d1ad2c3f54a7a857c1abcf1233ec35",
+      "private_verified": true,
+      "git_commit_created": true
+    }
+  ],
+  "private_storage_git_operations_not_in_source_request_counter": true,
+  "source_data_github_actions_minutes": 0,
+  "schedules_activated": false,
+  "shadow_predictions_created": 0,
+  "production_writes": false,
+  "reported_publication_clock_policy": "Original release/asset timestamps retained as reported metadata values, not current representation publication proof.",
+  "resource_caps": {
+    "collector_id": "nflverse_release_metadata",
+    "source_id": "nflverse_release_metadata",
+    "url": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/player_stats",
+    "fields": [
+      "release_id",
+      "tag_name",
+      "published_at",
+      "release_updated_at",
+      "asset_name",
+      "asset_size",
+      "asset_updated_at",
+      "asset_digest",
+      "asset_count",
+      "attribution"
+    ],
+    "private_storage": true,
+    "retention_days": 90,
+    "interval_seconds": 43200,
+    "enabled": true,
+    "max_requests_run": 1,
+    "max_requests_day": 2,
+    "max_bytes_run": 1048576,
+    "max_bytes_day": 2097152,
+    "max_response_bytes": 1048576,
+    "max_storage_bytes": 33554432,
+    "max_normalized_records": 1000,
+    "max_normalized_bytes": 1048576,
+    "max_seconds": 180,
+    "max_retries": 0,
+    "source_schema_version": "nflverse-publisher-metadata-v1"
+  },
+  "health": {
+    "schema": "phase2e-collection-health-v2",
+    "as_of": "2026-12-17T23:52:07.008796+00:00",
+    "collectors": [
+      {
+        "collector_id": "nflverse_release_metadata",
+        "sport": "NFL",
+        "state": "blocked",
+        "reason": "source exceeds declared byte budget",
+        "enabled": true,
+        "automatically_running": false,
+        "activation_reference": null,
+        "review_status": "approved",
+        "last_attempt_at": "2026-12-17T23:52:03.053825+00:00",
+        "last_success_at": null,
+        "seconds_since_success": null,
+        "source_availability": "blocked",
+        "last_http_status": 200,
+        "last_attempt_reason": "source exceeds declared byte budget",
+        "consecutive_failures": 0,
+        "consecutive_unsuccessful_attempts": 0,
+        "attempts": 1,
+        "schema_change_attempts": 0,
+        "identity_conflict_attempts": 0,
+        "missing_data_count": 0,
+        "normalized_records": 0,
+        "new_semantic_observations": 0,
+        "duplicate_observation_rate": null,
+        "coverage_expected": null,
+        "coverage_observed": null,
+        "coverage": null,
+        "resource_consumption": {
+          "requests": 1.0,
+          "response_body_bytes": 0.0,
+          "elapsed_seconds": 3.663838789012516
+        },
+        "resource_reporting_attempts": {
+          "requests": 1,
+          "response_body_bytes": 1,
+          "elapsed_seconds": 1
+        },
+        "resource_note": "Totals cover only attempts with reported metrics; absent metrics remain null, not zero.",
+        "storage": {
+          "durable": true,
+          "private": true,
+          "restore_verified": true
+        },
+        "freshness_note": "Last successful actual attempt, not latest failed poll or semantic first-seen clock.",
+        "classification": "operational"
+      }
+    ],
+    "activated_collectors": 0,
+    "notification_sending_enabled": false,
+    "prospective_performance_claimed": false,
+    "transitions": [
+      {
+        "at": "2026-12-17T23:51:57.274131+00:00",
+        "collector_id": "nflverse_release_metadata",
+        "external_notification_sent": false,
+        "kind": "incident_opened",
+        "previous_state": null,
+        "semantic": {
+          "http_status": null,
+          "reason": "no_successful_collection_yet",
+          "state": "delayed"
+        },
+        "transition_id": "67941287-25f0-408a-86d2-cdffbf356f2a"
+      },
+      {
+        "at": "2026-12-17T23:52:03.053825+00:00",
+        "collector_id": "nflverse_release_metadata",
+        "external_notification_sent": false,
+        "kind": "incident_updated",
+        "previous_state": "delayed",
+        "semantic": {
+          "http_status": 200,
+          "reason": "source exceeds declared byte budget",
+          "state": "blocked"
+        },
+        "transition_id": "b6cf1cb9-dc49-4a8e-8bf6-3a482e11d690"
+      }
+    ],
+    "mode": "operational",
+    "writes": false,
+    "automatic_monitor_installed": false
+  },
+  "billable_resource_or_subscription_purchases": false
+}

@@ -1,0 +1,169 @@
+{
+  "classification": "synthetic_fixture_with_real_local_encryption_backup_restore",
+  "executed_at": "2026-12-17T23:49:22.443260+00:00",
+  "network_requests": 0,
+  "fake_http_calls": 3,
+  "real_current_source_observations": 0,
+  "automated_collectors_activated": 0,
+  "statuses": [
+    "success",
+    "duplicate_run_skipped",
+    "success",
+    "delayed"
+  ],
+  "first_semantic_observations": 1,
+  "unchanged_semantic_observations": 0,
+  "last_success_preserved_after_429": true,
+  "checkpoint_restore_proofs": [
+    {
+      "snapshot_id": "361d31c1eaace2110069de326a058b0d774a468ea7ec0c0814a41e9f187f03b5",
+      "verified": true,
+      "new_objects": 3
+    },
+    {
+      "snapshot_id": "6e6e327e5087ee594197dd417376de2d4ca04648b6b370618be7812c3642e09d",
+      "verified": true,
+      "new_objects": 6
+    },
+    {
+      "snapshot_id": "87d832bd59939beb9a81c9fc27c6c90d6b2c094851617d20a2af47cd065f535d",
+      "verified": true,
+      "new_objects": 2
+    },
+    {
+      "snapshot_id": "d3c2a6efce960c8a081066b69071c6fca7b13c86406f4870e8a97dc8ec680cf1",
+      "verified": true,
+      "new_objects": 3
+    },
+    {
+      "snapshot_id": "926028509cf4eaa0c2214536a9144eed4a8308ef26276a9e89e8070102979579",
+      "verified": true,
+      "new_objects": 4
+    },
+    {
+      "snapshot_id": "b201de10e324f8404bd13f9036dd403f71e0c03099d347fd4cda4647fd39f502",
+      "verified": true,
+      "new_objects": 2
+    },
+    {
+      "snapshot_id": "2963aa9d3541e20718b3a09c084643b77c527745f69c2b573b84d4efd5a457f0",
+      "verified": true,
+      "new_objects": 3
+    },
+    {
+      "snapshot_id": "f24a4fdbe76060d75262a51dec2f7f31916ebe5a19f8a2fa1e2c8f0057ddf6f2",
+      "verified": true,
+      "new_objects": 3
+    }
+  ],
+  "final_restore_verified": true,
+  "restored_semantic_observations": 1,
+  "restart_duplicate_status": "duplicate_run_skipped",
+  "restart_daily_quota_status": "blocked",
+  "health": {
+    "schema": "phase2e-collection-health-v2",
+    "as_of": "2026-12-17T23:49:22.443270+00:00",
+    "collectors": [
+      {
+        "collector_id": "fixture",
+        "sport": "NFL",
+        "state": "delayed",
+        "reason": "rate limited; defer without immediate retry",
+        "enabled": true,
+        "automatically_running": false,
+        "activation_reference": null,
+        "review_status": "approved",
+        "last_attempt_at": "2026-12-17T23:49:22.403578+00:00",
+        "last_success_at": "2026-12-17T23:49:22.331980+00:00",
+        "seconds_since_success": 0.11129,
+        "source_availability": "delayed",
+        "last_http_status": 429,
+        "last_attempt_reason": "rate limited; defer without immediate retry",
+        "consecutive_failures": 0,
+        "consecutive_unsuccessful_attempts": 1,
+        "attempts": 3,
+        "schema_change_attempts": 0,
+        "identity_conflict_attempts": 0,
+        "missing_data_count": 0,
+        "normalized_records": 2,
+        "new_semantic_observations": 1,
+        "duplicate_observation_rate": 0.5,
+        "coverage_expected": null,
+        "coverage_observed": null,
+        "coverage": null,
+        "resource_consumption": {
+          "requests": 3.0,
+          "response_body_bytes": 22.0,
+          "elapsed_seconds": 0.1802225369901862
+        },
+        "resource_reporting_attempts": {
+          "requests": 3,
+          "response_body_bytes": 3,
+          "elapsed_seconds": 3
+        },
+        "resource_note": "Totals cover only attempts with reported metrics; absent metrics remain null, not zero.",
+        "storage": {
+          "durable": true,
+          "private": true,
+          "restore_verified": true
+        },
+        "freshness_note": "Last successful actual attempt, not latest failed poll or semantic first-seen clock.",
+        "classification": "fixture"
+      }
+    ],
+    "activated_collectors": 0,
+    "notification_sending_enabled": false,
+    "prospective_performance_claimed": false,
+    "transitions": [
+      {
+        "at": "2026-12-17T23:49:22.119057+00:00",
+        "collector_id": "fixture",
+        "external_notification_sent": false,
+        "kind": "incident_opened",
+        "previous_state": null,
+        "semantic": {
+          "http_status": null,
+          "reason": "no_successful_collection_yet",
+          "state": "delayed"
+        },
+        "transition_id": "aa7f0ccb-f0ea-458b-b695-d122d167144b"
+      },
+      {
+        "at": "2026-12-17T23:49:22.239678+00:00",
+        "collector_id": "fixture",
+        "external_notification_sent": false,
+        "kind": "recovered",
+        "previous_state": "delayed",
+        "semantic": {
+          "http_status": null,
+          "reason": "successful_collection_fresh",
+          "state": "healthy"
+        },
+        "transition_id": "08d42216-046a-4b92-8fd9-36f3922b7f43"
+      },
+      {
+        "at": "2026-12-17T23:49:22.403578+00:00",
+        "collector_id": "fixture",
+        "external_notification_sent": false,
+        "kind": "incident_opened",
+        "previous_state": "healthy",
+        "semantic": {
+          "http_status": 429,
+          "reason": "rate limited; defer without immediate retry",
+          "state": "delayed"
+        },
+        "transition_id": "35cd9a65-0b71-4d43-b9f9-54a378ac2581"
+      }
+    ],
+    "mode": "fixture",
+    "writes": false,
+    "automatic_monitor_installed": false
+  },
+  "local_encrypted_store_bytes": 538328,
+  "private_remote_storage_verified_by_this_smoke": false,
+  "key_in_review_packet": false,
+  "source_hashes": {
+    "research/phase2e_20261217/runner.py": "6f9ffbe4182d383c53183776621f9ce52c03267366626b357c928516c5a67442",
+    "tests/test_phase2e_runner.py": "068b69678c479d1d57184908411efd283d08c01a5b6fa0b7cd5bab3a337f60d8"
+  }
+}
