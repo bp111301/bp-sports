@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3225,
-    "settled_games": 2006,
-    "pending_games": 1219,
-    "wins": 1441,
+    "settled_games": 2007,
+    "pending_games": 1218,
+    "wins": 1442,
     "losses": 565,
-    "accuracy": 0.7183449651046859,
-    "brier": 0.18373588279667832,
-    "log_loss": 0.5420550592074144
+    "accuracy": 0.7184853014449427,
+    "brier": 0.18364519335061494,
+    "log_loss": 0.5418060953724126
   },
   "predictions": [
     {
@@ -87427,7 +87427,7 @@
       "created_at_utc": "2026-11-19T20:43:12.723119+00:00",
       "home_win_prob": 0.9585010295611922,
       "predicted_winner": "Texas State Bobcats",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8485b3e7a31ccb2d411a7418dab1d807b80d8a6bee27fdb0876417070e6d1dfa",
       "forecast_stage": "early_research_prior",
@@ -87443,7 +87443,18 @@
         "pace_diff": -6.563470695970722,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 102,
+      "away_score": 55,
+      "actual_winner": "Texas State Bobcats",
+      "correct": 1,
+      "brier": 0.001722164547481043,
+      "log_loss": 0.04238464235909904,
+      "verified_start_time_utc": "2026-12-19T19:30:00+00:00",
+      "settled_at_utc": "2026-12-19T21:45:10.508572+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261219&limit=1000&groups=50",
+      "result_source_event_sha256": "09f128200074676a812a12189d184dbba3a405634277c820b65893da98631c42"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401902286",
@@ -131599,5 +131610,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-19T21:45:10.508572+00:00"
 }
