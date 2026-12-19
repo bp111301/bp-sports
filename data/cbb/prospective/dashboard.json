@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3225,
-    "settled_games": 2019,
-    "pending_games": 1206,
-    "wins": 1450,
-    "losses": 569,
-    "accuracy": 0.7181773155027241,
-    "brier": 0.18389157504948422,
-    "log_loss": 0.5425361317994223
+    "settled_games": 2021,
+    "pending_games": 1204,
+    "wins": 1451,
+    "losses": 570,
+    "accuracy": 0.7179614052449282,
+    "brier": 0.1838834916406417,
+    "log_loss": 0.5425031088155041
   },
   "predictions": [
     {
@@ -88091,7 +88091,7 @@
       "created_at_utc": "2026-11-20T07:23:00.722497+00:00",
       "home_win_prob": 0.8435468691715576,
       "predicted_winner": "Furman Paladins",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "0826b1ba6c3344545523d0234c1c2c21d4cb88537176539997bee985fa3e5f9a",
       "forecast_stage": "early_research_prior",
@@ -88107,7 +88107,18 @@
         "pace_diff": -0.8309827871424176,
         "rest_diff": 0.0,
         "experience_diff": 0.18232155679395468
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 78,
+      "away_score": 60,
+      "actual_winner": "Furman Paladins",
+      "correct": 1,
+      "brier": 0.024477582146021703,
+      "log_loss": 0.17013981342828893,
+      "verified_start_time_utc": "2026-12-19T21:00:00+00:00",
+      "settled_at_utc": "2026-12-19T23:06:33.890586+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261219&limit=1000&groups=50",
+      "result_source_event_sha256": "398c86e56803cb0efad5acc565e8522d0ebad80454b629c97c455b8a20ddc1c4"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911951",
@@ -88125,7 +88136,7 @@
       "created_at_utc": "2026-11-20T07:23:00.722497+00:00",
       "home_win_prob": 0.571812030900144,
       "predicted_winner": "Louisiana Tech Bulldogs",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "0826b1ba6c3344545523d0234c1c2c21d4cb88537176539997bee985fa3e5f9a",
       "forecast_stage": "early_research_prior",
@@ -88141,7 +88152,18 @@
         "pace_diff": 3.5236314760508307,
         "rest_diff": 0.0,
         "experience_diff": 0.2231435513142097
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 47,
+      "away_score": 51,
+      "actual_winner": "App State Mountaineers",
+      "correct": 0,
+      "brier": 0.32696899868214724,
+      "log_loss": 0.8481929996718605,
+      "verified_start_time_utc": "2026-12-19T21:00:00+00:00",
+      "settled_at_utc": "2026-12-19T23:06:33.890586+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261219&limit=1000&groups=50",
+      "result_source_event_sha256": "f6bd5f3fdcccf26bbc73361bd7a072c3467d80cc486a8b42813b24aeef9b69a3"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911955",
@@ -131743,5 +131765,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-19T22:56:32.470793+00:00"
+  "results_checked_at_utc": "2026-12-19T23:06:33.890586+00:00"
 }
