@@ -1,0 +1,82 @@
+[
+  {
+    "sport": "NFL",
+    "challenger_identifier": "20261216/football-v3/NFL/full",
+    "baseline_classification": "FrozenV4 same receipt capture",
+    "paired_accuracy_improvement": 0.0,
+    "accuracy_delta_ci95": [
+      -1.0,
+      0.08333333333333333
+    ],
+    "sample_size": 14,
+    "challenger_brier": 0.2190730702733925,
+    "baseline_brier": 0.17527205601433968,
+    "challenger_log_loss": 0.6298260712764963,
+    "baseline_log_loss": 0.5281501029391362,
+    "coverage": "14/14 diagnostic;45/142 current graded games have receipt features"
+  },
+  {
+    "sport": "CFB",
+    "challenger_identifier": "20261216/football-v3/CFB/qb_recent_platt",
+    "baseline_classification": "Archived frozen-equivalent OOF control",
+    "paired_accuracy_improvement": 0.00390625,
+    "accuracy_delta_ci95": [
+      -0.00492104914534976,
+      0.012652123220818842
+    ],
+    "sample_size": 1536,
+    "challenger_brier": 0.18341669348605438,
+    "baseline_brier": 0.18435474628193568,
+    "challenger_log_loss": 0.5425688034002726,
+    "baseline_log_loss": 0.5436806472806656,
+    "coverage": "1536/1536 matched cached diagnostic; full source-vintage coverage unverified"
+  },
+  {
+    "sport": "NHL",
+    "challenger_identifier": "NHL_P2_20261216_V1/run-v3/platt_all_logistic",
+    "baseline_classification": "New simple logistic research control; frozen same-cohort unavailable",
+    "paired_accuracy_improvement": 0.00838414634146345,
+    "accuracy_delta_ci95": [
+      -0.014309669496789346,
+      0.028987261817033386
+    ],
+    "sample_size": 1312,
+    "challenger_brier": 0.2503842889230154,
+    "baseline_brier": 0.24883271719209643,
+    "challenger_log_loss": 0.6942952399445669,
+    "baseline_log_loss": 0.6909974701463707,
+    "coverage": "1312/1312 cached diagnostic; historical publication receipts unverified"
+  },
+  {
+    "sport": "NBA",
+    "challenger_identifier": "NBA_P2_CAPTURED_20261216_V1/run-v2/logistic_elo",
+    "baseline_classification": "Archived frozen same captured feature cohort",
+    "paired_accuracy_improvement": 0.04081632653061229,
+    "accuracy_delta_ci95": [
+      -0.03125,
+      0.16131211857018304
+    ],
+    "sample_size": 49,
+    "challenger_brier": 0.24715847217709858,
+    "baseline_brier": 0.24150619414841887,
+    "challenger_log_loss": 0.6937115388908963,
+    "baseline_log_loss": 0.6812360127688312,
+    "coverage": "49/49 diagnostic; 368/381 source rows including pending"
+  },
+  {
+    "sport": "CBB",
+    "challenger_identifier": "CBB_P2_CAPTURED_20261216_V1/run-v2/hist_boost",
+    "baseline_classification": "Archived frozen same captured feature cohort",
+    "paired_accuracy_improvement": -0.022321428571428603,
+    "accuracy_delta_ci95": [
+      -0.06060606060606055,
+      0.010869565217391242
+    ],
+    "sample_size": 224,
+    "challenger_brier": 0.15574490177990472,
+    "baseline_brier": 0.141724188833817,
+    "challenger_log_loss": 0.4756556695719258,
+    "baseline_log_loss": 0.43404121227035886,
+    "coverage": "224/224 diagnostic; 1890/1938 source rows including pending"
+  }
+]

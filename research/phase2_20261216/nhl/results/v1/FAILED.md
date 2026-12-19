@@ -1,0 +1,1 @@
+First implementation attempt stopped during synthetic all-missing fallback: empty full-model row subset was passed to sklearn. No candidate selected and no holdout opened. Fixed guarded predictor to skip full inference on an empty validated subset; subsequent complete results in v2. No historical outputs overwritten.

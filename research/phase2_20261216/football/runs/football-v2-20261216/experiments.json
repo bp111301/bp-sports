@@ -1,0 +1,374 @@
+[
+  {
+    "sport": "CFB",
+    "candidate": "qb_all",
+    "train_seconds": 0.01285556799848564,
+    "features": [
+      "control_logit",
+      "qb_last_completion_diff",
+      "qb_last_yards_per_attempt_diff",
+      "qb_last_td_per_attempt_diff",
+      "qb_last_int_per_attempt_diff",
+      "qb_last_sack_rate_diff",
+      "qb_recent3_completion_diff",
+      "qb_recent3_yards_per_attempt_diff",
+      "qb_recent3_td_per_attempt_diff",
+      "qb_recent3_int_per_attempt_diff",
+      "qb_recent3_sack_rate_diff",
+      "qb_incumbent3_completion_diff",
+      "qb_incumbent3_yards_per_attempt_diff",
+      "qb_incumbent3_td_per_attempt_diff",
+      "qb_incumbent3_int_per_attempt_diff",
+      "qb_incumbent3_sack_rate_diff",
+      "qb_continuity_diff",
+      "qb_changed_diff",
+      "qb_attempt_share_diff",
+      "qb_prior_games_diff",
+      "qb_days_since_diff"
+    ],
+    "validation": {
+      "n": 751,
+      "accuracy": 0.7350199733688415,
+      "brier": 0.17809339720868844,
+      "log_loss": 0.533740465112594,
+      "ece": 0.060676852944125254,
+      "buckets": [
+        {
+          "lower": 0.5,
+          "n": 231,
+          "accuracy": 0.5411255411255411,
+          "confidence": 0.5483519228843794
+        },
+        {
+          "lower": 0.6,
+          "n": 221,
+          "accuracy": 0.7330316742081447,
+          "confidence": 0.645571303258267
+        },
+        {
+          "lower": 0.7,
+          "n": 154,
+          "accuracy": 0.8441558441558441,
+          "confidence": 0.7506221813678827
+        },
+        {
+          "lower": 0.8,
+          "n": 114,
+          "accuracy": 0.9210526315789473,
+          "confidence": 0.8432240657631681
+        },
+        {
+          "lower": 0.9,
+          "n": 31,
+          "accuracy": 0.967741935483871,
+          "confidence": 0.9260116186297244
+        }
+      ],
+      "min_probability": 0.08159489676620574,
+      "max_probability": 0.9572365819627419
+    }
+  },
+  {
+    "sport": "CFB",
+    "candidate": "qb_recent",
+    "train_seconds": 0.006240663002245128,
+    "features": [
+      "control_logit",
+      "qb_recent3_completion_diff",
+      "qb_recent3_yards_per_attempt_diff",
+      "qb_recent3_td_per_attempt_diff",
+      "qb_recent3_int_per_attempt_diff",
+      "qb_recent3_sack_rate_diff"
+    ],
+    "validation": {
+      "n": 751,
+      "accuracy": 0.7536617842876165,
+      "brier": 0.17686705069710953,
+      "log_loss": 0.5313967089947171,
+      "ece": 0.07537275718947663,
+      "buckets": [
+        {
+          "lower": 0.5,
+          "n": 228,
+          "accuracy": 0.5921052631578947,
+          "confidence": 0.5503695803404741
+        },
+        {
+          "lower": 0.6,
+          "n": 220,
+          "accuracy": 0.740909090909091,
+          "confidence": 0.6430658418743284
+        },
+        {
+          "lower": 0.7,
+          "n": 160,
+          "accuracy": 0.84375,
+          "confidence": 0.7470197670641411
+        },
+        {
+          "lower": 0.8,
+          "n": 116,
+          "accuracy": 0.9224137931034483,
+          "confidence": 0.8441761734322426
+        },
+        {
+          "lower": 0.9,
+          "n": 27,
+          "accuracy": 0.9629629629629629,
+          "confidence": 0.9255078137896298
+        }
+      ],
+      "min_probability": 0.08736593951229786,
+      "max_probability": 0.9585728358274301
+    }
+  },
+  {
+    "sport": "CFB",
+    "candidate": "no_qb",
+    "train_seconds": 0.004146838997257873,
+    "features": [
+      "control_logit"
+    ],
+    "validation": {
+      "n": 751,
+      "accuracy": 0.7416777629826897,
+      "brier": 0.1785551355204258,
+      "log_loss": 0.5351308237168381,
+      "ece": 0.06928753360576287,
+      "buckets": [
+        {
+          "lower": 0.5,
+          "n": 244,
+          "accuracy": 0.5737704918032787,
+          "confidence": 0.5501074636594089
+        },
+        {
+          "lower": 0.6,
+          "n": 228,
+          "accuracy": 0.7324561403508771,
+          "confidence": 0.6472754395525502
+        },
+        {
+          "lower": 0.7,
+          "n": 152,
+          "accuracy": 0.875,
+          "confidence": 0.7498062401686703
+        },
+        {
+          "lower": 0.8,
+          "n": 103,
+          "accuracy": 0.9029126213592233,
+          "confidence": 0.844986581878564
+        },
+        {
+          "lower": 0.9,
+          "n": 24,
+          "accuracy": 1.0,
+          "confidence": 0.923161436336037
+        }
+      ],
+      "min_probability": 0.08770164009441649,
+      "max_probability": 0.9558814321501514
+    }
+  },
+  {
+    "sport": "NFL",
+    "candidate": "full",
+    "train_seconds": 0.004742577999422792,
+    "features": [
+      "adjusted_def_epa_5_diff",
+      "adjusted_def_epa_season_diff",
+      "adjusted_off_epa_5_diff",
+      "adjusted_off_epa_season_diff",
+      "def_success_5_diff",
+      "div_game",
+      "early_success_matchup_5",
+      "elo_rating_diff",
+      "home_field",
+      "margin_5_diff",
+      "margin_season_diff",
+      "net_explosive_5",
+      "off_success_5_diff",
+      "pass_epa_5_diff",
+      "qb_career_cpoe_diff",
+      "qb_career_epa_diff",
+      "qb_changed_diff",
+      "qb_experience_diff",
+      "qb_recent5_epa_diff",
+      "qb_shock_epa_diff",
+      "qb_shock_recent_diff",
+      "rest_days_diff",
+      "rush_epa_5_diff",
+      "to_recent_edge_5"
+    ],
+    "validation": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "brier": 0.23890975899215042,
+      "log_loss": 0.671045317642443,
+      "ece": 0.09757954662417734,
+      "buckets": [
+        {
+          "lower": 0.5,
+          "n": 3,
+          "accuracy": 0.6666666666666666,
+          "confidence": 0.5690871200424893
+        },
+        {
+          "lower": 0.6,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.7,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.8,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.9,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        }
+      ],
+      "min_probability": 0.5572401623359439,
+      "max_probability": 0.5797084407946292
+    }
+  },
+  {
+    "sport": "NFL",
+    "candidate": "drop_qb",
+    "train_seconds": 0.003814477000560146,
+    "features": [
+      "adjusted_def_epa_5_diff",
+      "adjusted_def_epa_season_diff",
+      "adjusted_off_epa_5_diff",
+      "adjusted_off_epa_season_diff",
+      "def_success_5_diff",
+      "div_game",
+      "early_success_matchup_5",
+      "elo_rating_diff",
+      "home_field",
+      "margin_5_diff",
+      "margin_season_diff",
+      "net_explosive_5",
+      "off_success_5_diff",
+      "pass_epa_5_diff",
+      "rest_days_diff",
+      "rush_epa_5_diff",
+      "to_recent_edge_5"
+    ],
+    "validation": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "brier": 0.23950372286910548,
+      "log_loss": 0.67232243980951,
+      "ece": 0.0921499539098134,
+      "buckets": [
+        {
+          "lower": 0.5,
+          "n": 3,
+          "accuracy": 0.6666666666666666,
+          "confidence": 0.5745167127568532
+        },
+        {
+          "lower": 0.6,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.7,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.8,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.9,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        }
+      ],
+      "min_probability": 0.5617345723344507,
+      "max_probability": 0.5875350842610454
+    }
+  },
+  {
+    "sport": "NFL",
+    "candidate": "drop_epa",
+    "train_seconds": 0.004328887996962294,
+    "features": [
+      "def_success_5_diff",
+      "div_game",
+      "early_success_matchup_5",
+      "elo_rating_diff",
+      "home_field",
+      "margin_5_diff",
+      "margin_season_diff",
+      "net_explosive_5",
+      "off_success_5_diff",
+      "qb_career_cpoe_diff",
+      "qb_changed_diff",
+      "qb_experience_diff",
+      "qb_shock_recent_diff",
+      "rest_days_diff",
+      "to_recent_edge_5"
+    ],
+    "validation": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "brier": 0.22401354484696848,
+      "log_loss": 0.6406529298049976,
+      "ece": 0.09404842284441128,
+      "buckets": [
+        {
+          "lower": 0.5,
+          "n": 3,
+          "accuracy": 0.6666666666666666,
+          "confidence": 0.5726182438222553
+        },
+        {
+          "lower": 0.6,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.7,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.8,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.9,
+          "n": 0,
+          "accuracy": null,
+          "confidence": null
+        }
+      ],
+      "min_probability": 0.5619521552622786,
+      "max_probability": 0.5782507107758647
+    }
+  }
+]

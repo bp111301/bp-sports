@@ -1,0 +1,347 @@
+[
+  {
+    "sport": "NFL",
+    "control": "NFL V4 first",
+    "comparison": "NFL final saved ledger",
+    "paired_n": 142,
+    "date_clusters": 40,
+    "discordance_rate": 0.02112676056338028,
+    "descriptive_accuracy_delta": -0.007042253521126751,
+    "excluded_identity_or_label_ids": [],
+    "observed_paired_games_per_calendar_day": 2.088235294117647,
+    "designs": [
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 606,
+        "conservative_cluster_sensitivity_2x_games": 1212,
+        "calendar_days_at_observed_rate_2x_sensitivity": 581
+      },
+      {
+        "status": "infeasible at observed discordance; assumed improvement exceeds all changed winners",
+        "target_absolute_accuracy_gain": 0.03,
+        "observed_discordance": 0.02112676056338028
+      },
+      {
+        "status": "infeasible at observed discordance; assumed improvement exceeds all changed winners",
+        "target_absolute_accuracy_gain": 0.05,
+        "observed_discordance": 0.02112676056338028
+      }
+    ],
+    "candidate_discordance_sensitivity": [
+      {
+        "assumed_discordance": 0.1,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 2909,
+        "conservative_cluster_sensitivity_2x_games": 5818,
+        "calendar_days_at_observed_rate_2x_sensitivity": 2787
+      },
+      {
+        "assumed_discordance": 0.25,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 7288,
+        "conservative_cluster_sensitivity_2x_games": 14576,
+        "calendar_days_at_observed_rate_2x_sensitivity": 6981
+      }
+    ],
+    "limitations": [
+      "Observed discordance comes from existing different policies; new candidates may differ",
+      "Normal approximation; serial/team/date dependence not fully known",
+      "2x is a sensitivity scenario, not an estimated or guaranteed design effect",
+      "Calendar duration must be recomputed using future supported matched coverage; full season required across regimes",
+      "Unequal policy capture times do not establish causal feature benefit"
+    ]
+  },
+  {
+    "sport": "CFB",
+    "control": "CFB V1 first",
+    "comparison": "CFB Candidate B",
+    "paired_n": 504,
+    "date_clusters": 46,
+    "discordance_rate": 0.005952380952380952,
+    "descriptive_accuracy_delta": 0.001984126984126977,
+    "excluded_identity_or_label_ids": [],
+    "observed_paired_games_per_calendar_day": 7.522388059701493,
+    "designs": [
+      {
+        "status": "infeasible at observed discordance; assumed improvement exceeds all changed winners",
+        "target_absolute_accuracy_gain": 0.02,
+        "observed_discordance": 0.005952380952380952
+      },
+      {
+        "status": "infeasible at observed discordance; assumed improvement exceeds all changed winners",
+        "target_absolute_accuracy_gain": 0.03,
+        "observed_discordance": 0.005952380952380952
+      },
+      {
+        "status": "infeasible at observed discordance; assumed improvement exceeds all changed winners",
+        "target_absolute_accuracy_gain": 0.05,
+        "observed_discordance": 0.005952380952380952
+      }
+    ],
+    "candidate_discordance_sensitivity": [
+      {
+        "assumed_discordance": 0.1,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 2909,
+        "conservative_cluster_sensitivity_2x_games": 5818,
+        "calendar_days_at_observed_rate_2x_sensitivity": 774
+      },
+      {
+        "assumed_discordance": 0.25,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 7288,
+        "conservative_cluster_sensitivity_2x_games": 14576,
+        "calendar_days_at_observed_rate_2x_sensitivity": 1938
+      }
+    ],
+    "limitations": [
+      "Observed discordance comes from existing different policies; new candidates may differ",
+      "Normal approximation; serial/team/date dependence not fully known",
+      "2x is a sensitivity scenario, not an estimated or guaranteed design effect",
+      "Calendar duration must be recomputed using future supported matched coverage; full season required across regimes",
+      "Unequal policy capture times do not establish causal feature benefit"
+    ]
+  },
+  {
+    "sport": "NBA",
+    "control": "NBA paired control",
+    "comparison": "NBA availability",
+    "paired_n": 256,
+    "date_clusters": 45,
+    "discordance_rate": 0.0703125,
+    "descriptive_accuracy_delta": 0.0,
+    "excluded_identity_or_label_ids": [],
+    "observed_paired_games_per_calendar_day": 4.413793103448276,
+    "designs": [
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 2042,
+        "conservative_cluster_sensitivity_2x_games": 4084,
+        "calendar_days_at_observed_rate_2x_sensitivity": 926
+      },
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.03,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 901,
+        "conservative_cluster_sensitivity_2x_games": 1802,
+        "calendar_days_at_observed_rate_2x_sensitivity": 409
+      },
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.05,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 317,
+        "conservative_cluster_sensitivity_2x_games": 634,
+        "calendar_days_at_observed_rate_2x_sensitivity": 144
+      }
+    ],
+    "candidate_discordance_sensitivity": [
+      {
+        "assumed_discordance": 0.1,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 2909,
+        "conservative_cluster_sensitivity_2x_games": 5818,
+        "calendar_days_at_observed_rate_2x_sensitivity": 1319
+      },
+      {
+        "assumed_discordance": 0.25,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 7288,
+        "conservative_cluster_sensitivity_2x_games": 14576,
+        "calendar_days_at_observed_rate_2x_sensitivity": 3303
+      }
+    ],
+    "limitations": [
+      "Observed discordance comes from existing different policies; new candidates may differ",
+      "Normal approximation; serial/team/date dependence not fully known",
+      "2x is a sensitivity scenario, not an estimated or guaranteed design effect",
+      "Calendar duration must be recomputed using future supported matched coverage; full season required across regimes",
+      "Unequal policy capture times do not establish causal feature benefit"
+    ]
+  },
+  {
+    "sport": "NHL",
+    "control": "NHL goalie team_control",
+    "comparison": "NHL goalie confirmed_goalie",
+    "paired_n": 192,
+    "date_clusters": 39,
+    "discordance_rate": 0.057291666666666664,
+    "descriptive_accuracy_delta": -0.00520833333333337,
+    "excluded_identity_or_label_ids": [],
+    "observed_paired_games_per_calendar_day": 2.953846153846154,
+    "designs": [
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 1662,
+        "conservative_cluster_sensitivity_2x_games": 3324,
+        "calendar_days_at_observed_rate_2x_sensitivity": 1126
+      },
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.03,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 732,
+        "conservative_cluster_sensitivity_2x_games": 1464,
+        "calendar_days_at_observed_rate_2x_sensitivity": 496
+      },
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.05,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 256,
+        "conservative_cluster_sensitivity_2x_games": 512,
+        "calendar_days_at_observed_rate_2x_sensitivity": 174
+      }
+    ],
+    "candidate_discordance_sensitivity": [
+      {
+        "assumed_discordance": 0.1,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 2909,
+        "conservative_cluster_sensitivity_2x_games": 5818,
+        "calendar_days_at_observed_rate_2x_sensitivity": 1970
+      },
+      {
+        "assumed_discordance": 0.25,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 7288,
+        "conservative_cluster_sensitivity_2x_games": 14576,
+        "calendar_days_at_observed_rate_2x_sensitivity": 4935
+      }
+    ],
+    "limitations": [
+      "Observed discordance comes from existing different policies; new candidates may differ",
+      "Normal approximation; serial/team/date dependence not fully known",
+      "2x is a sensitivity scenario, not an estimated or guaranteed design effect",
+      "Calendar duration must be recomputed using future supported matched coverage; full season required across regimes",
+      "Unequal policy capture times do not establish causal feature benefit"
+    ]
+  },
+  {
+    "sport": "CBB",
+    "control": "CBB paired control",
+    "comparison": "CBB paired challenger",
+    "paired_n": 1891,
+    "date_clusters": 46,
+    "discordance_rate": 0.08249603384452671,
+    "descriptive_accuracy_delta": 0.004230565838180822,
+    "excluded_identity_or_label_ids": [],
+    "observed_paired_games_per_calendar_day": 41.108695652173914,
+    "designs": [
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 2397,
+        "conservative_cluster_sensitivity_2x_games": 4794,
+        "calendar_days_at_observed_rate_2x_sensitivity": 117
+      },
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.03,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 1059,
+        "conservative_cluster_sensitivity_2x_games": 2118,
+        "calendar_days_at_observed_rate_2x_sensitivity": 52
+      },
+      {
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.05,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 374,
+        "conservative_cluster_sensitivity_2x_games": 748,
+        "calendar_days_at_observed_rate_2x_sensitivity": 19
+      }
+    ],
+    "candidate_discordance_sensitivity": [
+      {
+        "assumed_discordance": 0.1,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 2909,
+        "conservative_cluster_sensitivity_2x_games": 5818,
+        "calendar_days_at_observed_rate_2x_sensitivity": 142
+      },
+      {
+        "assumed_discordance": 0.25,
+        "status": "planning estimate only",
+        "target_absolute_accuracy_gain": 0.02,
+        "familywise_alpha": 0.05,
+        "per_sport_alpha": 0.01,
+        "power": 0.8,
+        "iid_paired_games": 7288,
+        "conservative_cluster_sensitivity_2x_games": 14576,
+        "calendar_days_at_observed_rate_2x_sensitivity": 355
+      }
+    ],
+    "limitations": [
+      "Observed discordance comes from existing different policies; new candidates may differ",
+      "Normal approximation; serial/team/date dependence not fully known",
+      "2x is a sensitivity scenario, not an estimated or guaranteed design effect",
+      "Calendar duration must be recomputed using future supported matched coverage; full season required across regimes",
+      "Unequal policy capture times do not establish causal feature benefit"
+    ]
+  }
+]

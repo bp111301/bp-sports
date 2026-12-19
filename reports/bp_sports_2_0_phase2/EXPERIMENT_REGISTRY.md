@@ -1,0 +1,11 @@
+# Experiment registry
+
+Canonical machine registry: evidence/experiment_registry.json; machine ablations/cost: evidence/feature_ablations_and_cost.csv. Individual runs retain all configs, feature lists, chronological split IDs, validation scores, diagnostic predictions and source/artifact hashes. Canonical paths are in REPRODUCE.md. No production changes.
+
+NHL10evaluated variants include fixed home/coin/Elo controls, base/all/no-special logistic, histogram boost, RF, guarded fallback and Platt. Multiple folds are not independent experiment successes. Basketball8fitted families (4eachsport), separate Platt calibration and missing-feature probes. Football6fitted logistic/ablation families plus fixed controls, Platt/isotonic alternatives for CFB; no forced NFL calibrator with a3game validation sample. Cross-sport25calibration strategies include raw controls, and20revision-policy comparisons include no-change controls. Do not sum baseline rows/correctness reruns as distinct trained winning models.
+
+Unsuccessful science is retained: NHL validation improvement fails later season; NBA accuracy gain has worse raw proper scores; CBB new models worsen proper scores; NFL candidate probabilities worse than frozen; CFB raw QB variants/isotonic fail proper-score gates; CBBselectedbeta calibration worsens later games; no consistent revision policy gain. These are stopping evidence against additional indiscriminate search, not hidden results.
+
+Implementation failures are distinct from scientific failures. Initial NHL empty-subset/serialization and calibration timestamp parsing failures are retained, fixed in new directories before selection. Basketballv2 fixes schema reproducibility and pair identity/clock validation; footballv3 adds strict receipt guards and saves NFLweights. No split/model tuning or metrics changed in these correctness reruns. Baseline/power preparation superseded versions remain annotated and are not used for conclusions. Old published research was never overwritten.
+
+XGBoost/LightGBM/CatBoost and unverified xG/lineup/goalie/line availability families were not fitted. More algorithms cannot supply absent historical timestamps or an untouched holdout. No ensemble was justified by demonstrated complementary temporal value.

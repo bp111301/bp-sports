@@ -1,0 +1,35 @@
+{
+  "canonical_runner": "run.py",
+  "canonical_output": "run_v2",
+  "previous_output": "run_v1 retained unchanged",
+  "reason": "v1 output uncertainty was normalized after original runner, so original source could not reproduce final schema. V2 records scoped uncertainty directly and enforces exact CBB ordered IDs, game IDs, start/capture clocks, actual-kickoff bound, feature-state clock, and NBA adjusted identity eligibility. No candidate tuning or split changes.",
+  "comparisons_identical": true,
+  "uncertainty_identical": true,
+  "exclusion_counts": {
+    "NBA": {
+      "pending_or_no_outcome": 13
+    },
+    "CBB": {
+      "pending_or_no_outcome": 47,
+      "identity_review": 1
+    }
+  },
+  "coverage": {
+    "NBA": {
+      "accepted": 368,
+      "excluded": 13,
+      "source_denominator": 381,
+      "declared_coverage_gate": 0.95,
+      "gate_pass": true,
+      "denominator_includes_pending": true
+    },
+    "CBB": {
+      "accepted": 1890,
+      "excluded": 48,
+      "source_denominator": 1938,
+      "declared_coverage_gate": 0.95,
+      "gate_pass": true,
+      "denominator_includes_pending": true
+    }
+  }
+}
