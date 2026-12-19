@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3209,
-    "settled_games": 1978,
-    "pending_games": 1231,
+    "settled_games": 1979,
+    "pending_games": 1230,
     "wins": 1423,
-    "losses": 555,
-    "accuracy": 0.7194135490394338,
-    "brier": 0.18342106015973414,
-    "log_loss": 0.5411256172777192
+    "losses": 556,
+    "accuracy": 0.7190500252652855,
+    "brier": 0.1835408929617945,
+    "log_loss": 0.5413805234272834
   },
   "predictions": [
     {
@@ -86045,7 +86045,7 @@
       "created_at_utc": "2026-11-19T07:31:52.333623+00:00",
       "home_win_prob": 0.35148617945557714,
       "predicted_winner": "New Mexico Lobos",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "db67d068a4fa0e7ddfd9c0ee84af412c1ac33c9e5fbd49f7cf3b0056c57f923b",
       "forecast_stage": "early_research_prior",
@@ -86061,7 +86061,18 @@
         "pace_diff": 0.18520833333333542,
         "rest_diff": 0.0,
         "experience_diff": -0.5108256237659907
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 88,
+      "away_score": 79,
+      "actual_winner": "UC Irvine Anteaters",
+      "correct": 0,
+      "brier": 0.4205701754371239,
+      "log_loss": 1.045584887265225,
+      "verified_start_time_utc": "2026-12-19T03:00:00+00:00",
+      "settled_at_utc": "2026-12-19T05:21:48.867247+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261218&limit=1000&groups=50",
+      "result_source_event_sha256": "a92eee9b6e3eed38c63389697e25f65cfa50bdde497b3a2ea54817bb4bc00282"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401917578",
@@ -130749,5 +130760,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-19T05:21:48.867247+00:00"
 }
