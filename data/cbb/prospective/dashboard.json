@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3225,
-    "settled_games": 2015,
-    "pending_games": 1210,
-    "wins": 1446,
+    "settled_games": 2016,
+    "pending_games": 1209,
+    "wins": 1447,
     "losses": 569,
-    "accuracy": 0.7176178660049628,
-    "brier": 0.18402800738299877,
-    "log_loss": 0.542802250018497
+    "accuracy": 0.7177579365079365,
+    "brier": 0.18401583210028136,
+    "log_loss": 0.542785853810028
   },
   "predictions": [
     {
@@ -87483,7 +87483,7 @@
       "created_at_utc": "2026-11-19T20:43:12.723119+00:00",
       "home_win_prob": 0.39935277315267803,
       "predicted_winner": "Butler Bulldogs",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8485b3e7a31ccb2d411a7418dab1d807b80d8a6bee27fdb0876417070e6d1dfa",
       "forecast_stage": "early_research_prior",
@@ -87499,7 +87499,18 @@
         "pace_diff": 0.7416873449131458,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 68,
+      "away_score": 76,
+      "actual_winner": "Butler Bulldogs",
+      "correct": 1,
+      "brier": 0.1594826374247343,
+      "log_loss": 0.5097474937448783,
+      "verified_start_time_utc": "2026-12-19T20:00:00+00:00",
+      "settled_at_utc": "2026-12-19T22:25:51.794517+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261219&limit=1000&groups=50",
+      "result_source_event_sha256": "eea03bfbac2ae4675b882175792473f1c7ce2f882f0844a68c544fea5e8ee59c"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911954",
@@ -131699,5 +131710,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-19T22:20:57.941147+00:00"
+  "results_checked_at_utc": "2026-12-19T22:25:51.794517+00:00"
 }
