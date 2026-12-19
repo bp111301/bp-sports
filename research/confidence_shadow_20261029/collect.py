@@ -43,6 +43,8 @@ def fetch(url):
    with urlopen(Request(url,headers={'User-Agent':'BP-Sports-Confidence-Shadow/1.0'}),timeout=60) as r:raw=r.read()
    return raw,{'url':url,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'observed_at_utc':now().isoformat()}
   except Exception as exc:
+   if getattr(exc,'code',None)==400 and url.startswith(('https://api.nhle.com/', 'https://api-web.nhle.com/')):
+    raise RuntimeError(f'NHL HTTP 400 at {url}') from exc
    error=exc
    if attempt<2:time.sleep(attempt+1)
  raise error
