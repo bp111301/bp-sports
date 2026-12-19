@@ -1,13 +1,13 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-19T11:25:55.866846+00:00",
+  "updated_at_utc": "2026-12-19T12:21:16.152337+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 1219,
+  "eligible_future_games": 1221,
   "within_capture_window": 83,
   "summary": {
     "saved_pairs": 2067,
@@ -39,14 +39,15 @@
     "source_games_in_horizon": 1369
   },
   "excluded": {
-    "tipoff_time_unconfirmed": 35,
-    "division_or_conference_unknown": 115
+    "tipoff_time_unconfirmed": 32,
+    "division_or_conference_unknown": 115,
+    "not_scheduled": 1
   },
   "coverage_by_day": {
     "Unconfirmed source date/time": {
-      "source_games": 35,
+      "source_games": 32,
       "eligible": 0,
-      "unconfirmed_tipoff": 35
+      "unconfirmed_tipoff": 32
     },
     "2027-01-17": {
       "source_games": 16,
@@ -54,8 +55,8 @@
       "unconfirmed_tipoff": 0
     },
     "2027-01-16": {
-      "source_games": 139,
-      "eligible": 139,
+      "source_games": 140,
+      "eligible": 140,
       "unconfirmed_tipoff": 0
     },
     "2027-01-15": {
@@ -104,7 +105,7 @@
       "unconfirmed_tipoff": 0
     },
     "2027-01-06": {
-      "source_games": 56,
+      "source_games": 57,
       "eligible": 56,
       "unconfirmed_tipoff": 0
     },
@@ -129,8 +130,8 @@
       "unconfirmed_tipoff": 0
     },
     "2027-01-01": {
-      "source_games": 12,
-      "eligible": 11,
+      "source_games": 13,
+      "eligible": 12,
       "unconfirmed_tipoff": 0
     },
     "2026-12-31": {
@@ -186,9 +187,9 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "e3b5ee84e4a6d64ba2789ea4df5b6999e6ce812f6fe705c745c90c6dd6d3ce02",
-    "bytes": 793978,
-    "archive_sha256": "17f5a043c41c8cfb9447fac5e04f1ab5ea7eda37a661ffe4aca10060d1e7c9a2",
+    "sha256": "a328b4c229ee3d6c723696d675c9c39a8a8d07ef29b6ef61ec92197d93d8dc0d",
+    "bytes": 800663,
+    "archive_sha256": "dffb0765ef95a936c5c951b26b4a070c47807bfffc4049f52beb571e2571760b",
     "live_schedule_sources": [
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261113&groups=50&limit=1000",
@@ -507,34 +508,34 @@
     {
       "season": 2027,
       "schedule_rows": 6154,
-      "box_rows": 4856,
+      "box_rows": 4938,
       "sources": [
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-          "sha256": "17f5a043c41c8cfb9447fac5e04f1ab5ea7eda37a661ffe4aca10060d1e7c9a2",
-          "bytes": 793978
+          "sha256": "dffb0765ef95a936c5c951b26b4a070c47807bfffc4049f52beb571e2571760b",
+          "bytes": 800663
         },
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2027.parquet",
-          "sha256": "be4f1106feab0218848dea93f54b0ed23449c0040e9f8217e1680179dd920fac",
-          "bytes": 428581
+          "sha256": "44a5a6736c6ddb0ab3232d1ebaac7ae4089b7e87f6520b9bc8d37eec7dc9ea1d",
+          "bytes": 434088
         }
       ],
       "exclusions": {
         "not_regular_season": 75,
-        "not_confirmed_final": 3650,
-        "division_or_conference_unknown": 475,
+        "not_confirmed_final": 3609,
+        "division_or_conference_unknown": 484,
         "missing_or_unpaired_box": 1
       },
-      "eligible_games": 1953,
-      "neutral_games": 318,
+      "eligible_games": 1985,
+      "neutral_games": 323,
       "players": {
         "season": 2027,
         "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2027.parquet",
-        "sha256": "441c980e004806b66b01dcbe26f5518ac42722c7151d56d81aa2dfcad3f315cf",
-        "bytes": 1496981,
-        "eligible_team_games": 3906,
-        "complete_player_team_games": 3905,
+        "sha256": "735c831824d5f068142904e436f166be8bd92ff8e8f002cb5d4c20eaa4c6b8f5",
+        "bytes": 1518934,
+        "eligible_team_games": 3970,
+        "complete_player_team_games": 3969,
         "exclusions": {
           "invalid_minute_total": 1
         }
