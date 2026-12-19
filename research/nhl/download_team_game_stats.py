@@ -8,6 +8,15 @@ BASE="https://api.nhle.com/stats/rest/en/team"
 REPORTS=["summary","powerplay","penaltykill"]
 
 def fetch(report,season):
+ if str(season)=='20262027':
+  from nhl_stats import report_rows
+  def get_page(url):
+   response=requests.get(url,timeout=60,headers={"User-Agent":"BP-Sports-Research/1.0"})
+   response.raise_for_status()
+   return response.content,None
+  frame,_=report_rows(report,get_page,str(season))
+  if frame.empty:raise ValueError('Empty current NHL report')
+  return frame.to_dict('records')
  params={"isAggregate":"false","isGame":"true","start":0,"limit":-1,"factCayenneExp":"gamesPlayed>=1","cayenneExp":f"seasonId={season} and gameTypeId=2"}
  r=requests.get(f"{BASE}/{report}",params=params,timeout=60,headers={"User-Agent":"BP-Sports-Research/1.0"});r.raise_for_status();return r.json().get("data",[])
 
