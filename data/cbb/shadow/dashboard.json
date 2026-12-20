@@ -1,6 +1,6 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-20T05:11:11.064301+00:00",
+  "updated_at_utc": "2026-12-20T12:28:19.248334+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
@@ -11,26 +11,26 @@
   "within_capture_window": 33,
   "summary": {
     "saved_pairs": 2100,
-    "settled_pairs": 2062,
-    "pending_pairs": 38,
+    "settled_pairs": 2064,
+    "pending_pairs": 36,
     "control": {
-      "wins": 1526,
-      "losses": 536,
-      "accuracy": 0.7400581959262852,
-      "brier": 0.16925405295687024,
-      "log_loss": 0.5016063581099893
+      "wins": 1527,
+      "losses": 537,
+      "accuracy": 0.7398255813953488,
+      "brier": 0.16936314446687273,
+      "log_loss": 0.5018562019074044
     },
     "challenger": {
-      "wins": 1536,
-      "losses": 526,
-      "accuracy": 0.7449078564500485,
-      "brier": 0.1622157731401521,
-      "log_loss": 0.47601108383634255
+      "wins": 1537,
+      "losses": 527,
+      "accuracy": 0.7446705426356589,
+      "brier": 0.16234455938956707,
+      "log_loss": 0.4763171673951781
     },
     "challenger_minus_control": {
-      "accuracy": 0.004849660523763344,
-      "brier": -0.007038279816718146,
-      "log_loss": -0.025595274273646773
+      "accuracy": 0.004844961240310086,
+      "brier": -0.007018585077305656,
+      "log_loss": -0.025539034512226333
     },
     "pick_disagreements": 169,
     "roster_unknown_pairs": 220
@@ -187,9 +187,9 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "6a40b57a4a2cf7fb560f213bc106ef3299c4789a1d440d03b9d46d1a01e88d04",
-    "bytes": 800663,
-    "archive_sha256": "dffb0765ef95a936c5c951b26b4a070c47807bfffc4049f52beb571e2571760b",
+    "sha256": "26c1e4a5988630c4a158db25c94a2bf410869106439c3f21ceb20f14e078551c",
+    "bytes": 813356,
+    "archive_sha256": "db3f497fbb6782c362d82480be093ffc736dd27f035111a014597890a38718e0",
     "live_schedule_sources": [
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261113&groups=50&limit=1000",
@@ -218,7 +218,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261219&groups=50&limit=1000",
-        "sha256": "3952d80280a962fdcb3a19f371105bb542f8467104840896e221c4e02cbeaf6a",
+        "sha256": "42128b93c000b866ec2a4204b5444968325a776ed5d582c1a38b6954a2bd14e1",
         "games": 89
       },
       {
@@ -508,34 +508,34 @@
     {
       "season": 2027,
       "schedule_rows": 6154,
-      "box_rows": 4938,
+      "box_rows": 5116,
       "sources": [
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-          "sha256": "dffb0765ef95a936c5c951b26b4a070c47807bfffc4049f52beb571e2571760b",
-          "bytes": 800663
+          "sha256": "db3f497fbb6782c362d82480be093ffc736dd27f035111a014597890a38718e0",
+          "bytes": 813356
         },
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2027.parquet",
-          "sha256": "44a5a6736c6ddb0ab3232d1ebaac7ae4089b7e87f6520b9bc8d37eec7dc9ea1d",
-          "bytes": 434088
+          "sha256": "c3db50440bb1efb12ca0d3fdc656fd1b394beab8823a7cec5860a3de0fd12b60",
+          "bytes": 445345
         }
       ],
       "exclusions": {
         "not_regular_season": 75,
-        "not_confirmed_final": 3609,
-        "division_or_conference_unknown": 484,
+        "not_confirmed_final": 3520,
+        "division_or_conference_unknown": 490,
         "missing_or_unpaired_box": 1
       },
-      "eligible_games": 1985,
-      "neutral_games": 323,
+      "eligible_games": 2068,
+      "neutral_games": 344,
       "players": {
         "season": 2027,
         "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2027.parquet",
-        "sha256": "735c831824d5f068142904e436f166be8bd92ff8e8f002cb5d4c20eaa4c6b8f5",
-        "bytes": 1518934,
-        "eligible_team_games": 3970,
-        "complete_player_team_games": 3969,
+        "sha256": "8ab1c4fbe7cc6177613896fb6dfe6a5edc728b4139447a640e054d8a01554687",
+        "bytes": 1558860,
+        "eligible_team_games": 4136,
+        "complete_player_team_games": 4135,
         "exclusions": {
           "invalid_minute_total": 1
         }
@@ -217363,7 +217363,7 @@
         "created_at_utc": "2026-12-19T04:10:10.656244+00:00",
         "home_win_prob": 0.4124142676049139,
         "predicted_winner": "Baylor Bears",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "0947a5122c418a032fd24afc5952669d04f16d13e9c96e4b343908fc15feded4",
         "features": {
@@ -217378,7 +217378,16 @@
           "pace_diff": -2.2024501166160775,
           "rest_diff": -4.0,
           "experience_diff": 0.08701137698962969
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 70,
+        "away_score": 79,
+        "actual_winner": "Baylor Bears",
+        "correct": 1,
+        "brier": 0.17008552812409752,
+        "log_loss": 0.5317331161292045,
+        "verified_start_time_utc": "2026-12-20T03:00:00+00:00",
+        "settled_at_utc": "2026-12-20T12:28:19.248334+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401909756",
@@ -217396,7 +217405,7 @@
         "created_at_utc": "2026-12-19T04:10:10.656244+00:00",
         "home_win_prob": 0.33299786300435946,
         "predicted_winner": "Baylor Bears",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "0947a5122c418a032fd24afc5952669d04f16d13e9c96e4b343908fc15feded4",
         "features": {
@@ -217417,7 +217426,16 @@
           "transfer_share_diff": 0.1869079994542726,
           "prior_minutes_experience_diff": 1.4283676555451992,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 70,
+        "away_score": 79,
+        "actual_winner": "Baylor Bears",
+        "correct": 1,
+        "brier": 0.11088757676547015,
+        "log_loss": 0.4049620291801308,
+        "verified_start_time_utc": "2026-12-20T03:00:00+00:00",
+        "settled_at_utc": "2026-12-20T12:28:19.248334+00:00"
       }
     },
     {
@@ -217450,7 +217468,7 @@
         "created_at_utc": "2026-12-19T04:10:10.656244+00:00",
         "home_win_prob": 0.37263451287565735,
         "predicted_winner": "BYU Cougars",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "0947a5122c418a032fd24afc5952669d04f16d13e9c96e4b343908fc15feded4",
         "features": {
@@ -217465,7 +217483,16 @@
           "pace_diff": -1.8820935457516441,
           "rest_diff": 4.0,
           "experience_diff": -0.16705408466316607
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 70,
+        "away_score": 69,
+        "actual_winner": "San Diego State Aztecs",
+        "correct": 0,
+        "brier": 0.3935874544347637,
+        "log_loss": 0.9871571979554395,
+        "verified_start_time_utc": "2026-12-20T03:00:00+00:00",
+        "settled_at_utc": "2026-12-20T12:28:19.248334+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921677",
@@ -217483,7 +217510,7 @@
         "created_at_utc": "2026-12-19T04:10:10.656244+00:00",
         "home_win_prob": 0.3076425862985441,
         "predicted_winner": "BYU Cougars",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "0947a5122c418a032fd24afc5952669d04f16d13e9c96e4b343908fc15feded4",
         "features": {
@@ -217504,7 +217531,16 @@
           "transfer_share_diff": -0.0894166666666667,
           "prior_minutes_experience_diff": -0.5551381259983716,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 70,
+        "away_score": 69,
+        "actual_winner": "San Diego State Aztecs",
+        "correct": 0,
+        "brier": 0.4793587883073689,
+        "log_loss": 1.1788166039291805,
+        "verified_start_time_utc": "2026-12-20T03:00:00+00:00",
+        "settled_at_utc": "2026-12-20T12:28:19.248334+00:00"
       }
     },
     {
