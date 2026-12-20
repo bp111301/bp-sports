@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3225,
-    "settled_games": 2039,
-    "pending_games": 1186,
+    "settled_games": 2040,
+    "pending_games": 1185,
     "wins": 1463,
-    "losses": 576,
-    "accuracy": 0.7175085826385483,
-    "brier": 0.18417912534645403,
-    "log_loss": 0.5431317823662416
+    "losses": 577,
+    "accuracy": 0.717156862745098,
+    "brier": 0.18431060125746312,
+    "log_loss": 0.5434128799492202
   },
   "predictions": [
     {
@@ -89127,7 +89127,7 @@
       "created_at_utc": "2026-11-20T07:23:00.722497+00:00",
       "home_win_prob": 0.6725994229889173,
       "predicted_winner": "South Alabama Jaguars",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "0826b1ba6c3344545523d0234c1c2c21d4cb88537176539997bee985fa3e5f9a",
       "forecast_stage": "early_research_prior",
@@ -89143,7 +89143,18 @@
         "pace_diff": -1.8811538461538504,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 56,
+      "away_score": 84,
+      "actual_winner": "Old Dominion Monarchs",
+      "correct": 0,
+      "brier": 0.4523899838050245,
+      "log_loss": 1.1165708516426156,
+      "verified_start_time_utc": "2026-12-19T22:30:00+00:00",
+      "settled_at_utc": "2026-12-20T00:16:05.167869+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261219&limit=1000&groups=50",
+      "result_source_event_sha256": "a0559db5dce313ebff7045ef0ab37b106c38ffb57f5543c7e920cbee1c64ff95"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920822",
@@ -131963,5 +131974,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-20T00:11:09.649128+00:00"
+  "results_checked_at_utc": "2026-12-20T00:16:05.167869+00:00"
 }
