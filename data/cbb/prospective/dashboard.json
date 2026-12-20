@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3251,
-    "settled_games": 2068,
-    "pending_games": 1183,
-    "wins": 1478,
+    "settled_games": 2069,
+    "pending_games": 1182,
+    "wins": 1479,
     "losses": 590,
-    "accuracy": 0.7147001934235977,
-    "brier": 0.18516703564693965,
-    "log_loss": 0.5456483441332068
+    "accuracy": 0.7148380860318995,
+    "brier": 0.1851354628997857,
+    "log_loss": 0.5455899972106867
   },
   "predictions": [
     {
@@ -90262,7 +90262,7 @@
       "created_at_utc": "2026-11-20T20:28:28.856066+00:00",
       "home_win_prob": 0.6538164911706179,
       "predicted_winner": "Oklahoma State Cowboys",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "fa3b8a75491c25d958486bc4e586618aaa93fdd2c1d4c862543261f15823445e",
       "forecast_stage": "early_research_prior",
@@ -90278,7 +90278,18 @@
         "pace_diff": 10.329942381964429,
         "rest_diff": 0.0,
         "experience_diff": -0.18232155679395468
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 96,
+      "away_score": 71,
+      "actual_winner": "Oklahoma State Cowboys",
+      "correct": 1,
+      "brier": 0.11984302178542287,
+      "log_loss": 0.4249285614392916,
+      "verified_start_time_utc": "2026-12-20T18:00:00+00:00",
+      "settled_at_utc": "2026-12-20T20:06:22.847366+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261220&limit=1000&groups=50",
+      "result_source_event_sha256": "c262553de02640511a335a2ce190fb6a283195f5fa18d10e6fb176dba5070ae7"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920910",
@@ -133171,5 +133182,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-20T19:56:04.634245+00:00"
+  "results_checked_at_utc": "2026-12-20T20:06:22.847366+00:00"
 }
