@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3251,
-    "settled_games": 2079,
-    "pending_games": 1172,
-    "wins": 1488,
+    "settled_games": 2080,
+    "pending_games": 1171,
+    "wins": 1489,
     "losses": 591,
-    "accuracy": 0.7157287157287158,
-    "brier": 0.18501114420151335,
-    "log_loss": 0.5455989291967239
+    "accuracy": 0.7158653846153846,
+    "brier": 0.18492229991006542,
+    "log_loss": 0.545343723972781
   },
   "predictions": [
     {
@@ -90813,7 +90813,7 @@
       "created_at_utc": "2026-11-20T20:28:28.856066+00:00",
       "home_win_prob": 0.9853365082665521,
       "predicted_winner": "Saint Louis Billikens",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "fa3b8a75491c25d958486bc4e586618aaa93fdd2c1d4c862543261f15823445e",
       "forecast_stage": "early_research_prior",
@@ -90829,7 +90829,18 @@
         "pace_diff": -0.32408008658008214,
         "rest_diff": 0.0,
         "experience_diff": -0.33647223662121295
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 79,
+      "away_score": 63,
+      "actual_winner": "Saint Louis Billikens",
+      "correct": 1,
+      "brier": 0.00021501798981689614,
+      "log_loss": 0.01477206339531036,
+      "verified_start_time_utc": "2026-12-20T20:00:00+00:00",
+      "settled_at_utc": "2026-12-20T22:08:22.244360+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261220&limit=1000&groups=50",
+      "result_source_event_sha256": "439417a84d970b9410fd7758ff4971f1ad37e29755734f7bac58af0180c13010"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401918062",
@@ -133291,5 +133302,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-20T22:08:22.244360+00:00"
 }
