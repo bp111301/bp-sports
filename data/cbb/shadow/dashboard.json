@@ -1,6 +1,6 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-21T03:47:40.501774+00:00",
+  "updated_at_utc": "2026-12-21T05:49:27.779593+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
@@ -11,36 +11,36 @@
   "within_capture_window": 46,
   "summary": {
     "saved_pairs": 2146,
-    "settled_pairs": 2094,
-    "pending_pairs": 52,
+    "settled_pairs": 2097,
+    "pending_pairs": 49,
     "control": {
-      "wins": 1549,
-      "losses": 545,
-      "accuracy": 0.7397325692454633,
-      "brier": 0.16916901374277807,
-      "log_loss": 0.501608317697055
+      "wins": 1551,
+      "losses": 546,
+      "accuracy": 0.7396280400572246,
+      "brier": 0.16922725617654083,
+      "log_loss": 0.5017497943064487
     },
     "challenger": {
-      "wins": 1558,
-      "losses": 536,
-      "accuracy": 0.7440305635148042,
-      "brier": 0.16233416737855724,
-      "log_loss": 0.47642304372970046
+      "wins": 1560,
+      "losses": 537,
+      "accuracy": 0.7439198855507868,
+      "brier": 0.16230182619727318,
+      "log_loss": 0.47637044215574753
     },
     "challenger_minus_control": {
-      "accuracy": 0.004297994269340966,
-      "brier": -0.006834846364220826,
-      "log_loss": -0.025185273967354593
+      "accuracy": 0.0042918454935622075,
+      "brier": -0.00692542997926765,
+      "log_loss": -0.025379352150701195
     },
     "pick_disagreements": 173,
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1318
+    "source_games_in_horizon": 1316
   },
   "excluded": {
     "tipoff_time_unconfirmed": 33,
-    "division_or_conference_unknown": 105,
+    "division_or_conference_unknown": 103,
     "not_scheduled": 2
   },
   "coverage_by_day": {
@@ -180,14 +180,14 @@
       "unconfirmed_tipoff": 0
     },
     "2026-12-21": {
-      "source_games": 65,
+      "source_games": 63,
       "eligible": 46,
       "unconfirmed_tipoff": 0
     }
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "141ce258e29cd82a662a3b109ee18babb9042542468c9eb45e64d446eb36ca33",
+    "sha256": "5e146ba28056d080a4ab63806dd08f1b6e916e8a615da46e598d3478db2e3917",
     "bytes": 813356,
     "archive_sha256": "db3f497fbb6782c362d82480be093ffc736dd27f035111a014597890a38718e0",
     "live_schedule_sources": [
@@ -217,18 +217,13 @@
         "games": 41
       },
       {
-        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261219&groups=50&limit=1000",
-        "sha256": "42128b93c000b866ec2a4204b5444968325a776ed5d582c1a38b6954a2bd14e1",
-        "games": 89
-      },
-      {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261220&groups=50&limit=1000",
-        "sha256": "554a528e21ad80ba4e5f0624a67a712785fe9d266f463568f2b1ccb40b162299",
+        "sha256": "0ed7950a4d99954166716a3e034b0f8b652c40c73d44f80314666811ba704a63",
         "games": 37
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261221&groups=50&limit=1000",
-        "sha256": "e335871d161289bc7768139dc5c51ae505d0734f5f3e093f1a5139928e40ccba",
+        "sha256": "19dbaf68552da5c4ccf05ff913abde183975623313c2492b3435ea66b4148542",
         "games": 65
       },
       {
@@ -267,7 +262,16 @@
         "games": 36
       }
     ],
-    "identity_conflicts": []
+    "identity_conflicts": [
+      {
+        "game_id": 401932058,
+        "reason": "Live/archive schedule identity mismatch: 401932058 archive={'home_id': -1, 'away_id': -2, 'season': 2027} live={'home_id': 2437, 'away_id': 47, 'season': 2027}"
+      },
+      {
+        "game_id": 401932059,
+        "reason": "Live/archive schedule identity mismatch: 401932059 archive={'home_id': -1, 'away_id': -2, 'season': 2027} live={'home_id': 2638, 'away_id': 2309, 'season': 2027}"
+      }
+    ]
   },
   "history_sources": [
     {
@@ -220728,7 +220732,7 @@
         "created_at_utc": "2026-12-20T03:27:49.275068+00:00",
         "home_win_prob": 0.22197316378226553,
         "predicted_winner": "Nevada Wolf Pack",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "647d10c4f1d29b9c7630c8921904fadd1cedd064578f98db7e2a340d73c3c8a1",
         "features": {
@@ -220743,7 +220747,16 @@
           "pace_diff": -1.7198294868186537,
           "rest_diff": 0.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 86,
+        "away_score": 89,
+        "actual_winner": "Nevada Wolf Pack",
+        "correct": 1,
+        "brier": 0.04927208543950848,
+        "log_loss": 0.2509942615455156,
+        "verified_start_time_utc": "2026-12-21T01:30:00+00:00",
+        "settled_at_utc": "2026-12-21T05:49:27.779593+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911236",
@@ -220761,7 +220774,7 @@
         "created_at_utc": "2026-12-20T03:27:49.275068+00:00",
         "home_win_prob": 0.1274117750287201,
         "predicted_winner": "Nevada Wolf Pack",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "647d10c4f1d29b9c7630c8921904fadd1cedd064578f98db7e2a340d73c3c8a1",
         "features": {
@@ -220782,7 +220795,16 @@
           "transfer_share_diff": 0.28572596468279926,
           "prior_minutes_experience_diff": -1.1080870590315213,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 86,
+        "away_score": 89,
+        "actual_winner": "Nevada Wolf Pack",
+        "correct": 1,
+        "brier": 0.01623376041596918,
+        "log_loss": 0.13629151257198602,
+        "verified_start_time_utc": "2026-12-21T01:30:00+00:00",
+        "settled_at_utc": "2026-12-21T05:49:27.779593+00:00"
       }
     },
     {
@@ -220815,7 +220837,7 @@
         "created_at_utc": "2026-12-20T03:27:49.275068+00:00",
         "home_win_prob": 0.5360931498683406,
         "predicted_winner": "UTEP Miners",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "647d10c4f1d29b9c7630c8921904fadd1cedd064578f98db7e2a340d73c3c8a1",
         "features": {
@@ -220830,7 +220852,16 @@
           "pace_diff": -3.233859207476087,
           "rest_diff": 11.0,
           "experience_diff": -0.26236426446749084
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 80,
+        "away_score": 67,
+        "actual_winner": "UTEP Miners",
+        "correct": 1,
+        "brier": 0.21520956559907795,
+        "log_loss": 0.6234473459427586,
+        "verified_start_time_utc": "2026-12-21T02:30:00+00:00",
+        "settled_at_utc": "2026-12-21T05:49:27.779593+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401930158",
@@ -220848,7 +220879,7 @@
         "created_at_utc": "2026-12-20T03:27:49.275068+00:00",
         "home_win_prob": 0.6654007398527576,
         "predicted_winner": "UTEP Miners",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "647d10c4f1d29b9c7630c8921904fadd1cedd064578f98db7e2a340d73c3c8a1",
         "features": {
@@ -220869,7 +220900,16 @@
           "transfer_share_diff": 0.47519248565611694,
           "prior_minutes_experience_diff": -0.5325237306003663,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 80,
+        "away_score": 67,
+        "actual_winner": "UTEP Miners",
+        "correct": 1,
+        "brier": 0.111956664891082,
+        "log_loss": 0.40736580350664814,
+        "verified_start_time_utc": "2026-12-21T02:30:00+00:00",
+        "settled_at_utc": "2026-12-21T05:49:27.779593+00:00"
       }
     },
     {
@@ -220902,7 +220942,7 @@
         "created_at_utc": "2026-12-20T03:27:49.275068+00:00",
         "home_win_prob": 0.6042845139421104,
         "predicted_winner": "Hawai'i Rainbow Warriors",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "647d10c4f1d29b9c7630c8921904fadd1cedd064578f98db7e2a340d73c3c8a1",
         "features": {
@@ -220917,7 +220957,16 @@
           "pace_diff": -0.27644914215686356,
           "rest_diff": 6.0,
           "experience_diff": -0.10536051565782634
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 70,
+        "away_score": 72,
+        "actual_winner": "UC Irvine Anteaters",
+        "correct": 0,
+        "brier": 0.36515977379025255,
+        "log_loss": 0.9270597955013788,
+        "verified_start_time_utc": "2026-12-21T03:00:00+00:00",
+        "settled_at_utc": "2026-12-21T05:49:27.779593+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401929008",
@@ -220935,7 +220984,7 @@
         "created_at_utc": "2026-12-20T03:27:49.275068+00:00",
         "home_win_prob": 0.5394373176523115,
         "predicted_winner": "Hawai'i Rainbow Warriors",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "647d10c4f1d29b9c7630c8921904fadd1cedd064578f98db7e2a340d73c3c8a1",
         "features": {
@@ -220956,7 +221005,16 @@
           "transfer_share_diff": 0.3489230769230769,
           "prior_minutes_experience_diff": 0.47826294735010233,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 70,
+        "away_score": 72,
+        "actual_winner": "UC Irvine Anteaters",
+        "correct": 0,
+        "brier": 0.2909926196759208,
+        "log_loss": 0.775306314531125,
+        "verified_start_time_utc": "2026-12-21T03:00:00+00:00",
+        "settled_at_utc": "2026-12-21T05:49:27.779593+00:00"
       }
     },
     {
