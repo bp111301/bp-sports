@@ -2,13 +2,13 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-12-21T03:45:47.702733+00:00",
+  "updated_at_utc": "2026-12-21T05:48:20.623907+00:00",
   "coverage": {
-    "source_games_in_horizon": 1318
+    "source_games_in_horizon": 1316
   },
   "excluded": {
     "tipoff_time_unconfirmed": 33,
-    "division_or_conference_unknown": 105,
+    "division_or_conference_unknown": 103,
     "not_scheduled": 2
   },
   "grading_issues": [
@@ -134240,7 +134240,7 @@
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "eb0bbfa7580a94ee27662aa0c62d3c86957e0876446a15e0c3858a14a7a541f5",
+    "sha256": "b90d6826ad69720b7496ecc0ecdfe08abc42430a0a54137ea7d436ecaac95c79",
     "bytes": 813356,
     "archive_sha256": "db3f497fbb6782c362d82480be093ffc736dd27f035111a014597890a38718e0",
     "live_schedule_sources": [
@@ -134281,12 +134281,12 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261220&groups=50&limit=1000",
-        "sha256": "09531656efc602e4061d7327e5a65478c076b82a07e03fdb62e4a3b29dfb0be0",
+        "sha256": "0ed7950a4d99954166716a3e034b0f8b652c40c73d44f80314666811ba704a63",
         "games": 37
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261221&groups=50&limit=1000",
-        "sha256": "e335871d161289bc7768139dc5c51ae505d0734f5f3e093f1a5139928e40ccba",
+        "sha256": "19dbaf68552da5c4ccf05ff913abde183975623313c2492b3435ea66b4148542",
         "games": 65
       },
       {
@@ -134433,9 +134433,23 @@
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270119&groups=50&limit=1000",
         "sha256": "c7138c772b560bb4e54a69186abbb45103a52830af188f196e713126b8e88c2b",
         "games": 32
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270120&groups=50&limit=1000",
+        "sha256": "6dc630b5d12229a02039d41c8eb1a17c80a1039e27c6ef8bb6141ad8218494fb",
+        "games": 52
       }
     ],
-    "identity_conflicts": []
+    "identity_conflicts": [
+      {
+        "game_id": 401932058,
+        "reason": "Live/archive schedule identity mismatch: 401932058 archive={'home_id': -1, 'away_id': -2, 'season': 2027} live={'home_id': 2437, 'away_id': 47, 'season': 2027}"
+      },
+      {
+        "game_id": 401932059,
+        "reason": "Live/archive schedule identity mismatch: 401932059 archive={'home_id': -1, 'away_id': -2, 'season': 2027} live={'home_id': 2638, 'away_id': 2309, 'season': 2027}"
+      }
+    ]
   },
   "history_sources": [
     [
@@ -134527,6 +134541,5 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ],
-  "results_checked_at_utc": "2026-12-21T05:20:48.812030+00:00"
+  ]
 }
