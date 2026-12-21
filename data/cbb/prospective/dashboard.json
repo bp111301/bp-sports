@@ -2,9 +2,9 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-12-21T05:48:20.623907+00:00",
+  "updated_at_utc": "2026-12-21T15:31:43.979487+00:00",
   "coverage": {
-    "source_games_in_horizon": 1316
+    "source_games_in_horizon": 1318
   },
   "excluded": {
     "tipoff_time_unconfirmed": 33,
@@ -23,9 +23,9 @@
   ],
   "capture_blocked_reason": null,
   "summary": {
-    "saved_games": 3282,
+    "saved_games": 3284,
     "settled_games": 2096,
-    "pending_games": 1186,
+    "pending_games": 1188,
     "wins": 1502,
     "losses": 594,
     "accuracy": 0.7166030534351145,
@@ -134236,13 +134236,81 @@
         "rest_diff": 0.0,
         "experience_diff": 0.0
       }
+    },
+    {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401932058",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401932058",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "2437",
+      "away_team_id": "47",
+      "home_team": "Omaha Mavericks",
+      "away_team": "Howard Bison",
+      "neutral_site": true,
+      "start_time_utc": "2026-12-22T00:00:00+00:00",
+      "created_at_utc": "2026-12-21T15:31:43.979487+00:00",
+      "home_win_prob": 0.2051577199982042,
+      "predicted_winner": "Howard Bison",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "a478adcb419dbdb14cc8ed56d7ea938fc62c85169d010b1d282c4b2863e17430",
+      "forecast_stage": "early_research_prior",
+      "features": {
+        "elo_diff": -50.391296939239965,
+        "home_advantage": 0.0,
+        "off_eff_diff": -2.0670636692511266,
+        "def_eff_diff": 13.782749981754478,
+        "efg_diff": -0.002473032163704092,
+        "tov_rate_diff": -0.009403380522455873,
+        "orb_rate_diff": -0.06480783910749022,
+        "ft_rate_diff": -0.046062576174241865,
+        "pace_diff": -0.47580699233715507,
+        "rest_diff": 2.0,
+        "experience_diff": -0.16705408466316607
+      }
+    },
+    {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401932059",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401932059",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "2638",
+      "away_team_id": "2309",
+      "home_team": "UTEP Miners",
+      "away_team": "Kent State Golden Flashes",
+      "neutral_site": false,
+      "start_time_utc": "2026-12-22T02:00:00+00:00",
+      "created_at_utc": "2026-12-21T15:31:43.979487+00:00",
+      "home_win_prob": 0.5183535519473761,
+      "predicted_winner": "UTEP Miners",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "a478adcb419dbdb14cc8ed56d7ea938fc62c85169d010b1d282c4b2863e17430",
+      "forecast_stage": "early_research_prior",
+      "features": {
+        "elo_diff": -115.08471158310181,
+        "home_advantage": 1.0,
+        "off_eff_diff": -5.085423570161765,
+        "def_eff_diff": -3.16479746126231,
+        "efg_diff": 0.02113328697598338,
+        "tov_rate_diff": 0.026164128546986798,
+        "orb_rate_diff": -0.03787081244047541,
+        "ft_rate_diff": -0.04928498362018818,
+        "pace_diff": -3.7431349959338576,
+        "rest_diff": 5.0,
+        "experience_diff": 0.0
+      }
     }
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "b90d6826ad69720b7496ecc0ecdfe08abc42430a0a54137ea7d436ecaac95c79",
-    "bytes": 813356,
-    "archive_sha256": "db3f497fbb6782c362d82480be093ffc736dd27f035111a014597890a38718e0",
+    "sha256": "a478adcb419dbdb14cc8ed56d7ea938fc62c85169d010b1d282c4b2863e17430",
+    "bytes": 821260,
+    "archive_sha256": "703b571ae8f4bd55697f4bf89fd4f2b0df525872b5aecc10c1d8bd9c3990b9ed",
     "live_schedule_sources": [
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261113&groups=50&limit=1000",
@@ -134286,7 +134354,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261221&groups=50&limit=1000",
-        "sha256": "19dbaf68552da5c4ccf05ff913abde183975623313c2492b3435ea66b4148542",
+        "sha256": "fed7434cf6e39c0e860980eb758da80726b303fc4bf5fac6ec21230872d85b3a",
         "games": 65
       },
       {
@@ -134346,7 +134414,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270102&groups=50&limit=1000",
-        "sha256": "d66999de027a53b3c23632fa9e8437dcf135946a487537e83f4ad56ecda01af2",
+        "sha256": "a9b1e484905b6a40d3456e34ba3702f1ec869c4401449780f4aa9d2b1b71c9a4",
         "games": 144
       },
       {
@@ -134440,16 +134508,7 @@
         "games": 52
       }
     ],
-    "identity_conflicts": [
-      {
-        "game_id": 401932058,
-        "reason": "Live/archive schedule identity mismatch: 401932058 archive={'home_id': -1, 'away_id': -2, 'season': 2027} live={'home_id': 2437, 'away_id': 47, 'season': 2027}"
-      },
-      {
-        "game_id": 401932059,
-        "reason": "Live/archive schedule identity mismatch: 401932059 archive={'home_id': -1, 'away_id': -2, 'season': 2027} live={'home_id': 2638, 'away_id': 2309, 'season': 2027}"
-      }
-    ]
+    "identity_conflicts": []
   },
   "history_sources": [
     [
