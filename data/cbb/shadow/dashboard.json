@@ -1,18 +1,18 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-21T05:49:27.779593+00:00",
+  "updated_at_utc": "2026-12-21T15:33:34.545624+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 1178,
-  "within_capture_window": 46,
+  "eligible_future_games": 1180,
+  "within_capture_window": 48,
   "summary": {
-    "saved_pairs": 2146,
+    "saved_pairs": 2148,
     "settled_pairs": 2097,
-    "pending_pairs": 49,
+    "pending_pairs": 51,
     "control": {
       "wins": 1551,
       "losses": 546,
@@ -36,7 +36,7 @@
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1316
+    "source_games_in_horizon": 1318
   },
   "excluded": {
     "tipoff_time_unconfirmed": 33,
@@ -180,16 +180,16 @@
       "unconfirmed_tipoff": 0
     },
     "2026-12-21": {
-      "source_games": 63,
-      "eligible": 46,
+      "source_games": 65,
+      "eligible": 48,
       "unconfirmed_tipoff": 0
     }
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "5e146ba28056d080a4ab63806dd08f1b6e916e8a615da46e598d3478db2e3917",
-    "bytes": 813356,
-    "archive_sha256": "db3f497fbb6782c362d82480be093ffc736dd27f035111a014597890a38718e0",
+    "sha256": "d185f034daa2259ae27fcd3064b02019037d989717403a3852bb6f3395a2cc9b",
+    "bytes": 821260,
+    "archive_sha256": "703b571ae8f4bd55697f4bf89fd4f2b0df525872b5aecc10c1d8bd9c3990b9ed",
     "live_schedule_sources": [
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261113&groups=50&limit=1000",
@@ -223,7 +223,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261221&groups=50&limit=1000",
-        "sha256": "19dbaf68552da5c4ccf05ff913abde183975623313c2492b3435ea66b4148542",
+        "sha256": "fed7434cf6e39c0e860980eb758da80726b303fc4bf5fac6ec21230872d85b3a",
         "games": 65
       },
       {
@@ -262,16 +262,7 @@
         "games": 36
       }
     ],
-    "identity_conflicts": [
-      {
-        "game_id": 401932058,
-        "reason": "Live/archive schedule identity mismatch: 401932058 archive={'home_id': -1, 'away_id': -2, 'season': 2027} live={'home_id': 2437, 'away_id': 47, 'season': 2027}"
-      },
-      {
-        "game_id": 401932059,
-        "reason": "Live/archive schedule identity mismatch: 401932059 archive={'home_id': -1, 'away_id': -2, 'season': 2027} live={'home_id': 2638, 'away_id': 2309, 'season': 2027}"
-      }
-    ]
+    "identity_conflicts": []
   },
   "history_sources": [
     {
@@ -517,34 +508,34 @@
     {
       "season": 2027,
       "schedule_rows": 6154,
-      "box_rows": 5116,
+      "box_rows": 5190,
       "sources": [
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-          "sha256": "db3f497fbb6782c362d82480be093ffc736dd27f035111a014597890a38718e0",
-          "bytes": 813356
+          "sha256": "703b571ae8f4bd55697f4bf89fd4f2b0df525872b5aecc10c1d8bd9c3990b9ed",
+          "bytes": 821260
         },
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2027.parquet",
-          "sha256": "c3db50440bb1efb12ca0d3fdc656fd1b394beab8823a7cec5860a3de0fd12b60",
-          "bytes": 445345
+          "sha256": "d373cb75f8c01caeeb3cdd11790a41f56026816c8f4ac775b16a2043c6a35a50",
+          "bytes": 450527
         }
       ],
       "exclusions": {
         "not_regular_season": 75,
-        "not_confirmed_final": 3520,
-        "division_or_conference_unknown": 490,
+        "not_confirmed_final": 3483,
+        "division_or_conference_unknown": 494,
         "missing_or_unpaired_box": 1
       },
-      "eligible_games": 2068,
-      "neutral_games": 344,
+      "eligible_games": 2101,
+      "neutral_games": 351,
       "players": {
         "season": 2027,
         "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2027.parquet",
-        "sha256": "8ab1c4fbe7cc6177613896fb6dfe6a5edc728b4139447a640e054d8a01554687",
-        "bytes": 1558860,
-        "eligible_team_games": 4136,
-        "complete_player_team_games": 4135,
+        "sha256": "d69d09dde5c3a3c1cef786b1066e06ce3df25ece533bca04ab74c6d0da032a67",
+        "bytes": 1574982,
+        "eligible_team_games": 4202,
+        "complete_player_team_games": 4201,
         "exclusions": {
           "invalid_minute_total": 1
         }
@@ -225015,6 +225006,180 @@
           "returning_share_diff": -0.10129028346217978,
           "transfer_share_diff": 0.03919478550856448,
           "prior_minutes_experience_diff": 0.4369464008987416,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401932058",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-21T15:33:34.545624+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401932058",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401932058",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2437",
+        "away_team_id": "47",
+        "home_team": "Omaha Mavericks",
+        "away_team": "Howard Bison",
+        "neutral_site": true,
+        "start_time_utc": "2026-12-22T00:00:00+00:00",
+        "created_at_utc": "2026-12-21T15:33:34.545624+00:00",
+        "home_win_prob": 0.2051577199982042,
+        "predicted_winner": "Howard Bison",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "d185f034daa2259ae27fcd3064b02019037d989717403a3852bb6f3395a2cc9b",
+        "features": {
+          "elo_diff": -50.391296939239965,
+          "home_advantage": 0.0,
+          "off_eff_diff": -2.0670636692511266,
+          "def_eff_diff": 13.782749981754478,
+          "efg_diff": -0.002473032163704092,
+          "tov_rate_diff": -0.009403380522455873,
+          "orb_rate_diff": -0.06480783910749022,
+          "ft_rate_diff": -0.046062576174241865,
+          "pace_diff": -0.47580699233715507,
+          "rest_diff": 2.0,
+          "experience_diff": -0.16705408466316607
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401932058",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401932058",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2437",
+        "away_team_id": "47",
+        "home_team": "Omaha Mavericks",
+        "away_team": "Howard Bison",
+        "neutral_site": true,
+        "start_time_utc": "2026-12-22T00:00:00+00:00",
+        "created_at_utc": "2026-12-21T15:33:34.545624+00:00",
+        "home_win_prob": 0.2776993864235631,
+        "predicted_winner": "Howard Bison",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "d185f034daa2259ae27fcd3064b02019037d989717403a3852bb6f3395a2cc9b",
+        "features": {
+          "elo_diff": -50.391296939239965,
+          "home_advantage": 0.0,
+          "off_eff_diff": -2.0670636692511266,
+          "def_eff_diff": 13.782749981754478,
+          "efg_diff": -0.002473032163704092,
+          "tov_rate_diff": -0.009403380522455873,
+          "orb_rate_diff": -0.06480783910749022,
+          "ft_rate_diff": -0.046062576174241865,
+          "pace_diff": -0.47580699233715507,
+          "rest_diff": 2.0,
+          "experience_diff": -0.16705408466316607,
+          "adjusted_off_diff": 1.8368457208686948,
+          "adjusted_def_diff": 8.11436357691423,
+          "returning_share_diff": -0.4241049382716049,
+          "transfer_share_diff": 0.22759259259259257,
+          "prior_minutes_experience_diff": -2.082693668530009,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401932059",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-21T15:33:34.545624+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401932059",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401932059",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2638",
+        "away_team_id": "2309",
+        "home_team": "UTEP Miners",
+        "away_team": "Kent State Golden Flashes",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-22T02:00:00+00:00",
+        "created_at_utc": "2026-12-21T15:33:34.545624+00:00",
+        "home_win_prob": 0.5183535519473761,
+        "predicted_winner": "UTEP Miners",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "d185f034daa2259ae27fcd3064b02019037d989717403a3852bb6f3395a2cc9b",
+        "features": {
+          "elo_diff": -115.08471158310181,
+          "home_advantage": 1.0,
+          "off_eff_diff": -5.085423570161765,
+          "def_eff_diff": -3.16479746126231,
+          "efg_diff": 0.02113328697598338,
+          "tov_rate_diff": 0.026164128546986798,
+          "orb_rate_diff": -0.03787081244047541,
+          "ft_rate_diff": -0.04928498362018818,
+          "pace_diff": -3.7431349959338576,
+          "rest_diff": 5.0,
+          "experience_diff": 0.0
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401932059",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401932059",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2638",
+        "away_team_id": "2309",
+        "home_team": "UTEP Miners",
+        "away_team": "Kent State Golden Flashes",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-22T02:00:00+00:00",
+        "created_at_utc": "2026-12-21T15:33:34.545624+00:00",
+        "home_win_prob": 0.6333952699548504,
+        "predicted_winner": "UTEP Miners",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "d185f034daa2259ae27fcd3064b02019037d989717403a3852bb6f3395a2cc9b",
+        "features": {
+          "elo_diff": -115.08471158310181,
+          "home_advantage": 1.0,
+          "off_eff_diff": -5.085423570161765,
+          "def_eff_diff": -3.16479746126231,
+          "efg_diff": 0.02113328697598338,
+          "tov_rate_diff": 0.026164128546986798,
+          "orb_rate_diff": -0.03787081244047541,
+          "ft_rate_diff": -0.04928498362018818,
+          "pace_diff": -3.7431349959338576,
+          "rest_diff": 5.0,
+          "experience_diff": 0.0,
+          "adjusted_off_diff": -3.7585857413791786,
+          "adjusted_def_diff": -2.446205017204875,
+          "returning_share_diff": -0.20166666666666666,
+          "transfer_share_diff": 0.14519248565611698,
+          "prior_minutes_experience_diff": 0.4974107754585493,
           "rotation_known_diff": 0.0
         }
       }
