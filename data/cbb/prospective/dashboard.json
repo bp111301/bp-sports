@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3284,
-    "settled_games": 2096,
-    "pending_games": 1188,
-    "wins": 1502,
+    "settled_games": 2097,
+    "pending_games": 1187,
+    "wins": 1503,
     "losses": 594,
-    "accuracy": 0.7166030534351145,
-    "brier": 0.18477329729976844,
-    "log_loss": 0.544989356028666
+    "accuracy": 0.7167381974248928,
+    "brier": 0.1847369904845694,
+    "log_loss": 0.5449201597121471
   },
   "predictions": [
     {
@@ -91758,7 +91758,7 @@
       "created_at_utc": "2026-11-21T19:21:23.301701+00:00",
       "home_win_prob": 0.670397351607364,
       "predicted_winner": "Incarnate Word Cardinals",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "747ff7993309229bf0cdc4b7e971f9d9a4806664e0d7408a604fbc1bb01891b5",
       "forecast_stage": "early_research_prior",
@@ -91774,7 +91774,18 @@
         "pace_diff": -3.921640026640034,
         "rest_diff": 0.0,
         "experience_diff": 0.6931471805599454
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 68,
+      "away_score": 62,
+      "actual_winner": "Incarnate Word Cardinals",
+      "correct": 1,
+      "brier": 0.10863790582743962,
+      "log_loss": 0.39988468028840934,
+      "verified_start_time_utc": "2026-12-21T17:00:00+00:00",
+      "settled_at_utc": "2026-12-21T19:06:27.507398+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261221&limit=1000&groups=50",
+      "result_source_event_sha256": "0e89fed243e8127c8261c7a6d91f47fe37827ec43485618fa10d5ab2a937efff"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401921726",
@@ -134600,5 +134611,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-21T19:06:27.507398+00:00"
 }
