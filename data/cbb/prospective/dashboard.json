@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3282,
-    "settled_games": 2093,
-    "pending_games": 1189,
-    "wins": 1500,
+    "settled_games": 2094,
+    "pending_games": 1188,
+    "wins": 1501,
     "losses": 593,
-    "accuracy": 0.716674629718108,
-    "brier": 0.18468612829779427,
-    "log_loss": 0.5447989025054027
+    "accuracy": 0.7168099331423113,
+    "brier": 0.18462540211377668,
+    "log_loss": 0.5446696922253896
   },
   "predictions": [
     {
@@ -91443,7 +91443,7 @@
       "created_at_utc": "2026-11-21T07:16:52.648687+00:00",
       "home_win_prob": 0.23984473928973052,
       "predicted_winner": "Nevada Wolf Pack",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "92a6d59ad91577b394f47eee06a1be0d0849b8822c1aa8359fb2b4402f86184f",
       "forecast_stage": "early_research_prior",
@@ -91459,7 +91459,18 @@
         "pace_diff": -0.9732123268887989,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 86,
+      "away_score": 89,
+      "actual_winner": "Nevada Wolf Pack",
+      "correct": 1,
+      "brier": 0.0575254989649588,
+      "log_loss": 0.2742325761579548,
+      "verified_start_time_utc": "2026-12-21T01:30:00+00:00",
+      "settled_at_utc": "2026-12-21T03:54:24.977270+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261220&limit=1000&groups=50",
+      "result_source_event_sha256": "b3949ead9c11d87ed7264fe7dd9e8e800f2631d69661735916edbad6adf2ca8a"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401930158",
@@ -134494,5 +134505,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-21T03:54:24.977270+00:00"
 }
