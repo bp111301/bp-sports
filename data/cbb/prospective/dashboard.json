@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3314,
-    "settled_games": 2131,
-    "pending_games": 1183,
-    "wins": 1526,
+    "settled_games": 2132,
+    "pending_games": 1182,
+    "wins": 1527,
     "losses": 605,
-    "accuracy": 0.7160957297043642,
-    "brier": 0.18496048300715748,
-    "log_loss": 0.5451944436481058
+    "accuracy": 0.7162288930581614,
+    "brier": 0.18488465574687638,
+    "log_loss": 0.545016407379505
   },
   "predictions": [
     {
@@ -93320,7 +93320,7 @@
       "created_at_utc": "2026-11-22T01:27:20.599508+00:00",
       "home_win_prob": 0.1526327752739935,
       "predicted_winner": "McNeese Cowboys",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "341ca44765d536fc5a3e09a91f6e70f8366149f40f4493ef9e1d4a9cc4330cd1",
       "forecast_stage": "early_research_prior",
@@ -93336,7 +93336,18 @@
         "pace_diff": 2.697476958525357,
         "rest_diff": 0.0,
         "experience_diff": 0.8472978603872037
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 69,
+      "away_score": 78,
+      "actual_winner": "McNeese Cowboys",
+      "correct": 1,
+      "brier": 0.0232967640878414,
+      "log_loss": 0.16562111899104942,
+      "verified_start_time_utc": "2026-12-22T00:30:00+00:00",
+      "settled_at_utc": "2026-12-22T02:34:40.226692+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261221&limit=1000&groups=50",
+      "result_source_event_sha256": "4d2ad26712aff95f857752db45d82be803132789c5d53b71882c383bd400767b"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401925018",
@@ -136004,5 +136015,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-22T02:19:25.197232+00:00"
+  "results_checked_at_utc": "2026-12-22T02:34:40.226692+00:00"
 }
