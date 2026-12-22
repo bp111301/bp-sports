@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3336,
-    "settled_games": 2150,
-    "pending_games": 1186,
-    "wins": 1541,
+    "settled_games": 2151,
+    "pending_games": 1185,
+    "wins": 1542,
     "losses": 609,
-    "accuracy": 0.7167441860465116,
-    "brier": 0.1846118136463977,
-    "log_loss": 0.54425022239543
+    "accuracy": 0.7168758716875872,
+    "brier": 0.18452789622716215,
+    "log_loss": 0.5440279854689817
   },
   "predictions": [
     {
@@ -94094,7 +94094,7 @@
       "created_at_utc": "2026-11-22T19:46:40.124715+00:00",
       "home_win_prob": 0.9359262544348631,
       "predicted_winner": "NC State Wolfpack",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "ca5f73144eee5874754ef20a86bdcb434cb561eaae738958542ecd2d6d930cf5",
       "forecast_stage": "early_research_prior",
@@ -94110,7 +94110,18 @@
         "pace_diff": 0.6120129870129887,
         "rest_diff": 0.0,
         "experience_diff": 0.33647223662121295
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 88,
+      "away_score": 42,
+      "actual_winner": "NC State Wolfpack",
+      "correct": 1,
+      "brier": 0.0041054448707459005,
+      "log_loss": 0.0662185936054234,
+      "verified_start_time_utc": "2026-12-22T18:00:00+00:00",
+      "settled_at_utc": "2026-12-22T20:06:10.259932+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261222&limit=1000&groups=50",
+      "result_source_event_sha256": "5b41549f08c03e29167a7bc725e93c9021450a487f32ea1aac362143fcb10d7a"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401921759",
@@ -136959,5 +136970,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-22T20:01:20.365917+00:00"
+  "results_checked_at_utc": "2026-12-22T20:06:10.259932+00:00"
 }
