@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3336,
-    "settled_games": 2146,
-    "pending_games": 1190,
-    "wins": 1538,
+    "settled_games": 2147,
+    "pending_games": 1189,
+    "wins": 1539,
     "losses": 608,
-    "accuracy": 0.7166821994408201,
-    "brier": 0.18475220291696715,
-    "log_loss": 0.544579063782583
+    "accuracy": 0.7168141592920354,
+    "brier": 0.1846845840230313,
+    "log_loss": 0.5444287293332443
   },
   "predictions": [
     {
@@ -94004,7 +94004,7 @@
       "created_at_utc": "2026-11-22T19:46:40.124715+00:00",
       "home_win_prob": 0.8010667508012727,
       "predicted_winner": "William & Mary Tribe",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "ca5f73144eee5874754ef20a86bdcb434cb561eaae738958542ecd2d6d930cf5",
       "forecast_stage": "early_research_prior",
@@ -94020,7 +94020,18 @@
         "pace_diff": 4.256777122966639,
         "rest_diff": 0.0,
         "experience_diff": -0.18232155679395468
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 88,
+      "away_score": 80,
+      "actual_winner": "William & Mary Tribe",
+      "correct": 1,
+      "brier": 0.03957443763676295,
+      "log_loss": 0.2218110010522168,
+      "verified_start_time_utc": "2026-12-22T17:00:00+00:00",
+      "settled_at_utc": "2026-12-22T19:25:23.472333+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261222&limit=1000&groups=50",
+      "result_source_event_sha256": "431b3c7b440c527dca5f03b5e599f5161f390c594d67ede0d1a6d40984234c4c"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401919013",
@@ -136915,5 +136926,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-22T19:09:57.535941+00:00"
+  "results_checked_at_utc": "2026-12-22T19:25:23.472333+00:00"
 }
