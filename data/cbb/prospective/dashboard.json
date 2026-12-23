@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3340,
-    "settled_games": 2215,
-    "pending_games": 1125,
-    "wins": 1598,
+    "settled_games": 2216,
+    "pending_games": 1124,
+    "wins": 1599,
     "losses": 617,
-    "accuracy": 0.7214446952595936,
-    "brier": 0.1817210525629259,
-    "log_loss": 0.5368040311504078
+    "accuracy": 0.7215703971119134,
+    "brier": 0.1816552639483871,
+    "log_loss": 0.5366566374363998
   },
   "predictions": [
     {
@@ -97154,7 +97154,7 @@
       "created_at_utc": "2026-11-23T07:45:25.932824+00:00",
       "home_win_prob": 0.8104387097929925,
       "predicted_winner": "UNLV Rebels",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "b16d97f5daf582d1a3c2892ffe01ce6c90b0f7f832477c1bb0033a127e63043f",
       "forecast_stage": "early_research_prior",
@@ -97170,7 +97170,18 @@
         "pace_diff": -3.5248786999290758,
         "rest_diff": 0.0,
         "experience_diff": 0.15415067982725827
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 92,
+      "away_score": 89,
+      "actual_winner": "UNLV Rebels",
+      "correct": 1,
+      "brier": 0.03593348274494532,
+      "log_loss": 0.2101795609088301,
+      "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+      "settled_at_utc": "2026-12-23T05:11:01.686554+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261222&limit=1000&groups=50",
+      "result_source_event_sha256": "091855e7d8eef488c762b2301ba1a29ef3dc179656b2ac933b8eca15e810765e"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920303",
@@ -137810,5 +137821,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-23T05:00:59.248347+00:00"
+  "results_checked_at_utc": "2026-12-23T05:11:01.686554+00:00"
 }
