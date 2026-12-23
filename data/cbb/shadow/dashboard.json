@@ -1,6 +1,6 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-23T06:08:50.661264+00:00",
+  "updated_at_utc": "2026-12-23T12:11:48.638483+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
@@ -11,26 +11,26 @@
   "within_capture_window": 9,
   "summary": {
     "saved_pairs": 2232,
-    "settled_pairs": 2219,
-    "pending_pairs": 13,
+    "settled_pairs": 2220,
+    "pending_pairs": 12,
     "control": {
-      "wins": 1652,
+      "wins": 1653,
       "losses": 567,
-      "accuracy": 0.7444794952681388,
-      "brier": 0.16660045309566465,
-      "log_loss": 0.4950713191985357
+      "accuracy": 0.7445945945945946,
+      "brier": 0.16652622244724372,
+      "log_loss": 0.4948678889350561
     },
     "challenger": {
-      "wins": 1659,
+      "wins": 1660,
       "losses": 560,
-      "accuracy": 0.7476340694006309,
-      "brier": 0.1599615162823104,
-      "log_loss": 0.4704765392737859
+      "accuracy": 0.7477477477477478,
+      "brier": 0.15989020143340762,
+      "log_loss": 0.47028324919722103
     },
     "challenger_minus_control": {
-      "accuracy": 0.003154574132492094,
-      "brier": -0.006638936813354257,
-      "log_loss": -0.024594779924749788
+      "accuracy": 0.003153153153153121,
+      "brier": -0.006636021013836091,
+      "log_loss": -0.02458463973783509
     },
     "pick_disagreements": 177,
     "roster_unknown_pairs": 220
@@ -187,7 +187,7 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "dc0f439ad94097f67c31792968e833605db33d5f5c0c4983f4c7613facac2abd",
+    "sha256": "773bc1bcf78d59c783263dce33d3de6079b2fa02815a2e1dd8910c416c4af81f",
     "bytes": 832233,
     "archive_sha256": "5eb40e5b85b28184098fda4d2a9f0f16b040bb12a2af8ddd465dc38f73d80f99",
     "live_schedule_sources": [
@@ -218,7 +218,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261222&groups=50&limit=1000",
-        "sha256": "06b3830249860cafff136428be89225fb175150657a2e03a8febe9a4e884b028",
+        "sha256": "e287a8ee52620b34d04477dec59954353c96f63465e943b1b797b7d6bd6ffb91",
         "games": 87
       },
       {
@@ -508,7 +508,7 @@
     {
       "season": 2027,
       "schedule_rows": 6154,
-      "box_rows": 5318,
+      "box_rows": 5492,
       "sources": [
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
@@ -517,8 +517,8 @@
         },
         {
           "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2027.parquet",
-          "sha256": "58cf7e84a5c03e51dce15f3cbfbb9d71b027e5ddfaf1f612012f23685ec6fbcc",
-          "bytes": 458943
+          "sha256": "0db81df41832815c72ba59db076fb1b8d7558eb943de8427c1b0dcb875ce14a8",
+          "bytes": 470475
         }
       ],
       "exclusions": {
@@ -233848,7 +233848,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9574745534864708,
         "predicted_winner": "Hawai'i Rainbow Warriors",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -233863,7 +233863,16 @@
           "pace_diff": 1.347967004005909,
           "rest_diff": -2.0,
           "experience_diff": -0.09531017980432477
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 79,
+        "away_score": 67,
+        "actual_winner": "Hawai'i Rainbow Warriors",
+        "correct": 1,
+        "brier": 0.0018084136011750317,
+        "log_loss": 0.04345613427372593,
+        "verified_start_time_utc": "2026-12-23T04:59:00+00:00",
+        "settled_at_utc": "2026-12-23T12:11:48.638483+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401925666",
@@ -233881,7 +233890,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9594715936885146,
         "predicted_winner": "Hawai'i Rainbow Warriors",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -233902,7 +233911,16 @@
           "transfer_share_diff": 0.3202123287671233,
           "prior_minutes_experience_diff": 1.8147483644776488,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 79,
+        "away_score": 67,
+        "actual_winner": "Hawai'i Rainbow Warriors",
+        "correct": 1,
+        "brier": 0.0016425517181488459,
+        "log_loss": 0.041372569299867316,
+        "verified_start_time_utc": "2026-12-23T04:59:00+00:00",
+        "settled_at_utc": "2026-12-23T12:11:48.638483+00:00"
       }
     },
     {
