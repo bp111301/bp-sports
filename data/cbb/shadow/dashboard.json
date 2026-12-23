@@ -1,6 +1,6 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-23T05:20:23.041243+00:00",
+  "updated_at_utc": "2026-12-23T06:08:50.661264+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
@@ -11,26 +11,26 @@
   "within_capture_window": 9,
   "summary": {
     "saved_pairs": 2232,
-    "settled_pairs": 2218,
-    "pending_pairs": 14,
+    "settled_pairs": 2219,
+    "pending_pairs": 13,
     "control": {
-      "wins": 1651,
+      "wins": 1652,
       "losses": 567,
-      "accuracy": 0.7443642921550947,
-      "brier": 0.16667240903282454,
-      "log_loss": 0.49525512565420077
+      "accuracy": 0.7444794952681388,
+      "brier": 0.16660045309566465,
+      "log_loss": 0.4950713191985357
     },
     "challenger": {
-      "wins": 1658,
+      "wins": 1659,
       "losses": 560,
-      "accuracy": 0.7475202885482417,
-      "brier": 0.16003290668458225,
-      "log_loss": 0.4706701487987459
+      "accuracy": 0.7476340694006309,
+      "brier": 0.1599615162823104,
+      "log_loss": 0.4704765392737859
     },
     "challenger_minus_control": {
-      "accuracy": 0.003155996393147009,
-      "brier": -0.006639502348242288,
-      "log_loss": -0.024584976855454854
+      "accuracy": 0.003154574132492094,
+      "brier": -0.006638936813354257,
+      "log_loss": -0.024594779924749788
     },
     "pick_disagreements": 177,
     "roster_unknown_pairs": 220
@@ -187,7 +187,7 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
+    "sha256": "dc0f439ad94097f67c31792968e833605db33d5f5c0c4983f4c7613facac2abd",
     "bytes": 832233,
     "archive_sha256": "5eb40e5b85b28184098fda4d2a9f0f16b040bb12a2af8ddd465dc38f73d80f99",
     "live_schedule_sources": [
@@ -217,13 +217,8 @@
         "games": 41
       },
       {
-        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261221&groups=50&limit=1000",
-        "sha256": "671f0922fc26f947b5905ec91eaec1ec6b7cc041bf0b665173d50dae64330b3e",
-        "games": 65
-      },
-      {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261222&groups=50&limit=1000",
-        "sha256": "0b863a9c42923b9624511f29c09bee7dfa698af31fe65624e1905019cc0e1846",
+        "sha256": "06b3830249860cafff136428be89225fb175150657a2e03a8febe9a4e884b028",
         "games": 87
       },
       {
@@ -233748,7 +233743,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9163209436297983,
         "predicted_winner": "USC Trojans",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -233763,7 +233758,16 @@
           "pace_diff": 3.9662448238472194,
           "rest_diff": -7.0,
           "experience_diff": 0.33647223662121295
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 82,
+        "away_score": 62,
+        "actual_winner": "USC Trojans",
+        "correct": 1,
+        "brier": 0.00700218447500739,
+        "log_loss": 0.08738860053334162,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T06:08:50.661264+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401926775",
@@ -233781,7 +233785,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9597805514293613,
         "predicted_winner": "USC Trojans",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -233802,7 +233806,16 @@
           "transfer_share_diff": -0.5836272171213925,
           "prior_minutes_experience_diff": -1.3463556996961996,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 82,
+        "away_score": 62,
+        "actual_winner": "USC Trojans",
+        "correct": 1,
+        "brier": 0.0016176040433262553,
+        "log_loss": 0.041050612912530406,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T06:08:50.661264+00:00"
       }
     },
     {
