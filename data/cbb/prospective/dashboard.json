@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3340,
-    "settled_games": 2175,
-    "pending_games": 1165,
-    "wins": 1563,
+    "settled_games": 2176,
+    "pending_games": 1164,
+    "wins": 1564,
     "losses": 612,
-    "accuracy": 0.7186206896551725,
-    "brier": 0.1833735333462064,
-    "log_loss": 0.5409795528379552
+    "accuracy": 0.71875,
+    "brier": 0.1833023480735424,
+    "log_loss": 0.5408158751517012
   },
   "predictions": [
     {
@@ -95467,7 +95467,7 @@
       "created_at_utc": "2026-11-23T01:46:43.723734+00:00",
       "home_win_prob": 0.8312564667037479,
       "predicted_winner": "Drexel Dragons",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8882af4b4476d626341ede70d54c8dc3f0d5b13bf8d53c88a79bb544a98ee89f",
       "forecast_stage": "early_research_prior",
@@ -95483,7 +95483,18 @@
         "pace_diff": -2.34787087912089,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 77,
+      "away_score": 73,
+      "actual_winner": "Drexel Dragons",
+      "correct": 1,
+      "brier": 0.028474380029303352,
+      "log_loss": 0.18481690754910274,
+      "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+      "settled_at_utc": "2026-12-23T01:16:28.830846+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261222&limit=1000&groups=50",
+      "result_source_event_sha256": "1c693e7683bdee78a42c0f0ece041e581e14ce825a1d7d3d6249146e1f97bfa6"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920575",
@@ -137370,5 +137381,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-23T01:11:23.161057+00:00"
+  "results_checked_at_utc": "2026-12-23T01:16:28.830846+00:00"
 }
