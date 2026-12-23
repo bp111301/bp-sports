@@ -1,36 +1,36 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-22T23:14:34.774027+00:00",
+  "updated_at_utc": "2026-12-23T05:20:23.041243+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 1153,
-  "within_capture_window": 46,
+  "eligible_future_games": 1155,
+  "within_capture_window": 9,
   "summary": {
-    "saved_pairs": 2229,
-    "settled_pairs": 2165,
-    "pending_pairs": 64,
+    "saved_pairs": 2232,
+    "settled_pairs": 2218,
+    "pending_pairs": 14,
     "control": {
-      "wins": 1605,
-      "losses": 560,
-      "accuracy": 0.7413394919168591,
-      "brier": 0.16840276149783148,
-      "log_loss": 0.4997553068755794
+      "wins": 1651,
+      "losses": 567,
+      "accuracy": 0.7443642921550947,
+      "brier": 0.16667240903282454,
+      "log_loss": 0.49525512565420077
     },
     "challenger": {
-      "wins": 1614,
-      "losses": 551,
-      "accuracy": 0.7454965357967668,
-      "brier": 0.16165688686768667,
-      "log_loss": 0.47501803827444966
+      "wins": 1658,
+      "losses": 560,
+      "accuracy": 0.7475202885482417,
+      "brier": 0.16003290668458225,
+      "log_loss": 0.4706701487987459
     },
     "challenger_minus_control": {
-      "accuracy": 0.004157043879907674,
-      "brier": -0.00674587463014481,
-      "log_loss": -0.024737268601129736
+      "accuracy": 0.003155996393147009,
+      "brier": -0.006639502348242288,
+      "log_loss": -0.024584976855454854
     },
     "pick_disagreements": 177,
     "roster_unknown_pairs": 220
@@ -40,13 +40,13 @@
   },
   "excluded": {
     "tipoff_time_unconfirmed": 34,
-    "division_or_conference_unknown": 78,
+    "division_or_conference_unknown": 76,
     "not_scheduled": 1
   },
   "coverage_by_day": {
     "2027-01-21": {
-      "source_games": 4,
-      "eligible": 4,
+      "source_games": 46,
+      "eligible": 46,
       "unconfirmed_tipoff": 0
     },
     "Unconfirmed source date/time": {
@@ -183,16 +183,11 @@
       "source_games": 10,
       "eligible": 9,
       "unconfirmed_tipoff": 0
-    },
-    "2026-12-22": {
-      "source_games": 42,
-      "eligible": 40,
-      "unconfirmed_tipoff": 0
     }
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "f2045a73393e120144e9a3bc6caaef7d019683ce99c8ab58ea5065c2657af6dd",
+    "sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
     "bytes": 832233,
     "archive_sha256": "5eb40e5b85b28184098fda4d2a9f0f16b040bb12a2af8ddd465dc38f73d80f99",
     "live_schedule_sources": [
@@ -228,7 +223,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261222&groups=50&limit=1000",
-        "sha256": "adf3fdb7c1c7c3fc44f270d2f835f2fb164f2484147e83cc0ecd94bd1e0b1ec6",
+        "sha256": "0b863a9c42923b9624511f29c09bee7dfa698af31fe65624e1905019cc0e1846",
         "games": 87
       },
       {
@@ -265,6 +260,11 @@
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261229&groups=50&limit=1000",
         "sha256": "3a141c4055cbfb8460d8d80de248d5ba51a4af5e87da70702c3e68386d38f2ee",
         "games": 78
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261230&groups=50&limit=1000",
+        "sha256": "46517cce1d509084d5213c6b87442bfe3c2e8e0ed91401eee7765888f3a6300a",
+        "games": 50
       }
     ],
     "identity_conflicts": []
@@ -227553,7 +227553,7 @@
         "created_at_utc": "2026-12-21T21:37:35.976325+00:00",
         "home_win_prob": 0.9199119233564862,
         "predicted_winner": "Wake Forest Demon Deacons",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "e9c3a0d36b858cde89184835044ed11c54ef5884a0a9371a6541de531ff483ae",
         "features": {
@@ -227568,7 +227568,16 @@
           "pace_diff": 2.00711019974176,
           "rest_diff": 0.0,
           "experience_diff": 0.1541506798272585
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 94,
+        "away_score": 76,
+        "actual_winner": "Wake Forest Demon Deacons",
+        "correct": 1,
+        "brier": 0.006414100020457341,
+        "log_loss": 0.08347734900406505,
+        "verified_start_time_utc": "2026-12-22T21:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401909736",
@@ -227586,7 +227595,7 @@
         "created_at_utc": "2026-12-21T21:37:35.976325+00:00",
         "home_win_prob": 0.955299072589867,
         "predicted_winner": "Wake Forest Demon Deacons",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "e9c3a0d36b858cde89184835044ed11c54ef5884a0a9371a6541de531ff483ae",
         "features": {
@@ -227607,7 +227616,16 @@
           "transfer_share_diff": 0.5632449058054594,
           "prior_minutes_experience_diff": -1.0525685344092635,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 94,
+        "away_score": 76,
+        "actual_winner": "Wake Forest Demon Deacons",
+        "correct": 1,
+        "brier": 0.0019981729113259785,
+        "log_loss": 0.045730822511767535,
+        "verified_start_time_utc": "2026-12-22T21:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -227640,7 +227658,7 @@
         "created_at_utc": "2026-12-21T21:37:35.976325+00:00",
         "home_win_prob": 0.38265822899909807,
         "predicted_winner": "Stony Brook Seawolves",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "e9c3a0d36b858cde89184835044ed11c54ef5884a0a9371a6541de531ff483ae",
         "features": {
@@ -227655,7 +227673,16 @@
           "pace_diff": 3.1131710526315715,
           "rest_diff": 10.0,
           "experience_diff": 0.08701137698962969
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 78,
+        "away_score": 71,
+        "actual_winner": "Brown Bears",
+        "correct": 0,
+        "brier": 0.38111086222253004,
+        "log_loss": 0.9606130406677571,
+        "verified_start_time_utc": "2026-12-22T21:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911317",
@@ -227673,7 +227700,7 @@
         "created_at_utc": "2026-12-21T21:37:35.976325+00:00",
         "home_win_prob": 0.3034568385980236,
         "predicted_winner": "Stony Brook Seawolves",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "e9c3a0d36b858cde89184835044ed11c54ef5884a0a9371a6541de531ff483ae",
         "features": {
@@ -227694,7 +227721,16 @@
           "transfer_share_diff": -0.4785,
           "prior_minutes_experience_diff": -1.2194459527864563,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 78,
+        "away_score": 71,
+        "actual_winner": "Brown Bears",
+        "correct": 0,
+        "brier": 0.4851723756958597,
+        "log_loss": 1.1925158907933133,
+        "verified_start_time_utc": "2026-12-22T21:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -228357,7 +228393,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.6012788296556004,
         "predicted_winner": "Long Beach State Beach",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228372,7 +228408,16 @@
           "pace_diff": -2.812960526315777,
           "rest_diff": 9.0,
           "experience_diff": -0.08004270767353638
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 75,
+        "away_score": 83,
+        "actual_winner": "Portland Pilots",
+        "correct": 0,
+        "brier": 0.36153623099200854,
+        "log_loss": 0.9194929275736001,
+        "verified_start_time_utc": "2026-12-22T22:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401917587",
@@ -228390,7 +228435,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5538124746170235,
         "predicted_winner": "Long Beach State Beach",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228411,7 +228456,16 @@
           "transfer_share_diff": -0.1181218821564119,
           "prior_minutes_experience_diff": -2.227555246161761,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 75,
+        "away_score": 83,
+        "actual_winner": "Portland Pilots",
+        "correct": 0,
+        "brier": 0.30670825704143134,
+        "log_loss": 0.8070159548308723,
+        "verified_start_time_utc": "2026-12-22T22:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -228444,7 +228498,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9511467831484162,
         "predicted_winner": "Florida State Seminoles",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228459,7 +228513,16 @@
           "pace_diff": 1.5978317310872399,
           "rest_diff": 0.0,
           "experience_diff": 0.1541506798272585
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 76,
+        "away_score": 73,
+        "actual_winner": "Florida State Seminoles",
+        "correct": 1,
+        "brier": 0.002386636796747875,
+        "log_loss": 0.05008688223918859,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401909704",
@@ -228477,7 +228540,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9569334202814084,
         "predicted_winner": "Florida State Seminoles",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228498,7 +228561,16 @@
           "transfer_share_diff": -0.296993006993007,
           "prior_minutes_experience_diff": -1.7434335794429296,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 76,
+        "away_score": 73,
+        "actual_winner": "Florida State Seminoles",
+        "correct": 1,
+        "brier": 0.0018547302886578075,
+        "log_loss": 0.044021461233171605,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -228531,7 +228603,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9653817735033744,
         "predicted_winner": "Kansas Jayhawks",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228546,7 +228618,16 @@
           "pace_diff": 1.516656698564617,
           "rest_diff": 0.0,
           "experience_diff": 0.08004270767353638
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 91,
+        "away_score": 61,
+        "actual_winner": "Kansas Jayhawks",
+        "correct": 1,
+        "brier": 0.001198421605771671,
+        "log_loss": 0.035231635669441944,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401909794",
@@ -228564,7 +228645,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9900868937961332,
         "predicted_winner": "Kansas Jayhawks",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228585,7 +228666,16 @@
           "transfer_share_diff": -0.1605545381736772,
           "prior_minutes_experience_diff": 0.9482911376612448,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 91,
+        "away_score": 61,
+        "actual_winner": "Kansas Jayhawks",
+        "correct": 1,
+        "brier": 9.826967460914168e-05,
+        "log_loss": 0.009962568193949462,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -228618,7 +228708,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.8670151841451779,
         "predicted_winner": "Rhode Island Rams",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228633,7 +228723,16 @@
           "pace_diff": -1.022847222222211,
           "rest_diff": 0.0,
           "experience_diff": 0.08701137698962969
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 67,
+        "away_score": 59,
+        "actual_winner": "Rhode Island Rams",
+        "correct": 1,
+        "brier": 0.01768496124794095,
+        "log_loss": 0.14269878892337584,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911062",
@@ -228651,7 +228750,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.8282605587959289,
         "predicted_winner": "Rhode Island Rams",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228672,7 +228771,16 @@
           "transfer_share_diff": -0.4159090909090909,
           "prior_minutes_experience_diff": -1.070069669092116,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 67,
+        "away_score": 59,
+        "actual_winner": "Rhode Island Rams",
+        "correct": 1,
+        "brier": 0.02949443566508661,
+        "log_loss": 0.18842748956352515,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -228705,7 +228813,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.7286578043548597,
         "predicted_winner": "Wofford Terriers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228720,7 +228828,16 @@
           "pace_diff": 1.5215633785274463,
           "rest_diff": 0.0,
           "experience_diff": 0.18232155679395445
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 72,
+        "away_score": 84,
+        "actual_winner": "Western Carolina Catamounts",
+        "correct": 0,
+        "brier": 0.530942195847245,
+        "log_loss": 1.304374540098274,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911833",
@@ -228738,7 +228855,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5903658212442704,
         "predicted_winner": "Wofford Terriers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228759,7 +228876,16 @@
           "transfer_share_diff": -0.48061007622797713,
           "prior_minutes_experience_diff": -2.2100760862125277,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 72,
+        "away_score": 84,
+        "actual_winner": "Western Carolina Catamounts",
+        "correct": 0,
+        "brier": 0.34853180289342184,
+        "log_loss": 0.8924907645102594,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -228792,7 +228918,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.752464398952686,
         "predicted_winner": "Pennsylvania Quakers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228807,7 +228933,16 @@
           "pace_diff": 4.758753132832069,
           "rest_diff": -6.0,
           "experience_diff": -0.08004270767353638
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 57,
+        "actual_winner": "Pennsylvania Quakers",
+        "correct": 1,
+        "brier": 0.06127387378585499,
+        "log_loss": 0.2844015938401558,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401912219",
@@ -228825,7 +228960,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.7387259496355053,
         "predicted_winner": "Pennsylvania Quakers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228846,7 +228981,16 @@
           "transfer_share_diff": 0.04818181818181818,
           "prior_minutes_experience_diff": 0.015592824913617243,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 57,
+        "actual_winner": "Pennsylvania Quakers",
+        "correct": 1,
+        "brier": 0.06826412939386851,
+        "log_loss": 0.302828266276704,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -228879,7 +229023,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.33262385335198047,
         "predicted_winner": "Wyoming Cowboys",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228894,7 +229038,16 @@
           "pace_diff": 1.4588124039938606,
           "rest_diff": 0.0,
           "experience_diff": 0.07410797215372211
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 67,
+        "actual_winner": "Loyola Marymount Lions",
+        "correct": 0,
+        "brier": 0.4453909211147588,
+        "log_loss": 1.100742996959732,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401917588",
@@ -228912,7 +229065,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.2932539129913419,
         "predicted_winner": "Wyoming Cowboys",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228933,7 +229086,16 @@
           "transfer_share_diff": 0.5935782312925171,
           "prior_minutes_experience_diff": 0.6412744293590835,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 67,
+        "actual_winner": "Loyola Marymount Lions",
+        "correct": 0,
+        "brier": 0.4994900315020498,
+        "log_loss": 1.2267164480035886,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -228966,7 +229128,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9247256267260715,
         "predicted_winner": "California Golden Bears",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -228981,7 +229143,16 @@
           "pace_diff": -1.1429733102918647,
           "rest_diff": -1.0,
           "experience_diff": -0.07410797215372211
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 57,
+        "actual_winner": "California Golden Bears",
+        "correct": 1,
+        "brier": 0.00566623127178272,
+        "log_loss": 0.07825820522565106,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401918063",
@@ -228999,7 +229170,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9384619213091792,
         "predicted_winner": "California Golden Bears",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229020,7 +229191,16 @@
           "transfer_share_diff": 0.11448809523809522,
           "prior_minutes_experience_diff": 0.698462107546808,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 57,
+        "actual_winner": "California Golden Bears",
+        "correct": 1,
+        "brier": 0.003786935128957658,
+        "log_loss": 0.06351299777000505,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229053,7 +229233,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9456457632933303,
         "predicted_winner": "San Diego State Aztecs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229068,7 +229248,16 @@
           "pace_diff": 0.03439250700277796,
           "rest_diff": -3.0,
           "experience_diff": -0.1541506798272585
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 86,
+        "away_score": 49,
+        "actual_winner": "San Diego State Aztecs",
+        "correct": 1,
+        "brier": 0.0029543830479646822,
+        "log_loss": 0.055887237463567926,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401919814",
@@ -229086,7 +229275,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9779847140263126,
         "predicted_winner": "San Diego State Aztecs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229107,7 +229296,16 @@
           "transfer_share_diff": -0.20181002853648589,
           "prior_minutes_experience_diff": 1.0604423511587289,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 86,
+        "away_score": 49,
+        "actual_winner": "San Diego State Aztecs",
+        "correct": 1,
+        "brier": 0.0004846728165032374,
+        "log_loss": 0.022261238899413,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229140,7 +229338,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.8602224871559915,
         "predicted_winner": "Charlotte 49ers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229155,7 +229353,16 @@
           "pace_diff": -2.456317163228917,
           "rest_diff": 0.0,
           "experience_diff": 0.26236426446749084
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 89,
+        "away_score": 70,
+        "actual_winner": "Charlotte 49ers",
+        "correct": 1,
+        "brier": 0.01953775309685697,
+        "log_loss": 0.15056421719787022,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921164",
@@ -229173,7 +229380,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9196103297542133,
         "predicted_winner": "Charlotte 49ers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229194,7 +229401,16 @@
           "transfer_share_diff": 0.5882388495206337,
           "prior_minutes_experience_diff": 3.006185495702216,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 89,
+        "away_score": 70,
+        "actual_winner": "Charlotte 49ers",
+        "correct": 1,
+        "brier": 0.006462499082226322,
+        "log_loss": 0.08380525327862894,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229227,7 +229443,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9690716988221465,
         "predicted_winner": "LSU Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229242,7 +229458,16 @@
           "pace_diff": 7.085614478114493,
           "rest_diff": 0.0,
           "experience_diff": 0.16705408466316607
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 83,
+        "away_score": 66,
+        "actual_winner": "LSU Tigers",
+        "correct": 1,
+        "brier": 0.0009565598137480142,
+        "log_loss": 0.031416677236173224,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921813",
@@ -229260,7 +229485,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9873622567432624,
         "predicted_winner": "LSU Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229281,7 +229506,16 @@
           "transfer_share_diff": 0.4231037255427499,
           "prior_minutes_experience_diff": 0.3385294532051435,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 83,
+        "away_score": 66,
+        "actual_winner": "LSU Tigers",
+        "correct": 1,
+        "brier": 0.00015971255462321693,
+        "log_loss": 0.012718278778320375,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229314,7 +229548,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9826104777779563,
         "predicted_winner": "Michigan State Spartans",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229329,7 +229563,16 @@
           "pace_diff": -1.6527073732718804,
           "rest_diff": -2.0,
           "experience_diff": -0.07410797215372211
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 100,
+        "away_score": 57,
+        "actual_winner": "Michigan State Spartans",
+        "correct": 1,
+        "brier": 0.0003023954831109519,
+        "log_loss": 0.017542495984722566,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401925759",
@@ -229347,7 +229590,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9861174374990883,
         "predicted_winner": "Michigan State Spartans",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229368,7 +229611,16 @@
           "transfer_share_diff": -0.27221428571428574,
           "prior_minutes_experience_diff": 0.7834651741635601,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 100,
+        "away_score": 57,
+        "actual_winner": "Michigan State Spartans",
+        "correct": 1,
+        "brier": 0.0001927255415917194,
+        "log_loss": 0.013979826503285853,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229401,7 +229653,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.8569559323970055,
         "predicted_winner": "Drexel Dragons",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229416,7 +229668,16 @@
           "pace_diff": -2.0123660714285876,
           "rest_diff": -3.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 77,
+        "away_score": 73,
+        "actual_winner": "Drexel Dragons",
+        "correct": 1,
+        "brier": 0.020461605276410055,
+        "log_loss": 0.15436878248007307,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401925903",
@@ -229434,7 +229695,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.8542802410979499,
         "predicted_winner": "Drexel Dragons",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229455,7 +229716,16 @@
           "transfer_share_diff": -0.026666666666666672,
           "prior_minutes_experience_diff": 0.4733962785883461,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 77,
+        "away_score": 73,
+        "actual_winner": "Drexel Dragons",
+        "correct": 1,
+        "brier": 0.02123424813447162,
+        "log_loss": 0.15749598785482646,
+        "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229488,7 +229758,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.7190108050034496,
         "predicted_winner": "Villanova Wildcats",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229503,7 +229773,16 @@
           "pace_diff": -3.5704971590909054,
           "rest_diff": -1.0,
           "experience_diff": -0.07410797215372211
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 64,
+        "actual_winner": "Villanova Wildcats",
+        "correct": 1,
+        "brier": 0.07895492770480943,
+        "log_loss": 0.3298788935527975,
+        "verified_start_time_utc": "2026-12-22T23:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920575",
@@ -229521,7 +229800,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.6536257998741323,
         "predicted_winner": "Villanova Wildcats",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229542,7 +229821,16 @@
           "transfer_share_diff": -0.1555238095238095,
           "prior_minutes_experience_diff": -0.4306250861268728,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 64,
+        "actual_winner": "Villanova Wildcats",
+        "correct": 1,
+        "brier": 0.11997508651283467,
+        "log_loss": 0.42522026272376723,
+        "verified_start_time_utc": "2026-12-22T23:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229575,7 +229863,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9511832294959068,
         "predicted_winner": "Boston College Eagles",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229590,7 +229878,16 @@
           "pace_diff": -3.6437147977470516,
           "rest_diff": -1.0,
           "experience_diff": 0.24116205681688818
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 57,
+        "away_score": 55,
+        "actual_winner": "Boston College Eagles",
+        "correct": 1,
+        "brier": 0.0023830770824493004,
+        "log_loss": 0.050048564652594385,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401909561",
@@ -229608,7 +229905,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9763254412530642,
         "predicted_winner": "Boston College Eagles",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229629,7 +229926,16 @@
           "transfer_share_diff": 0.2851296672688949,
           "prior_minutes_experience_diff": 1.3386670771079956,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 57,
+        "away_score": 55,
+        "actual_winner": "Boston College Eagles",
+        "correct": 1,
+        "brier": 0.0005604847318621145,
+        "log_loss": 0.023959304242281116,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229662,7 +229968,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9674430376345047,
         "predicted_winner": "Arkansas Razorbacks",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229677,7 +229983,16 @@
           "pace_diff": 0.9226807245886874,
           "rest_diff": -7.0,
           "experience_diff": 0.16705408466316607
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 88,
+        "away_score": 57,
+        "actual_winner": "Arkansas Razorbacks",
+        "correct": 1,
+        "brier": 0.001059955798468279,
+        "log_loss": 0.033098731641419216,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911063",
@@ -229695,7 +230010,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.980860980647937,
         "predicted_winner": "Arkansas Razorbacks",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229716,7 +230031,16 @@
           "transfer_share_diff": 0.09048002496878901,
           "prior_minutes_experience_diff": -1.8378819329306926,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 88,
+        "away_score": 57,
+        "actual_winner": "Arkansas Razorbacks",
+        "correct": 1,
+        "brier": 0.00036630206175864084,
+        "log_loss": 0.019324541336590877,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229749,7 +230073,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.6912800426447296,
         "predicted_winner": "Miami (OH) RedHawks",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229764,7 +230088,16 @@
           "pace_diff": 2.367401441822949,
           "rest_diff": 0.0,
           "experience_diff": -0.08701137698962969
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 70,
+        "away_score": 61,
+        "actual_winner": "Miami (OH) RedHawks",
+        "correct": 1,
+        "brier": 0.09530801206943995,
+        "log_loss": 0.36921026575947763,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911064",
@@ -229782,7 +230115,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5996849201761238,
         "predicted_winner": "Miami (OH) RedHawks",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229803,7 +230136,16 @@
           "transfer_share_diff": -0.14101079136690645,
           "prior_minutes_experience_diff": 1.5090195899780738,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 70,
+        "away_score": 61,
+        "actual_winner": "Miami (OH) RedHawks",
+        "correct": 1,
+        "brier": 0.16025216313439633,
+        "log_loss": 0.511350894736429,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229836,7 +230178,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5683438370408456,
         "predicted_winner": "East Tennessee State Buccaneers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229851,7 +230193,16 @@
           "pace_diff": -2.524843484719881,
           "rest_diff": 0.0,
           "experience_diff": 0.08004270767353638
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 86,
+        "away_score": 84,
+        "actual_winner": "East Tennessee State Buccaneers",
+        "correct": 1,
+        "brier": 0.1863270430206201,
+        "log_loss": 0.5650286965066165,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911830",
@@ -229869,7 +230220,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5424718123461063,
         "predicted_winner": "East Tennessee State Buccaneers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229890,7 +230241,16 @@
           "transfer_share_diff": 0.29595973782771534,
           "prior_minutes_experience_diff": -0.011262240984478922,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 86,
+        "away_score": 84,
+        "actual_winner": "East Tennessee State Buccaneers",
+        "correct": 1,
+        "brier": 0.20933204249785656,
+        "log_loss": 0.6116191537264487,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -229923,7 +230283,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.6494972399928006,
         "predicted_winner": "Chattanooga Mocs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229938,7 +230298,16 @@
           "pace_diff": -1.5586922470137523,
           "rest_diff": 0.0,
           "experience_diff": 0.09531017980432477
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 74,
+        "away_score": 78,
+        "actual_winner": "Samford Bulldogs",
+        "correct": 0,
+        "brier": 0.42184666475826565,
+        "log_loss": 1.0483866980529057,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911832",
@@ -229956,7 +230325,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5663162326978121,
         "predicted_winner": "Chattanooga Mocs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -229977,7 +230346,16 @@
           "transfer_share_diff": -0.332818725772249,
           "prior_minutes_experience_diff": -3.9614208077135995,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 74,
+        "away_score": 78,
+        "actual_winner": "Samford Bulldogs",
+        "correct": 0,
+        "brier": 0.32071407541704244,
+        "log_loss": 0.8354396572429645,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230010,7 +230388,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9803062625429025,
         "predicted_winner": "Indiana Hoosiers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230025,7 +230403,16 @@
           "pace_diff": 0.9562389270590188,
           "rest_diff": 2.0,
           "experience_diff": 0.1541506798272585
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 92,
+        "away_score": 61,
+        "actual_winner": "Indiana Hoosiers",
+        "correct": 1,
+        "brier": 0.00038784329502908354,
+        "log_loss": 0.019890243340592646,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401916295",
@@ -230043,7 +230430,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9933882143265432,
         "predicted_winner": "Indiana Hoosiers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230064,7 +230451,16 @@
           "transfer_share_diff": 0.4243647363872083,
           "prior_minutes_experience_diff": 2.1195037571722626,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 92,
+        "away_score": 61,
+        "actual_winner": "Indiana Hoosiers",
+        "correct": 1,
+        "brier": 4.371570979172821e-05,
+        "log_loss": 0.006633740354960803,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230097,7 +230493,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.3477056972193344,
         "predicted_winner": "Saint Joseph's Hawks",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230112,7 +230508,16 @@
           "pace_diff": -1.962910552591154,
           "rest_diff": 0.0,
           "experience_diff": 0.1541506798272585
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 55,
+        "away_score": 66,
+        "actual_winner": "Saint Joseph's Hawks",
+        "correct": 1,
+        "brier": 0.12089925187878346,
+        "log_loss": 0.42725943426595897,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401917179",
@@ -230130,7 +230535,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5803408847028291,
         "predicted_winner": "Penn State Nittany Lions",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230151,7 +230556,16 @@
           "transfer_share_diff": 0.15146896828791,
           "prior_minutes_experience_diff": -0.03056411248833868,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 55,
+        "away_score": 66,
+        "actual_winner": "Saint Joseph's Hawks",
+        "correct": 0,
+        "brier": 0.33679554245766236,
+        "log_loss": 0.8683125274997087,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230184,7 +230598,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.3623293597110767,
         "predicted_winner": "South Florida Bulls",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230199,7 +230613,16 @@
           "pace_diff": -1.9039746543778762,
           "rest_diff": 0.0,
           "experience_diff": -0.24116205681688818
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 81,
+        "away_score": 86,
+        "actual_winner": "South Florida Bulls",
+        "correct": 1,
+        "brier": 0.13128256490863882,
+        "log_loss": 0.44993336672560935,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401919000",
@@ -230217,7 +230640,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.27735795022385507,
         "predicted_winner": "South Florida Bulls",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230238,7 +230661,16 @@
           "transfer_share_diff": -0.1664523809523809,
           "prior_minutes_experience_diff": -0.30389985705642175,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 81,
+        "away_score": 86,
+        "actual_winner": "South Florida Bulls",
+        "correct": 1,
+        "brier": 0.07692743255237847,
+        "log_loss": 0.3248412696337989,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230271,7 +230703,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9683760927129988,
         "predicted_winner": "George Mason Patriots",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230286,7 +230718,16 @@
           "pace_diff": -0.8076459955506152,
           "rest_diff": 1.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 77,
+        "away_score": 63,
+        "actual_winner": "George Mason Patriots",
+        "correct": 1,
+        "brier": 0.0010000715120968445,
+        "log_loss": 0.03213474163210238,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920082",
@@ -230304,7 +230745,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9716911044742919,
         "predicted_winner": "George Mason Patriots",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230325,7 +230766,16 @@
           "transfer_share_diff": 0.23313964386129332,
           "prior_minutes_experience_diff": 2.1015086957450326,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 77,
+        "away_score": 63,
+        "actual_winner": "George Mason Patriots",
+        "correct": 1,
+        "brier": 0.0008013935658854586,
+        "log_loss": 0.028717318779561372,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230358,7 +230808,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9818328264181388,
         "predicted_winner": "VCU Rams",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230373,7 +230823,16 @@
           "pace_diff": -2.7593172371287693,
           "rest_diff": 0.0,
           "experience_diff": 0.08004270767353638
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 100,
+        "away_score": 71,
+        "actual_winner": "VCU Rams",
+        "correct": 1,
+        "brier": 0.00033004619595347373,
+        "log_loss": 0.018334222983183386,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920208",
@@ -230391,7 +230850,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9937137158293134,
         "predicted_winner": "VCU Rams",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230412,7 +230871,16 @@
           "transfer_share_diff": 0.049396927310249916,
           "prior_minutes_experience_diff": 3.094328112432852,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 100,
+        "away_score": 71,
+        "actual_winner": "VCU Rams",
+        "correct": 1,
+        "brier": 3.9517368674624305e-05,
+        "log_loss": 0.006306126053206227,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230445,7 +230913,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.6608277696084822,
         "predicted_winner": "Georgia Tech Yellow Jackets",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230460,7 +230928,16 @@
           "pace_diff": 2.1188277980825347,
           "rest_diff": 0.0,
           "experience_diff": 0.07410797215372211
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 84,
+        "away_score": 74,
+        "actual_winner": "Georgia Tech Yellow Jackets",
+        "correct": 1,
+        "brier": 0.11503780186875681,
+        "log_loss": 0.41426203343245044,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920314",
@@ -230478,7 +230955,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.84180167740842,
         "predicted_winner": "Georgia Tech Yellow Jackets",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230499,7 +230976,16 @@
           "transfer_share_diff": 0.04146708961141954,
           "prior_minutes_experience_diff": -0.8288248409723087,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 84,
+        "away_score": 74,
+        "actual_winner": "Georgia Tech Yellow Jackets",
+        "correct": 1,
+        "brier": 0.025026709270789597,
+        "log_loss": 0.17221083000281956,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230532,7 +231018,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5641435396681317,
         "predicted_winner": "Radford Highlanders",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230547,7 +231033,16 @@
           "pace_diff": 1.6620130066545897,
           "rest_diff": -2.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 77,
+        "away_score": 73,
+        "actual_winner": "Radford Highlanders",
+        "correct": 1,
+        "brier": 0.1899708540130255,
+        "log_loss": 0.5724465569067818,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921147",
@@ -230565,7 +231060,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.4960551267421257,
         "predicted_winner": "Elon Phoenix",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230586,7 +231081,16 @@
           "transfer_share_diff": 0.09573033707865164,
           "prior_minutes_experience_diff": -0.39483491038389573,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 77,
+        "away_score": 73,
+        "actual_winner": "Radford Highlanders",
+        "correct": 0,
+        "brier": 0.25396043528289497,
+        "log_loss": 0.7010682158078401,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230619,7 +231123,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.9345250502811691,
         "predicted_winner": "Cincinnati Bearcats",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230634,7 +231138,16 @@
           "pace_diff": 3.006628787878782,
           "rest_diff": 0.0,
           "experience_diff": 0.16705408466316607
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 55,
+        "actual_winner": "Cincinnati Bearcats",
+        "correct": 1,
+        "brier": 0.00428696904068344,
+        "log_loss": 0.06771684636642841,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921751",
@@ -230652,7 +231165,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.982049473077188,
         "predicted_winner": "Cincinnati Bearcats",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230673,7 +231186,16 @@
           "transfer_share_diff": 0.7859166666666666,
           "prior_minutes_experience_diff": 3.0229893590810857,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 55,
+        "actual_winner": "Cincinnati Bearcats",
+        "correct": 1,
+        "brier": 0.000322221416806597,
+        "log_loss": 0.01811359198102639,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230706,7 +231228,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5456577073902957,
         "predicted_winner": "Drake Bulldogs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230721,7 +231243,16 @@
           "pace_diff": -2.696649246604423,
           "rest_diff": 0.0,
           "experience_diff": 0.08004270767353638
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 79,
+        "away_score": 70,
+        "actual_winner": "Drake Bulldogs",
+        "correct": 1,
+        "brier": 0.20642691885384212,
+        "log_loss": 0.6057634093687686,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401922519",
@@ -230739,7 +231270,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.6270506361519019,
         "predicted_winner": "Drake Bulldogs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230760,7 +231291,16 @@
           "transfer_share_diff": 0.415,
           "prior_minutes_experience_diff": 2.0353338242325716,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 79,
+        "away_score": 70,
+        "actual_winner": "Drake Bulldogs",
+        "correct": 1,
+        "brier": 0.13909122799470103,
+        "log_loss": 0.46672798219716044,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230793,7 +231333,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5620462435321015,
         "predicted_winner": "Princeton Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230808,7 +231348,16 @@
           "pace_diff": -0.858230505699737,
           "rest_diff": 7.0,
           "experience_diff": -0.08004270767353638
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 67,
+        "away_score": 78,
+        "actual_winner": "Temple Owls",
+        "correct": 0,
+        "brier": 0.3158959798685464,
+        "log_loss": 0.8256419530199435,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401924740",
@@ -230826,7 +231375,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.5048916496464874,
         "predicted_winner": "Princeton Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230847,7 +231396,16 @@
           "transfer_share_diff": -0.36291666666666667,
           "prior_minutes_experience_diff": 0.4527960513215268,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 67,
+        "away_score": 78,
+        "actual_winner": "Temple Owls",
+        "correct": 0,
+        "brier": 0.2549155778827513,
+        "log_loss": 0.7029786507632247,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230880,7 +231438,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.3566982308823076,
         "predicted_winner": "UC Santa Barbara Gauchos",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230895,7 +231453,16 @@
           "pace_diff": 2.3377201929158815,
           "rest_diff": 0.0,
           "experience_diff": 0.26236426446749084
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 68,
+        "away_score": 56,
+        "actual_winner": "Fresno State Bulldogs",
+        "correct": 0,
+        "brier": 0.4138371661499527,
+        "log_loss": 1.0308651463091318,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401928355",
@@ -230913,7 +231480,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.35923429801547113,
         "predicted_winner": "UC Santa Barbara Gauchos",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230934,7 +231501,16 @@
           "transfer_share_diff": 0.3302345518415157,
           "prior_minutes_experience_diff": -2.315912955067453,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 68,
+        "away_score": 56,
+        "actual_winner": "Fresno State Bulldogs",
+        "correct": 0,
+        "brier": 0.41058068483972604,
+        "log_loss": 1.0237804626595721,
+        "verified_start_time_utc": "2026-12-23T00:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -230967,7 +231543,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.685422424735152,
         "predicted_winner": "San Jos\u00e9 State Spartans",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -230982,7 +231558,16 @@
           "pace_diff": -1.8687775735293997,
           "rest_diff": -3.0,
           "experience_diff": 0.26236426446749084
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 83,
+        "away_score": 67,
+        "actual_winner": "San Jos\u00e9 State Spartans",
+        "correct": 1,
+        "brier": 0.0989590508595111,
+        "log_loss": 0.37771995234245037,
+        "verified_start_time_utc": "2026-12-23T00:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911478",
@@ -231000,7 +231585,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.683820764239508,
         "predicted_winner": "San Jos\u00e9 State Spartans",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -231021,7 +231606,16 @@
           "transfer_share_diff": 0.35002272305930515,
           "prior_minutes_experience_diff": -0.7779747247111555,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 83,
+        "away_score": 67,
+        "actual_winner": "San Jos\u00e9 State Spartans",
+        "correct": 1,
+        "brier": 0.09996930912608878,
+        "log_loss": 0.38005943628373434,
+        "verified_start_time_utc": "2026-12-23T00:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231054,7 +231648,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.7722262502816777,
         "predicted_winner": "Tennessee Tech Golden Eagles",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -231069,7 +231663,16 @@
           "pace_diff": 2.6936731915996717,
           "rest_diff": 0.0,
           "experience_diff": -0.08004270767353638
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 95,
+        "away_score": 86,
+        "actual_winner": "Tennessee Tech Golden Eagles",
+        "correct": 1,
+        "brier": 0.051880881060744934,
+        "log_loss": 0.2584777015810223,
+        "verified_start_time_utc": "2026-12-23T00:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911831",
@@ -231087,7 +231690,7 @@
         "created_at_utc": "2026-12-22T00:43:51.858426+00:00",
         "home_win_prob": 0.6935792406278418,
         "predicted_winner": "Tennessee Tech Golden Eagles",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "b74b93a5072bc166b032f1feaf4001bc7ef7313953feee645d02a42df818e119",
         "features": {
@@ -231108,7 +231711,16 @@
           "transfer_share_diff": 0.190814254374917,
           "prior_minutes_experience_diff": 0.06843714303923676,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 95,
+        "away_score": 86,
+        "actual_winner": "Tennessee Tech Golden Eagles",
+        "correct": 1,
+        "brier": 0.09389368177421006,
+        "log_loss": 0.3658897838543679,
+        "verified_start_time_utc": "2026-12-23T00:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231141,7 +231753,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9708415705482799,
         "predicted_winner": "DePaul Blue Demons",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231156,7 +231768,16 @@
           "pace_diff": 1.1661770833333236,
           "rest_diff": -3.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 81,
+        "away_score": 44,
+        "actual_winner": "DePaul Blue Demons",
+        "correct": 1,
+        "brier": 0.0008502140080909376,
+        "log_loss": 0.029591985127361962,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401909511",
@@ -231174,7 +231795,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9926785100855111,
         "predicted_winner": "DePaul Blue Demons",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231195,7 +231816,16 @@
           "transfer_share_diff": -0.0552459044842426,
           "prior_minutes_experience_diff": 2.5380236675738588,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 81,
+        "away_score": 44,
+        "actual_winner": "DePaul Blue Demons",
+        "correct": 1,
+        "brier": 5.36042145679625e-05,
+        "log_loss": 0.007348423565264633,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231228,7 +231858,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9235847313413378,
         "predicted_winner": "Grand Canyon Lopes",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231243,7 +231873,16 @@
           "pace_diff": 3.6203333333333205,
           "rest_diff": -6.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 94,
+        "away_score": 54,
+        "actual_winner": "Grand Canyon Lopes",
+        "correct": 1,
+        "brier": 0.005839293284175524,
+        "log_loss": 0.07949273331737915,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911354",
@@ -231261,7 +231900,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9747032561386494,
         "predicted_winner": "Grand Canyon Lopes",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231282,7 +231921,16 @@
           "transfer_share_diff": 0.49083333333333334,
           "prior_minutes_experience_diff": 4.3664395330962265,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 94,
+        "away_score": 54,
+        "actual_winner": "Grand Canyon Lopes",
+        "correct": 1,
+        "brier": 0.0006399252499867799,
+        "log_loss": 0.02562220698727419,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231315,7 +231963,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.8411777529839065,
         "predicted_winner": "Memphis Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231330,7 +231978,16 @@
           "pace_diff": 3.7581167763157737,
           "rest_diff": 2.0,
           "experience_diff": 0.08004270767353638
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 102,
+        "away_score": 67,
+        "actual_winner": "Memphis Tigers",
+        "correct": 1,
+        "brier": 0.025224506147241015,
+        "log_loss": 0.17295228226519416,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401918990",
@@ -231348,7 +232005,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.954450562614144,
         "predicted_winner": "Memphis Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231369,7 +232026,16 @@
           "transfer_share_diff": 0.1204355380516623,
           "prior_minutes_experience_diff": 1.6016012993715565,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 102,
+        "away_score": 67,
+        "actual_winner": "Memphis Tigers",
+        "correct": 1,
+        "brier": 0.00207475124616802,
+        "log_loss": 0.04661943117115985,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231402,7 +232068,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9169826230766963,
         "predicted_winner": "TCU Horned Frogs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231417,7 +232083,16 @@
           "pace_diff": 5.435585016835034,
           "rest_diff": 0.0,
           "experience_diff": 0.16705408466316607
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 99,
+        "away_score": 79,
+        "actual_winner": "TCU Horned Frogs",
+        "correct": 1,
+        "brier": 0.006891884871225875,
+        "log_loss": 0.08666675665800587,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401919054",
@@ -231435,7 +232110,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9758010581860362,
         "predicted_winner": "TCU Horned Frogs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231456,7 +232131,16 @@
           "transfer_share_diff": -0.1683993083993084,
           "prior_minutes_experience_diff": 1.368033480155919,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 99,
+        "away_score": 79,
+        "actual_winner": "TCU Horned Frogs",
+        "correct": 1,
+        "brier": 0.0005855887849156036,
+        "log_loss": 0.024496547171764783,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231489,7 +232173,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9647030584965427,
         "predicted_winner": "Missouri Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231504,7 +232188,16 @@
           "pace_diff": 3.8043058755760484,
           "rest_diff": -2.0,
           "experience_diff": -0.06899287148695121
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 48,
+        "actual_winner": "Missouri Tigers",
+        "correct": 1,
+        "brier": 0.0012458740794984867,
+        "log_loss": 0.03593493639856544,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401919742",
@@ -231522,7 +232215,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9864765204751411,
         "predicted_winner": "Missouri Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231543,7 +232236,16 @@
           "transfer_share_diff": 0.0682920792079208,
           "prior_minutes_experience_diff": 1.5675941782460039,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 48,
+        "actual_winner": "Missouri Tigers",
+        "correct": 1,
+        "brier": 0.00018288449845927745,
+        "log_loss": 0.013615754638858276,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231576,7 +232278,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.6878626259112887,
         "predicted_winner": "Stanford Cardinal",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231591,7 +232293,16 @@
           "pace_diff": -0.690303030303042,
           "rest_diff": -3.0,
           "experience_diff": -0.06899287148695121
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 72,
+        "away_score": 59,
+        "actual_winner": "Stanford Cardinal",
+        "correct": 1,
+        "brier": 0.09742974030299613,
+        "log_loss": 0.3741661326263982,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920854",
@@ -231609,7 +232320,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.8523630376118163,
         "predicted_winner": "Stanford Cardinal",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231630,7 +232341,16 @@
           "transfer_share_diff": 0.07646017699115049,
           "prior_minutes_experience_diff": -0.7328111472303185,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 72,
+        "away_score": 59,
+        "actual_winner": "Stanford Cardinal",
+        "correct": 1,
+        "brier": 0.021796672663209966,
+        "log_loss": 0.1597427424245002,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231663,7 +232383,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9241712227191672,
         "predicted_winner": "Wisconsin Badgers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231678,7 +232398,16 @@
           "pace_diff": 0.7218000619788114,
           "rest_diff": -7.0,
           "experience_diff": 0.16705408466316607
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 40,
+        "actual_winner": "Wisconsin Badgers",
+        "correct": 1,
+        "brier": 0.005750003463906147,
+        "log_loss": 0.07885791853435933,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920898",
@@ -231696,7 +232425,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9769751128170427,
         "predicted_winner": "Wisconsin Badgers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231717,7 +232446,16 @@
           "transfer_share_diff": -0.029235735110370697,
           "prior_minutes_experience_diff": 1.250702483191088,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 40,
+        "actual_winner": "Wisconsin Badgers",
+        "correct": 1,
+        "brier": 0.0005301454297879092,
+        "log_loss": 0.02329410032721412,
+        "verified_start_time_utc": "2026-12-23T01:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231750,7 +232488,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.6869861976881094,
         "predicted_winner": "SMU Mustangs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231765,7 +232503,16 @@
           "pace_diff": 4.8974019077327995,
           "rest_diff": -1.0,
           "experience_diff": 0.07410797215372211
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 51,
+        "actual_winner": "SMU Mustangs",
+        "correct": 1,
+        "brier": 0.09797764043774732,
+        "log_loss": 0.37544107766305046,
+        "verified_start_time_utc": "2026-12-23T01:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401906813",
@@ -231783,7 +232530,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.6830960452460679,
         "predicted_winner": "SMU Mustangs",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231804,7 +232551,16 @@
           "transfer_share_diff": 0.09385220125786159,
           "prior_minutes_experience_diff": -0.9088302400973785,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 73,
+        "away_score": 51,
+        "actual_winner": "SMU Mustangs",
+        "correct": 1,
+        "brier": 0.10042811653868222,
+        "log_loss": 0.38111980668274653,
+        "verified_start_time_utc": "2026-12-23T01:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231837,7 +232593,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.6316033177822177,
         "predicted_winner": "Xavier Musketeers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231852,7 +232608,16 @@
           "pace_diff": 2.2348529942279924,
           "rest_diff": 1.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 65,
+        "actual_winner": "Xavier Musketeers",
+        "correct": 1,
+        "brier": 0.1357161154690697,
+        "log_loss": 0.45949374363436823,
+        "verified_start_time_utc": "2026-12-23T01:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920574",
@@ -231870,7 +232635,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.5540920208007944,
         "predicted_winner": "Xavier Musketeers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231891,7 +232656,16 @@
           "transfer_share_diff": 0.12955677655677655,
           "prior_minutes_experience_diff": 0.17115168150611737,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 65,
+        "actual_winner": "Xavier Musketeers",
+        "correct": 1,
+        "brier": 0.19883392591351914,
+        "log_loss": 0.590424503499841,
+        "verified_start_time_utc": "2026-12-23T01:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -231924,7 +232698,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9460846653013086,
         "predicted_winner": "Auburn Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231939,7 +232713,16 @@
           "pace_diff": -1.1293055555555611,
           "rest_diff": 1.0,
           "experience_diff": 0.16705408466316607
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 90,
+        "away_score": 59,
+        "actual_winner": "Auburn Tigers",
+        "correct": 1,
+        "brier": 0.002906863315671913,
+        "log_loss": 0.055423215730640955,
+        "verified_start_time_utc": "2026-12-23T01:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920804",
@@ -231957,7 +232740,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9834248030661562,
         "predicted_winner": "Auburn Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -231978,7 +232761,16 @@
           "transfer_share_diff": 0.5054166666666666,
           "prior_minutes_experience_diff": 0.18324050542429315,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 90,
+        "away_score": 59,
+        "actual_winner": "Auburn Tigers",
+        "correct": 1,
+        "brier": 0.0002747371533957047,
+        "log_loss": 0.016714102575201922,
+        "verified_start_time_utc": "2026-12-23T01:30:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -232011,7 +232803,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9484976137948508,
         "predicted_winner": "Saint Mary's Gaels",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232026,7 +232818,16 @@
           "pace_diff": 4.313620071684582,
           "rest_diff": 1.0,
           "experience_diff": 0.24116205681688818
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 87,
+        "away_score": 72,
+        "actual_winner": "Saint Mary's Gaels",
+        "correct": 1,
+        "brier": 0.002652495784824347,
+        "log_loss": 0.052876005377390574,
+        "verified_start_time_utc": "2026-12-23T02:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401917585",
@@ -232044,7 +232845,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9687151673581262,
         "predicted_winner": "Saint Mary's Gaels",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232065,7 +232866,16 @@
           "transfer_share_diff": 0.3730841121495327,
           "prior_minutes_experience_diff": -0.5341860899869522,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 87,
+        "away_score": 72,
+        "actual_winner": "Saint Mary's Gaels",
+        "correct": 1,
+        "brier": 0.00097874075343005,
+        "log_loss": 0.03178465523650526,
+        "verified_start_time_utc": "2026-12-23T02:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -232098,7 +232908,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.957328387677024,
         "predicted_winner": "BYU Cougars",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232113,7 +232923,16 @@
           "pace_diff": 4.156902574272493,
           "rest_diff": -8.0,
           "experience_diff": 0.1541506798272585
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 78,
+        "away_score": 49,
+        "actual_winner": "BYU Cougars",
+        "correct": 1,
+        "brier": 0.0018208664982423577,
+        "log_loss": 0.043608803571008194,
+        "verified_start_time_utc": "2026-12-23T02:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921745",
@@ -232131,7 +232950,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9808057358849711,
         "predicted_winner": "BYU Cougars",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232152,7 +232971,16 @@
           "transfer_share_diff": 0.04197435897435897,
           "prior_minutes_experience_diff": -0.24959270986451543,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 78,
+        "away_score": 49,
+        "actual_winner": "BYU Cougars",
+        "correct": 1,
+        "brier": 0.00036841977491748585,
+        "log_loss": 0.0193808656474587,
+        "verified_start_time_utc": "2026-12-23T02:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -232185,7 +233013,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.8834110035725864,
         "predicted_winner": "Utah Utes",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232200,7 +233028,16 @@
           "pace_diff": -2.821684027777792,
           "rest_diff": -7.0,
           "experience_diff": 0.16705408466316607
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 68,
+        "away_score": 58,
+        "actual_winner": "Utah Utes",
+        "correct": 1,
+        "brier": 0.013592994087951463,
+        "log_loss": 0.1239647239627299,
+        "verified_start_time_utc": "2026-12-23T02:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921762",
@@ -232218,7 +233055,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9227233450132217,
         "predicted_winner": "Utah Utes",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232239,7 +233076,16 @@
           "transfer_share_diff": 0.4971752577319588,
           "prior_minutes_experience_diff": 1.6944935822071079,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 68,
+        "away_score": 58,
+        "actual_winner": "Utah Utes",
+        "correct": 1,
+        "brier": 0.005971681405945563,
+        "log_loss": 0.08042582395555105,
+        "verified_start_time_utc": "2026-12-23T02:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -232272,7 +233118,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.8661066727692979,
         "predicted_winner": "Valparaiso Beacons",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232287,7 +233133,16 @@
           "pace_diff": 1.2851388888888948,
           "rest_diff": -3.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 82,
+        "away_score": 75,
+        "actual_winner": "Valparaiso Beacons",
+        "correct": 1,
+        "brier": 0.01792742307690788,
+        "log_loss": 0.14374719928814314,
+        "verified_start_time_utc": "2026-12-23T02:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401922520",
@@ -232305,7 +233160,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.8372029971848284,
         "predicted_winner": "Valparaiso Beacons",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232326,7 +233181,16 @@
           "transfer_share_diff": -0.12954335861966385,
           "prior_minutes_experience_diff": 1.4689669621688712,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 82,
+        "away_score": 75,
+        "actual_winner": "Valparaiso Beacons",
+        "correct": 1,
+        "brier": 0.026502864125602998,
+        "log_loss": 0.17768870840615547,
+        "verified_start_time_utc": "2026-12-23T02:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -232359,7 +233223,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.829135167908633,
         "predicted_winner": "Seattle U Redhawks",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232374,7 +233238,16 @@
           "pace_diff": -1.113821095076375,
           "rest_diff": -2.0,
           "experience_diff": 0.08004270767353638
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 85,
+        "away_score": 71,
+        "actual_winner": "Seattle U Redhawks",
+        "correct": 1,
+        "brier": 0.029194790845611055,
+        "log_loss": 0.1873720877909784,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911529",
@@ -232392,7 +233265,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.8809712595442994,
         "predicted_winner": "Seattle U Redhawks",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232413,7 +233286,16 @@
           "transfer_share_diff": 0.0621180375287399,
           "prior_minutes_experience_diff": -0.530909679058504,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 85,
+        "away_score": 71,
+        "actual_winner": "Seattle U Redhawks",
+        "correct": 1,
+        "brier": 0.014167841054470526,
+        "log_loss": 0.12673027611576917,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -232446,7 +233328,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.24715439183358873,
         "predicted_winner": "Pacific Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232461,7 +233343,16 @@
           "pace_diff": 7.770779809907836,
           "rest_diff": 0.0,
           "experience_diff": -0.3677247801253172
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 75,
+        "away_score": 83,
+        "actual_winner": "Pacific Tigers",
+        "correct": 1,
+        "brier": 0.06108529340263111,
+        "log_loss": 0.28389510784049915,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401917586",
@@ -232479,7 +233370,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.29541749683417007,
         "predicted_winner": "Pacific Tigers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232500,7 +233391,16 @@
           "transfer_share_diff": -0.23944418386491562,
           "prior_minutes_experience_diff": 0.12876012354679656,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 75,
+        "away_score": 83,
+        "actual_winner": "Pacific Tigers",
+        "correct": 1,
+        "brier": 0.08727149743576688,
+        "log_loss": 0.35014984567706753,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -232533,7 +233433,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.8679062035322469,
         "predicted_winner": "UNLV Rebels",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232548,7 +233448,16 @@
           "pace_diff": -2.402106558349118,
           "rest_diff": -3.0,
           "experience_diff": 0.26236426446749084
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 92,
+        "away_score": 89,
+        "actual_winner": "UNLV Rebels",
+        "correct": 1,
+        "brier": 0.01744877106526418,
+        "log_loss": 0.14167163060745777,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920127",
@@ -232566,7 +233475,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.9060306221268271,
         "predicted_winner": "UNLV Rebels",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232587,7 +233496,16 @@
           "transfer_share_diff": 0.60625,
           "prior_minutes_experience_diff": -0.5525971669163257,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 92,
+        "away_score": 89,
+        "actual_winner": "UNLV Rebels",
+        "correct": 1,
+        "brier": 0.008830243977871164,
+        "log_loss": 0.09868217425335624,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -232620,7 +233538,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.6519185438605264,
         "predicted_winner": "Cal State Northridge Matadors",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232635,7 +233553,16 @@
           "pace_diff": 8.216168384509217,
           "rest_diff": 7.0,
           "experience_diff": -0.40546510810816416
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 90,
+        "away_score": 74,
+        "actual_winner": "Cal State Northridge Matadors",
+        "correct": 1,
+        "brier": 0.1211607001081763,
+        "log_loss": 0.42783565758948155,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920303",
@@ -232653,7 +233580,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.6506869866687122,
         "predicted_winner": "Cal State Northridge Matadors",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232674,7 +233601,16 @@
           "transfer_share_diff": 0.335751824676017,
           "prior_minutes_experience_diff": 1.663411755568943,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 90,
+        "away_score": 74,
+        "actual_winner": "Cal State Northridge Matadors",
+        "correct": 1,
+        "brier": 0.12201958128258447,
+        "log_loss": 0.4297265716534996,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -232707,7 +233643,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.3857679486267045,
         "predicted_winner": "Washington State Cougars",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232722,7 +233658,16 @@
           "pace_diff": 2.643401177675358,
           "rest_diff": 7.0,
           "experience_diff": -0.24116205681688818
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 59,
+        "away_score": 65,
+        "actual_winner": "Washington State Cougars",
+        "correct": 1,
+        "brier": 0.14881691018765572,
+        "log_loss": 0.48738248840126785,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920725",
@@ -232740,7 +233685,7 @@
         "created_at_utc": "2026-12-22T06:53:40.544562+00:00",
         "home_win_prob": 0.31115130473091285,
         "predicted_winner": "Washington State Cougars",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "7696aab49a27b1958bcb65269761e836f10aef986ce1831b616b5ff0a510f288",
         "features": {
@@ -232761,7 +233706,16 @@
           "transfer_share_diff": -0.6072299611344134,
           "prior_minutes_experience_diff": -0.6033483307267038,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 59,
+        "away_score": 65,
+        "actual_winner": "Washington State Cougars",
+        "correct": 1,
+        "brier": 0.09681513443574939,
+        "log_loss": 0.37273363256447456,
+        "verified_start_time_utc": "2026-12-23T03:00:00+00:00",
+        "settled_at_utc": "2026-12-23T05:20:23.041243+00:00"
       }
     },
     {
@@ -233456,6 +234410,267 @@
           "returning_share_diff": -0.38961538461538464,
           "transfer_share_diff": 0.175,
           "prior_minutes_experience_diff": -1.8514991890984605,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401911194",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-23T05:20:23.041243+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401911194",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401911194",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2168",
+        "away_team_id": "2545",
+        "home_team": "Dayton Flyers",
+        "away_team": "SE Louisiana Lions",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-24T00:00:00+00:00",
+        "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
+        "home_win_prob": 0.9140930672317298,
+        "predicted_winner": "Dayton Flyers",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
+        "features": {
+          "elo_diff": 114.97925630300665,
+          "home_advantage": 1.0,
+          "off_eff_diff": 11.993157019943084,
+          "def_eff_diff": -9.754207937421086,
+          "efg_diff": 0.07391266759230658,
+          "tov_rate_diff": -0.01023467759571356,
+          "orb_rate_diff": -0.021769459018853188,
+          "ft_rate_diff": 0.038664144378807164,
+          "pace_diff": 1.2743493761140883,
+          "rest_diff": 3.0,
+          "experience_diff": -0.06899287148695121
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911194",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401911194",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2168",
+        "away_team_id": "2545",
+        "home_team": "Dayton Flyers",
+        "away_team": "SE Louisiana Lions",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-24T00:00:00+00:00",
+        "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
+        "home_win_prob": 0.9303641392272258,
+        "predicted_winner": "Dayton Flyers",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
+        "features": {
+          "elo_diff": 114.97925630300665,
+          "home_advantage": 1.0,
+          "off_eff_diff": 11.993157019943084,
+          "def_eff_diff": -9.754207937421086,
+          "efg_diff": 0.07391266759230658,
+          "tov_rate_diff": -0.01023467759571356,
+          "orb_rate_diff": -0.021769459018853188,
+          "ft_rate_diff": 0.038664144378807164,
+          "pace_diff": 1.2743493761140883,
+          "rest_diff": 3.0,
+          "experience_diff": -0.06899287148695121,
+          "adjusted_off_diff": 13.421011178074679,
+          "adjusted_def_diff": -12.475944462617022,
+          "returning_share_diff": 0.09085714285714284,
+          "transfer_share_diff": -0.4045,
+          "prior_minutes_experience_diff": -1.666455520509695,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401920577",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-23T05:20:23.041243+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401920577",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401920577",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2550",
+        "away_team_id": "2599",
+        "home_team": "Seton Hall Pirates",
+        "away_team": "St. John's Red Storm",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-24T01:00:00+00:00",
+        "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
+        "home_win_prob": 0.45845177184580377,
+        "predicted_winner": "St. John's Red Storm",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
+        "features": {
+          "elo_diff": -75.63890449342193,
+          "home_advantage": 1.0,
+          "off_eff_diff": -9.789160188494535,
+          "def_eff_diff": -3.038071210415481,
+          "efg_diff": -0.025926424002579274,
+          "tov_rate_diff": 0.03186076549565828,
+          "orb_rate_diff": -0.03135746343348955,
+          "ft_rate_diff": 0.014040234264626417,
+          "pace_diff": -4.869542059247948,
+          "rest_diff": 1.0,
+          "experience_diff": 0.0
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920577",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401920577",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2550",
+        "away_team_id": "2599",
+        "home_team": "Seton Hall Pirates",
+        "away_team": "St. John's Red Storm",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-24T01:00:00+00:00",
+        "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
+        "home_win_prob": 0.3765759812315854,
+        "predicted_winner": "St. John's Red Storm",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
+        "features": {
+          "elo_diff": -75.63890449342193,
+          "home_advantage": 1.0,
+          "off_eff_diff": -9.789160188494535,
+          "def_eff_diff": -3.038071210415481,
+          "efg_diff": -0.025926424002579274,
+          "tov_rate_diff": 0.03186076549565828,
+          "orb_rate_diff": -0.03135746343348955,
+          "ft_rate_diff": 0.014040234264626417,
+          "pace_diff": -4.869542059247948,
+          "rest_diff": 1.0,
+          "experience_diff": 0.0,
+          "adjusted_off_diff": -13.287526747743073,
+          "adjusted_def_diff": -0.7562348013448315,
+          "returning_share_diff": -0.10331811263318116,
+          "transfer_share_diff": 0.2746581196581196,
+          "prior_minutes_experience_diff": 1.1491944841946395,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401921738",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-23T05:20:23.041243+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401921738",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401921738",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "9",
+        "away_team_id": "70",
+        "home_team": "Arizona State Sun Devils",
+        "away_team": "Idaho Vandals",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-24T01:00:00+00:00",
+        "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
+        "home_win_prob": 0.8709868377550598,
+        "predicted_winner": "Arizona State Sun Devils",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
+        "features": {
+          "elo_diff": 115.90486765789433,
+          "home_advantage": 1.0,
+          "off_eff_diff": 3.521233702304798,
+          "def_eff_diff": -7.471430970465093,
+          "efg_diff": -0.018774224486209357,
+          "tov_rate_diff": -0.0008935955007610685,
+          "orb_rate_diff": 0.07653902037478882,
+          "ft_rate_diff": 0.0009305819970591989,
+          "pace_diff": -0.5111296791443749,
+          "rest_diff": -9.0,
+          "experience_diff": 0.26236426446749084
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921738",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401921738",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "9",
+        "away_team_id": "70",
+        "home_team": "Arizona State Sun Devils",
+        "away_team": "Idaho Vandals",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-24T01:00:00+00:00",
+        "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
+        "home_win_prob": 0.9579770881698797,
+        "predicted_winner": "Arizona State Sun Devils",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
+        "features": {
+          "elo_diff": 115.90486765789433,
+          "home_advantage": 1.0,
+          "off_eff_diff": 3.521233702304798,
+          "def_eff_diff": -7.471430970465093,
+          "efg_diff": -0.018774224486209357,
+          "tov_rate_diff": -0.0008935955007610685,
+          "orb_rate_diff": 0.07653902037478882,
+          "ft_rate_diff": 0.0009305819970591989,
+          "pace_diff": -0.5111296791443749,
+          "rest_diff": -9.0,
+          "experience_diff": 0.26236426446749084,
+          "adjusted_off_diff": 9.315184664828479,
+          "adjusted_def_diff": -12.678425476306032,
+          "returning_share_diff": -0.3785686329326251,
+          "transfer_share_diff": 0.397489516354487,
+          "prior_minutes_experience_diff": 1.8039943038783148,
           "rotation_known_diff": 0.0
         }
       }
