@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3340,
-    "settled_games": 2177,
-    "pending_games": 1163,
-    "wins": 1565,
+    "settled_games": 2178,
+    "pending_games": 1162,
+    "wins": 1566,
     "losses": 612,
-    "accuracy": 0.7188791915480018,
-    "brier": 0.18322434363433196,
-    "log_loss": 0.5406241580550436
+    "accuracy": 0.71900826446281,
+    "brier": 0.1831414284115632,
+    "log_loss": 0.5404001325139365
   },
   "predictions": [
     {
@@ -95039,7 +95039,7 @@
       "created_at_utc": "2026-11-23T01:46:43.723734+00:00",
       "home_win_prob": 0.9486678614908851,
       "predicted_winner": "Florida State Seminoles",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "8882af4b4476d626341ede70d54c8dc3f0d5b13bf8d53c88a79bb544a98ee89f",
       "forecast_stage": "early_research_prior",
@@ -95055,7 +95055,18 @@
         "pace_diff": 0.06555601656408783,
         "rest_diff": 0.0,
         "experience_diff": 0.15415067982725827
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 76,
+      "away_score": 73,
+      "actual_winner": "Florida State Seminoles",
+      "correct": 1,
+      "brier": 0.002634988443918956,
+      "log_loss": 0.05269652952385101,
+      "verified_start_time_utc": "2026-12-22T23:00:00+00:00",
+      "settled_at_utc": "2026-12-23T01:27:00.076632+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261222&limit=1000&groups=50",
+      "result_source_event_sha256": "867fa37c574e9a19f82554902d77bdedda66618fab46f9d4efc1926d8fd3ce91"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401909794",
@@ -137392,5 +137403,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-23T01:21:58.559449+00:00"
+  "results_checked_at_utc": "2026-12-23T01:27:00.076632+00:00"
 }
