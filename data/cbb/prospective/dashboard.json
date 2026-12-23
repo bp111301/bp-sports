@@ -2,12 +2,12 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-12-23T19:59:30.007089+00:00",
+  "updated_at_utc": "2026-12-23T23:03:14.894274+00:00",
   "coverage": {
-    "source_games_in_horizon": 1264
+    "source_games_in_horizon": 1260
   },
   "excluded": {
-    "tipoff_time_unconfirmed": 34,
+    "tipoff_time_unconfirmed": 33,
     "division_or_conference_unknown": 76,
     "not_scheduled": 1
   },
@@ -23,9 +23,9 @@
   ],
   "capture_blocked_reason": null,
   "summary": {
-    "saved_games": 3382,
+    "saved_games": 3383,
     "settled_games": 2223,
-    "pending_games": 1159,
+    "pending_games": 1160,
     "wins": 1605,
     "losses": 618,
     "accuracy": 0.7219973009446694,
@@ -139027,11 +139027,45 @@
         "rest_diff": 0.0,
         "experience_diff": 0.06899287148695121
       }
+    },
+    {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401922521",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401922521",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "282",
+      "away_team_id": "2181",
+      "home_team": "Indiana State Sycamores",
+      "away_team": "Drake Bulldogs",
+      "neutral_site": false,
+      "start_time_utc": "2026-12-30T00:00:00+00:00",
+      "created_at_utc": "2026-12-23T23:03:14.894274+00:00",
+      "home_win_prob": 0.3676650647916074,
+      "predicted_winner": "Drake Bulldogs",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "e491f38efeb9c7cde3d14efeb0900aa25f35e93e7875edcf9f138006150d61eb",
+      "forecast_stage": "early_research_prior",
+      "features": {
+        "elo_diff": -117.05054813380889,
+        "home_advantage": 1.0,
+        "off_eff_diff": -7.377665253231882,
+        "def_eff_diff": 1.9567952775058757,
+        "efg_diff": -0.004003653787585826,
+        "tov_rate_diff": 0.024874269594795356,
+        "orb_rate_diff": -0.050191063625823984,
+        "ft_rate_diff": -0.026859495217998408,
+        "pace_diff": 1.7796190476190503,
+        "rest_diff": 1.0,
+        "experience_diff": -0.07410797215372211
+      }
     }
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "121a17bfd2706618e7bea8c955acf7b8b72f4a2541bf80bd662b8d730abb393a",
+    "sha256": "e491f38efeb9c7cde3d14efeb0900aa25f35e93e7875edcf9f138006150d61eb",
     "bytes": 844672,
     "archive_sha256": "e5b6f133163ce445ce56affca2c9316df23b65a738034ab12c5b2397e7dd82f1",
     "live_schedule_sources": [
@@ -139077,7 +139111,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261223&groups=50&limit=1000",
-        "sha256": "6bc61b1096652713a1be59b154ac33e2d21240e409afb42de0d65e6c337edcd7",
+        "sha256": "6df333a5feda3bca2e9a8d76ba2006b9b379582faa8d1a53d6b5dc11574447e2",
         "games": 10
       },
       {
@@ -139107,7 +139141,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261229&groups=50&limit=1000",
-        "sha256": "3a141c4055cbfb8460d8d80de248d5ba51a4af5e87da70702c3e68386d38f2ee",
+        "sha256": "6dadb3ae25bd2ffc1a2e9593ac1fc4de921d44484376224a1975894c7d6be34b",
         "games": 78
       },
       {
@@ -139323,6 +139357,5 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ],
-  "results_checked_at_utc": "2026-12-23T22:45:21.007845+00:00"
+  ]
 }
