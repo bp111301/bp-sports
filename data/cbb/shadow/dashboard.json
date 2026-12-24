@@ -1,58 +1,63 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-23T23:04:26.017415+00:00",
+  "updated_at_utc": "2026-12-24T05:06:49.079644+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 1150,
-  "within_capture_window": 3,
+  "eligible_future_games": 1161,
+  "within_capture_window": 0,
   "summary": {
     "saved_pairs": 2232,
-    "settled_pairs": 2224,
-    "pending_pairs": 8,
+    "settled_pairs": 2229,
+    "pending_pairs": 3,
     "control": {
-      "wins": 1657,
-      "losses": 567,
-      "accuracy": 0.7450539568345323,
-      "brier": 0.1665075105160552,
-      "log_loss": 0.494848104907834
+      "wins": 1661,
+      "losses": 568,
+      "accuracy": 0.7451772095109914,
+      "brier": 0.16646547322594057,
+      "log_loss": 0.49474159814719637
     },
     "challenger": {
-      "wins": 1663,
+      "wins": 1668,
       "losses": 561,
-      "accuracy": 0.747751798561151,
-      "brier": 0.15985578609424503,
-      "log_loss": 0.4702361345352104
+      "accuracy": 0.7483176312247645,
+      "brier": 0.15968965365890303,
+      "log_loss": 0.46986047412345366
     },
     "challenger_minus_control": {
-      "accuracy": 0.0026978417266186883,
-      "brier": -0.006651724421810168,
-      "log_loss": -0.02461197037262358
+      "accuracy": 0.003140421713773045,
+      "brier": -0.006775819567037544,
+      "log_loss": -0.024881124023742707
     },
     "pick_disagreements": 177,
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1260
+    "source_games_in_horizon": 1275
   },
   "excluded": {
-    "tipoff_time_unconfirmed": 33,
-    "division_or_conference_unknown": 76,
+    "tipoff_time_unconfirmed": 38,
+    "division_or_conference_unknown": 75,
     "not_scheduled": 1
   },
   "coverage_by_day": {
+    "Unconfirmed source date/time": {
+      "source_games": 38,
+      "eligible": 0,
+      "unconfirmed_tipoff": 38
+    },
+    "2027-01-22": {
+      "source_games": 14,
+      "eligible": 14,
+      "unconfirmed_tipoff": 0
+    },
     "2027-01-21": {
       "source_games": 46,
       "eligible": 46,
       "unconfirmed_tipoff": 0
-    },
-    "Unconfirmed source date/time": {
-      "source_games": 33,
-      "eligible": 0,
-      "unconfirmed_tipoff": 33
     },
     "2027-01-20": {
       "source_games": 52,
@@ -178,16 +183,11 @@
       "source_games": 4,
       "eligible": 0,
       "unconfirmed_tipoff": 0
-    },
-    "2026-12-23": {
-      "source_games": 4,
-      "eligible": 3,
-      "unconfirmed_tipoff": 0
     }
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "da5adda5381ffdb96467db40e0e7affbcddc16b15132e0c6bd707d86ff63de02",
+    "sha256": "b26a028912602c6c14448df80bbcf931d2fab31bf10ccfae659a29fe0313508e",
     "bytes": 844672,
     "archive_sha256": "e5b6f133163ce445ce56affca2c9316df23b65a738034ab12c5b2397e7dd82f1",
     "live_schedule_sources": [
@@ -223,7 +223,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261223&groups=50&limit=1000",
-        "sha256": "45232b4edc034716eaacf417d2813bc6bdfe91f0d74996000fb4583944d98953",
+        "sha256": "777701d3e9e72be31e32b1e9284a60d4c91be6c6c98726bc826ae66d81b92c56",
         "games": 10
       },
       {
@@ -260,288 +260,16 @@
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261230&groups=50&limit=1000",
         "sha256": "46517cce1d509084d5213c6b87442bfe3c2e8e0ed91401eee7765888f3a6300a",
         "games": 50
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&groups=50&limit=1000",
+        "sha256": "583a63dd1074eecdeaba68ee025f84bb0be82b8006c7e57ab8c6de0ddb639fc5",
+        "games": 47
       }
     ],
     "identity_conflicts": []
   },
-  "history_sources": [
-    {
-      "season": 2020,
-      "schedule_rows": 5767,
-      "box_rows": 11514,
-      "sources": [
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2020.parquet",
-          "sha256": "f87d7a04d905c95221b1201a4fd43bdf9bad3bfae7b3f880800e9eb8ae1cfa3a",
-          "bytes": 598411
-        },
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2020.parquet",
-          "sha256": "e0691635680d2acc2002b9a5092e9f6065c7da46a9d44f433831b0332a628126",
-          "bytes": 706896
-        }
-      ],
-      "exclusions": {
-        "missing_or_unpaired_box": 4,
-        "division_or_conference_unknown": 437
-      },
-      "eligible_games": 5326,
-      "neutral_games": 453,
-      "players": {
-        "season": 2020,
-        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2020.parquet",
-        "sha256": "ca3b70ea2108731f0cf29376c5ffdbff83e51cc94f842cd3192656e0a6291e91",
-        "bytes": 3187477,
-        "eligible_team_games": 10652,
-        "complete_player_team_games": 10650,
-        "exclusions": {
-          "invalid_minute_total": 2
-        }
-      }
-    },
-    {
-      "season": 2021,
-      "schedule_rows": 4285,
-      "box_rows": 8566,
-      "sources": [
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2021.parquet",
-          "sha256": "26b26e9fd035a567ca66e65fadd8a3df9482e25e4a1c63ff40466e0d99c9cc76",
-          "bytes": 465503
-        },
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2021.parquet",
-          "sha256": "61dd52ed579a1ed628bf30f79b38580e559d7a9e8160a8a03204f6415ef6f4a4",
-          "bytes": 525456
-        }
-      ],
-      "exclusions": {
-        "not_regular_season": 89,
-        "division_or_conference_unknown": 338,
-        "missing_or_unpaired_box": 1
-      },
-      "eligible_games": 3857,
-      "neutral_games": 399,
-      "players": {
-        "season": 2021,
-        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2021.parquet",
-        "sha256": "5fab65cc7be24e8c6b07672c8f661bbf14fe5a93f256d2ca4a1a9a7b63bb006f",
-        "bytes": 2332195,
-        "eligible_team_games": 7714,
-        "complete_player_team_games": 7711,
-        "exclusions": {
-          "invalid_minute_total": 3
-        }
-      }
-    },
-    {
-      "season": 2022,
-      "schedule_rows": 5976,
-      "box_rows": 11930,
-      "sources": [
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2022.parquet",
-          "sha256": "75a702d5c8db85bfd7ad30bc046a801742b88ac3f7a900d7e05450a6a4c10276",
-          "bytes": 621024
-        },
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2022.parquet",
-          "sha256": "2ddae04a435686e16c2bbc5bbe133fa8706eadd69dd860344fb5c2cd216c2fb6",
-          "bytes": 733561
-        }
-      ],
-      "exclusions": {
-        "not_regular_season": 130,
-        "division_or_conference_unknown": 491,
-        "not_confirmed_final": 10
-      },
-      "eligible_games": 5345,
-      "neutral_games": 603,
-      "players": {
-        "season": 2022,
-        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2022.parquet",
-        "sha256": "86e3b24159222f27e150085aa91935de549ff4f45b3f5823d130595cf83a3ff4",
-        "bytes": 3259472,
-        "eligible_team_games": 10690,
-        "complete_player_team_games": 10688,
-        "exclusions": {
-          "invalid_minute_total": 2
-        }
-      }
-    },
-    {
-      "season": 2023,
-      "schedule_rows": 6261,
-      "box_rows": 12440,
-      "sources": [
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2023.parquet",
-          "sha256": "1a75500bd669a2e0f01b39623a1aa28d8d4cc1b8658f8adbabfc5319c73c496c",
-          "bytes": 1039184
-        },
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2023.parquet",
-          "sha256": "2dc03013ed57653e7063134bfc6af0cd96866cb25c11268288828ff42757a84c",
-          "bytes": 762833
-        }
-      ],
-      "exclusions": {
-        "not_regular_season": 113,
-        "not_confirmed_final": 39,
-        "division_or_conference_unknown": 507,
-        "missing_or_unpaired_box": 1
-      },
-      "eligible_games": 5601,
-      "neutral_games": 678,
-      "players": {
-        "season": 2023,
-        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2023.parquet",
-        "sha256": "5ab4586a8bcb7822a5cff94de3b97355d1d77a727d0320b44904a846b2474e05",
-        "bytes": 4300755,
-        "eligible_team_games": 11202,
-        "complete_player_team_games": 11202,
-        "exclusions": {}
-      }
-    },
-    {
-      "season": 2024,
-      "schedule_rows": 6249,
-      "box_rows": 12480,
-      "sources": [
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2024.parquet",
-          "sha256": "27889ecf392a9a6281e7898dc39d51a2f4a4576f689533dda0d67c4d57d52602",
-          "bytes": 1024630
-        },
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2024.parquet",
-          "sha256": "b9137f1cb2b8bc94836c63842de8c587df197bf7bd7746727593e1301a819b2d",
-          "bytes": 798459
-        }
-      ],
-      "exclusions": {
-        "not_regular_season": 120,
-        "missing_or_unpaired_box": 3,
-        "division_or_conference_unknown": 517,
-        "not_confirmed_final": 6
-      },
-      "eligible_games": 5603,
-      "neutral_games": 654,
-      "players": {
-        "season": 2024,
-        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2024.parquet",
-        "sha256": "5a0953a8199af746873f9a5cb48d31d327f489e220e65f9c6878830bf550de2a",
-        "bytes": 4293818,
-        "eligible_team_games": 11206,
-        "complete_player_team_games": 11204,
-        "exclusions": {}
-      }
-    },
-    {
-      "season": 2025,
-      "schedule_rows": 6299,
-      "box_rows": 12572,
-      "sources": [
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2025.parquet",
-          "sha256": "e01bf54b51c8d71b00cd8144e9a022ed170af2c2e57787b1cef672340891c45b",
-          "bytes": 1433410
-        },
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2025.parquet",
-          "sha256": "571f7ab5c4dd5c4332544f27a0e9d32d131f6f20c4527884a7e180084ae887c9",
-          "bytes": 711263
-        }
-      ],
-      "exclusions": {
-        "not_regular_season": 123,
-        "not_confirmed_final": 7,
-        "missing_or_unpaired_box": 5,
-        "division_or_conference_unknown": 524,
-        "non_division_i": 4
-      },
-      "eligible_games": 5636,
-      "neutral_games": 643,
-      "players": {
-        "season": 2025,
-        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2025.parquet",
-        "sha256": "68c59c2367ea17d08112d294b9974cec060e24d086bc25d3136edf8aaaf8fad3",
-        "bytes": 3497463,
-        "eligible_team_games": 11272,
-        "complete_player_team_games": 11270,
-        "exclusions": {}
-      }
-    },
-    {
-      "season": 2026,
-      "schedule_rows": 6318,
-      "box_rows": 12598,
-      "sources": [
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2026.parquet",
-          "sha256": "480896940f9502e537513386efa1ece6ed9cac0bcd8bd30f3493aa6254912aec",
-          "bytes": 1761833
-        },
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2026.parquet",
-          "sha256": "db58650c1a9b2a1b6c8735507b8e922580ea514bb9f2ccbc1d91ae6588a27f42",
-          "bytes": 728329
-        }
-      ],
-      "exclusions": {
-        "not_regular_season": 105,
-        "not_confirmed_final": 18,
-        "division_or_conference_unknown": 548
-      },
-      "eligible_games": 5647,
-      "neutral_games": 623,
-      "players": {
-        "season": 2026,
-        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2026.parquet",
-        "sha256": "62505219f40b4a83d9a89883620b927a336e6c78c4cea1d711db086641e2b810",
-        "bytes": 3397951,
-        "eligible_team_games": 11294,
-        "complete_player_team_games": 11294,
-        "exclusions": {}
-      }
-    },
-    {
-      "season": 2027,
-      "schedule_rows": 6154,
-      "box_rows": 5492,
-      "sources": [
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-          "sha256": "e5b6f133163ce445ce56affca2c9316df23b65a738034ab12c5b2397e7dd82f1",
-          "bytes": 844672
-        },
-        {
-          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2027.parquet",
-          "sha256": "0db81df41832815c72ba59db076fb1b8d7558eb943de8427c1b0dcb875ce14a8",
-          "bytes": 470475
-        }
-      ],
-      "exclusions": {
-        "not_regular_season": 75,
-        "not_confirmed_final": 3332,
-        "division_or_conference_unknown": 522,
-        "missing_or_unpaired_box": 1
-      },
-      "eligible_games": 2224,
-      "neutral_games": 362,
-      "players": {
-        "season": 2027,
-        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2027.parquet",
-        "sha256": "bb0944a6fd148950024bf2a29c548fc1210d54c404dcd79a907191932ac678f4",
-        "bytes": 1650407,
-        "eligible_team_games": 4448,
-        "complete_player_team_games": 4447,
-        "exclusions": {
-          "invalid_minute_total": 1
-        }
-      }
-    }
-  ],
+  "history_sources": [],
   "grading_issues": [
     {
       "model": "control",
@@ -234373,7 +234101,7 @@
         "created_at_utc": "2026-12-22T23:14:34.774027+00:00",
         "home_win_prob": 0.565673950989827,
         "predicted_winner": "Oregon State Beavers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "f2045a73393e120144e9a3bc6caaef7d019683ce99c8ab58ea5065c2657af6dd",
         "features": {
@@ -234388,7 +234116,16 @@
           "pace_diff": -1.2384904237176784,
           "rest_diff": 3.0,
           "experience_diff": -0.06899287148695121
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 85,
+        "away_score": 100,
+        "actual_winner": "Santa Clara Broncos",
+        "correct": 0,
+        "brier": 0.31998701882844116,
+        "log_loss": 0.8339597619396257,
+        "verified_start_time_utc": "2026-12-23T23:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401917589",
@@ -234406,7 +234143,7 @@
         "created_at_utc": "2026-12-22T23:14:34.774027+00:00",
         "home_win_prob": 0.44820322170538285,
         "predicted_winner": "Santa Clara Broncos",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "f2045a73393e120144e9a3bc6caaef7d019683ce99c8ab58ea5065c2657af6dd",
         "features": {
@@ -234427,7 +234164,16 @@
           "transfer_share_diff": 0.5168310155920776,
           "prior_minutes_experience_diff": 0.7552844949186239,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 85,
+        "away_score": 100,
+        "actual_winner": "Santa Clara Broncos",
+        "correct": 1,
+        "brier": 0.20088612794708458,
+        "log_loss": 0.5945754557542031,
+        "verified_start_time_utc": "2026-12-23T23:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       }
     },
     {
@@ -234460,7 +234206,7 @@
         "created_at_utc": "2026-12-22T23:14:34.774027+00:00",
         "home_win_prob": 0.42970570143734166,
         "predicted_winner": "Marquette Golden Eagles",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "f2045a73393e120144e9a3bc6caaef7d019683ce99c8ab58ea5065c2657af6dd",
         "features": {
@@ -234475,7 +234221,16 @@
           "pace_diff": 3.3546130952380793,
           "rest_diff": 0.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 77,
+        "away_score": 80,
+        "actual_winner": "Marquette Golden Eagles",
+        "correct": 1,
+        "brier": 0.18464698984775782,
+        "log_loss": 0.5616027381295531,
+        "verified_start_time_utc": "2026-12-23T23:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920576",
@@ -234493,7 +234248,7 @@
         "created_at_utc": "2026-12-22T23:14:34.774027+00:00",
         "home_win_prob": 0.2822393599094654,
         "predicted_winner": "Marquette Golden Eagles",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "f2045a73393e120144e9a3bc6caaef7d019683ce99c8ab58ea5065c2657af6dd",
         "features": {
@@ -234514,7 +234269,16 @@
           "transfer_share_diff": 0.175,
           "prior_minutes_experience_diff": -1.8514991890984605,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 77,
+        "away_score": 80,
+        "actual_winner": "Marquette Golden Eagles",
+        "correct": 1,
+        "brier": 0.07965905628210475,
+        "log_loss": 0.33161913586160496,
+        "verified_start_time_utc": "2026-12-23T23:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       }
     },
     {
@@ -234547,7 +234311,7 @@
         "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
         "home_win_prob": 0.9140930672317298,
         "predicted_winner": "Dayton Flyers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
         "features": {
@@ -234562,7 +234326,16 @@
           "pace_diff": 1.2743493761140883,
           "rest_diff": 3.0,
           "experience_diff": -0.06899287148695121
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 54,
+        "actual_winner": "Dayton Flyers",
+        "correct": 1,
+        "brier": 0.007380001097652099,
+        "log_loss": 0.08982288860697213,
+        "verified_start_time_utc": "2026-12-24T00:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911194",
@@ -234580,7 +234353,7 @@
         "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
         "home_win_prob": 0.9303641392272258,
         "predicted_winner": "Dayton Flyers",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
         "features": {
@@ -234601,7 +234374,16 @@
           "transfer_share_diff": -0.4045,
           "prior_minutes_experience_diff": -1.666455520509695,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 71,
+        "away_score": 54,
+        "actual_winner": "Dayton Flyers",
+        "correct": 1,
+        "brier": 0.004849153105565189,
+        "log_loss": 0.07217922191341955,
+        "verified_start_time_utc": "2026-12-24T00:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       }
     },
     {
@@ -234634,7 +234416,7 @@
         "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
         "home_win_prob": 0.45845177184580377,
         "predicted_winner": "St. John's Red Storm",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
         "features": {
@@ -234649,7 +234431,16 @@
           "pace_diff": -4.869542059247948,
           "rest_diff": 1.0,
           "experience_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 68,
+        "away_score": 75,
+        "actual_winner": "St. John's Red Storm",
+        "correct": 1,
+        "brier": 0.2101780271085569,
+        "log_loss": 0.613323152510385,
+        "verified_start_time_utc": "2026-12-24T01:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401920577",
@@ -234667,7 +234458,7 @@
         "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
         "home_win_prob": 0.3765759812315854,
         "predicted_winner": "St. John's Red Storm",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
         "features": {
@@ -234688,7 +234479,16 @@
           "transfer_share_diff": 0.2746581196581196,
           "prior_minutes_experience_diff": 1.1491944841946395,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 0,
+        "home_score": 68,
+        "away_score": 75,
+        "actual_winner": "St. John's Red Storm",
+        "correct": 1,
+        "brier": 0.14180946964053137,
+        "log_loss": 0.47252838372827,
+        "verified_start_time_utc": "2026-12-24T01:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       }
     },
     {
@@ -234721,7 +234521,7 @@
         "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
         "home_win_prob": 0.8709868377550598,
         "predicted_winner": "Arizona State Sun Devils",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
         "features": {
@@ -234736,7 +234536,16 @@
           "pace_diff": -0.5111296791443749,
           "rest_diff": -9.0,
           "experience_diff": 0.26236426446749084
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 72,
+        "away_score": 60,
+        "actual_winner": "Arizona State Sun Devils",
+        "correct": 1,
+        "brier": 0.016644396032439262,
+        "log_loss": 0.13812841389127925,
+        "verified_start_time_utc": "2026-12-24T01:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401921738",
@@ -234754,7 +234563,7 @@
         "created_at_utc": "2026-12-23T05:20:23.041243+00:00",
         "home_win_prob": 0.9579770881698797,
         "predicted_winner": "Arizona State Sun Devils",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "3e525f3b7b7aa22061c0a69ac830c0460b8fbfc8de5d3c13f3ef506022660bfd",
         "features": {
@@ -234775,7 +234584,16 @@
           "transfer_share_diff": 0.397489516354487,
           "prior_minutes_experience_diff": 1.8039943038783148,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 72,
+        "away_score": 60,
+        "actual_winner": "Arizona State Sun Devils",
+        "correct": 1,
+        "brier": 0.0017659251186820648,
+        "log_loss": 0.0429314176126418,
+        "verified_start_time_utc": "2026-12-24T01:00:00+00:00",
+        "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
       }
     }
   ]
