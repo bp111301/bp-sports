@@ -24,13 +24,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3383,
-    "settled_games": 2223,
-    "pending_games": 1160,
+    "settled_games": 2224,
+    "pending_games": 1159,
     "wins": 1605,
-    "losses": 618,
-    "accuracy": 0.7219973009446694,
-    "brier": 0.1814394602758513,
-    "log_loss": 0.5361427744592083
+    "losses": 619,
+    "accuracy": 0.7216726618705036,
+    "brier": 0.1815047822009282,
+    "log_loss": 0.5362828519875054
   },
   "predictions": [
     {
@@ -97773,7 +97773,7 @@
       "created_at_utc": "2026-11-23T23:58:09.994847+00:00",
       "home_win_prob": 0.5715902567809013,
       "predicted_winner": "Butler Bulldogs",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "7462a8132b2e1af53f1d3d4a3e0bcfc9d940438d88f3657bbb7ee8c6071c2cb9",
       "forecast_stage": "early_research_prior",
@@ -97789,7 +97789,18 @@
         "pace_diff": 1.6095123626373464,
         "rest_diff": 0.0,
         "experience_diff": 0.15415067982725827
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 77,
+      "away_score": 80,
+      "actual_winner": "Marquette Golden Eagles",
+      "correct": 0,
+      "brier": 0.32671542164685663,
+      "log_loss": 0.8476751973919605,
+      "verified_start_time_utc": "2026-12-23T23:00:00+00:00",
+      "settled_at_utc": "2026-12-24T01:15:01.506431+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261223&limit=1000&groups=50",
+      "result_source_event_sha256": "82eb12200dcb067b4f3d62457428ecb65d1a7f7cc72343cf07aea111d9152c8e"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911194",
@@ -139357,5 +139368,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-24T01:15:01.506431+00:00"
 }
