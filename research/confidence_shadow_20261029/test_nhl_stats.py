@@ -44,3 +44,17 @@ def test_empty_report_terminates_without_requesting_another_page():
     def fetch(url):calls.append(url);return json.dumps(dict(total=0,data=[])),{'url':url}
     frame,receipts=m.report_rows('penaltykill',fetch)
     assert frame.empty and len(calls)==len(receipts)==1
+
+
+def test_large_season_restarts_before_deep_offsets():
+    rows=[dict(gameId=i//2,teamId=i%2) for i in range(2640)]
+    def fetch(url):
+        q=parse_qs(urlparse(url).query)
+        start=int(q['start'][0])
+        assert start<800 and int(q['limit'][0])==100
+        exp=q['cayenneExp'][0]
+        after=int(exp.split('gameId>')[1]) if 'gameId>' in exp else -1
+        window=[r for r in rows if r['gameId']>after]
+        return json.dumps(dict(data=window[start:start+100],total=len(window))),{}
+    frame,receipts=m.report_rows('summary',fetch)
+    assert frame.to_dict('records')==rows and len(receipts)==27
