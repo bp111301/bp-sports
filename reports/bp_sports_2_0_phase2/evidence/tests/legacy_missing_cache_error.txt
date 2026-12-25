@@ -1,0 +1,38 @@
+..F...........................................                           [100%]
+=================================== FAILURES ===================================
+_________ CalibrationSafety.test_result_provenance_and_fold_boundaries _________
+
+self = <test_calibration.CalibrationSafety testMethod=test_result_provenance_and_fold_boundaries>
+
+    def test_result_provenance_and_fold_boundaries(self):
+        import json,hashlib
+        for sport in ['cfb','nhl']:
+>           r=json.loads((e.ROOT/f'runtime/confidence_20261028/{sport}/results.json').read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+research/confidence_20261028/test_calibration.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/phase2-regression-20261216-v1/runtime/confidence_20261028/cfb/results.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/phase2-regression-20261216-v1/runtime/confidence_20261028/cfb/results.json'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+FAILED research/confidence_20261028/test_calibration.py::CalibrationSafety::test_result_provenance_and_fold_boundaries
+1 failed, 45 passed in 1.78s

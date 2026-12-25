@@ -1,0 +1,30 @@
+{
+  "id": "NHL_P2_20261216_V1",
+  "seed": 20261216,
+  "source": "/workspace/bp-2-deployment/runtime/confidence_projection_20261028/final_nhl_sources",
+  "train": "2018\u201319 through2021\u201322 for first window; expanding before each calibration season",
+  "calibration": [
+    "2022\u201323",
+    "2023\u201324"
+  ],
+  "validation": [
+    "2023\u201324",
+    "2024\u201325"
+  ],
+  "diagnostic_only": "2025\u201326 already exposed by earlier research; not untouched",
+  "final_holdout": "future prospective cohort, unavailable and unopened",
+  "selection": "lowest pooled validation Brier among finite families; ties log loss; no extra tuning",
+  "families": [
+    "home",
+    "coin",
+    "elo",
+    "base_logistic",
+    "all_logistic",
+    "no_special_teams",
+    "hist_gradient_boost",
+    "random_forest",
+    "guarded_logistic",
+    "platt_all_logistic"
+  ],
+  "publication_time_limit": "Final official per-game records downloaded retrospectively; previous-day scores reconstructible, source publication receipts not archived. Offline results are conditional point-in-time reconstruction, not prospective proof."
+}

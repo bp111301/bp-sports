@@ -1,0 +1,21 @@
+........................................................................ [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 55%]
+........................................................................ [ 74%]
+........................................................................ [ 92%]
+............................                                             [100%]
+=============================== warnings summary ===============================
+tests/test_confidence_ui.py::test_full_cfb_board_and_nhl_record_have_confidence_evidence
+tests/test_game_center.py::test_preferences_bookmark_roundtrip_and_cfb_completed_scores
+tests/test_game_center.py::test_preferences_bookmark_roundtrip_and_cfb_completed_scores
+tests/test_game_center.py::test_preferences_bookmark_roundtrip_and_cfb_completed_scores
+tests/test_matchup_details.py::test_cfb_completed_board_opens_same_detail_view
+tests/test_matchup_details.py::test_cfb_completed_board_opens_same_detail_view
+tests/test_matchup_details.py::test_cfb_completed_board_opens_same_detail_view
+tests/test_nba_ui.py::test_nba_page_keeps_live_and_historical_scores_separate
+tests/test_nhl_ui.py::test_sport_navigation_models_and_search
+  /workspace/phase2-regression-20261216-v1/app.py:540: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+    board = pd.concat([ledger,cfb_pred],ignore_index=True).drop_duplicates("game_id")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+388 passed, 9 warnings in 22.49s

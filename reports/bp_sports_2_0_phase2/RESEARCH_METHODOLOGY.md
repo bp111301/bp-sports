@@ -1,0 +1,27 @@
+# Research methodology
+
+## Registered scope and evidence classes
+
+Research is isolated on `research/bp-sports-2-phase2`, based on main505196a7d26aa1e5a1293d6ef03d814fb95a7394. All six branch SHAs are in evidence/pinned_refs.json. Original request retained as PHASE_2_REQUEST.md; protocol research/phase2_20261216/PROTOCOL.md existed before new fits. No production merge, deployment, workflow activation, Phase3, or existing-artifact edit is authorized or performed.
+
+Separate evidence classes: (1) immutable original Dec14 prospective baseline; (2) updated first-saved prospective results on pinned current ledgers; (3) newly trained retrospective diagnostics using earlier captured/reconstructed features; (4) validation used for model selection; (5) future genuinely untouched prospective holdout, not available/opened. Nothing in class3 is relabeled class2 or5. Old research/audit exposed the historical seasons and current aggregate outcomes: a new date split cannot undo that exposure. Checkpoint6 therefore cannot produce a trustworthy untouched-holdout claim from these existing labels.
+
+## Chronology and features
+
+Whole dates or whole seasons stay in a single partition, every game/revision stays in one group, preprocessing fits training only. CFB2019–21 train,2022 calibrate,2023 select,2024–25 reused diagnostic. NBA/CBB whole-date50/20/15/15 train/calibrate/validate/diagnostic. NFL limited observed receipts whole-day60/20/20 train/validate/diagnostic, no credible calibration sample there. NHL expanding chronological season folds, independent calibration and2023–25 validation;2025–26 reused diagnostic. Exact split-ID lists/hashes and boundaries retained by every runner. Cross-sport calibrators use earliest60% distinct dates to fit, next20% select, final20% diagnostic.
+
+NFL/CBB/NBA captures require aware clocks and pregame boundaries; research revalidation adds canonical ordered IDs, same paired capture/start fields where claimed equal-time, finite features and source cutoff. CFB/NHL historical box features use strictly earlier dates, not final-season aggregates or same-game outcomes. This proves event chronology, not missing historical publication arrival times or the absence of later provider corrections. Those source-vintage limitations block qualification. Unresolved401869534/401920567/401929280 cases are excluded or quarantined with coverage reasons, never swapped or guessed. Assumed unconfirmed NFL QBs are labeled assumptions; reviewed/invalid ownership is blocked. No final lineup, goalie confirmation, closing odds, realized score or future QB identity is substituted for earlier information.
+
+## Finite families and selection
+
+Regularized logistic, Elo/rating controls, bounded histogram boosting, random forest (NHL), explicit fitted missingness fallback and separate Platt/isotonic/beta/temperature calibrators. XGBoost, LightGBM and CatBoost were not installed; small archived samples, provenance and weak simpler-family results did not justify more dependencies/search. No GPU or paid service was used. Linuxx86_64 has3CPU cores, not Apple Silicon. Per-fit BLAS/OMP threads1. Training and inference timings are measured where recorded, exclude preparation/bootstrap unless stated, and are not GPU benchmark claims.
+
+Candidate choices use validation Brier, never final diagnostic retuning. Correctness reruns preserve preceding directories and identical configurations; they do not constitute independent scientific replications. NHLv1/v2 stopped on implementation bugs before final selection; basketballv2 fixes identity/time/schema checks; footballv3 adds strict receipt guards and serialized NFL weights, with identical cohorts/metrics; calibrationv1 timestamp-parser failure retained. No ensemble was built without demonstrated complementary out-of-window value. No historical postseason/availability model was invented to fill a dashboard gap.
+
+## Metrics and uncertainty
+
+Report paired winner accuracy, Brier, log loss, confidence buckets, ECE, available calibration slope/intercept, coverage, validation periods/seasons, missingness robustness and fit/inference cost. All probabilities are home-outcome probabilities internally. 50/50 proper-score benchmark is Brier.25/loglossln2; deterministic home selection at exact.5 is not coin skill. Always-home probability1 gives harsh log loss; that benchmark is not a fitted base-rate model. Numerical log clipping is solely scoring stability, not probability manipulation.
+
+Paired bootstrap uses1000 resamples, seed20261216, grouping dates or season-weeks. Identical game IDs/order and outcome agreement required. Intervals remain descriptive under prior outcome exposure, repeated opponents/team dependence, limited date clusters and multiple experiments. NFL14-game/very few-date interval is especially unstable. Wilson bucket intervals describe binomial uncertainty and do not account for schedule clustering. Missing buckets stay missing, not zero. No low-confidence or difficult game is removed because it lost.
+
+Master gate before fits: canonical verified PIT sources, >=95% declared supported paired coverage, validation proper-score improvement over more than one window, accuracy noninferiority within2pp, reproducible robust bounded inference. Final independent evidence and separately approved prospective testing are mandatory. Five-sport candidate comparisons require selection-bias/multiplicity handling; see prospective plan. No current candidate meets the complete gates.

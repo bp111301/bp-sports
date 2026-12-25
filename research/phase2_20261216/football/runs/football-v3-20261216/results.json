@@ -1,0 +1,866 @@
+{
+  "CFB": {
+    "split": {
+      "train": {
+        "n": 1977,
+        "ids_sha256": "379b7622427394a6c31ea9ecd5b55b2b279f38cb32cc0d6f4139b6f071c3a4c4"
+      },
+      "calibration": {
+        "n": 735,
+        "ids_sha256": "44477ce613c4917cb3cf7d5c4a5162f6fdcd078692189cec6693da47de7beb37"
+      },
+      "validation": {
+        "n": 751,
+        "ids_sha256": "bf259767cc693009e563876ca04635d0a35be52837b5541a14d2e8ac2c9ebfe2"
+      },
+      "reused_final_diagnostic": {
+        "n": 1536,
+        "ids_sha256": "c4c7828429cfd58960de4dfc9e858edf71cdc0e91300ec16c887c0812e0c9e03"
+      }
+    },
+    "selected": "qb_recent_platt",
+    "historical_status": "previously exposed diagnostic, not untouched",
+    "coverage": {
+      "eligible": 4999,
+      "evaluated": 1536,
+      "ratio": 1.0,
+      "quarantine_game": "401869534 excluded; absent historical cohort"
+    },
+    "source_boundary_checks": 14794,
+    "models": {
+      "archived_control": {
+        "n": 1536,
+        "accuracy": 0.70703125,
+        "brier": 0.18435474628193568,
+        "log_loss": 0.5436806472806656,
+        "ece": 0.029313338870279152,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 330,
+            "accuracy": 0.49696969696969695,
+            "confidence": 0.5504666780239389
+          },
+          {
+            "lower": 0.6,
+            "n": 331,
+            "accuracy": 0.6132930513595166,
+            "confidence": 0.6525917111023757
+          },
+          {
+            "lower": 0.7,
+            "n": 339,
+            "accuracy": 0.7374631268436578,
+            "confidence": 0.7528908481696044
+          },
+          {
+            "lower": 0.8,
+            "n": 301,
+            "accuracy": 0.8239202657807309,
+            "confidence": 0.8506338070799326
+          },
+          {
+            "lower": 0.9,
+            "n": 235,
+            "accuracy": 0.9404255319148936,
+            "confidence": 0.945075127325136
+          }
+        ],
+        "min_probability": 0.019057985849805,
+        "max_probability": 0.9979652135447928,
+        "accuracy_interpretation": "winner threshold .5",
+        "paired": {
+          "accuracy_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "brier_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "always_home": {
+        "n": 1536,
+        "accuracy": 0.5872395833333334,
+        "brier": 0.4127604166658411,
+        "log_loss": 11.405000919808131,
+        "ece": 0.41276041666566665,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.6,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.7,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.8,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.9,
+            "n": 1536,
+            "accuracy": 0.5872395833333334,
+            "confidence": 0.999999999999
+          }
+        ],
+        "min_probability": 0.999999999999,
+        "max_probability": 0.999999999999,
+        "accuracy_interpretation": "winner threshold .5",
+        "paired": {
+          "accuracy_delta_ci95": [
+            -0.14980263157894735,
+            -0.09288318570505733
+          ],
+          "brier_delta_ci95": [
+            0.2026350093770023,
+            0.2566846492421883
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "coin": {
+        "n": 1536,
+        "accuracy": 0.5872395833333334,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599453,
+        "ece": 0.08723958333333337,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 1536,
+            "accuracy": 0.5872395833333334,
+            "confidence": 0.5
+          },
+          {
+            "lower": 0.6,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.7,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.8,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.5,
+        "max_probability": 0.5,
+        "accuracy_interpretation": "deterministic home at p=.5",
+        "paired": {
+          "accuracy_delta_ci95": [
+            -0.14980263157894735,
+            -0.09288318570505733
+          ],
+          "brier_delta_ci95": [
+            0.057062867395984596,
+            0.07415588648693276
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "qb_all": {
+        "n": 1536,
+        "accuracy": 0.7174479166666666,
+        "brier": 0.18629429074493142,
+        "log_loss": 0.55104377848222,
+        "ece": 0.03819368218582992,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 453,
+            "accuracy": 0.5607064017660044,
+            "confidence": 0.5489007155019726
+          },
+          {
+            "lower": 0.6,
+            "n": 462,
+            "accuracy": 0.6731601731601732,
+            "confidence": 0.6486982971548936
+          },
+          {
+            "lower": 0.7,
+            "n": 346,
+            "accuracy": 0.8236994219653179,
+            "confidence": 0.7425108625624052
+          },
+          {
+            "lower": 0.8,
+            "n": 206,
+            "accuracy": 0.8883495145631068,
+            "confidence": 0.8441467584891358
+          },
+          {
+            "lower": 0.9,
+            "n": 69,
+            "accuracy": 1.0,
+            "confidence": 0.9301576240471978
+          }
+        ],
+        "min_probability": 0.08035780522490785,
+        "max_probability": 0.9804357928921671,
+        "accuracy_interpretation": "winner threshold .5",
+        "paired": {
+          "accuracy_delta_ci95": [
+            -0.0020695791322761507,
+            0.022425667913780895
+          ],
+          "brier_delta_ci95": [
+            -0.0018915150609201115,
+            0.005618764330882733
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "qb_recent": {
+        "n": 1536,
+        "accuracy": 0.7154947916666666,
+        "brier": 0.18597354564861926,
+        "log_loss": 0.5502385781156587,
+        "ece": 0.038665265626257966,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 470,
+            "accuracy": 0.548936170212766,
+            "confidence": 0.5497964896070702
+          },
+          {
+            "lower": 0.6,
+            "n": 447,
+            "accuracy": 0.6778523489932886,
+            "confidence": 0.6483428941121565
+          },
+          {
+            "lower": 0.7,
+            "n": 366,
+            "accuracy": 0.8306010928961749,
+            "confidence": 0.7445960266472975
+          },
+          {
+            "lower": 0.8,
+            "n": 189,
+            "accuracy": 0.8994708994708994,
+            "confidence": 0.8467072299164469
+          },
+          {
+            "lower": 0.9,
+            "n": 64,
+            "accuracy": 1.0,
+            "confidence": 0.9321158787208975
+          }
+        ],
+        "min_probability": 0.08088937615054859,
+        "max_probability": 0.9773889258420709,
+        "accuracy_interpretation": "winner threshold .5",
+        "paired": {
+          "accuracy_delta_ci95": [
+            -0.0030378057357366463,
+            0.01938141494219958
+          ],
+          "brier_delta_ci95": [
+            -0.0016894810399401522,
+            0.005112898272903872
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "no_qb": {
+        "n": 1536,
+        "accuracy": 0.7154947916666666,
+        "brier": 0.18731668209140837,
+        "log_loss": 0.5535484034758791,
+        "ece": 0.044814429430338636,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 509,
+            "accuracy": 0.5579567779960707,
+            "confidence": 0.5508808212692848
+          },
+          {
+            "lower": 0.6,
+            "n": 449,
+            "accuracy": 0.7015590200445434,
+            "confidence": 0.6495004439854307
+          },
+          {
+            "lower": 0.7,
+            "n": 342,
+            "accuracy": 0.8070175438596491,
+            "confidence": 0.744153643378228
+          },
+          {
+            "lower": 0.8,
+            "n": 185,
+            "accuracy": 0.9351351351351351,
+            "confidence": 0.843753013763577
+          },
+          {
+            "lower": 0.9,
+            "n": 51,
+            "accuracy": 1.0,
+            "confidence": 0.9322773615266612
+          }
+        ],
+        "min_probability": 0.0946208273695942,
+        "max_probability": 0.979163419685477,
+        "accuracy_interpretation": "winner threshold .5",
+        "paired": {
+          "accuracy_delta_ci95": [
+            -0.001800297274689919,
+            0.018660027108715293
+          ],
+          "brier_delta_ci95": [
+            0.00013625166256358258,
+            0.00595210413061758
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "qb_recent_platt": {
+        "n": 1536,
+        "accuracy": 0.7109375,
+        "brier": 0.18341669348605438,
+        "log_loss": 0.5425688034002726,
+        "ece": 0.025449975422325636,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 387,
+            "accuracy": 0.5090439276485789,
+            "confidence": 0.5474746608691624
+          },
+          {
+            "lower": 0.6,
+            "n": 391,
+            "accuracy": 0.649616368286445,
+            "confidence": 0.6481942540225201
+          },
+          {
+            "lower": 0.7,
+            "n": 369,
+            "accuracy": 0.8048780487804879,
+            "confidence": 0.7486387843856622
+          },
+          {
+            "lower": 0.8,
+            "n": 261,
+            "accuracy": 0.8467432950191571,
+            "confidence": 0.8476373925039268
+          },
+          {
+            "lower": 0.9,
+            "n": 128,
+            "accuracy": 0.9609375,
+            "confidence": 0.9400252046100299
+          }
+        ],
+        "min_probability": 0.038436816052319835,
+        "max_probability": 0.9906263487776127,
+        "accuracy_interpretation": "winner threshold .5",
+        "paired": {
+          "accuracy_delta_ci95": [
+            -0.00492104914534976,
+            0.012652123220818842
+          ],
+          "brier_delta_ci95": [
+            -0.0032210026630893063,
+            0.00135707564408197
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "qb_recent_isotonic": {
+        "n": 1536,
+        "accuracy": 0.7057291666666666,
+        "brier": 0.18508601507070419,
+        "log_loss": 0.5942495572860642,
+        "ece": 0.028550897583678,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 474,
+            "accuracy": 0.5042194092827004,
+            "confidence": 0.5371315124016124
+          },
+          {
+            "lower": 0.6,
+            "n": 392,
+            "accuracy": 0.6913265306122449,
+            "confidence": 0.6765358811389048
+          },
+          {
+            "lower": 0.7,
+            "n": 177,
+            "accuracy": 0.768361581920904,
+            "confidence": 0.7575980933803745
+          },
+          {
+            "lower": 0.8,
+            "n": 320,
+            "accuracy": 0.85625,
+            "confidence": 0.8264078662633848
+          },
+          {
+            "lower": 0.9,
+            "n": 232,
+            "accuracy": 0.896551724137931,
+            "confidence": 0.9439710644363157
+          }
+        ],
+        "min_probability": 1e-12,
+        "max_probability": 0.999999999999,
+        "accuracy_interpretation": "winner threshold .5",
+        "paired": {
+          "accuracy_delta_ci95": [
+            -0.019893694722961146,
+            0.016250651041666668
+          ],
+          "brier_delta_ci95": [
+            -0.002613841721847622,
+            0.004112473648535575
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      }
+    }
+  },
+  "NFL": {
+    "coverage": {
+      "raw_receipts": 1093,
+      "invalid_or_ungraded_receipts": 80,
+      "excluded_reasons": {
+        "ungraded": 80
+      },
+      "eligible_games": 45,
+      "final_diagnostic": 14
+    },
+    "splits": {
+      "train": 28,
+      "validation": 3,
+      "reused_final_diagnostic": 14,
+      "date_cutoffs": [
+        "2026-12-07",
+        "2026-12-13"
+      ]
+    },
+    "historical_status": "tiny already exposed prospective outcomes reused retrospectively; no unexposed holdout",
+    "models": {
+      "frozen": {
+        "n": 14,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.17527205601433968,
+        "log_loss": 0.5281501029391362,
+        "ece": 0.247054661867609,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 5,
+            "accuracy": 0.2,
+            "confidence": 0.5588999337366235
+          },
+          {
+            "lower": 0.6,
+            "n": 5,
+            "accuracy": 0.8,
+            "confidence": 0.6415315766287251
+          },
+          {
+            "lower": 0.7,
+            "n": 2,
+            "accuracy": 1.0,
+            "confidence": 0.7174711651464792
+          },
+          {
+            "lower": 0.8,
+            "n": 2,
+            "accuracy": 1.0,
+            "confidence": 0.8465670945500041
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.19524847523814173,
+        "max_probability": 0.88838266433815,
+        "paired": {
+          "accuracy_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "brier_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "v3": {
+        "n": 14,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.17750130233791275,
+        "log_loss": 0.5342353322470574,
+        "ece": 0.3082997932884351,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 4,
+            "accuracy": 0.0,
+            "confidence": 0.5584533146305629
+          },
+          {
+            "lower": 0.6,
+            "n": 7,
+            "accuracy": 0.8571428571428571,
+            "confidence": 0.64679923651066
+          },
+          {
+            "lower": 0.7,
+            "n": 1,
+            "accuracy": 1.0,
+            "confidence": 0.7311465371182279
+          },
+          {
+            "lower": 0.8,
+            "n": 2,
+            "accuracy": 1.0,
+            "confidence": 0.8294374798956562
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.1943761702801025,
+        "max_probability": 0.853251130071415,
+        "paired": {
+          "accuracy_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "brier_delta_ci95": [
+            -0.002066492443881851,
+            0.0027289741527646494
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "elo": {
+        "n": 14,
+        "accuracy": 0.7857142857142857,
+        "brier": 0.1920400227885821,
+        "log_loss": 0.5696467804511336,
+        "ece": 0.15458802874019648,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 5,
+            "accuracy": 0.8,
+            "confidence": 0.5455093583842737
+          },
+          {
+            "lower": 0.6,
+            "n": 7,
+            "accuracy": 0.7142857142857143,
+            "confidence": 0.651280103709077
+          },
+          {
+            "lower": 0.7,
+            "n": 1,
+            "accuracy": 1.0,
+            "confidence": 0.7245942424995332
+          },
+          {
+            "lower": 0.8,
+            "n": 1,
+            "accuracy": 1.0,
+            "confidence": 0.824665837252809
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.31912152648266173,
+        "max_probability": 0.824665837252809,
+        "paired": {
+          "accuracy_delta_ci95": [
+            0.0,
+            0.16666666666666666
+          ],
+          "brier_delta_ci95": [
+            0.009141069551905051,
+            0.07707199909787454
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "always_home": {
+        "n": 14,
+        "accuracy": 0.5714285714285714,
+        "brier": 0.4285714285705714,
+        "log_loss": 11.841875673383438,
+        "ece": 0.4285714285704286,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.6,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.7,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.8,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.9,
+            "n": 14,
+            "accuracy": 0.5714285714285714,
+            "confidence": 0.999999999999
+          }
+        ],
+        "min_probability": 0.999999999999,
+        "max_probability": 0.999999999999,
+        "paired": {
+          "accuracy_delta_ci95": [
+            -1.0,
+            0.0
+          ],
+          "brier_delta_ci95": [
+            -0.13202385043041556,
+            0.8698942529713755
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "full": {
+        "n": 14,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.2190730702733925,
+        "log_loss": 0.6298260712764963,
+        "ece": 0.06339846760803089,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 9,
+            "accuracy": 0.5555555555555556,
+            "confidence": 0.5601209028330243
+          },
+          {
+            "lower": 0.6,
+            "n": 5,
+            "accuracy": 0.8,
+            "confidence": 0.6307019157969572
+          },
+          {
+            "lower": 0.7,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.8,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.4579680637558242,
+        "max_probability": 0.646638478031171,
+        "paired": {
+          "accuracy_delta_ci95": [
+            -1.0,
+            0.08333333333333333
+          ],
+          "brier_delta_ci95": [
+            0.034669752930541475,
+            0.16024503906414678
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "drop_qb": {
+        "n": 14,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.22062725521661244,
+        "log_loss": 0.6331506659458854,
+        "ece": 0.062459802621622665,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 10,
+            "accuracy": 0.6,
+            "confidence": 0.560877142171574
+          },
+          {
+            "lower": 0.6,
+            "n": 4,
+            "accuracy": 0.75,
+            "confidence": 0.6291978353953855
+          },
+          {
+            "lower": 0.7,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.8,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.4654513025267907,
+        "max_probability": 0.6392343089715783,
+        "paired": {
+          "accuracy_delta_ci95": [
+            -1.0,
+            0.08333333333333333
+          ],
+          "brier_delta_ci95": [
+            0.03714931738824128,
+            0.1516003549962885
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      },
+      "drop_epa": {
+        "n": 14,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.2247753460165907,
+        "log_loss": 0.6417824825559725,
+        "ece": 0.09514275171543825,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 11,
+            "accuracy": 0.5454545454545454,
+            "confidence": 0.5622417666663266
+          },
+          {
+            "lower": 0.6,
+            "n": 3,
+            "accuracy": 1.0,
+            "confidence": 0.6175536364378194
+          },
+          {
+            "lower": 0.7,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.8,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.493995408545556,
+        "max_probability": 0.6293999004496607,
+        "paired": {
+          "accuracy_delta_ci95": [
+            -1.0,
+            0.08333333333333333
+          ],
+          "brier_delta_ci95": [
+            0.040555669232067014,
+            0.16274440449111788
+          ],
+          "resamples": 1000,
+          "unit": "game date or season-week block"
+        }
+      }
+    }
+  },
+  "qualification": {
+    "CFB": "not qualified; reused holdout and no robust improvement proof",
+    "NFL": "not qualified; small receipt cohort and no untouched holdout",
+    "bowl": "blocked; contemporaneous roster/optout history unavailable",
+    "market": "unavailable; no contemporaneous archived odds",
+    "offensive_line": "blocked; verified unit availability absent"
+  }
+}

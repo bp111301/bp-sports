@@ -1,0 +1,2653 @@
+{
+  "canonical_runs": {
+    "nhl": "research/phase2_20261216/nhl/results/v3",
+    "basketball": "research/phase2_20261216/basketball/run_v2",
+    "football": "research/phase2_20261216/football/runs/football-v3-20261216",
+    "calibration": "reports/bp_sports_2_0_phase2/evidence/calibration/run_20261216_v2"
+  },
+  "nhl_attempts": [
+    {
+      "window": "20232024",
+      "candidate": "base_logistic",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff"
+      ],
+      "train_n": 4533,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.009688045000075363,
+      "inference_seconds_per_game": 1.1884939029675103e-06
+    },
+    {
+      "window": "20232024",
+      "candidate": "all_logistic",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff",
+        "shots_for_20_diff",
+        "shots_against_20_diff",
+        "shot_diff_20_diff",
+        "shoot_pct_20_diff",
+        "save_pct_20_diff",
+        "faceoff_pct_20_diff",
+        "pp_rate_20_diff",
+        "pk_rate_20_diff"
+      ],
+      "train_n": 4533,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.01556953399995109,
+      "inference_seconds_per_game": 1.6454725604622891e-06
+    },
+    {
+      "window": "20232024",
+      "candidate": "no_special_teams",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff",
+        "shots_for_20_diff",
+        "shots_against_20_diff",
+        "shot_diff_20_diff",
+        "shoot_pct_20_diff",
+        "save_pct_20_diff",
+        "faceoff_pct_20_diff"
+      ],
+      "train_n": 4533,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.011655611000605859,
+      "inference_seconds_per_game": 1.4609458847234037e-06
+    },
+    {
+      "window": "20232024",
+      "candidate": "hist_gradient_boost",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff",
+        "shots_for_20_diff",
+        "shots_against_20_diff",
+        "shot_diff_20_diff",
+        "shoot_pct_20_diff",
+        "save_pct_20_diff",
+        "faceoff_pct_20_diff",
+        "pp_rate_20_diff",
+        "pk_rate_20_diff"
+      ],
+      "train_n": 4533,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.07723223499488086,
+      "inference_seconds_per_game": 4.237846801848585e-06
+    },
+    {
+      "window": "20232024",
+      "candidate": "random_forest",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff",
+        "shots_for_20_diff",
+        "shots_against_20_diff",
+        "shot_diff_20_diff",
+        "shoot_pct_20_diff",
+        "save_pct_20_diff",
+        "faceoff_pct_20_diff",
+        "pp_rate_20_diff",
+        "pk_rate_20_diff"
+      ],
+      "train_n": 4533,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.25835172499500914,
+      "inference_seconds_per_game": 6.086317071316355e-06
+    },
+    {
+      "window": "20242025",
+      "candidate": "base_logistic",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff"
+      ],
+      "train_n": 5845,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.010364164001657628,
+      "inference_seconds_per_game": 1.099795731644873e-06
+    },
+    {
+      "window": "20242025",
+      "candidate": "all_logistic",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff",
+        "shots_for_20_diff",
+        "shots_against_20_diff",
+        "shot_diff_20_diff",
+        "shoot_pct_20_diff",
+        "save_pct_20_diff",
+        "faceoff_pct_20_diff",
+        "pp_rate_20_diff",
+        "pk_rate_20_diff"
+      ],
+      "train_n": 5845,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.017517622000013944,
+      "inference_seconds_per_game": 1.5675373494404329e-06
+    },
+    {
+      "window": "20242025",
+      "candidate": "no_special_teams",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff",
+        "shots_for_20_diff",
+        "shots_against_20_diff",
+        "shot_diff_20_diff",
+        "shoot_pct_20_diff",
+        "save_pct_20_diff",
+        "faceoff_pct_20_diff"
+      ],
+      "train_n": 5845,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.013316194999788422,
+      "inference_seconds_per_game": 1.3727217986054645e-06
+    },
+    {
+      "window": "20242025",
+      "candidate": "hist_gradient_boost",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff",
+        "shots_for_20_diff",
+        "shots_against_20_diff",
+        "shot_diff_20_diff",
+        "shoot_pct_20_diff",
+        "save_pct_20_diff",
+        "faceoff_pct_20_diff",
+        "pp_rate_20_diff",
+        "pk_rate_20_diff"
+      ],
+      "train_n": 5845,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.11160832199675497,
+      "inference_seconds_per_game": 5.428920736094147e-06
+    },
+    {
+      "window": "20242025",
+      "candidate": "random_forest",
+      "features": [
+        "elo_diff",
+        "home_field",
+        "win10_diff",
+        "gd10_diff",
+        "gf10_diff",
+        "ga10_diff",
+        "rest_diff",
+        "home_b2b",
+        "away_b2b",
+        "games_played_diff",
+        "shots_for_20_diff",
+        "shots_against_20_diff",
+        "shot_diff_20_diff",
+        "shoot_pct_20_diff",
+        "save_pct_20_diff",
+        "faceoff_pct_20_diff",
+        "pp_rate_20_diff",
+        "pk_rate_20_diff"
+      ],
+      "train_n": 5845,
+      "calibration_n": 1312,
+      "test_n": 1312,
+      "train_seconds": 0.32332830900122644,
+      "inference_seconds_per_game": 5.901173780352465e-06
+    }
+  ],
+  "basketball_attempts": [
+    {
+      "sport": "NBA",
+      "model": "logistic_full",
+      "training_seconds": 0.005255085001408588,
+      "validation": {
+        "n": 50,
+        "accuracy": 0.48,
+        "brier": 0.28349427827459733,
+        "log_loss": 0.7737842463453246
+      },
+      "features": [
+        "b2b_diff",
+        "def_diff",
+        "efg_diff",
+        "elo_diff",
+        "ftr_diff",
+        "history_diff",
+        "home_advantage",
+        "net5_diff",
+        "off_diff",
+        "orb_diff",
+        "pace_diff",
+        "rest_diff",
+        "tov_diff",
+        "win_diff"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "model": "logistic_elo",
+      "training_seconds": 0.0027359029991202988,
+      "validation": {
+        "n": 50,
+        "accuracy": 0.58,
+        "brier": 0.26178448757207784,
+        "log_loss": 0.726659604066409
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "model": "logistic_no_rest",
+      "training_seconds": 0.002874527999665588,
+      "validation": {
+        "n": 50,
+        "accuracy": 0.52,
+        "brier": 0.28180643715928444,
+        "log_loss": 0.77508433085761
+      },
+      "features": [
+        "def_diff",
+        "efg_diff",
+        "elo_diff",
+        "ftr_diff",
+        "history_diff",
+        "home_advantage",
+        "net5_diff",
+        "off_diff",
+        "orb_diff",
+        "pace_diff",
+        "tov_diff",
+        "win_diff"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "model": "hist_boost",
+      "training_seconds": 0.0640884320018813,
+      "validation": {
+        "n": 50,
+        "accuracy": 0.48,
+        "brier": 0.2887479001123948,
+        "log_loss": 0.7968183144849913
+      },
+      "features": [
+        "b2b_diff",
+        "def_diff",
+        "efg_diff",
+        "elo_diff",
+        "ftr_diff",
+        "history_diff",
+        "home_advantage",
+        "net5_diff",
+        "off_diff",
+        "orb_diff",
+        "pace_diff",
+        "rest_diff",
+        "tov_diff",
+        "win_diff"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "probe": "rest",
+      "max_probability_change": 0.0,
+      "finite": true,
+      "qualified_fallback": false
+    },
+    {
+      "sport": "NBA",
+      "probe": "efficiency",
+      "max_probability_change": 0.0,
+      "finite": true,
+      "qualified_fallback": false
+    },
+    {
+      "sport": "CBB",
+      "model": "logistic_full",
+      "training_seconds": 0.004325451001932379,
+      "validation": {
+        "n": 308,
+        "accuracy": 0.6883116883116883,
+        "brier": 0.18615447721237569,
+        "log_loss": 0.5398793682532099
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage",
+        "off_eff_diff",
+        "def_eff_diff",
+        "efg_diff",
+        "tov_rate_diff",
+        "orb_rate_diff",
+        "ft_rate_diff",
+        "pace_diff",
+        "rest_diff",
+        "experience_diff"
+      ]
+    },
+    {
+      "sport": "CBB",
+      "model": "logistic_elo",
+      "training_seconds": 0.002783212999929674,
+      "validation": {
+        "n": 308,
+        "accuracy": 0.6688311688311688,
+        "brier": 0.19741867544870106,
+        "log_loss": 0.5680322920325073
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage"
+      ]
+    },
+    {
+      "sport": "CBB",
+      "model": "logistic_no_rest",
+      "training_seconds": 0.003444950998527929,
+      "validation": {
+        "n": 308,
+        "accuracy": 0.6753246753246753,
+        "brier": 0.1861047588073701,
+        "log_loss": 0.5383786288176442
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage",
+        "off_eff_diff",
+        "def_eff_diff",
+        "efg_diff",
+        "tov_rate_diff",
+        "orb_rate_diff",
+        "ft_rate_diff",
+        "pace_diff",
+        "experience_diff"
+      ]
+    },
+    {
+      "sport": "CBB",
+      "model": "hist_boost",
+      "training_seconds": 0.06940090699936263,
+      "validation": {
+        "n": 308,
+        "accuracy": 0.6915584415584416,
+        "brier": 0.18455685026343202,
+        "log_loss": 0.5362296911136228
+      },
+      "features": [
+        "elo_diff",
+        "home_advantage",
+        "off_eff_diff",
+        "def_eff_diff",
+        "efg_diff",
+        "tov_rate_diff",
+        "orb_rate_diff",
+        "ft_rate_diff",
+        "pace_diff",
+        "rest_diff",
+        "experience_diff"
+      ]
+    },
+    {
+      "sport": "CBB",
+      "probe": "rest",
+      "max_probability_change": 0.12322701551317056,
+      "finite": true,
+      "qualified_fallback": false
+    },
+    {
+      "sport": "CBB",
+      "probe": "efficiency",
+      "max_probability_change": 0.30089939480146444,
+      "finite": true,
+      "qualified_fallback": false
+    }
+  ],
+  "football_attempts": [
+    {
+      "sport": "CFB",
+      "candidate": "qb_all",
+      "train_seconds": 0.015097964002052322,
+      "features": [
+        "control_logit",
+        "qb_last_completion_diff",
+        "qb_last_yards_per_attempt_diff",
+        "qb_last_td_per_attempt_diff",
+        "qb_last_int_per_attempt_diff",
+        "qb_last_sack_rate_diff",
+        "qb_recent3_completion_diff",
+        "qb_recent3_yards_per_attempt_diff",
+        "qb_recent3_td_per_attempt_diff",
+        "qb_recent3_int_per_attempt_diff",
+        "qb_recent3_sack_rate_diff",
+        "qb_incumbent3_completion_diff",
+        "qb_incumbent3_yards_per_attempt_diff",
+        "qb_incumbent3_td_per_attempt_diff",
+        "qb_incumbent3_int_per_attempt_diff",
+        "qb_incumbent3_sack_rate_diff",
+        "qb_continuity_diff",
+        "qb_changed_diff",
+        "qb_attempt_share_diff",
+        "qb_prior_games_diff",
+        "qb_days_since_diff"
+      ],
+      "validation": {
+        "n": 751,
+        "accuracy": 0.7350199733688415,
+        "brier": 0.17809339720868844,
+        "log_loss": 0.533740465112594,
+        "ece": 0.060676852944125254,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 231,
+            "accuracy": 0.5411255411255411,
+            "confidence": 0.5483519228843794
+          },
+          {
+            "lower": 0.6,
+            "n": 221,
+            "accuracy": 0.7330316742081447,
+            "confidence": 0.645571303258267
+          },
+          {
+            "lower": 0.7,
+            "n": 154,
+            "accuracy": 0.8441558441558441,
+            "confidence": 0.7506221813678827
+          },
+          {
+            "lower": 0.8,
+            "n": 114,
+            "accuracy": 0.9210526315789473,
+            "confidence": 0.8432240657631681
+          },
+          {
+            "lower": 0.9,
+            "n": 31,
+            "accuracy": 0.967741935483871,
+            "confidence": 0.9260116186297244
+          }
+        ],
+        "min_probability": 0.08159489676620574,
+        "max_probability": 0.9572365819627419
+      }
+    },
+    {
+      "sport": "CFB",
+      "candidate": "qb_recent",
+      "train_seconds": 0.005911693995585665,
+      "features": [
+        "control_logit",
+        "qb_recent3_completion_diff",
+        "qb_recent3_yards_per_attempt_diff",
+        "qb_recent3_td_per_attempt_diff",
+        "qb_recent3_int_per_attempt_diff",
+        "qb_recent3_sack_rate_diff"
+      ],
+      "validation": {
+        "n": 751,
+        "accuracy": 0.7536617842876165,
+        "brier": 0.17686705069710953,
+        "log_loss": 0.5313967089947171,
+        "ece": 0.07537275718947663,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 228,
+            "accuracy": 0.5921052631578947,
+            "confidence": 0.5503695803404741
+          },
+          {
+            "lower": 0.6,
+            "n": 220,
+            "accuracy": 0.740909090909091,
+            "confidence": 0.6430658418743284
+          },
+          {
+            "lower": 0.7,
+            "n": 160,
+            "accuracy": 0.84375,
+            "confidence": 0.7470197670641411
+          },
+          {
+            "lower": 0.8,
+            "n": 116,
+            "accuracy": 0.9224137931034483,
+            "confidence": 0.8441761734322426
+          },
+          {
+            "lower": 0.9,
+            "n": 27,
+            "accuracy": 0.9629629629629629,
+            "confidence": 0.9255078137896298
+          }
+        ],
+        "min_probability": 0.08736593951229786,
+        "max_probability": 0.9585728358274301
+      }
+    },
+    {
+      "sport": "CFB",
+      "candidate": "no_qb",
+      "train_seconds": 0.004066406996571459,
+      "features": [
+        "control_logit"
+      ],
+      "validation": {
+        "n": 751,
+        "accuracy": 0.7416777629826897,
+        "brier": 0.1785551355204258,
+        "log_loss": 0.5351308237168381,
+        "ece": 0.06928753360576287,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 244,
+            "accuracy": 0.5737704918032787,
+            "confidence": 0.5501074636594089
+          },
+          {
+            "lower": 0.6,
+            "n": 228,
+            "accuracy": 0.7324561403508771,
+            "confidence": 0.6472754395525502
+          },
+          {
+            "lower": 0.7,
+            "n": 152,
+            "accuracy": 0.875,
+            "confidence": 0.7498062401686703
+          },
+          {
+            "lower": 0.8,
+            "n": 103,
+            "accuracy": 0.9029126213592233,
+            "confidence": 0.844986581878564
+          },
+          {
+            "lower": 0.9,
+            "n": 24,
+            "accuracy": 1.0,
+            "confidence": 0.923161436336037
+          }
+        ],
+        "min_probability": 0.08770164009441649,
+        "max_probability": 0.9558814321501514
+      }
+    },
+    {
+      "sport": "NFL",
+      "candidate": "full",
+      "train_seconds": 0.006607520997931715,
+      "features": [
+        "adjusted_def_epa_5_diff",
+        "adjusted_def_epa_season_diff",
+        "adjusted_off_epa_5_diff",
+        "adjusted_off_epa_season_diff",
+        "def_success_5_diff",
+        "div_game",
+        "early_success_matchup_5",
+        "elo_rating_diff",
+        "home_field",
+        "margin_5_diff",
+        "margin_season_diff",
+        "net_explosive_5",
+        "off_success_5_diff",
+        "pass_epa_5_diff",
+        "qb_career_cpoe_diff",
+        "qb_career_epa_diff",
+        "qb_changed_diff",
+        "qb_experience_diff",
+        "qb_recent5_epa_diff",
+        "qb_shock_epa_diff",
+        "qb_shock_recent_diff",
+        "rest_days_diff",
+        "rush_epa_5_diff",
+        "to_recent_edge_5"
+      ],
+      "validation": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "brier": 0.23890975899215042,
+        "log_loss": 0.671045317642443,
+        "ece": 0.09757954662417734,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 3,
+            "accuracy": 0.6666666666666666,
+            "confidence": 0.5690871200424893
+          },
+          {
+            "lower": 0.6,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.7,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.8,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.5572401623359439,
+        "max_probability": 0.5797084407946292
+      }
+    },
+    {
+      "sport": "NFL",
+      "candidate": "drop_qb",
+      "train_seconds": 0.004767872997035738,
+      "features": [
+        "adjusted_def_epa_5_diff",
+        "adjusted_def_epa_season_diff",
+        "adjusted_off_epa_5_diff",
+        "adjusted_off_epa_season_diff",
+        "def_success_5_diff",
+        "div_game",
+        "early_success_matchup_5",
+        "elo_rating_diff",
+        "home_field",
+        "margin_5_diff",
+        "margin_season_diff",
+        "net_explosive_5",
+        "off_success_5_diff",
+        "pass_epa_5_diff",
+        "rest_days_diff",
+        "rush_epa_5_diff",
+        "to_recent_edge_5"
+      ],
+      "validation": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "brier": 0.23950372286910548,
+        "log_loss": 0.67232243980951,
+        "ece": 0.0921499539098134,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 3,
+            "accuracy": 0.6666666666666666,
+            "confidence": 0.5745167127568532
+          },
+          {
+            "lower": 0.6,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.7,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.8,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.5617345723344507,
+        "max_probability": 0.5875350842610454
+      }
+    },
+    {
+      "sport": "NFL",
+      "candidate": "drop_epa",
+      "train_seconds": 0.0046223489989642985,
+      "features": [
+        "def_success_5_diff",
+        "div_game",
+        "early_success_matchup_5",
+        "elo_rating_diff",
+        "home_field",
+        "margin_5_diff",
+        "margin_season_diff",
+        "net_explosive_5",
+        "off_success_5_diff",
+        "qb_career_cpoe_diff",
+        "qb_changed_diff",
+        "qb_experience_diff",
+        "qb_shock_recent_diff",
+        "rest_days_diff",
+        "to_recent_edge_5"
+      ],
+      "validation": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "brier": 0.22401354484696848,
+        "log_loss": 0.6406529298049976,
+        "ece": 0.09404842284441128,
+        "buckets": [
+          {
+            "lower": 0.5,
+            "n": 3,
+            "accuracy": 0.6666666666666666,
+            "confidence": 0.5726182438222553
+          },
+          {
+            "lower": 0.6,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.7,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.8,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "lower": 0.9,
+            "n": 0,
+            "accuracy": null,
+            "confidence": null
+          }
+        ],
+        "min_probability": 0.5619521552622786,
+        "max_probability": 0.5782507107758647
+      }
+    }
+  ],
+  "calibration_attempts": [
+    {
+      "sport": "NFL",
+      "candidate_id": "phase2-cal-nfl-raw-20261216-v1",
+      "method": "raw",
+      "selected_on_validation": true,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "distinct_dates": 8
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NFL",
+      "candidate_id": "phase2-cal-nfl-platt-20261216-v1",
+      "method": "platt",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.6551724137931034,
+        "brier": 0.23460393402182567,
+        "log_loss": 0.659747977006776,
+        "ece": 0.16707907012003864,
+        "mean_confidence": 0.6776293632277233
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.16666666666666666,
+          0.375
+        ],
+        "brier_delta_95ci": [
+          -0.04711413153198287,
+          0.05972289497300648
+        ],
+        "distinct_dates": 8
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NFL",
+      "candidate_id": "phase2-cal-nfl-isotonic-20261216-v1",
+      "method": "isotonic",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2606255105152271,
+        "log_loss": 0.7102376700777363,
+        "ece": 0.15788660291702886,
+        "mean_confidence": 0.7035255481502948
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.03698215190197955,
+          0.07046035169195676
+        ],
+        "distinct_dates": 8
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NFL",
+      "candidate_id": "phase2-cal-nfl-beta-20261216-v1",
+      "method": "beta",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.6551724137931034,
+        "brier": 0.23413668367531232,
+        "log_loss": 0.6582215549117201,
+        "ece": 0.171550288543935,
+        "mean_confidence": 0.6652059919479122
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.16666666666666666,
+          0.375
+        ],
+        "brier_delta_95ci": [
+          -0.04951083430449421,
+          0.0584710478313767
+        ],
+        "distinct_dates": 8
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NFL",
+      "candidate_id": "phase2-cal-nfl-temperature-20261216-v1",
+      "method": "temperature",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.21430076413763754,
+        "log_loss": 0.6057410865028591,
+        "ece": 0.12925626754491326,
+        "mean_confidence": 0.6832507314182716
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.00680293781365621,
+          0.011524970684152184
+        ],
+        "distinct_dates": 8
+      },
+      "qualification": "not qualified",
+      "selected_final_calibration_diagnostic": {
+        "slope": 1.2402246190053143,
+        "intercept": 0.3334203574971111,
+        "descriptive_only": true
+      }
+    },
+    {
+      "sport": "CFB",
+      "candidate_id": "phase2-cal-cfb-raw-20261216-v1",
+      "method": "raw",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 138,
+        "accuracy": 0.717391304347826,
+        "brier": 0.19659760396324713,
+        "log_loss": 0.581466542106336,
+        "ece": 0.05630826621182154,
+        "mean_confidence": 0.7406962590836016
+      },
+      "raw_metrics": {
+        "n": 138,
+        "accuracy": 0.717391304347826,
+        "brier": 0.19659760396324713,
+        "log_loss": 0.581466542106336,
+        "ece": 0.05630826621182154,
+        "mean_confidence": 0.7406962590836016
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "distinct_dates": 10
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "CFB",
+      "candidate_id": "phase2-cal-cfb-platt-20261216-v1",
+      "method": "platt",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 138,
+        "accuracy": 0.7101449275362319,
+        "brier": 0.19567749869066445,
+        "log_loss": 0.5751766363955932,
+        "ece": 0.03551083124312355,
+        "mean_confidence": 0.6817783079021152
+      },
+      "raw_metrics": {
+        "n": 138,
+        "accuracy": 0.717391304347826,
+        "brier": 0.19659760396324713,
+        "log_loss": 0.581466542106336,
+        "ece": 0.05630826621182154,
+        "mean_confidence": 0.7406962590836016
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.017142857142857144,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.014418257859044893,
+          0.009637892812633908
+        ],
+        "distinct_dates": 10
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "CFB",
+      "candidate_id": "phase2-cal-cfb-isotonic-20261216-v1",
+      "method": "isotonic",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 138,
+        "accuracy": 0.717391304347826,
+        "brier": 0.19860937443741933,
+        "log_loss": 0.8081923322341784,
+        "ece": 0.08981993396974158,
+        "mean_confidence": 0.6917018410419714
+      },
+      "raw_metrics": {
+        "n": 138,
+        "accuracy": 0.717391304347826,
+        "brier": 0.19659760396324713,
+        "log_loss": 0.581466542106336,
+        "ece": 0.05630826621182154,
+        "mean_confidence": 0.7406962590836016
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.017857142857142856,
+          0.017142857142857144
+        ],
+        "brier_delta_95ci": [
+          -0.007145170495466412,
+          0.017721590804693387
+        ],
+        "distinct_dates": 10
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "CFB",
+      "candidate_id": "phase2-cal-cfb-beta-20261216-v1",
+      "method": "beta",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 138,
+        "accuracy": 0.717391304347826,
+        "brier": 0.19534420813841913,
+        "log_loss": 0.5747592461989762,
+        "ece": 0.049065947277194814,
+        "mean_confidence": 0.6794547694214073
+      },
+      "raw_metrics": {
+        "n": 138,
+        "accuracy": 0.717391304347826,
+        "brier": 0.19659760396324713,
+        "log_loss": 0.581466542106336,
+        "ece": 0.05630826621182154,
+        "mean_confidence": 0.7406962590836016
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.01521109988829661,
+          0.010105886469977177
+        ],
+        "distinct_dates": 10
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "CFB",
+      "candidate_id": "phase2-cal-cfb-temperature-20261216-v1",
+      "method": "temperature",
+      "selected_on_validation": true,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 138,
+        "accuracy": 0.717391304347826,
+        "brier": 0.19559240521699292,
+        "log_loss": 0.5752423738182297,
+        "ece": 0.040159977427232464,
+        "mean_confidence": 0.684162307596577
+      },
+      "raw_metrics": {
+        "n": 138,
+        "accuracy": 0.717391304347826,
+        "brier": 0.19659760396324713,
+        "log_loss": 0.581466542106336,
+        "ece": 0.05630826621182154,
+        "mean_confidence": 0.7406962590836016
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.013043119907305499,
+          0.0077197321445304804
+        ],
+        "distinct_dates": 10
+      },
+      "qualification": "not qualified",
+      "selected_final_calibration_diagnostic": {
+        "slope": 1.0998923117073054,
+        "intercept": 0.061721411177208925,
+        "descriptive_only": true
+      }
+    },
+    {
+      "sport": "NBA",
+      "candidate_id": "phase2-cal-nba-raw-20261216-v1",
+      "method": "raw",
+      "selected_on_validation": true,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 58,
+        "accuracy": 0.5689655172413793,
+        "brier": 0.24403805059897996,
+        "log_loss": 0.6863030027007484,
+        "ece": 0.10039862909353009,
+        "mean_confidence": 0.6693641463349093
+      },
+      "raw_metrics": {
+        "n": 58,
+        "accuracy": 0.5689655172413793,
+        "brier": 0.24403805059897996,
+        "log_loss": 0.6863030027007484,
+        "ece": 0.10039862909353009,
+        "mean_confidence": 0.6693641463349093
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "distinct_dates": 11
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NBA",
+      "candidate_id": "phase2-cal-nba-platt-20261216-v1",
+      "method": "platt",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 58,
+        "accuracy": 0.6379310344827587,
+        "brier": 0.2399452594933175,
+        "log_loss": 0.6789791462650062,
+        "ece": 0.09942251735315122,
+        "mean_confidence": 0.6774334719866131
+      },
+      "raw_metrics": {
+        "n": 58,
+        "accuracy": 0.5689655172413793,
+        "brier": 0.24403805059897996,
+        "log_loss": 0.6863030027007484,
+        "ece": 0.10039862909353009,
+        "mean_confidence": 0.6693641463349093
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.017241379310344827,
+          0.12859788359788357
+        ],
+        "brier_delta_95ci": [
+          -0.012130698783906116,
+          0.002284018097869266
+        ],
+        "distinct_dates": 11
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NBA",
+      "candidate_id": "phase2-cal-nba-isotonic-20261216-v1",
+      "method": "isotonic",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 58,
+        "accuracy": 0.6551724137931034,
+        "brier": 0.2548228860287429,
+        "log_loss": 1.2790516587277594,
+        "ece": 0.13381384596243198,
+        "mean_confidence": 0.6946521136972514
+      },
+      "raw_metrics": {
+        "n": 58,
+        "accuracy": 0.5689655172413793,
+        "brier": 0.24403805059897996,
+        "log_loss": 0.6863030027007484,
+        "ece": 0.10039862909353009,
+        "mean_confidence": 0.6693641463349093
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.017241379310344827,
+          0.17391304347826086
+        ],
+        "brier_delta_95ci": [
+          -0.008465983229878148,
+          0.02815375435118838
+        ],
+        "distinct_dates": 11
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NBA",
+      "candidate_id": "phase2-cal-nba-beta-20261216-v1",
+      "method": "beta",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 58,
+        "accuracy": 0.6206896551724138,
+        "brier": 0.24081647032634004,
+        "log_loss": 0.6798833739268805,
+        "ece": 0.12726945345394827,
+        "mean_confidence": 0.672542276791354
+      },
+      "raw_metrics": {
+        "n": 58,
+        "accuracy": 0.5689655172413793,
+        "brier": 0.24403805059897996,
+        "log_loss": 0.6863030027007484,
+        "ece": 0.10039862909353009,
+        "mean_confidence": 0.6693641463349093
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.10909090909090909
+        ],
+        "brier_delta_95ci": [
+          -0.009533528643121238,
+          0.0014766196435792443
+        ],
+        "distinct_dates": 11
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NBA",
+      "candidate_id": "phase2-cal-nba-temperature-20261216-v1",
+      "method": "temperature",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 58,
+        "accuracy": 0.5689655172413793,
+        "brier": 0.24454067292925424,
+        "log_loss": 0.6878336612575671,
+        "ece": 0.10301274036331505,
+        "mean_confidence": 0.6719782576046944
+      },
+      "raw_metrics": {
+        "n": 58,
+        "accuracy": 0.5689655172413793,
+        "brier": 0.24403805059897996,
+        "log_loss": 0.6863030027007484,
+        "ece": 0.10039862909353009,
+        "mean_confidence": 0.6693641463349093
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.0003697019331967648,
+          0.0009950393658365974
+        ],
+        "distinct_dates": 11
+      },
+      "qualification": "not qualified",
+      "selected_final_calibration_diagnostic": {
+        "slope": 0.5858366664806145,
+        "intercept": -0.2657294866022517,
+        "descriptive_only": true
+      }
+    },
+    {
+      "sport": "NHL",
+      "candidate_id": "phase2-cal-nhl-raw-20261216-v1",
+      "method": "raw",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 100,
+        "accuracy": 0.58,
+        "brier": 0.36275545488605887,
+        "log_loss": 1.57202479958238,
+        "ece": 0.30037418235147456,
+        "mean_confidence": 0.7733709946824124
+      },
+      "raw_metrics": {
+        "n": 100,
+        "accuracy": 0.58,
+        "brier": 0.36275545488605887,
+        "log_loss": 1.57202479958238,
+        "ece": 0.30037418235147456,
+        "mean_confidence": 0.7733709946824124
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "distinct_dates": 14
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NHL",
+      "candidate_id": "phase2-cal-nhl-platt-20261216-v1",
+      "method": "platt",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 100,
+        "accuracy": 0.58,
+        "brier": 0.36251972771976204,
+        "log_loss": 1.537565966158345,
+        "ece": 0.30148380946402303,
+        "mean_confidence": 0.7713160060881146
+      },
+      "raw_metrics": {
+        "n": 100,
+        "accuracy": 0.58,
+        "brier": 0.36275545488605887,
+        "log_loss": 1.57202479958238,
+        "ece": 0.30037418235147456,
+        "mean_confidence": 0.7733709946824124
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.03449278267842823,
+          0.026560631427888053
+        ],
+        "brier_delta_95ci": [
+          -0.0011799983969676886,
+          0.0007741403866088694
+        ],
+        "distinct_dates": 14
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NHL",
+      "candidate_id": "phase2-cal-nhl-isotonic-20261216-v1",
+      "method": "isotonic",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 100,
+        "accuracy": 0.53,
+        "brier": 0.30295310957315424,
+        "log_loss": 0.8351727372041391,
+        "ece": 0.2159575483101489,
+        "mean_confidence": 0.7260474642211792
+      },
+      "raw_metrics": {
+        "n": 100,
+        "accuracy": 0.58,
+        "brier": 0.36275545488605887,
+        "log_loss": 1.57202479958238,
+        "ece": 0.30037418235147456,
+        "mean_confidence": 0.7733709946824124
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.13333333333333333,
+          0.010641157629832988
+        ],
+        "brier_delta_95ci": [
+          -0.089943376135842,
+          -0.030081806753267486
+        ],
+        "distinct_dates": 14
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NHL",
+      "candidate_id": "phase2-cal-nhl-beta-20261216-v1",
+      "method": "beta",
+      "selected_on_validation": true,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 100,
+        "accuracy": 0.58,
+        "brier": 0.35059710065418676,
+        "log_loss": 1.193748467673079,
+        "ece": 0.29228749886917477,
+        "mean_confidence": 0.7585293074790741
+      },
+      "raw_metrics": {
+        "n": 100,
+        "accuracy": 0.58,
+        "brier": 0.36275545488605887,
+        "log_loss": 1.57202479958238,
+        "ece": 0.30037418235147456,
+        "mean_confidence": 0.7733709946824124
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.01680833395622273,
+          -0.00825513178304269
+        ],
+        "distinct_dates": 14
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "NHL",
+      "candidate_id": "phase2-cal-nhl-temperature-20261216-v1",
+      "method": "temperature",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 100,
+        "accuracy": 0.58,
+        "brier": 0.362955758401789,
+        "log_loss": 1.6138761051989639,
+        "ece": 0.2993415899345569,
+        "mean_confidence": 0.7753841691728424
+      },
+      "raw_metrics": {
+        "n": 100,
+        "accuracy": 0.58,
+        "brier": 0.36275545488605887,
+        "log_loss": 1.57202479958238,
+        "ece": 0.30037418235147456,
+        "mean_confidence": 0.7733709946824124
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.00030600643327103444,
+          0.0007002628144320066
+        ],
+        "distinct_dates": 14
+      },
+      "qualification": "not qualified",
+      "selected_final_calibration_diagnostic": {
+        "slope": 0.00020947811430140518,
+        "intercept": 0.0,
+        "descriptive_only": true
+      }
+    },
+    {
+      "sport": "CBB",
+      "candidate_id": "phase2-cal-cbb-raw-20261216-v1",
+      "method": "raw",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 306,
+        "accuracy": 0.7810457516339869,
+        "brier": 0.15994312154779103,
+        "log_loss": 0.4832504702086017,
+        "ece": 0.050178065377883226,
+        "mean_confidence": 0.7516645175848999
+      },
+      "raw_metrics": {
+        "n": 306,
+        "accuracy": 0.7810457516339869,
+        "brier": 0.15994312154779103,
+        "log_loss": 0.4832504702086017,
+        "ece": 0.050178065377883226,
+        "mean_confidence": 0.7516645175848999
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "distinct_dates": 9
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "CBB",
+      "candidate_id": "phase2-cal-cbb-platt-20261216-v1",
+      "method": "platt",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 306,
+        "accuracy": 0.7320261437908496,
+        "brier": 0.1632529024228798,
+        "log_loss": 0.4907866885079752,
+        "ece": 0.04947673682480296,
+        "mean_confidence": 0.7353959439522384
+      },
+      "raw_metrics": {
+        "n": 306,
+        "accuracy": 0.7810457516339869,
+        "brier": 0.15994312154779103,
+        "log_loss": 0.4832504702086017,
+        "ece": 0.050178065377883226,
+        "mean_confidence": 0.7516645175848999
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.08284105397365067,
+          -0.019100056816482767
+        ],
+        "brier_delta_95ci": [
+          -0.004457394486770975,
+          0.015083781616201383
+        ],
+        "distinct_dates": 9
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "CBB",
+      "candidate_id": "phase2-cal-cbb-isotonic-20261216-v1",
+      "method": "isotonic",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 306,
+        "accuracy": 0.7254901960784313,
+        "brier": 0.16739274730975248,
+        "log_loss": 0.5994516501863065,
+        "ece": 0.09095151787581743,
+        "mean_confidence": 0.7370648195196654
+      },
+      "raw_metrics": {
+        "n": 306,
+        "accuracy": 0.7810457516339869,
+        "brier": 0.15994312154779103,
+        "log_loss": 0.4832504702086017,
+        "ece": 0.050178065377883226,
+        "mean_confidence": 0.7516645175848999
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.11321136658773204,
+          -0.011878969736596303
+        ],
+        "brier_delta_95ci": [
+          -6.337373748694118e-05,
+          0.018429138085425838
+        ],
+        "distinct_dates": 9
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "CBB",
+      "candidate_id": "phase2-cal-cbb-beta-20261216-v1",
+      "method": "beta",
+      "selected_on_validation": true,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 306,
+        "accuracy": 0.7287581699346405,
+        "brier": 0.16265759246068986,
+        "log_loss": 0.48666147287302713,
+        "ece": 0.061298002681105114,
+        "mean_confidence": 0.7276176676618654
+      },
+      "raw_metrics": {
+        "n": 306,
+        "accuracy": 0.7810457516339869,
+        "brier": 0.15994312154779103,
+        "log_loss": 0.4832504702086017,
+        "ece": 0.050178065377883226,
+        "mean_confidence": 0.7516645175848999
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.09244393121487006,
+          -0.019522585056954443
+        ],
+        "brier_delta_95ci": [
+          -0.003849258998296613,
+          0.014449315322454047
+        ],
+        "distinct_dates": 9
+      },
+      "qualification": "not qualified"
+    },
+    {
+      "sport": "CBB",
+      "candidate_id": "phase2-cal-cbb-temperature-20261216-v1",
+      "method": "temperature",
+      "selected_on_validation": false,
+      "classification": "reused-label retrospective calibration diagnostic",
+      "coverage": 1.0,
+      "metrics": {
+        "n": 306,
+        "accuracy": 0.7810457516339869,
+        "brier": 0.16125373643386548,
+        "log_loss": 0.4880269386486845,
+        "ece": 0.051920391587161996,
+        "mean_confidence": 0.7291253600468249
+      },
+      "raw_metrics": {
+        "n": 306,
+        "accuracy": 0.7810457516339869,
+        "brier": 0.15994312154779103,
+        "log_loss": 0.4832504702086017,
+        "ece": 0.050178065377883226,
+        "mean_confidence": 0.7516645175848999
+      },
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.0012601863728385733,
+          0.003249704057360212
+        ],
+        "distinct_dates": 9
+      },
+      "qualification": "not qualified",
+      "selected_final_calibration_diagnostic": {
+        "slope": 1.523658368681672,
+        "intercept": -0.4135015997051383,
+        "descriptive_only": true
+      }
+    }
+  ],
+  "revision_attempts": [
+    {
+      "sport": "NFL",
+      "policy": "no_change",
+      "selected_on_validation": true,
+      "n": 29,
+      "matched_eligible_total": 138,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NFL",
+      "policy": "full_refresh",
+      "selected_on_validation": false,
+      "n": 29,
+      "matched_eligible_total": 138,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.20910001230381947,
+        "log_loss": 0.6003554412368372,
+        "ece": 0.1384663340095744,
+        "mean_confidence": 0.6444870530992701
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.0097376383588374,
+          0.001734306082009353
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NFL",
+      "policy": "blend_half",
+      "selected_on_validation": false,
+      "n": 29,
+      "matched_eligible_total": 138,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.21063346148880524,
+        "log_loss": 0.6038554401198548,
+        "ece": 0.158816905442916,
+        "mean_confidence": 0.6436255232812564
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.005274430120343953,
+          0.0008515778550918036
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NFL",
+      "policy": "flip_threshold_002",
+      "selected_on_validation": false,
+      "n": 29,
+      "matched_eligible_total": 138,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.20910001230381947,
+        "log_loss": 0.6003554412368372,
+        "ece": 0.1384663340095744,
+        "mean_confidence": 0.6444870530992701
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.0097376383588374,
+          0.001734306082009353
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NFL",
+      "policy": "flip_threshold_005",
+      "selected_on_validation": false,
+      "n": 29,
+      "matched_eligible_total": 138,
+      "metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.20910001230381947,
+        "log_loss": 0.6003554412368372,
+        "ece": 0.1384663340095744,
+        "mean_confidence": 0.6444870530992701
+      },
+      "raw_metrics": {
+        "n": 29,
+        "accuracy": 0.5862068965517241,
+        "brier": 0.2125359175330459,
+        "log_loss": 0.6078013703602806,
+        "ece": 0.10277672805221844,
+        "mean_confidence": 0.6427639934632429
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.0097376383588374,
+          0.001734306082009353
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "CFB",
+      "policy": "no_change",
+      "selected_on_validation": false,
+      "n": 66,
+      "matched_eligible_total": 327,
+      "metrics": {
+        "n": 66,
+        "accuracy": 0.6818181818181818,
+        "brier": 0.19713878623507813,
+        "log_loss": 0.5732671710525857,
+        "ece": 0.08702430114958376,
+        "mean_confidence": 0.7319374721296514
+      },
+      "raw_metrics": {
+        "n": 66,
+        "accuracy": 0.6818181818181818,
+        "brier": 0.19713878623507813,
+        "log_loss": 0.5732671710525857,
+        "ece": 0.08702430114958376,
+        "mean_confidence": 0.7319374721296514
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "distinct_dates": 6
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "CFB",
+      "policy": "full_refresh",
+      "selected_on_validation": true,
+      "n": 66,
+      "matched_eligible_total": 327,
+      "metrics": {
+        "n": 66,
+        "accuracy": 0.6818181818181818,
+        "brier": 0.19273589386193624,
+        "log_loss": 0.5613032449011579,
+        "ece": 0.09134979646164897,
+        "mean_confidence": 0.7284101912674128
+      },
+      "raw_metrics": {
+        "n": 66,
+        "accuracy": 0.6818181818181818,
+        "brier": 0.19713878623507813,
+        "log_loss": 0.5732671710525857,
+        "ece": 0.08702430114958376,
+        "mean_confidence": 0.7319374721296514
+      },
+      "flip_count": 2,
+      "helpful": 1,
+      "harmful": 1,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.16666666666666666,
+          0.02
+        ],
+        "brier_delta_95ci": [
+          -0.01751512528255389,
+          0.0015173309111220596
+        ],
+        "distinct_dates": 6
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "CFB",
+      "policy": "blend_half",
+      "selected_on_validation": false,
+      "n": 66,
+      "matched_eligible_total": 327,
+      "metrics": {
+        "n": 66,
+        "accuracy": 0.696969696969697,
+        "brier": 0.19457721716392892,
+        "log_loss": 0.5666815376943765,
+        "ece": 0.06973392202193057,
+        "mean_confidence": 0.7298150918473842
+      },
+      "raw_metrics": {
+        "n": 66,
+        "accuracy": 0.6818181818181818,
+        "brier": 0.19713878623507813,
+        "log_loss": 0.5732671710525857,
+        "ece": 0.08702430114958376,
+        "mean_confidence": 0.7319374721296514
+      },
+      "flip_count": 1,
+      "helpful": 1,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.02127659574468085
+        ],
+        "brier_delta_95ci": [
+          -0.010339261808987137,
+          0.0006871085443618957
+        ],
+        "distinct_dates": 6
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "CFB",
+      "policy": "flip_threshold_002",
+      "selected_on_validation": false,
+      "n": 66,
+      "matched_eligible_total": 327,
+      "metrics": {
+        "n": 66,
+        "accuracy": 0.696969696969697,
+        "brier": 0.19240841267177322,
+        "log_loss": 0.5606483256978395,
+        "ece": 0.0771517756870363,
+        "mean_confidence": 0.7293636856443154
+      },
+      "raw_metrics": {
+        "n": 66,
+        "accuracy": 0.6818181818181818,
+        "brier": 0.19713878623507813,
+        "log_loss": 0.5732671710525857,
+        "ece": 0.08702430114958376,
+        "mean_confidence": 0.7319374721296514
+      },
+      "flip_count": 1,
+      "helpful": 1,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.02127659574468085
+        ],
+        "brier_delta_95ci": [
+          -0.019424628320663863,
+          -0.002289716671535796
+        ],
+        "distinct_dates": 6
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "CFB",
+      "policy": "flip_threshold_005",
+      "selected_on_validation": false,
+      "n": 66,
+      "matched_eligible_total": 327,
+      "metrics": {
+        "n": 66,
+        "accuracy": 0.6818181818181818,
+        "brier": 0.19444552472573462,
+        "log_loss": 0.5648100590432976,
+        "ece": 0.09343259938647702,
+        "mean_confidence": 0.7304929941922409
+      },
+      "raw_metrics": {
+        "n": 66,
+        "accuracy": 0.6818181818181818,
+        "brier": 0.19713878623507813,
+        "log_loss": 0.5732671710525857,
+        "ece": 0.08702430114958376,
+        "mean_confidence": 0.7319374721296514
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.008566517840654125,
+          -0.0015886606913504847
+        ],
+        "distinct_dates": 6
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NBA",
+      "policy": "no_change",
+      "selected_on_validation": false,
+      "n": 26,
+      "matched_eligible_total": 244,
+      "metrics": {
+        "n": 26,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.25865194239172756,
+        "log_loss": 0.7230259699135241,
+        "ece": 0.17194351548860826,
+        "mean_confidence": 0.6662328324652163
+      },
+      "raw_metrics": {
+        "n": 26,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.25865194239172756,
+        "log_loss": 0.7230259699135241,
+        "ece": 0.17194351548860826,
+        "mean_confidence": 0.6662328324652163
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "distinct_dates": 9
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NBA",
+      "policy": "full_refresh",
+      "selected_on_validation": false,
+      "n": 26,
+      "matched_eligible_total": 244,
+      "metrics": {
+        "n": 26,
+        "accuracy": 0.5,
+        "brier": 0.2649397551638043,
+        "log_loss": 0.7325836179570454,
+        "ece": 0.16047965531731842,
+        "mean_confidence": 0.6604796553173183
+      },
+      "raw_metrics": {
+        "n": 26,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.25865194239172756,
+        "log_loss": 0.7230259699135241,
+        "ece": 0.17194351548860826,
+        "mean_confidence": 0.6662328324652163
+      },
+      "flip_count": 3,
+      "helpful": 1,
+      "harmful": 2,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.16666666666666666,
+          0.08695652173913043
+        ],
+        "brier_delta_95ci": [
+          -0.009371522943600706,
+          0.022476139326876404
+        ],
+        "distinct_dates": 9
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NBA",
+      "policy": "blend_half",
+      "selected_on_validation": true,
+      "n": 26,
+      "matched_eligible_total": 244,
+      "metrics": {
+        "n": 26,
+        "accuracy": 0.5769230769230769,
+        "brier": 0.2607389109152562,
+        "log_loss": 0.7255126859617888,
+        "ece": 0.1527165105314976,
+        "mean_confidence": 0.6586416785699097
+      },
+      "raw_metrics": {
+        "n": 26,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.25865194239172756,
+        "log_loss": 0.7230259699135241,
+        "ece": 0.17194351548860826,
+        "mean_confidence": 0.6662328324652163
+      },
+      "flip_count": 1,
+      "helpful": 1,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.125
+        ],
+        "brier_delta_95ci": [
+          -0.005758190913787794,
+          0.009807531535402429
+        ],
+        "distinct_dates": 9
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NBA",
+      "policy": "flip_threshold_002",
+      "selected_on_validation": false,
+      "n": 26,
+      "matched_eligible_total": 244,
+      "metrics": {
+        "n": 26,
+        "accuracy": 0.5,
+        "brier": 0.26240782690685144,
+        "log_loss": 0.7274706861543472,
+        "ece": 0.16326267558880694,
+        "mean_confidence": 0.6632626755888069
+      },
+      "raw_metrics": {
+        "n": 26,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.25865194239172756,
+        "log_loss": 0.7230259699135241,
+        "ece": 0.17194351548860826,
+        "mean_confidence": 0.6662328324652163
+      },
+      "flip_count": 3,
+      "helpful": 1,
+      "harmful": 2,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.16666666666666666,
+          0.08695652173913043
+        ],
+        "brier_delta_95ci": [
+          -0.009988806460726562,
+          0.020253219694052946
+        ],
+        "distinct_dates": 9
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NBA",
+      "policy": "flip_threshold_005",
+      "selected_on_validation": false,
+      "n": 26,
+      "matched_eligible_total": 244,
+      "metrics": {
+        "n": 26,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.25677442433950237,
+        "log_loss": 0.7160461301333055,
+        "ece": 0.1279180804130491,
+        "mean_confidence": 0.6663796188745875
+      },
+      "raw_metrics": {
+        "n": 26,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.25865194239172756,
+        "log_loss": 0.7230259699135241,
+        "ece": 0.17194351548860826,
+        "mean_confidence": 0.6662328324652163
+      },
+      "flip_count": 2,
+      "helpful": 1,
+      "harmful": 1,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.0967741935483871,
+          0.11538461538461539
+        ],
+        "brier_delta_95ci": [
+          -0.012437755795303184,
+          0.005409511161338281
+        ],
+        "distinct_dates": 9
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NHL",
+      "policy": "no_change",
+      "selected_on_validation": false,
+      "n": 19,
+      "matched_eligible_total": 192,
+      "metrics": {
+        "n": 19,
+        "accuracy": 0.6842105263157895,
+        "brier": 0.36487437948697776,
+        "log_loss": 1.5020308606270845,
+        "ece": 0.5123935949648657,
+        "mean_confidence": 0.7389404911711558
+      },
+      "raw_metrics": {
+        "n": 19,
+        "accuracy": 0.6842105263157895,
+        "brier": 0.36487437948697776,
+        "log_loss": 1.5020308606270845,
+        "ece": 0.5123935949648657,
+        "mean_confidence": 0.7389404911711558
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NHL",
+      "policy": "full_refresh",
+      "selected_on_validation": false,
+      "n": 19,
+      "matched_eligible_total": 192,
+      "metrics": {
+        "n": 19,
+        "accuracy": 0.5789473684210527,
+        "brier": 0.36140427834982597,
+        "log_loss": 1.4122592225092858,
+        "ece": 0.4007484615621112,
+        "mean_confidence": 0.743601821683646
+      },
+      "raw_metrics": {
+        "n": 19,
+        "accuracy": 0.6842105263157895,
+        "brier": 0.36487437948697776,
+        "log_loss": 1.5020308606270845,
+        "ece": 0.5123935949648657,
+        "mean_confidence": 0.7389404911711558
+      },
+      "flip_count": 2,
+      "helpful": 0,
+      "harmful": 2,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          -0.26666666666666666,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.009463894903513409,
+          0.004296076300145266
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NHL",
+      "policy": "blend_half",
+      "selected_on_validation": false,
+      "n": 19,
+      "matched_eligible_total": 192,
+      "metrics": {
+        "n": 19,
+        "accuracy": 0.6842105263157895,
+        "brier": 0.3630900554371257,
+        "log_loss": 1.4523683085971062,
+        "ece": 0.5102211750317773,
+        "mean_confidence": 0.7402525886064801
+      },
+      "raw_metrics": {
+        "n": 19,
+        "accuracy": 0.6842105263157895,
+        "brier": 0.36487437948697776,
+        "log_loss": 1.5020308606270845,
+        "ece": 0.5123935949648657,
+        "mean_confidence": 0.7389404911711558
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.004783314867014415,
+          0.00208289137077768
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NHL",
+      "policy": "flip_threshold_002",
+      "selected_on_validation": false,
+      "n": 19,
+      "matched_eligible_total": 192,
+      "metrics": {
+        "n": 19,
+        "accuracy": 0.6842105263157895,
+        "brier": 0.3591651881940314,
+        "log_loss": 1.4077793790012154,
+        "ece": 0.5058064709726944,
+        "mean_confidence": 0.7438069701677994
+      },
+      "raw_metrics": {
+        "n": 19,
+        "accuracy": 0.6842105263157895,
+        "brier": 0.36487437948697776,
+        "log_loss": 1.5020308606270845,
+        "ece": 0.5123935949648657,
+        "mean_confidence": 0.7389404911711558
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.010524811888180956,
+          -0.002955183785045538
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    },
+    {
+      "sport": "NHL",
+      "policy": "flip_threshold_005",
+      "selected_on_validation": true,
+      "n": 19,
+      "matched_eligible_total": 192,
+      "metrics": {
+        "n": 19,
+        "accuracy": 0.6842105263157895,
+        "brier": 0.3605861152003554,
+        "log_loss": 1.4106276102908848,
+        "ece": 0.5072923377066402,
+        "mean_confidence": 0.7423211034338536
+      },
+      "raw_metrics": {
+        "n": 19,
+        "accuracy": 0.6842105263157895,
+        "brier": 0.36487437948697776,
+        "log_loss": 1.5020308606270845,
+        "ece": 0.5123935949648657,
+        "mean_confidence": 0.7389404911711558
+      },
+      "flip_count": 0,
+      "helpful": 0,
+      "harmful": 0,
+      "uncertainty": {
+        "resamples": 1000,
+        "block": "UTC game date",
+        "accuracy_delta_95ci": [
+          0.0,
+          0.0
+        ],
+        "brier_delta_95ci": [
+          -0.007626592849133888,
+          -0.002033494693829754
+        ],
+        "distinct_dates": 8
+      },
+      "classification": "retrospective reused audit labels; feature source timing not re-established; not prospective strategy evidence"
+    }
+  ],
+  "retained_implementation_failures": [
+    "NHLv1 empty full-inference subset;v2 serialization collision;v3 canonical",
+    "calibrationv1 heterogeneous timestamp parse;v2 canonical",
+    "basketballv1 output schema/reproducibility annotations;v2 strict IDs/clocks, no retuning",
+    "footballv1/v2 tie semantics/calibrator persistence;v3 strict receipt guards/weights, no retuning",
+    "baselinev1 superseded fixed cutoff;v2 snapshot-clock canonical",
+    "power planningv1 superseded infeasible effect vs discordance;v2 explicitly blocks impossible assumptions"
+  ],
+  "qualification": "none",
+  "tuning_on_diagnostic": false
+}

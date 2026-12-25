@@ -1,0 +1,17 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "runner_sha256": "22c1f8998678b18772afd33211c72c646a2adb10bebe441d02b28b4c3cd9a0f5",
+  "seed": 20261216,
+  "threads": 1,
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /tmp/bp-audit-venv/bin/python research/phase2_20261216/calibration/run.py --source <audit normalized_forecasts.csv> --output <new unique directory>",
+  "exact_source_sha256": "bcfa602aa4205ce4944175f907e2d507f3a7b2b39c1f7cfb055c6e345474d3bd",
+  "reference": "evidence/calibration/run_20261216_v2/registered_protocol.json",
+  "notes": "No GPU; calibrator artifact is research-only. Existing run paths intentionally refuse overwrite."
+}
