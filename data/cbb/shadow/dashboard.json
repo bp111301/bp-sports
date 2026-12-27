@@ -1,6 +1,6 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-27T19:31:03.091573+00:00",
+  "updated_at_utc": "2026-12-27T22:24:35.738826+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
@@ -8,11 +8,11 @@
   },
   "capture_window_hours": 24,
   "eligible_future_games": 1337,
-  "within_capture_window": 0,
+  "within_capture_window": 1,
   "summary": {
-    "saved_pairs": 2232,
+    "saved_pairs": 2233,
     "settled_pairs": 2229,
-    "pending_pairs": 3,
+    "pending_pairs": 4,
     "control": {
       "wins": 1661,
       "losses": 568,
@@ -36,11 +36,11 @@
     "roster_unknown_pairs": 220
   },
   "coverage": {
-    "source_games_in_horizon": 1450
+    "source_games_in_horizon": 1447
   },
   "excluded": {
     "tipoff_time_unconfirmed": 38,
-    "division_or_conference_unknown": 75
+    "division_or_conference_unknown": 72
   },
   "coverage_by_day": {
     "2027-01-25": {
@@ -192,16 +192,11 @@
       "source_games": 36,
       "eligible": 11,
       "unconfirmed_tipoff": 0
-    },
-    "2026-12-27": {
-      "source_games": 3,
-      "eligible": 0,
-      "unconfirmed_tipoff": 0
     }
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "077886eb836809118c7e52c205945c145436bbc56f4c6a89ccc20574f4829f9d",
+    "sha256": "7276203a44a4e43344c8df7c708b003fb7cbd8eb9ac2f6e9f4f8c0194b2240ad",
     "bytes": 847236,
     "archive_sha256": "c014a918a4efd5f90a70ca8719391f474cc3f040f5474cf8cfbb125cbc508ef1",
     "live_schedule_sources": [
@@ -237,7 +232,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261227&groups=50&limit=1000",
-        "sha256": "705a413a31f124f3ae0d7f2c150cc4d36d9563d7ef8f4ac15d52701cb1e03066",
+        "sha256": "e7569c705fb65aed7666dafc2728982d6a988aa838bc1ed366562a082c65f58e",
         "games": 4
       },
       {
@@ -278,7 +273,284 @@
     ],
     "identity_conflicts": []
   },
-  "history_sources": [],
+  "history_sources": [
+    {
+      "season": 2020,
+      "schedule_rows": 5767,
+      "box_rows": 11514,
+      "sources": [
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2020.parquet",
+          "sha256": "f87d7a04d905c95221b1201a4fd43bdf9bad3bfae7b3f880800e9eb8ae1cfa3a",
+          "bytes": 598411
+        },
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2020.parquet",
+          "sha256": "e0691635680d2acc2002b9a5092e9f6065c7da46a9d44f433831b0332a628126",
+          "bytes": 706896
+        }
+      ],
+      "exclusions": {
+        "missing_or_unpaired_box": 4,
+        "division_or_conference_unknown": 437
+      },
+      "eligible_games": 5326,
+      "neutral_games": 453,
+      "players": {
+        "season": 2020,
+        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2020.parquet",
+        "sha256": "ca3b70ea2108731f0cf29376c5ffdbff83e51cc94f842cd3192656e0a6291e91",
+        "bytes": 3187477,
+        "eligible_team_games": 10652,
+        "complete_player_team_games": 10650,
+        "exclusions": {
+          "invalid_minute_total": 2
+        }
+      }
+    },
+    {
+      "season": 2021,
+      "schedule_rows": 4285,
+      "box_rows": 8566,
+      "sources": [
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2021.parquet",
+          "sha256": "26b26e9fd035a567ca66e65fadd8a3df9482e25e4a1c63ff40466e0d99c9cc76",
+          "bytes": 465503
+        },
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2021.parquet",
+          "sha256": "61dd52ed579a1ed628bf30f79b38580e559d7a9e8160a8a03204f6415ef6f4a4",
+          "bytes": 525456
+        }
+      ],
+      "exclusions": {
+        "not_regular_season": 89,
+        "division_or_conference_unknown": 338,
+        "missing_or_unpaired_box": 1
+      },
+      "eligible_games": 3857,
+      "neutral_games": 399,
+      "players": {
+        "season": 2021,
+        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2021.parquet",
+        "sha256": "5fab65cc7be24e8c6b07672c8f661bbf14fe5a93f256d2ca4a1a9a7b63bb006f",
+        "bytes": 2332195,
+        "eligible_team_games": 7714,
+        "complete_player_team_games": 7711,
+        "exclusions": {
+          "invalid_minute_total": 3
+        }
+      }
+    },
+    {
+      "season": 2022,
+      "schedule_rows": 5976,
+      "box_rows": 11930,
+      "sources": [
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2022.parquet",
+          "sha256": "75a702d5c8db85bfd7ad30bc046a801742b88ac3f7a900d7e05450a6a4c10276",
+          "bytes": 621024
+        },
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2022.parquet",
+          "sha256": "2ddae04a435686e16c2bbc5bbe133fa8706eadd69dd860344fb5c2cd216c2fb6",
+          "bytes": 733561
+        }
+      ],
+      "exclusions": {
+        "not_regular_season": 130,
+        "division_or_conference_unknown": 491,
+        "not_confirmed_final": 10
+      },
+      "eligible_games": 5345,
+      "neutral_games": 603,
+      "players": {
+        "season": 2022,
+        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2022.parquet",
+        "sha256": "86e3b24159222f27e150085aa91935de549ff4f45b3f5823d130595cf83a3ff4",
+        "bytes": 3259472,
+        "eligible_team_games": 10690,
+        "complete_player_team_games": 10688,
+        "exclusions": {
+          "invalid_minute_total": 2
+        }
+      }
+    },
+    {
+      "season": 2023,
+      "schedule_rows": 6261,
+      "box_rows": 12440,
+      "sources": [
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2023.parquet",
+          "sha256": "1a75500bd669a2e0f01b39623a1aa28d8d4cc1b8658f8adbabfc5319c73c496c",
+          "bytes": 1039184
+        },
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2023.parquet",
+          "sha256": "2dc03013ed57653e7063134bfc6af0cd96866cb25c11268288828ff42757a84c",
+          "bytes": 762833
+        }
+      ],
+      "exclusions": {
+        "not_regular_season": 113,
+        "not_confirmed_final": 39,
+        "division_or_conference_unknown": 507,
+        "missing_or_unpaired_box": 1
+      },
+      "eligible_games": 5601,
+      "neutral_games": 678,
+      "players": {
+        "season": 2023,
+        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2023.parquet",
+        "sha256": "5ab4586a8bcb7822a5cff94de3b97355d1d77a727d0320b44904a846b2474e05",
+        "bytes": 4300755,
+        "eligible_team_games": 11202,
+        "complete_player_team_games": 11202,
+        "exclusions": {}
+      }
+    },
+    {
+      "season": 2024,
+      "schedule_rows": 6249,
+      "box_rows": 12480,
+      "sources": [
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2024.parquet",
+          "sha256": "27889ecf392a9a6281e7898dc39d51a2f4a4576f689533dda0d67c4d57d52602",
+          "bytes": 1024630
+        },
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2024.parquet",
+          "sha256": "b9137f1cb2b8bc94836c63842de8c587df197bf7bd7746727593e1301a819b2d",
+          "bytes": 798459
+        }
+      ],
+      "exclusions": {
+        "not_regular_season": 120,
+        "missing_or_unpaired_box": 3,
+        "division_or_conference_unknown": 517,
+        "not_confirmed_final": 6
+      },
+      "eligible_games": 5603,
+      "neutral_games": 654,
+      "players": {
+        "season": 2024,
+        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2024.parquet",
+        "sha256": "5a0953a8199af746873f9a5cb48d31d327f489e220e65f9c6878830bf550de2a",
+        "bytes": 4293818,
+        "eligible_team_games": 11206,
+        "complete_player_team_games": 11204,
+        "exclusions": {}
+      }
+    },
+    {
+      "season": 2025,
+      "schedule_rows": 6299,
+      "box_rows": 12572,
+      "sources": [
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2025.parquet",
+          "sha256": "e01bf54b51c8d71b00cd8144e9a022ed170af2c2e57787b1cef672340891c45b",
+          "bytes": 1433410
+        },
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2025.parquet",
+          "sha256": "571f7ab5c4dd5c4332544f27a0e9d32d131f6f20c4527884a7e180084ae887c9",
+          "bytes": 711263
+        }
+      ],
+      "exclusions": {
+        "not_regular_season": 123,
+        "not_confirmed_final": 7,
+        "missing_or_unpaired_box": 5,
+        "division_or_conference_unknown": 524,
+        "non_division_i": 4
+      },
+      "eligible_games": 5636,
+      "neutral_games": 643,
+      "players": {
+        "season": 2025,
+        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2025.parquet",
+        "sha256": "68c59c2367ea17d08112d294b9974cec060e24d086bc25d3136edf8aaaf8fad3",
+        "bytes": 3497463,
+        "eligible_team_games": 11272,
+        "complete_player_team_games": 11270,
+        "exclusions": {}
+      }
+    },
+    {
+      "season": 2026,
+      "schedule_rows": 6318,
+      "box_rows": 12598,
+      "sources": [
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2026.parquet",
+          "sha256": "480896940f9502e537513386efa1ece6ed9cac0bcd8bd30f3493aa6254912aec",
+          "bytes": 1761833
+        },
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2026.parquet",
+          "sha256": "db58650c1a9b2a1b6c8735507b8e922580ea514bb9f2ccbc1d91ae6588a27f42",
+          "bytes": 728329
+        }
+      ],
+      "exclusions": {
+        "not_regular_season": 105,
+        "not_confirmed_final": 18,
+        "division_or_conference_unknown": 548
+      },
+      "eligible_games": 5647,
+      "neutral_games": 623,
+      "players": {
+        "season": 2026,
+        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2026.parquet",
+        "sha256": "62505219f40b4a83d9a89883620b927a336e6c78c4cea1d711db086641e2b810",
+        "bytes": 3397951,
+        "eligible_team_games": 11294,
+        "complete_player_team_games": 11294,
+        "exclusions": {}
+      }
+    },
+    {
+      "season": 2027,
+      "schedule_rows": 6154,
+      "box_rows": 5512,
+      "sources": [
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
+          "sha256": "c014a918a4efd5f90a70ca8719391f474cc3f040f5474cf8cfbb125cbc508ef1",
+          "bytes": 847236
+        },
+        {
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_2027.parquet",
+          "sha256": "29ec0ba61a921a0e7bcd2187bc0eca75d9c90f01420fa374986c26a38edf176f",
+          "bytes": 472985
+        }
+      ],
+      "exclusions": {
+        "not_regular_season": 75,
+        "not_confirmed_final": 3322,
+        "division_or_conference_unknown": 523,
+        "missing_or_unpaired_box": 1
+      },
+      "eligible_games": 2233,
+      "neutral_games": 364,
+      "players": {
+        "season": 2027,
+        "source_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2027.parquet",
+        "sha256": "9309edcf7265336dcc599a9a55edfa21c8836077a4acf03c2c15715c62719246",
+        "bytes": 1652564,
+        "eligible_team_games": 4466,
+        "complete_player_team_games": 4465,
+        "exclusions": {
+          "invalid_minute_total": 1
+        }
+      }
+    }
+  ],
   "grading_issues": [
     {
       "model": "control",
@@ -234603,6 +234875,93 @@
         "log_loss": 0.0429314176126418,
         "verified_start_time_utc": "2026-12-24T01:00:00+00:00",
         "settled_at_utc": "2026-12-24T05:06:49.079644+00:00"
+      }
+    },
+    {
+      "game_id": "401911388",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2026-12-27T22:24:35.738826+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401911388",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401911388",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "295",
+        "away_team_id": "2127",
+        "home_team": "Old Dominion Monarchs",
+        "away_team": "Charleston Southern Buccaneers",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-28T22:00:00+00:00",
+        "created_at_utc": "2026-12-27T22:24:35.738826+00:00",
+        "home_win_prob": 0.8100124620584273,
+        "predicted_winner": "Old Dominion Monarchs",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "7276203a44a4e43344c8df7c708b003fb7cbd8eb9ac2f6e9f4f8c0194b2240ad",
+        "features": {
+          "elo_diff": 89.91061407036659,
+          "home_advantage": 1.0,
+          "off_eff_diff": 4.649144296609762,
+          "def_eff_diff": -2.7714974003884265,
+          "efg_diff": 0.004644030337693339,
+          "tov_rate_diff": -0.03115025959757961,
+          "orb_rate_diff": -0.014258118788291418,
+          "ft_rate_diff": -0.004238678329282652,
+          "pace_diff": -6.709784482758607,
+          "rest_diff": 3.0,
+          "experience_diff": 0.0
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401911388",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401911388",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "295",
+        "away_team_id": "2127",
+        "home_team": "Old Dominion Monarchs",
+        "away_team": "Charleston Southern Buccaneers",
+        "neutral_site": false,
+        "start_time_utc": "2026-12-28T22:00:00+00:00",
+        "created_at_utc": "2026-12-27T22:24:35.738826+00:00",
+        "home_win_prob": 0.8730862232482944,
+        "predicted_winner": "Old Dominion Monarchs",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "7276203a44a4e43344c8df7c708b003fb7cbd8eb9ac2f6e9f4f8c0194b2240ad",
+        "features": {
+          "elo_diff": 89.91061407036659,
+          "home_advantage": 1.0,
+          "off_eff_diff": 4.649144296609762,
+          "def_eff_diff": -2.7714974003884265,
+          "efg_diff": 0.004644030337693339,
+          "tov_rate_diff": -0.03115025959757961,
+          "orb_rate_diff": -0.014258118788291418,
+          "ft_rate_diff": -0.004238678329282652,
+          "pace_diff": -6.709784482758607,
+          "rest_diff": 3.0,
+          "experience_diff": 0.0,
+          "adjusted_off_diff": 8.249881959630471,
+          "adjusted_def_diff": -4.853527720505056,
+          "returning_share_diff": 0.14502577319587628,
+          "transfer_share_diff": 0.17982388316151204,
+          "prior_minutes_experience_diff": 2.341830506635137,
+          "rotation_known_diff": 0.0
+        }
       }
     }
   ]
