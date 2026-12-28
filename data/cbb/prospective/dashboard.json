@@ -2,13 +2,14 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-12-28T06:45:39.682883+00:00",
+  "updated_at_utc": "2026-12-28T19:15:40.609548+00:00",
   "coverage": {
-    "source_games_in_horizon": 1481
+    "source_games_in_horizon": 1474
   },
   "excluded": {
-    "tipoff_time_unconfirmed": 39,
-    "division_or_conference_unknown": 72
+    "tipoff_time_unconfirmed": 38,
+    "division_or_conference_unknown": 65,
+    "not_scheduled": 1
   },
   "grading_issues": [
     {
@@ -22,9 +23,9 @@
   ],
   "capture_blocked_reason": null,
   "summary": {
-    "saved_games": 3605,
+    "saved_games": 3606,
     "settled_games": 2228,
-    "pending_games": 1377,
+    "pending_games": 1378,
     "wins": 1609,
     "losses": 619,
     "accuracy": 0.7221723518850988,
@@ -146663,13 +146664,47 @@
         "rest_diff": 0.0,
         "experience_diff": -0.24116205681688818
       }
+    },
+    {
+      "prediction_id": "CBB_V1_CANDIDATE_20261013:401925721",
+      "model_version": "CBB_V1_CANDIDATE_20261013",
+      "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+      "game_id": "401925721",
+      "season": 2027,
+      "season_type": 2,
+      "home_team_id": "2582",
+      "away_team_id": "2065",
+      "home_team": "Southern Jaguars",
+      "away_team": "Bethune-Cookman Wildcats",
+      "neutral_site": false,
+      "start_time_utc": "2027-01-12T00:00:00+00:00",
+      "created_at_utc": "2026-12-28T19:15:40.609548+00:00",
+      "home_win_prob": 0.3926123185392067,
+      "predicted_winner": "Bethune-Cookman Wildcats",
+      "status": "pending",
+      "market_used_for_pick": false,
+      "source_schedule_sha256": "c189d4cd55bdb265ea1d4d29990f59b0f1c00231c5ed93a6e75bfaa7eccf8e90",
+      "forecast_stage": "early_research_prior",
+      "features": {
+        "elo_diff": -30.840761080851962,
+        "home_advantage": 1.0,
+        "off_eff_diff": -2.733438227919393,
+        "def_eff_diff": 10.560257300579252,
+        "efg_diff": -0.01745809742963811,
+        "tov_rate_diff": -0.005310156949902639,
+        "orb_rate_diff": -0.00259612263561787,
+        "ft_rate_diff": -0.022451641704221925,
+        "pace_diff": 1.755803268251256,
+        "rest_diff": 0.0,
+        "experience_diff": -0.08004270767353638
+      }
     }
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "c05f4495576368ce8ab2752d9498700ba65f630064f268db895577f7b02c578f",
-    "bytes": 847236,
-    "archive_sha256": "c014a918a4efd5f90a70ca8719391f474cc3f040f5474cf8cfbb125cbc508ef1",
+    "sha256": "c189d4cd55bdb265ea1d4d29990f59b0f1c00231c5ed93a6e75bfaa7eccf8e90",
+    "bytes": 846748,
+    "archive_sha256": "d6791a733642b6509537921611ca685e9341c8c9091e3fb165187976e59f9c84",
     "live_schedule_sources": [
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261113&groups=50&limit=1000",
@@ -146713,12 +146748,12 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261228&groups=50&limit=1000",
-        "sha256": "443656a9aa6dd80870ab7c20cbd8bf3df287b3c751b4722650db1b5a028875eb",
+        "sha256": "5b4ea5fa8c6462db3e14b51405966e609122b0ff68d5a300bd6113ebe670b465",
         "games": 36
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261229&groups=50&limit=1000",
-        "sha256": "4293b0ab81d093dda948a1ff5d9ab5ebff6b067df2e340cb8b8a58490a35d677",
+        "sha256": "b5574f4e1e4af67eb6ed28df6ff808236f73005c6cdcbeaba6046ce86fdd2496",
         "games": 78
       },
       {
@@ -146783,7 +146818,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270111&groups=50&limit=1000",
-        "sha256": "ae955ffa8c2189c2f355e4cdf11bc5101de9bd77461c3dda38893ad11345cc4b",
+        "sha256": "e6df46c4b017659372b62a4b840e694cbd3940e7751ef319f7837cd48007f17f",
         "games": 19
       },
       {
@@ -146803,8 +146838,8 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270115&groups=50&limit=1000",
-        "sha256": "d826da01cf426f5afe521b884bcbf1922eed99f582158d0b64205008374018d3",
-        "games": 7
+        "sha256": "ab4d10da64a744cc172186bc516d89af3206877bc60fad1fa00b48bff586e6e0",
+        "games": 8
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270116&groups=50&limit=1000",
@@ -146860,6 +146895,11 @@
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270126&groups=50&limit=1000",
         "sha256": "1750de759d90ae332146205e12fde3fa42683e50c6b9f6adb3421751becff690",
         "games": 33
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270127&groups=50&limit=1000",
+        "sha256": "0aee2da222216303a3f9050abffb10b4baf0a1f946f12fb71d94b881d5b01534",
+        "games": 58
       }
     ],
     "identity_conflicts": []
