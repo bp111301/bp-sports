@@ -1,36 +1,36 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2026-12-29T04:39:32.486824+00:00",
+  "updated_at_utc": "2026-12-29T07:17:59.348111+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
     "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
   },
   "capture_window_hours": 24,
-  "eligible_future_games": 1416,
+  "eligible_future_games": 1417,
   "within_capture_window": 55,
   "summary": {
     "saved_pairs": 2298,
-    "settled_pairs": 2239,
-    "pending_pairs": 59,
+    "settled_pairs": 2240,
+    "pending_pairs": 58,
     "control": {
-      "wins": 1671,
+      "wins": 1672,
       "losses": 568,
-      "accuracy": 0.7463153193389906,
-      "brier": 0.16580498371252145,
-      "log_loss": 0.4929717796198403
+      "accuracy": 0.7464285714285714,
+      "brier": 0.16577062300015233,
+      "log_loss": 0.4929096943233479
     },
     "challenger": {
-      "wins": 1678,
+      "wins": 1679,
       "losses": 561,
-      "accuracy": 0.7494417150513623,
-      "brier": 0.15903334653030834,
-      "log_loss": 0.46810537568593263
+      "accuracy": 0.7495535714285714,
+      "brier": 0.15896628292308182,
+      "log_loss": 0.4679404037853682
     },
     "challenger_minus_control": {
-      "accuracy": 0.00312639571237161,
-      "brier": -0.006771637182213103,
-      "log_loss": -0.024866403933907655
+      "accuracy": 0.0031249999999999334,
+      "brier": -0.006804340077070509,
+      "log_loss": -0.024969290537979694
     },
     "pick_disagreements": 179,
     "roster_unknown_pairs": 220
@@ -39,7 +39,7 @@
     "source_games_in_horizon": 1502
   },
   "excluded": {
-    "tipoff_time_unconfirmed": 39,
+    "tipoff_time_unconfirmed": 38,
     "division_or_conference_unknown": 47
   },
   "coverage_by_day": {
@@ -49,9 +49,9 @@
       "unconfirmed_tipoff": 0
     },
     "Unconfirmed source date/time": {
-      "source_games": 39,
+      "source_games": 38,
       "eligible": 0,
-      "unconfirmed_tipoff": 39
+      "unconfirmed_tipoff": 38
     },
     "2027-01-26": {
       "source_games": 33,
@@ -164,8 +164,8 @@
       "unconfirmed_tipoff": 0
     },
     "2027-01-04": {
-      "source_games": 17,
-      "eligible": 17,
+      "source_games": 18,
+      "eligible": 18,
       "unconfirmed_tipoff": 0
     },
     "2027-01-03": {
@@ -201,7 +201,7 @@
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "ebd86364aaf6e81c80dfae60a4558b2ebec76f1a607d28b2f5cdbdbc52679355",
+    "sha256": "853b5291ea3b412623d5dced2dd1e761ef6271e231677a8834cdcfc92e384e07",
     "bytes": 846748,
     "archive_sha256": "d6791a733642b6509537921611ca685e9341c8c9091e3fb165187976e59f9c84",
     "live_schedule_sources": [
@@ -231,13 +231,8 @@
         "games": 41
       },
       {
-        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261227&groups=50&limit=1000",
-        "sha256": "9f6318b67fc0c62dd92f1989bd9f217e3a2e1c262500cc805902b4ecc62f5b93",
-        "games": 4
-      },
-      {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261228&groups=50&limit=1000",
-        "sha256": "0bf00f2a36560811a7d7aac6827ae5e7e19aa9e03f27b4d5d266d727a3bc8630",
+        "sha256": "e846561f60f8eca72700dcd15c74b8482bcf3c0999c166c45823288e72cde949",
         "games": 36
       },
       {
@@ -272,7 +267,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270104&groups=50&limit=1000",
-        "sha256": "e414c90d64125280e3679ee3f4a1d18e8d149ad906295dcdccae486739bc2d8c",
+        "sha256": "329705df80380db76566919ebe6967f5ac6e1f536177d29babd50023fd840bf0",
         "games": 18
       },
       {
@@ -235967,7 +235962,7 @@
         "created_at_utc": "2026-12-28T06:47:09.092999+00:00",
         "home_win_prob": 0.7019446561363194,
         "predicted_winner": "Washington Huskies",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "51229afd983faf0e0b5596a15f87388968c1964a44e3ebd991f5f6ec46199b53",
         "features": {
@@ -235982,7 +235977,16 @@
           "pace_diff": -4.208544094794078,
           "rest_diff": 2.0,
           "experience_diff": 0.16705408466316607
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 85,
+        "away_score": 64,
+        "actual_winner": "Washington Huskies",
+        "correct": 1,
+        "brier": 0.08883698800569688,
+        "log_loss": 0.3539007154768085,
+        "verified_start_time_utc": "2026-12-29T03:00:00+00:00",
+        "settled_at_utc": "2026-12-29T07:17:59.348111+00:00"
       },
       "challenger": {
         "prediction_id": "CBB_SHADOW_COMBINED_20261016:401924726",
@@ -236000,7 +236004,7 @@
         "created_at_utc": "2026-12-28T06:47:09.092999+00:00",
         "home_win_prob": 0.9061337848696023,
         "predicted_winner": "Washington Huskies",
-        "status": "pending",
+        "status": "settled",
         "market_used_for_pick": false,
         "source_schedule_sha256": "51229afd983faf0e0b5596a15f87388968c1964a44e3ebd991f5f6ec46199b53",
         "features": {
@@ -236021,7 +236025,16 @@
           "transfer_share_diff": 0.6408333333333334,
           "prior_minutes_experience_diff": 2.3803938085803655,
           "rotation_known_diff": 0.0
-        }
+        },
+        "actual_home_win": 1,
+        "home_score": 85,
+        "away_score": 64,
+        "actual_winner": "Washington Huskies",
+        "correct": 1,
+        "brier": 0.008810866342906107,
+        "log_loss": 0.09856831842163548,
+        "verified_start_time_utc": "2026-12-29T03:00:00+00:00",
+        "settled_at_utc": "2026-12-29T07:17:59.348111+00:00"
       }
     },
     {
