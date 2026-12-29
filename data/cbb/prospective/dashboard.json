@@ -2,13 +2,13 @@
   "feed_status": "research_preview",
   "model_version": "CBB_V1_CANDIDATE_20261013",
   "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
-  "updated_at_utc": "2026-12-29T13:17:36.410281+00:00",
+  "updated_at_utc": "2026-12-29T20:02:38.592094+00:00",
   "coverage": {
-    "source_games_in_horizon": 1503
+    "source_games_in_horizon": 1493
   },
   "excluded": {
     "tipoff_time_unconfirmed": 37,
-    "division_or_conference_unknown": 48
+    "division_or_conference_unknown": 43
   },
   "grading_issues": [
     {
@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3664,
-    "settled_games": 2239,
-    "pending_games": 1425,
-    "wins": 1620,
+    "settled_games": 2240,
+    "pending_games": 1424,
+    "wins": 1621,
     "losses": 619,
-    "accuracy": 0.723537293434569,
-    "brier": 0.18054563052795536,
-    "log_loss": 0.533814091132596
+    "accuracy": 0.7236607142857143,
+    "brier": 0.18050062707811454,
+    "log_loss": 0.5337239123921148
   },
   "predictions": [
     {
@@ -100376,7 +100376,7 @@
       "created_at_utc": "2026-11-30T02:40:54.518871+00:00",
       "home_win_prob": 0.28237900574317004,
       "predicted_winner": "Virginia Cavaliers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "e5021eef4683f62cb227856bc520b9e27c96dc41c1d39b82c73b06e1a77dd8da",
       "forecast_stage": "early_research_prior",
@@ -100392,7 +100392,16 @@
         "pace_diff": -2.750765030276824,
         "rest_diff": 0.0,
         "experience_diff": -0.10536051565782634
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 65,
+      "away_score": 74,
+      "actual_winner": "Virginia Cavaliers",
+      "correct": 1,
+      "brier": 0.07973790288450126,
+      "log_loss": 0.33181371245476127,
+      "verified_start_time_utc": "2026-12-29T17:00:00+00:00",
+      "settled_at_utc": "2026-12-29T20:02:38.592094+00:00"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401921092",
@@ -148794,7 +148803,7 @@
   ],
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "97c5d8236a8857a65a17b8276779a49bac1487a74a729c2acd052253adb5ae81",
+    "sha256": "ee411fe1bc16621940b8c6e841a1cd0ada17ce9aee55e9d2c0d025ccb19d216a",
     "bytes": 852265,
     "archive_sha256": "e3ae0e72cf64891ee28ba3de11b4c26539fe797db0a8e2017dda860b036f4ad5",
     "live_schedule_sources": [
@@ -148840,7 +148849,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261229&groups=50&limit=1000",
-        "sha256": "1f34f7ae2847ae2df32a52d401cd9e09981eee7d61956fee61c970ca473628c8",
+        "sha256": "8f8598ed88a77532c4aae87bf3311a9ad9962ffea22c7fb0ed9a12e02bb0d36a",
         "games": 77
       },
       {
@@ -148870,7 +148879,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270104&groups=50&limit=1000",
-        "sha256": "329705df80380db76566919ebe6967f5ac6e1f536177d29babd50023fd840bf0",
+        "sha256": "cc50b9fe55437f155a811b24bf937d5c90819f119c434aa932373e4f6134c19d",
         "games": 18
       },
       {
