@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3721,
-    "settled_games": 2297,
-    "pending_games": 1424,
-    "wins": 1670,
+    "settled_games": 2298,
+    "pending_games": 1423,
+    "wins": 1671,
     "losses": 627,
-    "accuracy": 0.7270352633870265,
-    "brier": 0.17882438733164352,
-    "log_loss": 0.5296007901660563
+    "accuracy": 0.7271540469973891,
+    "brier": 0.17879269716233426,
+    "log_loss": 0.5295417374975128
   },
   "predictions": [
     {
@@ -102710,7 +102710,7 @@
       "created_at_utc": "2026-12-01T02:15:30.915219+00:00",
       "home_win_prob": 0.6744230071719285,
       "predicted_winner": "Notre Dame Fighting Irish",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "f94670cee2647a2f96eb4dabb2f18e73c8e34008cb821e9d28c13bf40d2aeefc",
       "forecast_stage": "early_research_prior",
@@ -102726,7 +102726,18 @@
         "pace_diff": 1.408159392789372,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 60,
+      "away_score": 49,
+      "actual_winner": "Notre Dame Fighting Irish",
+      "correct": 1,
+      "brier": 0.10600037825897013,
+      "log_loss": 0.39389775785277675,
+      "verified_start_time_utc": "2026-12-30T19:00:00+00:00",
+      "settled_at_utc": "2026-12-30T20:47:39.699990+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261230&limit=1000&groups=50",
+      "result_source_event_sha256": "2199c12b518bd238fe1b7a79ca4a50779e7bbfa3553929624885cd43b6c91d2e"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401921271",
@@ -151659,5 +151670,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-30T20:42:29.954917+00:00"
+  "results_checked_at_utc": "2026-12-30T20:47:39.699990+00:00"
 }
