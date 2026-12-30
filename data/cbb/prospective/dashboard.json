@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3712,
-    "settled_games": 2281,
-    "pending_games": 1431,
-    "wins": 1655,
+    "settled_games": 2282,
+    "pending_games": 1430,
+    "wins": 1656,
     "losses": 626,
-    "accuracy": 0.7255589653660676,
-    "brier": 0.17936977917700372,
-    "log_loss": 0.5309176227438789
+    "accuracy": 0.7256792287467134,
+    "brier": 0.17929185803687844,
+    "log_loss": 0.5307025910874055
   },
   "predictions": [
     {
@@ -101902,7 +101902,7 @@
       "created_at_utc": "2026-11-30T02:40:54.518871+00:00",
       "home_win_prob": 0.960582524040003,
       "predicted_winner": "Iowa Hawkeyes",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "e5021eef4683f62cb227856bc520b9e27c96dc41c1d39b82c73b06e1a77dd8da",
       "forecast_stage": "early_research_prior",
@@ -101918,7 +101918,18 @@
         "pace_diff": -8.033958551027553,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 72,
+      "away_score": 45,
+      "actual_winner": "Iowa Hawkeyes",
+      "correct": 1,
+      "brier": 0.0015537374110569419,
+      "log_loss": 0.04021538267142852,
+      "verified_start_time_utc": "2026-12-30T01:30:00+00:00",
+      "settled_at_utc": "2026-12-30T03:27:40.328742+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261229&limit=1000&groups=50",
+      "result_source_event_sha256": "67e5bf9f7a751808e36c7652d1871334dc86e63e330f93b56879bb9228a9d18d"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920805",
@@ -151174,5 +151185,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-30T03:22:24.033055+00:00"
+  "results_checked_at_utc": "2026-12-30T03:27:40.328742+00:00"
 }
