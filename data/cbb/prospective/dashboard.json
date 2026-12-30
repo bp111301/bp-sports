@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3712,
-    "settled_games": 2283,
-    "pending_games": 1429,
-    "wins": 1657,
+    "settled_games": 2284,
+    "pending_games": 1428,
+    "wins": 1658,
     "losses": 626,
-    "accuracy": 0.7257993867717915,
-    "brier": 0.17921535893259774,
-    "log_loss": 0.5305010495528262
+    "accuracy": 0.7259194395796847,
+    "brier": 0.17915992114872673,
+    "log_loss": 0.530382837227492
   },
   "predictions": [
     {
@@ -102037,7 +102037,7 @@
       "created_at_utc": "2026-11-30T02:40:54.518871+00:00",
       "home_win_prob": 0.7706629978151297,
       "predicted_winner": "Arizona State Sun Devils",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "e5021eef4683f62cb227856bc520b9e27c96dc41c1d39b82c73b06e1a77dd8da",
       "forecast_stage": "early_research_prior",
@@ -102053,7 +102053,18 @@
         "pace_diff": -1.234061583577727,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 92,
+      "away_score": 71,
+      "actual_winner": "Arizona State Sun Devils",
+      "correct": 1,
+      "brier": 0.052595460571143206,
+      "log_loss": 0.26050409848981687,
+      "verified_start_time_utc": "2026-12-30T02:00:00+00:00",
+      "settled_at_utc": "2026-12-30T04:03:19.211911+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261229&limit=1000&groups=50",
+      "result_source_event_sha256": "c7018eb9a00d1a714fa4dca8dc4faffa6a27cdf715fb559fe622b504c8d9c38b"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401922525",
@@ -151196,5 +151207,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-30T03:53:04.752722+00:00"
+  "results_checked_at_utc": "2026-12-30T04:03:19.211911+00:00"
 }
