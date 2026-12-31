@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3734,
-    "settled_games": 2335,
-    "pending_games": 1399,
-    "wins": 1696,
+    "settled_games": 2336,
+    "pending_games": 1398,
+    "wins": 1697,
     "losses": 639,
-    "accuracy": 0.726338329764454,
-    "brier": 0.1789142281690494,
-    "log_loss": 0.529847563951972
+    "accuracy": 0.7264554794520548,
+    "brier": 0.17886594571371178,
+    "log_loss": 0.5297479981703002
   },
   "predictions": [
     {
@@ -104386,7 +104386,7 @@
       "created_at_utc": "2026-12-01T02:15:30.915219+00:00",
       "home_win_prob": 0.7428494361266152,
       "predicted_winner": "SIU Edwardsville Cougars",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "f94670cee2647a2f96eb4dabb2f18e73c8e34008cb821e9d28c13bf40d2aeefc",
       "forecast_stage": "early_research_prior",
@@ -104402,7 +104402,18 @@
         "pace_diff": -4.3592549261083775,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 74,
+      "away_score": 62,
+      "actual_winner": "SIU Edwardsville Cougars",
+      "correct": 1,
+      "brier": 0.06612641250039973,
+      "log_loss": 0.29726189796668756,
+      "verified_start_time_utc": "2026-12-31T02:00:00+00:00",
+      "settled_at_utc": "2026-12-31T04:10:43.598223+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261230&limit=1000&groups=50",
+      "result_source_event_sha256": "d6f70578cc3c3ebd5e269d619efdbe3688f05fe848e79cb45e150709bf126b20"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911577",
@@ -152514,5 +152525,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-31T04:00:29.107553+00:00"
+  "results_checked_at_utc": "2026-12-31T04:10:43.598223+00:00"
 }
