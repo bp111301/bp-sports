@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3780,
-    "settled_games": 2361,
-    "pending_games": 1419,
-    "wins": 1712,
+    "settled_games": 2362,
+    "pending_games": 1418,
+    "wins": 1713,
     "losses": 649,
-    "accuracy": 0.7251164760694621,
-    "brier": 0.17973007525171467,
-    "log_loss": 0.5317263024480944
+    "accuracy": 0.7252328535139713,
+    "brier": 0.17973791365214092,
+    "log_loss": 0.5317506483272298
   },
   "predictions": [
     {
@@ -105601,7 +105601,7 @@
       "created_at_utc": "2026-12-02T02:43:19.588412+00:00",
       "home_win_prob": 0.5547535771524479,
       "predicted_winner": "Jacksonville State Gamecocks",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "d014d2cca516662752734fac1387e081caaaa4e6bdbf3d7e9db64e44e73ef713",
       "forecast_stage": "early_research_prior",
@@ -105617,7 +105617,18 @@
         "pace_diff": -2.3486332614942285,
         "rest_diff": 0.0,
         "experience_diff": 0.11778303565638382
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 62,
+      "away_score": 61,
+      "actual_winner": "Jacksonville State Gamecocks",
+      "correct": 1,
+      "brier": 0.19824437705854117,
+      "log_loss": 0.589231268965892,
+      "verified_start_time_utc": "2026-12-31T22:00:00+00:00",
+      "settled_at_utc": "2026-12-31T23:53:01.657318+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+      "result_source_event_sha256": "fb9e23209e35e4657fe0726000473f0a0fa8ceb875bea5b0ddb18a30abd7eb6c"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401917386",
@@ -154369,5 +154380,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-31T23:32:24.462252+00:00"
+  "results_checked_at_utc": "2026-12-31T23:53:01.657318+00:00"
 }
