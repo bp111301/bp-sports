@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3780,
-    "settled_games": 2337,
-    "pending_games": 1443,
-    "wins": 1698,
+    "settled_games": 2339,
+    "pending_games": 1441,
+    "wins": 1700,
     "losses": 639,
-    "accuracy": 0.7265725288831836,
-    "brier": 0.1788066042468927,
-    "log_loss": 0.5296170495112713
+    "accuracy": 0.7268063274903805,
+    "brier": 0.17876615469933035,
+    "log_loss": 0.5295456947089862
   },
   "predictions": [
     {
@@ -104521,7 +104521,7 @@
       "created_at_utc": "2026-12-02T02:43:19.588412+00:00",
       "home_win_prob": 0.7100554298394858,
       "predicted_winner": "Stony Brook Seawolves",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "d014d2cca516662752734fac1387e081caaaa4e6bdbf3d7e9db64e44e73ef713",
       "forecast_stage": "early_research_prior",
@@ -104537,7 +104537,18 @@
         "pace_diff": -3.4224242424242277,
         "rest_diff": 0.0,
         "experience_diff": -0.2876820724517808
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 56,
+      "away_score": 54,
+      "actual_winner": "Stony Brook Seawolves",
+      "correct": 1,
+      "brier": 0.08406785376556536,
+      "log_loss": 0.3424122417976363,
+      "verified_start_time_utc": "2026-12-31T18:00:00+00:00",
+      "settled_at_utc": "2026-12-31T19:58:48.065111+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+      "result_source_event_sha256": "627b1aca023dc752873e96b5a83ef51bb8d5eed5616eb9a4dd9d05b048b4f899"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911957",
@@ -104589,7 +104600,7 @@
       "created_at_utc": "2026-12-02T02:43:19.588412+00:00",
       "home_win_prob": 0.5769942518359334,
       "predicted_winner": "Georgia State Panthers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "d014d2cca516662752734fac1387e081caaaa4e6bdbf3d7e9db64e44e73ef713",
       "forecast_stage": "early_research_prior",
@@ -104605,7 +104616,18 @@
         "pace_diff": -5.030026199494941,
         "rest_diff": 0.0,
         "experience_diff": -0.11778303565638382
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 82,
+      "away_score": 64,
+      "actual_winner": "Georgia State Panthers",
+      "correct": 1,
+      "brier": 0.1789338629798417,
+      "log_loss": 0.5499229746797546,
+      "verified_start_time_utc": "2026-12-31T18:00:00+00:00",
+      "settled_at_utc": "2026-12-31T19:58:48.065111+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+      "result_source_event_sha256": "f18181f29ca6b39d1c181f0be39bec8249042cacd4150e073652b91c8c1f7acc"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401905213",
@@ -154104,5 +154126,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2026-12-31T19:58:48.065111+00:00"
 }
