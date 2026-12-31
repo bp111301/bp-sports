@@ -1,9 +1,9 @@
 {
   "operational_status": "ready",
   "missing_upcoming_game_ids": [],
-  "new_prediction_rows": 0,
+  "new_prediction_rows": 1,
   "feed_status": "enabled",
-  "updated_at_utc": "2026-12-31T03:41:04.897183+00:00",
+  "updated_at_utc": "2026-12-31T11:36:06.978560+00:00",
   "season": 2027,
   "regular_season_only": true,
   "weights_frozen": true,
@@ -19079,14 +19079,14 @@
       "season_type": 2,
       "source_receipt_sha256": "ccca6ef69874cfaca4d41b877e37e091e82c3563d128d28d3e7fe0ab6a9566cc",
       "start_time_utc": "2026-12-31T03:00:00+00:00",
-      "home_score": 106.0,
-      "away_score": 105.0,
       "actual_home_win": 1,
       "actual_start_time_utc": "2026-12-31T03:00:00+00:00",
+      "away_score": 105.0,
+      "home_score": 106.0,
+      "result_source_event_sha256": "f5a673aa132cfd89f258daf5525df7fcd87b2a440353d6f46bddd326f472968b",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230&limit=1000",
       "settled_at_utc": "2026-12-31T05:31:46.545076+00:00",
       "source_state": "post_completed",
-      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230&limit=1000",
-      "result_source_event_sha256": "f5a673aa132cfd89f258daf5525df7fcd87b2a440353d6f46bddd326f472968b",
       "status": "settled"
     },
     {
@@ -19385,6 +19385,39 @@
       "start_time_utc": "2027-01-01T02:00:00+00:00",
       "status": "pending",
       "actual_home_win": null
+    },
+    {
+      "game_id": "401910235",
+      "season": 2027,
+      "season_type": 2,
+      "home_team": "WSH",
+      "away_team": "SA",
+      "home_id": "27",
+      "away_id": "24",
+      "home_win_prob": 0.156327905633136,
+      "start_time_utc": "2027-01-01T22:00:00+00:00",
+      "created_at_utc": "2026-12-31T11:36:06.920861+00:00",
+      "history_cutoff": "2026-12-30",
+      "bundle_sha256": "c57d804ab9062542e9e456a9585327bbb677732e5ad55b0186f91ddbdf5e079f",
+      "features": {
+        "home_advantage": 1.0,
+        "elo_diff": -350.4294752643243,
+        "off_diff": -4.852464325906382,
+        "def_diff": 8.003754078044594,
+        "pace_diff": -0.5815999999999946,
+        "efg_diff": 4.271154808277444e-06,
+        "tov_diff": 0.012423321367053708,
+        "orb_diff": -0.03517404539137506,
+        "ftr_diff": -0.009734578036433295,
+        "win_diff": -0.36000000000000004,
+        "net5_diff": -10.772159476406696,
+        "rest_diff": -1.0,
+        "b2b_diff": 0.0,
+        "history_diff": 0.0
+      },
+      "source_receipt_sha256": "a03b25aa812705dfd22f07e1b6fca49cd244124f107127eb1193518b9eefa52c",
+      "status": "pending",
+      "actual_home_win": null
     }
   ],
   "record": {
@@ -19396,6 +19429,5 @@
   },
   "prediction_blocked_reason": null,
   "forecast_rule": "First pregame snapshot within 36 hours; earlier-date results only",
-  "grading": "Confirmed final checks run separately from forecast builds",
-  "results_checked_at_utc": "2026-12-31T05:31:46.545076+00:00"
+  "grading": "Hourly after source reports completed final"
 }
