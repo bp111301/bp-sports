@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3721,
-    "settled_games": 2311,
-    "pending_games": 1410,
-    "wins": 1678,
+    "settled_games": 2313,
+    "pending_games": 1408,
+    "wins": 1680,
     "losses": 633,
-    "accuracy": 0.7260926006057984,
-    "brier": 0.17897962437813478,
-    "log_loss": 0.529995321438812
+    "accuracy": 0.7263294422827496,
+    "brier": 0.17887994837854002,
+    "log_loss": 0.5297829978653953
   },
   "predictions": [
     {
@@ -103261,7 +103261,7 @@
       "created_at_utc": "2026-12-01T02:15:30.915219+00:00",
       "home_win_prob": 0.18528656037702482,
       "predicted_winner": "Furman Paladins",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "f94670cee2647a2f96eb4dabb2f18e73c8e34008cb821e9d28c13bf40d2aeefc",
       "forecast_stage": "early_research_prior",
@@ -103277,7 +103277,18 @@
         "pace_diff": 0.4452521319985294,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 78,
+      "away_score": 83,
+      "actual_winner": "Furman Paladins",
+      "correct": 1,
+      "brier": 0.03433110945634886,
+      "log_loss": 0.2049188353943692,
+      "verified_start_time_utc": "2026-12-30T23:00:00+00:00",
+      "settled_at_utc": "2026-12-31T01:23:03.233911+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261230&limit=1000&groups=50",
+      "result_source_event_sha256": "c283d52b461d32434ad36833813f4635a528f695f724e5e86328e884d8039724"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911838",
@@ -103385,7 +103396,7 @@
       "created_at_utc": "2026-12-01T02:15:30.915219+00:00",
       "home_win_prob": 0.6949138609551497,
       "predicted_winner": "Purdue Boilermakers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "f94670cee2647a2f96eb4dabb2f18e73c8e34008cb821e9d28c13bf40d2aeefc",
       "forecast_stage": "early_research_prior",
@@ -103401,7 +103412,18 @@
         "pace_diff": -6.606149913594464,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 81,
+      "away_score": 76,
+      "actual_winner": "Purdue Boilermakers",
+      "correct": 1,
+      "brier": 0.0930775522372937,
+      "log_loss": 0.36396738217040125,
+      "verified_start_time_utc": "2026-12-30T23:00:00+00:00",
+      "settled_at_utc": "2026-12-31T01:23:03.233911+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261230&limit=1000&groups=50",
+      "result_source_event_sha256": "17d53a67978d4c3fdfbbeafba9ce015383f5144af090cfaee18cf50daa44e576"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401911834",
@@ -151813,5 +151835,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2026-12-31T01:12:52.789034+00:00"
+  "results_checked_at_utc": "2026-12-31T01:23:03.233911+00:00"
 }
