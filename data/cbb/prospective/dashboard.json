@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3780,
-    "settled_games": 2368,
-    "pending_games": 1412,
-    "wins": 1715,
+    "settled_games": 2369,
+    "pending_games": 1411,
+    "wins": 1716,
     "losses": 653,
-    "accuracy": 0.7242398648648649,
-    "brier": 0.18020604779728625,
-    "log_loss": 0.5327897782305075
+    "accuracy": 0.7243562684677078,
+    "brier": 0.18020037595997485,
+    "log_loss": 0.5327864397394776
   },
   "predictions": [
     {
@@ -105871,7 +105871,7 @@
       "created_at_utc": "2026-12-02T02:43:19.588412+00:00",
       "home_win_prob": 0.5916258269594399,
       "predicted_winner": "Florida Atlantic Owls",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "d014d2cca516662752734fac1387e081caaaa4e6bdbf3d7e9db64e44e73ef713",
       "forecast_stage": "early_research_prior",
@@ -105887,7 +105887,18 @@
         "pace_diff": 5.611912616952935,
         "rest_diff": 0.0,
         "experience_diff": -0.25131442828090633
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 82,
+      "away_score": 77,
+      "actual_winner": "Florida Atlantic Owls",
+      "correct": 1,
+      "brier": 0.16676946520656133,
+      "log_loss": 0.5248808929803404,
+      "verified_start_time_utc": "2026-12-31T23:00:00+00:00",
+      "settled_at_utc": "2027-01-01T01:24:45.445817+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+      "result_source_event_sha256": "16106ee31315260b1b004ad30cf1dbfeb66530599d6c433a22d4b1be0a11d19e"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401920583",
@@ -154446,5 +154457,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2027-01-01T01:04:36.976908+00:00"
+  "results_checked_at_utc": "2027-01-01T01:24:45.445817+00:00"
 }
