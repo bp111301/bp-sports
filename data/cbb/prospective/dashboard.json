@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3780,
-    "settled_games": 2366,
-    "pending_games": 1414,
-    "wins": 1714,
+    "settled_games": 2367,
+    "pending_games": 1413,
+    "wins": 1715,
     "losses": 652,
-    "accuracy": 0.724429416737109,
-    "brier": 0.18007458095723144,
-    "log_loss": 0.5324928483958687
+    "accuracy": 0.7245458386142797,
+    "brier": 0.18006447244001414,
+    "log_loss": 0.532480296946682
   },
   "predictions": [
     {
@@ -105815,7 +105815,7 @@
       "created_at_utc": "2026-12-02T02:43:19.588412+00:00",
       "home_win_prob": 0.6048446878709374,
       "predicted_winner": "Montana Grizzlies",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "d014d2cca516662752734fac1387e081caaaa4e6bdbf3d7e9db64e44e73ef713",
       "forecast_stage": "early_research_prior",
@@ -105831,7 +105831,18 @@
         "pace_diff": -1.001458885941645,
         "rest_diff": 0.0,
         "experience_diff": -0.15415067982725827
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 80,
+      "away_score": 71,
+      "actual_winner": "Montana Grizzlies",
+      "correct": 1,
+      "brier": 0.1561477207038169,
+      "log_loss": 0.5027835681709558,
+      "verified_start_time_utc": "2026-12-31T23:00:00+00:00",
+      "settled_at_utc": "2027-01-01T00:59:11.560002+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+      "result_source_event_sha256": "f42779d908647da8a5a64aa107eb3fed59eb424f51f7c6deae9f7845e6495fd9"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401927752",
@@ -154424,5 +154435,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2027-01-01T00:44:12.567070+00:00"
+  "results_checked_at_utc": "2027-01-01T00:59:11.560002+00:00"
 }
