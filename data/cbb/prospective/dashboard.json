@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3886,
-    "settled_games": 2378,
-    "pending_games": 1508,
-    "wins": 1725,
+    "settled_games": 2381,
+    "pending_games": 1505,
+    "wins": 1728,
     "losses": 653,
-    "accuracy": 0.7253994953742641,
-    "brier": 0.1798063979246078,
-    "log_loss": 0.5319205676638068
+    "accuracy": 0.7257454850902982,
+    "brier": 0.17973328924010515,
+    "log_loss": 0.5317532992614387
   },
   "predictions": [
     {
@@ -106360,7 +106360,7 @@
       "created_at_utc": "2026-12-03T07:33:17.500650+00:00",
       "home_win_prob": 0.9018328425746021,
       "predicted_winner": "Marist Red Foxes",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "41941038a0f1a04f36c6622c825aab396722059393398d89d7001241ef478e2b",
       "forecast_stage": "early_research_prior",
@@ -106376,7 +106376,18 @@
         "pace_diff": 0.2933020833333444,
         "rest_diff": 0.0,
         "experience_diff": -0.11778303565638382
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 82,
+      "away_score": 54,
+      "actual_winner": "Marist Red Foxes",
+      "correct": 1,
+      "brier": 0.009636790796982863,
+      "log_loss": 0.10332609474657134,
+      "verified_start_time_utc": "2027-01-01T19:00:00+00:00",
+      "settled_at_utc": "2027-01-01T20:55:44.120755+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270101&limit=1000&groups=50",
+      "result_source_event_sha256": "754ddfb1a847867cd418bbe92c8fad8e5d0d548f6a75ea6ef9fd59b99a187f0f"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401924032",
@@ -106428,7 +106439,7 @@
       "created_at_utc": "2026-12-03T07:33:17.500650+00:00",
       "home_win_prob": 0.5461267992334589,
       "predicted_winner": "South Carolina Upstate Spartans",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "41941038a0f1a04f36c6622c825aab396722059393398d89d7001241ef478e2b",
       "forecast_stage": "early_research_prior",
@@ -106444,7 +106455,18 @@
         "pace_diff": -0.017322198275849132,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 76,
+      "away_score": 68,
+      "actual_winner": "South Carolina Upstate Spartans",
+      "correct": 1,
+      "brier": 0.20600088237406497,
+      "log_loss": 0.6049040971708346,
+      "verified_start_time_utc": "2027-01-01T19:00:00+00:00",
+      "settled_at_utc": "2027-01-01T20:55:44.120755+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270101&limit=1000&groups=50",
+      "result_source_event_sha256": "65fcabae278eeb0b5d1f816e3029ba00fa7cbb3a256aff4753d512275cd2f7c2"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401924783",
@@ -106462,7 +106484,7 @@
       "created_at_utc": "2026-12-03T07:33:17.500650+00:00",
       "home_win_prob": 0.38692343273818486,
       "predicted_winner": "Merrimack Warriors",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "41941038a0f1a04f36c6622c825aab396722059393398d89d7001241ef478e2b",
       "forecast_stage": "early_research_prior",
@@ -106478,7 +106500,18 @@
         "pace_diff": 7.376230431688796,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 68,
+      "away_score": 72,
+      "actual_winner": "Merrimack Warriors",
+      "correct": 1,
+      "brier": 0.14970974280190066,
+      "log_loss": 0.4892654450355417,
+      "verified_start_time_utc": "2027-01-01T19:00:00+00:00",
+      "settled_at_utc": "2027-01-01T20:55:44.120755+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270101&limit=1000&groups=50",
+      "result_source_event_sha256": "d05026988eba66ffb2c2f7042103ff95c13dd8df60f2aa7c7d0a40706857c86b"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401924849",
@@ -158153,5 +158186,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2027-01-01T20:55:44.120755+00:00"
 }
