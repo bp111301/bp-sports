@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3886,
-    "settled_games": 2383,
-    "pending_games": 1503,
-    "wins": 1730,
+    "settled_games": 2384,
+    "pending_games": 1502,
+    "wins": 1731,
     "losses": 653,
-    "accuracy": 0.7259756609315988,
-    "brier": 0.17961309755371282,
-    "log_loss": 0.5314850149264105
+    "accuracy": 0.7260906040268457,
+    "brier": 0.17953937006628812,
+    "log_loss": 0.5312889344335829
   },
   "predictions": [
     {
@@ -106405,7 +106405,7 @@
       "created_at_utc": "2026-12-03T07:33:17.500650+00:00",
       "home_win_prob": 0.9379776851990297,
       "predicted_winner": "Winthrop Eagles",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "41941038a0f1a04f36c6622c825aab396722059393398d89d7001241ef478e2b",
       "forecast_stage": "early_research_prior",
@@ -106421,7 +106421,18 @@
         "pace_diff": 5.443962365591403,
         "rest_diff": 0.0,
         "experience_diff": 0.0
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 90,
+      "away_score": 72,
+      "actual_winner": "Winthrop Eagles",
+      "correct": 1,
+      "brier": 0.003846767533270661,
+      "log_loss": 0.06402912002538623,
+      "verified_start_time_utc": "2027-01-01T19:00:00+00:00",
+      "settled_at_utc": "2027-01-01T21:21:07.365365+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270101&limit=1000&groups=50",
+      "result_source_event_sha256": "d80d69be127772e51de520a68c596be03a1bc333c29f63889b5e91cd561d57c7"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401924034",
@@ -158209,5 +158220,5 @@
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
   ],
-  "results_checked_at_utc": "2027-01-01T21:16:07.664937+00:00"
+  "results_checked_at_utc": "2027-01-01T21:21:07.365365+00:00"
 }
