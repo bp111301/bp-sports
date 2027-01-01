@@ -1,6 +1,6 @@
 {
   "status": "shadow_only_not_public",
-  "updated_at_utc": "2027-01-01T19:07:47.489679+00:00",
+  "updated_at_utc": "2027-01-01T20:00:09.646885+00:00",
   "identities": {
     "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
     "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
@@ -8,11 +8,11 @@
   },
   "capture_window_hours": 24,
   "eligible_future_games": 1495,
-  "within_capture_window": 59,
+  "within_capture_window": 60,
   "summary": {
-    "saved_pairs": 2447,
+    "saved_pairs": 2449,
     "settled_pairs": 2379,
-    "pending_pairs": 68,
+    "pending_pairs": 70,
     "control": {
       "wins": 1774,
       "losses": 605,
@@ -44,7 +44,7 @@
   },
   "coverage_by_day": {
     "2027-01-31": {
-      "source_games": 12,
+      "source_games": 13,
       "eligible": 12,
       "unconfirmed_tipoff": 0
     },
@@ -199,14 +199,14 @@
       "unconfirmed_tipoff": 0
     },
     "2027-01-01": {
-      "source_games": 7,
-      "eligible": 6,
+      "source_games": 6,
+      "eligible": 5,
       "unconfirmed_tipoff": 0
     }
   },
   "source": {
     "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",
-    "sha256": "218eb42128873c7b5971d720156b81519f58b137514e45d4d2a5504ae48b3a7d",
+    "sha256": "ee94e5013e8feb1d0454876074dcc57e3c8631438d65c402840f86ed5eab512d",
     "bytes": 882190,
     "archive_sha256": "1ddd8e00edfa8d8e64fffb246d2c98d74d0d93fbf1d9c6458e218448c535bae0",
     "live_schedule_sources": [
@@ -242,7 +242,7 @@
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270101&groups=50&limit=1000",
-        "sha256": "09c57055cb000fc93cae37674ca31f4a47f0c84b8073f386f1b3c3752a52641d",
+        "sha256": "325e3c20db29c52b16bb1e97dfcacf0e8fb2639d003872674efd9c44fa5b6ed8",
         "games": 13
       },
       {
@@ -256288,6 +256288,180 @@
           "returning_share_diff": 0.31375000000000003,
           "transfer_share_diff": -0.42250000000000004,
           "prior_minutes_experience_diff": -0.43569409616686805,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401918100",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2027-01-01T20:00:09.646885+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401918100",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401918100",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "150",
+        "away_team_id": "25",
+        "home_team": "Duke Blue Devils",
+        "away_team": "California Golden Bears",
+        "neutral_site": false,
+        "start_time_utc": "2027-01-02T19:15:00+00:00",
+        "created_at_utc": "2027-01-01T20:00:09.646885+00:00",
+        "home_win_prob": 0.9152686256350611,
+        "predicted_winner": "Duke Blue Devils",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "ee94e5013e8feb1d0454876074dcc57e3c8631438d65c402840f86ed5eab512d",
+        "features": {
+          "elo_diff": 202.20234323412774,
+          "home_advantage": 1.0,
+          "off_eff_diff": 6.834012210568574,
+          "def_eff_diff": -9.96507003226398,
+          "efg_diff": 0.03179698008179399,
+          "tov_rate_diff": 0.024115268444354604,
+          "orb_rate_diff": 0.07742957380007881,
+          "ft_rate_diff": 0.10648097738146739,
+          "pace_diff": -0.47859884422976506,
+          "rest_diff": -1.0,
+          "experience_diff": 0.0
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401918100",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401918100",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "150",
+        "away_team_id": "25",
+        "home_team": "Duke Blue Devils",
+        "away_team": "California Golden Bears",
+        "neutral_site": false,
+        "start_time_utc": "2027-01-02T19:15:00+00:00",
+        "created_at_utc": "2027-01-01T20:00:09.646885+00:00",
+        "home_win_prob": 0.9389848967886314,
+        "predicted_winner": "Duke Blue Devils",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "ee94e5013e8feb1d0454876074dcc57e3c8631438d65c402840f86ed5eab512d",
+        "features": {
+          "elo_diff": 202.20234323412774,
+          "home_advantage": 1.0,
+          "off_eff_diff": 6.834012210568574,
+          "def_eff_diff": -9.96507003226398,
+          "efg_diff": 0.03179698008179399,
+          "tov_rate_diff": 0.024115268444354604,
+          "orb_rate_diff": 0.07742957380007881,
+          "ft_rate_diff": 0.10648097738146739,
+          "pace_diff": -0.47859884422976506,
+          "rest_diff": -1.0,
+          "experience_diff": 0.0,
+          "adjusted_off_diff": 9.899141685950369,
+          "adjusted_def_diff": -13.494919864664212,
+          "returning_share_diff": 0.13194699637625684,
+          "transfer_share_diff": -0.36029257898228956,
+          "prior_minutes_experience_diff": -0.821264113895821,
+          "rotation_known_diff": 0.0
+        }
+      }
+    },
+    {
+      "game_id": "401927216",
+      "identities": {
+        "control": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "challenger": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "protocol": "e82692281751cdbe2009a7d190f546287ee0556cae36271f3b8662787a76c2a3"
+      },
+      "control_scope": "paired replay of frozen V1; separate from public V1 snapshots",
+      "roster_context": {
+        "home_known": true,
+        "away_known": true,
+        "fallback": "Unknown until earlier eligible player appearances clear the UTC-day embargo"
+      },
+      "feature_state_as_of_utc": "2027-01-01T20:00:09.646885+00:00",
+      "control": {
+        "prediction_id": "CBB_V1_CANDIDATE_20261013:401927216",
+        "model_version": "CBB_V1_CANDIDATE_20261013",
+        "bundle_sha256": "fd48f7435e1eee549c9890c2d0167ef9b9dc1f68608ccd170ac72e0a7fd6c163",
+        "game_id": "401927216",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2166",
+        "away_team_id": "2168",
+        "home_team": "Davidson Wildcats",
+        "away_team": "Dayton Flyers",
+        "neutral_site": false,
+        "start_time_utc": "2027-01-02T19:30:00+00:00",
+        "created_at_utc": "2027-01-01T20:00:09.646885+00:00",
+        "home_win_prob": 0.7860074869701499,
+        "predicted_winner": "Davidson Wildcats",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "ee94e5013e8feb1d0454876074dcc57e3c8631438d65c402840f86ed5eab512d",
+        "features": {
+          "elo_diff": 55.39543647345408,
+          "home_advantage": 1.0,
+          "off_eff_diff": 0.5455110713069331,
+          "def_eff_diff": -5.761576490743991,
+          "efg_diff": -0.004725413966265801,
+          "tov_rate_diff": -0.02860993110798088,
+          "orb_rate_diff": 0.006740653680535447,
+          "ft_rate_diff": -0.10414770727803546,
+          "pace_diff": -2.724186329510786,
+          "rest_diff": 0.0,
+          "experience_diff": 0.0
+        }
+      },
+      "challenger": {
+        "prediction_id": "CBB_SHADOW_COMBINED_20261016:401927216",
+        "model_version": "CBB_SHADOW_COMBINED_20261016",
+        "bundle_sha256": "0bb1235da3d2129f9ecc4c2ccd1e77e19f4e43ac14664d409f1d7dda3c02f4da",
+        "game_id": "401927216",
+        "season": 2027,
+        "season_type": 2,
+        "home_team_id": "2166",
+        "away_team_id": "2168",
+        "home_team": "Davidson Wildcats",
+        "away_team": "Dayton Flyers",
+        "neutral_site": false,
+        "start_time_utc": "2027-01-02T19:30:00+00:00",
+        "created_at_utc": "2027-01-01T20:00:09.646885+00:00",
+        "home_win_prob": 0.7348998425318984,
+        "predicted_winner": "Davidson Wildcats",
+        "status": "pending",
+        "market_used_for_pick": false,
+        "source_schedule_sha256": "ee94e5013e8feb1d0454876074dcc57e3c8631438d65c402840f86ed5eab512d",
+        "features": {
+          "elo_diff": 55.39543647345408,
+          "home_advantage": 1.0,
+          "off_eff_diff": 0.5455110713069331,
+          "def_eff_diff": -5.761576490743991,
+          "efg_diff": -0.004725413966265801,
+          "tov_rate_diff": -0.02860993110798088,
+          "orb_rate_diff": 0.006740653680535447,
+          "ft_rate_diff": -0.10414770727803546,
+          "pace_diff": -2.724186329510786,
+          "rest_diff": 0.0,
+          "experience_diff": 0.0,
+          "adjusted_off_diff": -0.3368608843224621,
+          "adjusted_def_diff": -4.5096037088872265,
+          "returning_share_diff": 0.35322451836562596,
+          "transfer_share_diff": -0.159805334560556,
+          "prior_minutes_experience_diff": 1.2680820156580093,
           "rotation_known_diff": 0.0
         }
       }
