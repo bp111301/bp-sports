@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3890,
-    "settled_games": 2389,
-    "pending_games": 1501,
-    "wins": 1735,
+    "settled_games": 2390,
+    "pending_games": 1500,
+    "wins": 1736,
     "losses": 654,
-    "accuracy": 0.7262452909167015,
-    "brier": 0.1794222309398758,
-    "log_loss": 0.5310100471179346
+    "accuracy": 0.7263598326359832,
+    "brier": 0.17935324702828054,
+    "log_loss": 0.5308416517951329
   },
   "predictions": [
     {
@@ -106810,7 +106810,7 @@
       "created_at_utc": "2026-12-03T07:33:17.500650+00:00",
       "home_win_prob": 0.1206262087075398,
       "predicted_winner": "Fairfield Stags",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "41941038a0f1a04f36c6622c825aab396722059393398d89d7001241ef478e2b",
       "forecast_stage": "early_research_prior",
@@ -106826,7 +106826,18 @@
         "pace_diff": -0.6864913844325571,
         "rest_diff": 0.0,
         "experience_diff": 0.22314355131421015
-      }
+      },
+      "actual_home_win": 0,
+      "home_score": 67,
+      "away_score": 87,
+      "actual_winner": "Fairfield Stags",
+      "correct": 1,
+      "brier": 0.014550682227154952,
+      "log_loss": 0.12854522562193615,
+      "verified_start_time_utc": "2027-01-02T00:00:00+00:00",
+      "settled_at_utc": "2027-01-02T02:02:18.952223+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270101&limit=1000&groups=50",
+      "result_source_event_sha256": "103a752fa88ac1289b6af2ce2827a9acda411d7851b0dd9e6274babd19c8d0e8"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401902306",
@@ -158405,5 +158416,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2027-01-02T02:02:18.952223+00:00"
 }
