@@ -11,7 +11,7 @@ sys.path.insert(0,str(HERE))
 import events
 from frozen_history import restore as restore_frozen_history
 from nhl_game_counts import completed_rows as official_count_rows, parity as count_parity
-from nhl_stats import report_rows
+from nhl_stats import report_rows, request_page, validate_report, validate_clubs
 
 def module(name,path):
  s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
@@ -37,6 +37,9 @@ def jsonable(value):
 
 def records(frame):return jsonable(frame.to_dict('records'))
 def fetch(url):
+ if url.startswith(('https://api.nhle.com/', 'https://api-web.nhle.com/')):
+  raw=request_page(url)
+  return raw,{'url':url,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'observed_at_utc':now().isoformat()}
  error=None
  for attempt in range(3):
   try:
@@ -161,17 +164,19 @@ def nhl_inputs(existing):
  histstats,sources=nhl_history_sources()
  def club(team):
   data,r=fetch(f'https://api-web.nhle.com/v1/club-schedule-season/{team}/20262027');return json.loads(data),r
- with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:clubs=list(pool.map(club,TEAM_ABBREVS))
+ clubs=map(club,TEAM_ABBREVS);seen_clubs={}
  games={}
- for data,r in clubs:
+ for team,(data,r) in zip(TEAM_ABBREVS,clubs):
   sources.append(r)
   for g in data.get('games',[]):
    if int(g.get('gameType',0))!=2:continue
    h=g['homeTeam'];a=g['awayTeam'];gid=int(g['id'])
    record=dict(game_id=gid,season=str(g['season']),game_date=g['gameDate'],start_time_utc=g['startTimeUTC'],game_state=g['gameState'],home_id=int(h['id']),away_id=int(a['id']),home_team=h['abbrev'],away_team=a['abbrev'],home_score=h.get('score'),away_score=a.get('score'))
+   seen_clubs.setdefault(gid,[]).append(team)
    if gid in games and games[gid]!=record:raise ValueError('Conflicting official NHL schedules')
    games[gid]=record
  if not games:raise ValueError('Empty NHL current schedule')
+ validate_clubs(games,seen_clubs,TEAM_ABBREVS)
  if any(g['season']!='20262027' for g in games.values()):raise ValueError('Wrong live NHL source season')
  raw=pd.DataFrame(games.values());starts=pd.to_datetime(raw.start_time_utc,utc=True,errors='coerce');current=now()
  final=raw[raw.game_state.isin(['OFF','FINAL'])&starts.le(current)].copy()
@@ -180,10 +185,11 @@ def nhl_inputs(existing):
   frame,receipts=report_rows(report,fetch)
   return report,frame,receipts
  currentdir=RUNTIME/'current_nhl_team_stats';currentdir.mkdir(parents=True,exist_ok=True)
- with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-  for report,df,receipts in pool.map(stats,['summary','powerplay','penaltykill']):
-   if df.empty:raise ValueError('Empty current NHL stat report')
-   df.to_csv(currentdir/f'{report}_20262027.csv',index=False);sources.extend(receipts)
+ for report,df,receipts in map(stats,['summary','powerplay','penaltykill']):
+  sides=validate_report(report,df,'20262027')
+  if report=='summary':summary_sides=sides
+  elif sides!=summary_sides:raise ValueError('NHL '+report+' coverage differs from summary')
+  df.to_csv(currentdir/f'{report}_20262027.csv',index=False);sources.extend(receipts)
  ct=e.nhl.adv.load_team_stats(currentdir);ct=ct[ct.gameId.isin(final.game_id)]
  if ct.duplicated(['gameId','teamId']).any():raise ValueError('Duplicate current NHL stat identity')
  expected_teams={int(r.game_id):{int(r.home_id),int(r.away_id)} for r in final.itertuples()}

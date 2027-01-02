@@ -49,12 +49,24 @@ jobs:
           path: |
             runtime/nhl/prospective/training_games
             runtime/nhl/prospective/training_team_stats
-          key: nhl-frozen-history-${{ runner.os }}-${{ hashFiles('model/nhl/v2_research/manifest.json', 'research/nhl/download_games.py', 'research/nhl/download_team_game_stats.py') }}
-      - name: Download fixed training history on cache miss
-        if: steps.history.outputs.cache-hit != 'true'
+          # Existing frozen cache. Changing current-season code must never
+          # cause a bulk historical re-download or change training inputs.
+          key: nhl-frozen-history-Linux-07f01e3cd209c20d883474b5bdea5db1a5dadc7ddedb4f15c76a41462ff42262
+          fail-on-cache-miss: true
+      - name: Verify all historical files before accessing the current season
         run: |
-          python research/nhl/download_games.py 20182019 20192020 20202021 20212022 20222023 20232024 20242025 20252026 --out-dir runtime/nhl/prospective/training_games
-          python research/nhl/download_team_game_stats.py 20182019 20192020 20202021 20212022 20222023 20232024 20242025 20252026 --out-dir runtime/nhl/prospective/training_team_stats --schema-out runtime/nhl/prospective/training_team_stats/schema.json
+          python - <<'PYTHON'
+          from pathlib import Path
+          import hashlib, json
+          expected = json.loads(Path("model/nhl/v2_research/manifest.json").read_bytes())["source_sha256"]
+          files = {str(p) for d in ("training_games", "training_team_stats")
+                   for p in (Path("runtime/nhl/prospective") / d).glob("*.csv")}
+          if len(expected) != 32 or files != set(expected):
+              raise SystemExit("Restore the complete frozen NHL cache from verified backups")
+          for name, digest in expected.items():
+              if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
+                  raise SystemExit("Frozen NHL input mismatch in " + name)
+          PYTHON
       - name: Download current season schedule for pregame capture
         run: python research/nhl/download_games.py 20262027 --out-dir runtime/nhl/prospective/current_games
       - name: Freeze watchlist if new, capture pregame predictions and settle valid rows
@@ -64,7 +76,12 @@ jobs:
           git config user.name "bp-sports-bot"
           git config user.email "actions@users.noreply.github.com"
           git diff --exit-code -- model/
-          git add data/nhl/v2_research/
+          if git diff --quiet -- data/nhl/v2_research/prediction_ledger.csv; then
+            echo "No prediction or settlement change. Skipping summary-only commit."
+            exit 0
+          fi
+          python pipeline/verify_preservation.py --base HEAD
+          git add data/nhl/v2_research/prediction_ledger.csv data/nhl/v2_research/summary.json
           if ! git diff --cached --quiet; then
             git commit -m "Capture NHL experimental pregame research ledger [skip ci]"
             git pull --rebase origin nhl-v1-research
