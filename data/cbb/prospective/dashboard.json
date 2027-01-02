@@ -23,13 +23,13 @@
   "capture_blocked_reason": null,
   "summary": {
     "saved_games": 3890,
-    "settled_games": 2390,
-    "pending_games": 1500,
-    "wins": 1736,
+    "settled_games": 2391,
+    "pending_games": 1499,
+    "wins": 1737,
     "losses": 654,
-    "accuracy": 0.7263598326359832,
-    "brier": 0.17935324702828054,
-    "log_loss": 0.5308416517951329
+    "accuracy": 0.726474278544542,
+    "brier": 0.1792913434402956,
+    "log_loss": 0.5307011253410657
   },
   "predictions": [
     {
@@ -107025,7 +107025,7 @@
       "created_at_utc": "2026-12-04T06:54:50.129831+00:00",
       "home_win_prob": 0.8229639354359681,
       "predicted_winner": "Purdue Boilermakers",
-      "status": "pending",
+      "status": "settled",
       "market_used_for_pick": false,
       "source_schedule_sha256": "4161a8030028ff5d15a93671ae53a10a4e4a07fc51294b0bcda189271a1d63e2",
       "forecast_stage": "early_research_prior",
@@ -107041,7 +107041,18 @@
         "pace_diff": -3.1331066574356896,
         "rest_diff": 0.0,
         "experience_diff": 0.10536051565782634
-      }
+      },
+      "actual_home_win": 1,
+      "home_score": 88,
+      "away_score": 72,
+      "actual_winner": "Purdue Boilermakers",
+      "correct": 1,
+      "brier": 0.03134176815632006,
+      "log_loss": 0.19484290012067476,
+      "verified_start_time_utc": "2027-01-02T17:00:00+00:00",
+      "settled_at_utc": "2027-01-02T18:55:55.057302+00:00",
+      "result_source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270102&limit=1000&groups=50",
+      "result_source_event_sha256": "b5d8ef98c84c19da89b422cc727777f57efa0638863f839b86e5d65ffe0f7f8e"
     },
     {
       "prediction_id": "CBB_V1_CANDIDATE_20261013:401922772",
@@ -158416,5 +158427,6 @@
     "Early forecasts use prior-season state; no roster/transfer/injury inputs",
     "Source schedule is incomplete; unconfirmed times and unknown eligibility are excluded",
     "Historical accuracy is separate from this prospective record"
-  ]
+  ],
+  "results_checked_at_utc": "2027-01-02T18:55:55.057302+00:00"
 }
