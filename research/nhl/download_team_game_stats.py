@@ -9,13 +9,18 @@ REPORTS=["summary","powerplay","penaltykill"]
 
 def fetch(report,season):
  if str(season)=='20262027':
-  from nhl_stats import report_rows
+  from nhl_stats import report_rows, request_page, validate_report
   def get_page(url):
-   response=requests.get(url,timeout=60,headers={"User-Agent":"BP-Sports-Research/1.0"})
-   response.raise_for_status()
-   return response.content,None
+   return request_page(url),None
   frame,_=report_rows(report,get_page,str(season))
-  if frame.empty:raise ValueError('Empty current NHL report')
+  schedule=Path('runtime/nhl/prospective/current_games/nhl_games_20262027.csv')
+  games=pd.read_csv(schedule,dtype={'season':str})
+  if games.game_id.duplicated().any() or not games.season.eq(str(season)).all():
+   raise ValueError('Duplicate or wrong-season schedule')
+  finals=games[games.game_state.isin(['OFF','FINAL'])]
+  if finals[['home_score','away_score']].isna().any().any() or finals.home_score.eq(finals.away_score).any():
+   raise ValueError('Invalid NHL final')
+  validate_report(report,frame,season,finals)
   return frame.to_dict('records')
  params={"isAggregate":"false","isGame":"true","start":0,"limit":-1,"factCayenneExp":"gamesPlayed>=1","cayenneExp":f"seasonId={season} and gameTypeId=2"}
  r=requests.get(f"{BASE}/{report}",params=params,timeout=60,headers={"User-Agent":"BP-Sports-Research/1.0"});r.raise_for_status();return r.json().get("data",[])
